@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T19:58:25.352Z",
+  "updated_at": "2026-11-28T20:51:52.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -10571,9 +10571,38 @@
       },
       "evidence": "ops/tlvnet-stability/observations/2026-11-28/3ab7149d-57d8-8328-8ebc-5b36393dc70f.json",
       "next_action": "Recover intact UTF-8 snapshot for remaining age groups or reconstruct using official per-team records. Gate importer on round-trip UTF-8 and replacement-character detection before publishing. Historical encoder not identified."
+    },
+    {
+      "id": "tlvnet-public-articles-blocking-maintenance-latency",
+      "status": "open",
+      "priority": "medium",
+      "updated_at": "2026-11-28T20:51:52.000Z",
+      "last_seen_at": "2026-11-28T20:51:52.000Z",
+      "root_cause": "The public articles route blocks on source synchronization, backup checks and recovery operations before it reads article rows. The relative contribution of each operation to latency and the reason for the canceled requests have not been measured.",
+      "impact": "The dynamic update path took 13.417 seconds in one successful live sample. Three requests were canceled in a bounded worker sample. Live HTML still served the current news and sports; no publication outage or stale lead reproduced.",
+      "evidence": [
+        "ops/tlvnet-stability/observations/2026-11-28/be7b4ae9-c9bc-8324-a290-1e6818c53087.json"
+      ],
+      "verification": {
+        "homepage_http": 200,
+        "homepage_lead": "gittit-ben-zvi-crosswalk-20261201",
+        "endpoint_http": 200,
+        "endpoint_seconds": 13.417114,
+        "endpoint_cancellations": 3,
+        "coverage": "One focused live measurement and capped provider log sample",
+        "old_overlay_preserves_six_fresh_cards": true
+      },
+      "next_action": "Measure individual steps in isolation, separate the reader from backup and recovery work while preserving the existing backup trigger, and prove both with runtime and public checks before a production change.",
+      "occurrences": [
+        {
+          "controller_run": "be7b4ae9-c9bc-8324-a290-1e6818c53087",
+          "observed_at": "2026-11-28T20:51:52.000Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-28/be7b4ae9-c9bc-8324-a290-1e6818c53087.json"
+        }
+      ]
     }
   ],
-  "last_review_runKey": "ops-2026-11-28-3ab7149d-57d8-8328-8ebc-5b36393dc70f",
+  "last_review_runKey": "ops-2026-11-28-be7b4ae9-c9bc-8324-a290-1e6818c53087",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
