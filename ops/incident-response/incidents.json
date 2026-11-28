@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T18:23:10Z",
+  "updated_at": "2026-11-28T19:58:25.352Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -10377,8 +10377,10 @@
         "receiver_contract_current": "Direct editorial inbox accepts only culture and future bags. No scope change, duplicate publication or Desk write. Retained in operations queue for existing Herzliya owner to confirm approved route and reconcile."
       },
       "observed_at": "2026-11-28T07:39:42.242Z",
-      "last_seen_at": "2026-11-28T07:39:42.242Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-11-28/17c42cd0-1908-832c-b2ed-5b5fd7d2a68c.json"
+      "last_seen_at": "2026-11-28T19:58:25.352Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-11-28/17c42cd0-1908-832c-b2ed-5b5fd7d2a68c.json",
+      "latest_owner_handoff": "ops/incident-response/inbox/20261128-sports-stats-and-herzliya-handoff.json",
+      "latest_controller_evidence": "ops/tlvnet-stability/observations/2026-11-28/3ab7149d-57d8-8328-8ebc-5b36393dc70f.json"
     },
     {
       "id": "tlvnet-culture-final-body-after-generator",
@@ -10548,9 +10550,30 @@
           "conclusion": "success"
         }
       ]
+    },
+    {
+      "id": "rishon-youth-sports-stats-stored-utf8-replacement",
+      "status": "open",
+      "classification": "cms_content_encoding",
+      "root_cause": "Confirmed U+FFFD already stored in CMS article content, so rendering alone is not the cause. Originating import/encoding step remains unverified.",
+      "first_seen_at": "2026-11-28T19:58:25.352Z",
+      "last_seen_at": "2026-11-28T19:58:25.352Z",
+      "affected": "https://www.rishonet.com/ספורט/מחלקת-הנוער-והילדים-הפועל-ראשון-לציון-בכדורגל-808190",
+      "occurrence": {
+        "article_id": 808190,
+        "website_id": 41,
+        "revision": 36,
+        "stored_replacement_characters": 6113,
+        "status": "confirmed_partial_repair_remaining",
+        "inbox": "ops/incident-response/inbox/20261128-sports-stats-and-herzliya-handoff.json",
+        "public_url": "https://www.rishonet.com/ספורט/מחלקת-הנוער-והילדים-הפועל-ראשון-לציון-בכדורגל-808190",
+        "remaining": "Recover intact UTF-8 snapshot for remaining age groups or reconstruct using official per-team records. Gate importer on round-trip UTF-8 and replacement-character detection before publishing. Historical encoder not identified."
+      },
+      "evidence": "ops/tlvnet-stability/observations/2026-11-28/3ab7149d-57d8-8328-8ebc-5b36393dc70f.json",
+      "next_action": "Recover intact UTF-8 snapshot for remaining age groups or reconstruct using official per-team records. Gate importer on round-trip UTF-8 and replacement-character detection before publishing. Historical encoder not identified."
     }
   ],
-  "last_review_runKey": "ops-2026-11-28-81f2d430-1540-8328-a46b-1b643e4e93c0",
+  "last_review_runKey": "ops-2026-11-28-3ab7149d-57d8-8328-8ebc-5b36393dc70f",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
