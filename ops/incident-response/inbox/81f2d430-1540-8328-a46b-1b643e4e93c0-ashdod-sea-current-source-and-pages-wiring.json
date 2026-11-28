@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "incident_key": "ims-sea-no-currently-valid-period",
+  "status": "official_period_current_publication_pending",
+  "recorded_at": "2026-11-28T18:23:10Z",
+  "controller_task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "evidence": "ops/tlvnet-stability/observations/2026-11-28/81f2d430-1540-8328-a46b-1b643e4e93c0.json",
+  "target": "Ashdod sea forecast and existing shared Pages publication",
+  "incident_id": "ims-sea-no-currently-valid-period",
+  "observed_at": "2026-11-28T18:23:10Z",
+  "handoff": "ops/incident-response/inbox/81f2d430-1540-8328-a46b-1b643e4e93c0-ashdod-sea-current-source-and-pages-wiring.json",
+  "source": {
+    "url": "https://ims.gov.il/sites/default/files/ims_data/xml_files/isr_sea.xml",
+    "sourceSha": "346ccf8387eb840fb186c8ad8764fbfc424cd3430067e2beb60faac29db7d1ed",
+    "checkedAt": "2026-11-28T18:22:13.876Z",
+    "results": [
+      {
+        "region": 213,
+        "issuedAt": "2026-11-28T16:46",
+        "periods": [
+          [
+            "2026-11-28T20:00",
+            "2026-11-29T08:00"
+          ],
+          [
+            "2026-11-29T08:00",
+            "2026-11-29T20:00"
+          ]
+        ]
+      },
+      {
+        "region": 210,
+        "issuedAt": "2026-11-28T16:46",
+        "periods": [
+          [
+            "2026-11-28T20:00",
+            "2026-11-29T08:00"
+          ],
+          [
+            "2026-11-29T08:00",
+            "2026-11-29T20:00"
+          ]
+        ]
+      }
+    ]
+  },
+  "parser": {
+    "source_blob": "74688b9a3d00bbab96e8cb8110677bd0c88df958",
+    "tests_passed": 5,
+    "accepted_both_regions_at_actual_wall_clock": true
+  },
+  "public": [
+    {
+      "url": "https://isnet.co.il/weather/ashdod/sea.json",
+      "region_id": 213,
+      "status": 200,
+      "last_period_end": "2026-11-24T20:00+02:00",
+      "observed_is_current": false
+    },
+    {
+      "url": "https://isnet.co.il/weather/ashdod/central.json",
+      "region_id": 210,
+      "status": 200,
+      "last_period_end": "2026-11-24T20:00+02:00",
+      "observed_is_current": false
+    }
+  ],
+  "repository_forecast_unchanged": true,
+  "previous_github_failure": {
+    "run_id": 46160011646,
+    "run_url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46160011646"
+  },
+  "deployment_handoff_gap": {
+    "forecast_writer_workflow": ".github/workflows/ashdod-sea.yml",
+    "forecast_writer_workflow_blob": "b6dfc46dc7b32b58694d783e526c8478c3ec6ac1",
+    "pages_workflow": ".github/workflows/pages.yml",
+    "pages_workflow_blob": "cec584b7522286c06c4e3c3b97df848cec755a70",
+    "pages_observes_forecast_workflow_completion": false,
+    "pages_push_paths_include_weather": false,
+    "github_token_push_does_not_start_new_workflow": true,
+    "docs": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow"
+  },
+  "next": "The existing authorized forecast owner should save both validated datasets while the issued periods remain current, coordinate the existing Pages publication flow, then verify both live files against the current source. For recurring prevention, the shared Pages owner should review wiring a successful validated forecast refresh into the existing deployment, without changing editorial scope or relaxing date safeguards.",
+  "retried_or_deployed_by_controller": false
+}
