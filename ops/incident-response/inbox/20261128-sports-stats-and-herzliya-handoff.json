@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "kind": "sports_editorial_operations",
+  "task_id": "Automation_29d3e70850b48191a6b03b0aa468fdc9",
+  "scheduled_for": "2026-11-28T21:00:00+02:00",
+  "observed_at": "2026-11-28T19:22:54.027Z",
+  "status": "partial_repair_and_owner_handoff_blocked",
+  "findings": [
+    {
+      "website_id": 41,
+      "kind": "stats_text_encoding",
+      "public_item": "https://www.rishonet.com/ספורט/מחלקת-הנוער-והילדים-הפועל-ראשון-לציון-בכדורגל-808190",
+      "article_id": 808190,
+      "cms_and_public_evidence": "Both the pre-update CMS body and the rendered article contained stored U+FFFD substitution characters in Hebrew sections. Numeric HTML and outgoing links were still present. Rebuilt the senior youth subsection from IFA round 15 and verified it live. Other age-group sections still require restoration from an intact source.",
+      "next_action": "Find the preserved pre-corruption UTF-8 copy or reconstruct the official age-group sections in the incumbent CMS lane. Audit the older bulk update encoder and verify UTF-8 round trip before resuming."
+    },
+    {
+      "site": "herzliyanet.co.il",
+      "kind": "sports_handoff_route",
+      "existing_record": "ops/incident-response/inbox/20261127-herzliya-sports-results-owner-handoff.json",
+      "source_commit": "7f204e1f0de4d0a03b59194e8753b54e469338a7",
+      "owner_task_id": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
+      "public_sports_section": "https://www.herzliyanet.co.il/ספורט/",
+      "public_stats": "https://www.herzliyanet.co.il/ספורט/סטטיסטיקות/בני-הרצליה-בכדורסל-תוצאות-טבלה-וסטטיסטיקות-809731/",
+      "observations": "The owner is active and the current Sites source confirms no sports folder and an explicit culture/future-only intake contract. The Acre article was absent from the public section and not found by official game ID in the current local post source. The basketball stats date remains 29.10. Verified event and sources already live in the existing controller record.",
+      "next_action": "Route that record to the current local owner through the existing controller. Ask the owner to apply the results in the local system or document an approved sports intake path. No CMS62 or parallel publisher."
+    }
+  ],
+  "resolution_owner_reference": "Automation_9776808c73848191a9d748dd09315960"
+}
