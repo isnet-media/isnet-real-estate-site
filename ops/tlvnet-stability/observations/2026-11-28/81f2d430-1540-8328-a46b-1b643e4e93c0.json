@@ -1,0 +1,323 @@
+{
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "run_id": "81f2d430-1540-8328-a46b-1b643e4e93c0",
+  "runKey": "ops-2026-11-28-81f2d430-1540-8328-a46b-1b643e4e93c0",
+  "policy_version": "2026-11-15/1.2",
+  "private_definition_revision": 4,
+  "observed_at": "2026-11-28T18:23:10Z",
+  "evidence": "ops/tlvnet-stability/observations/2026-11-28/81f2d430-1540-8328-a46b-1b643e4e93c0.json",
+  "status": "ashdod_forecast_source_valid_public_deploy_gap_verified",
+  "private_policy_read": {
+    "revision": 4,
+    "checksum": "4afe874dabf4c5c745e4e83b526f92a39f63efd8d8186994308c778c82339806",
+    "last_read_at": "2026-11-28 18:20:45.574524+00",
+    "observed_at": "2026-11-28T18:23:10Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-11-28/81f2d430-1540-8328-a46b-1b643e4e93c0.json"
+  },
+  "ashdod_sea": {
+    "incident_id": "ims-sea-no-currently-valid-period",
+    "observed_at": "2026-11-28T18:23:10Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-11-28/81f2d430-1540-8328-a46b-1b643e4e93c0.json",
+    "handoff": "ops/incident-response/inbox/81f2d430-1540-8328-a46b-1b643e4e93c0-ashdod-sea-current-source-and-pages-wiring.json",
+    "status": "official_period_current_publication_pending",
+    "source": {
+      "url": "https://ims.gov.il/sites/default/files/ims_data/xml_files/isr_sea.xml",
+      "sourceSha": "346ccf8387eb840fb186c8ad8764fbfc424cd3430067e2beb60faac29db7d1ed",
+      "checkedAt": "2026-11-28T18:22:13.876Z",
+      "results": [
+        {
+          "region": 213,
+          "issuedAt": "2026-11-28T16:46",
+          "periods": [
+            [
+              "2026-11-28T20:00",
+              "2026-11-29T08:00"
+            ],
+            [
+              "2026-11-29T08:00",
+              "2026-11-29T20:00"
+            ]
+          ]
+        },
+        {
+          "region": 210,
+          "issuedAt": "2026-11-28T16:46",
+          "periods": [
+            [
+              "2026-11-28T20:00",
+              "2026-11-29T08:00"
+            ],
+            [
+              "2026-11-29T08:00",
+              "2026-11-29T20:00"
+            ]
+          ]
+        }
+      ]
+    },
+    "parser": {
+      "source_blob": "74688b9a3d00bbab96e8cb8110677bd0c88df958",
+      "tests_passed": 5,
+      "accepted_both_regions_at_actual_wall_clock": true
+    },
+    "public": [
+      {
+        "url": "https://isnet.co.il/weather/ashdod/sea.json",
+        "region_id": 213,
+        "status": 200,
+        "last_period_end": "2026-11-24T20:00+02:00",
+        "observed_is_current": false
+      },
+      {
+        "url": "https://isnet.co.il/weather/ashdod/central.json",
+        "region_id": 210,
+        "status": 200,
+        "last_period_end": "2026-11-24T20:00+02:00",
+        "observed_is_current": false
+      }
+    ],
+    "repository_forecast_unchanged": true,
+    "previous_github_failure": {
+      "run_id": 46160011646,
+      "run_url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46160011646"
+    },
+    "deployment_handoff_gap": {
+      "forecast_writer_workflow": ".github/workflows/ashdod-sea.yml",
+      "forecast_writer_workflow_blob": "b6dfc46dc7b32b58694d783e526c8478c3ec6ac1",
+      "pages_workflow": ".github/workflows/pages.yml",
+      "pages_workflow_blob": "cec584b7522286c06c4e3c3b97df848cec755a70",
+      "pages_observes_forecast_workflow_completion": false,
+      "pages_push_paths_include_weather": false,
+      "github_token_push_does_not_start_new_workflow": true,
+      "docs": "https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow"
+    },
+    "next": "The existing authorized forecast owner should save both validated datasets while the issued periods remain current, coordinate the existing Pages publication flow, then verify both live files against the current source. For recurring prevention, the shared Pages owner should review wiring a successful validated forecast refresh into the existing deployment, without changing editorial scope or relaxing date safeguards.",
+    "retried_or_deployed_by_controller": false
+  },
+  "desk_staging": {
+    "sampled_at": "2026-11-28 18:21:07.571206+00",
+    "health": {
+      "handoff_failed": 3,
+      "last_backup_at": "2026-11-28T01:15:00.093698+00:00",
+      "last_migration": "20261127_100000_alert_log",
+      "failed_backups_7d": 0,
+      "hours_since_backup": 17.102077085555557,
+      "autopublish_enabled": false,
+      "handoff_stuck_over_2h": 0
+    },
+    "backups": [
+      {
+        "ok": true,
+        "kind": "db",
+        "created_at": "2026-11-28T02:41:03.124878+00:00"
+      },
+      {
+        "ok": true,
+        "kind": "media",
+        "created_at": "2026-11-28T03:10:08.426668+00:00"
+      }
+    ],
+    "reconcile": {
+      "status": "succeeded",
+      "end_time": "2026-11-28T18:20:00.120438+00:00",
+      "start_time": "2026-11-28T18:20:00.087168+00:00"
+    },
+    "herzliya": {
+      "count": 0,
+      "oldest_created_at": null
+    },
+    "observed_at": "2026-11-28T18:23:10Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-11-28/81f2d430-1540-8328-a46b-1b643e4e93c0.json",
+    "scope": "staging_read_only",
+    "alert": false
+  },
+  "tlvnet": {
+    "deployment": {
+      "version": 772,
+      "source_commit": "4297732031e74dcddd8cdb08dc3f6ec838345d15",
+      "deployment_id": "appgdep_6b0b0c0f177481918948d709190cd8df",
+      "status": "succeeded",
+      "completed_at": "2026-11-28T17:15:12.390739+00:00",
+      "source_checkpoint": "60c85f4ed53b7d063dbb9a5d5891af169683f43b"
+    },
+    "home": {
+      "url": "https://tlvnet.com/",
+      "http": 200,
+      "latency_seconds": 8.290072,
+      "news_release_links_present": true
+    },
+    "backup_components": [
+      {
+        "id": "administrative-state",
+        "updated_at": "2026-11-27T07:17:07.889Z",
+        "checksum": "6603d6d2c133f69309393428c5be5dbc626c9ec494ed15e0985de9fb0b988622",
+        "error_present": false
+      },
+      {
+        "id": "recent-news",
+        "updated_at": "2026-11-28T17:29:52.655Z",
+        "checksum": "f23d0837cfa37026964bdbc2d50bd88d06e8dd555490b6ee5586a3a6f60bb194",
+        "error_present": false
+      },
+      {
+        "id": "source-configuration",
+        "updated_at": "2026-11-28T17:29:53.711Z",
+        "checksum": "d44f5b382fd8c4ebb3c3fe572f7f70568adff1dbee72665cffa2810c2a747712",
+        "error_present": false
+      }
+    ],
+    "worker_log_sample": {
+      "window_minutes": 30,
+      "returned": 12,
+      "http_404_only": true
+    },
+    "lease": {
+      "state": "free",
+      "owner": null,
+      "until": null
+    },
+    "qualification_gates": {
+      "automated_full_offsite_backup": "not_verified",
+      "full_production_data_restore": "actual_d1_r2_data_restored_running_site_not_verified",
+      "isolated_capacity_test": "offline_application_handlers_passed_hosted_capacity_not_measured",
+      "scheduled_publication_reconciliation": "partial"
+    }
+  },
+  "herzliya": {
+    "version": 52,
+    "deployment_id": "appgdep_6b0b117441448191bf3bd38755a1d02e",
+    "status": "succeeded",
+    "unmodified_since_last_observation": true
+  },
+  "social": {
+    "slot": "2026-11-28T18",
+    "url": "https://www.facebook.com/61596358055015/posts/122115368685545268/",
+    "article_url": "https://tlvnet.com/news/gittit-ben-zvi-crosswalk-20261201.html",
+    "post_id": "1520426491146188_122115368685545268",
+    "finished_at": "2026-11-28T18:00:10.928Z",
+    "http": 200,
+    "id_and_title_match": true
+  },
+  "github_actions": {
+    "observed_at": "2026-11-28T18:23:10Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-11-28/81f2d430-1540-8328-a46b-1b643e4e93c0.json",
+    "from": "2026-11-28T16:25:18Z",
+    "watermark": "2026-11-28T16:25:18Z",
+    "boundary_crossed": true,
+    "boundary_ids": [
+      46165067940
+    ],
+    "strictly_new": 0,
+    "new_failure_roots": 0,
+    "full_logs_read": 0,
+    "pending_run_ids": []
+  },
+  "immutable_inbox_delta": {
+    "count": 300,
+    "delta": []
+  },
+  "owners": [
+    {
+      "task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+      "run_id": "63b09ca5-804c-8320-ae8a-52b2fcc936a1",
+      "status": "completed",
+      "result_matches_run": true
+    },
+    {
+      "task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
+      "run_id": "3af58a9e-51b0-8326-9206-c96dd093c137",
+      "status": "completed",
+      "result_matches_run": true
+    },
+    {
+      "task_id": "Automation_82add5edecd8819197814e83bac85a75",
+      "run_id": "1c8d5dd3-a8c8-832b-a4aa-c93b069d68d4",
+      "status": "completed",
+      "result_matches_run": true
+    },
+    {
+      "task_id": "Automation_a32c48a7ae848191a5769078a5c74a09",
+      "run_id": "a2958fef-57d4-8321-b788-60d06bb7c0a5",
+      "status": "completed",
+      "result_matches_run": true
+    },
+    {
+      "task_id": "Automation_53543605ce188191ba90f3f1979203dc",
+      "run_id": "9f3c65d4-8d28-832f-bba6-da11cc1297a6",
+      "status": "completed",
+      "result_matches_run": true
+    },
+    {
+      "task_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "run_id": "1b197f2a-3dc4-8322-be42-07c08fa19ea5",
+      "status": "completed",
+      "result_matches_run": true
+    },
+    {
+      "task_id": "Automation_e2f02000cdf4819190022b85f4391076",
+      "run_id": "63491d00-3188-8330-b2b3-a4d875ff7cad",
+      "status": "completed",
+      "result_matches_run": true
+    },
+    {
+      "task_id": "Automation_46f4cacaaa288191aad7b49de5a04ae7",
+      "run_id": "d20594d1-eb30-8328-84dd-04812844f653",
+      "status": "completed",
+      "result_matches_run": true
+    },
+    {
+      "task_id": "Automation_09c630803fe481919ccd2f476f0d6916",
+      "run_id": "04a4f577-bfe0-832a-9481-e2c0269f414a",
+      "status": "completed",
+      "result_matches_run": true
+    },
+    {
+      "task_id": "Automation_845f7ef0033c8191b7490e0dc5748754",
+      "run_id": "9482a027-b924-8333-be9a-c82da8e7b760",
+      "status": "completed",
+      "result_matches_run": true
+    },
+    {
+      "task_id": "Automation_50ecabf864448191ac5bee0edaecca74",
+      "run_id": "cafcf2ad-6c6c-832c-aea5-83a03a4b14a8",
+      "status": "completed",
+      "result_matches_run": true
+    },
+    {
+      "task_id": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
+      "run_id": "23dbf816-0b6c-832c-9548-035e9079550c",
+      "status": "completed",
+      "result_matches_run": true
+    },
+    {
+      "task_id": "Automation_c1b175347cc481918eaba3cbaf3582d2",
+      "run_id": "8a2e9278-9c4c-8324-a70a-364c5abd2f4f",
+      "status": "completed",
+      "result_matches_run": true
+    },
+    {
+      "task_id": "Automation_29d3e70850b48191a6b03b0aa468fdc9",
+      "run_id": "5a77fa79-8140-832a-9ffa-a27e60be4d83",
+      "status": "completed",
+      "result_matches_run": true
+    },
+    {
+      "task_id": "Automation_bd5d9910af90819197d16e9f82f62bdf",
+      "run_id": "dc3b1df9-eda0-8331-88ad-ad7e91ddf16b",
+      "status": "completed",
+      "result_matches_run": true
+    },
+    {
+      "task_id": "Automation_f54c7428b898819199ebd8595d71aa14",
+      "run_id": "9f268192-f7ac-832c-b1f5-5f4b959a698d",
+      "status": "completed",
+      "result_matches_run": true
+    }
+  ],
+  "pending_task_runs": [
+    "f177b9fd-b3e0-832f-8c0e-29cd750fa2ce"
+  ],
+  "production_modified": false,
+  "schedules_modified": false,
+  "cost_measured": false
+}
