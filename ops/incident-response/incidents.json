@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T20:51:52.000Z",
+  "updated_at": "2026-11-28T21:36:42.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -10574,14 +10574,15 @@
     },
     {
       "id": "tlvnet-public-articles-blocking-maintenance-latency",
-      "status": "open",
+      "status": "fixed_verified",
       "priority": "medium",
-      "updated_at": "2026-11-28T20:51:52.000Z",
+      "updated_at": "2026-11-28T21:36:42.000Z",
       "last_seen_at": "2026-11-28T20:51:52.000Z",
       "root_cause": "The public articles route blocks on source synchronization, backup checks and recovery operations before it reads article rows. The relative contribution of each operation to latency and the reason for the canceled requests have not been measured.",
       "impact": "The dynamic update path took 13.417 seconds in one successful live sample. Three requests were canceled in a bounded worker sample. Live HTML still served the current news and sports; no publication outage or stale lead reproduced.",
       "evidence": [
-        "ops/tlvnet-stability/observations/2026-11-28/be7b4ae9-c9bc-8324-a290-1e6818c53087.json"
+        "ops/tlvnet-stability/observations/2026-11-28/be7b4ae9-c9bc-8324-a290-1e6818c53087.json",
+        "ops/tlvnet-stability/observations/2026-11-28/5af916e7-352c-8324-818f-fc8717b63dbb.json"
       ],
       "verification": {
         "homepage_http": 200,
@@ -10592,17 +10593,43 @@
         "coverage": "One focused live measurement and capped provider log sample",
         "old_overlay_preserves_six_fresh_cards": true
       },
-      "next_action": "Measure individual steps in isolation, separate the reader from backup and recovery work while preserving the existing backup trigger, and prove both with runtime and public checks before a production change.",
+      "next_action": "Sample reader feed cancellations and latency under ordinary traffic. Independent full offsite backup and restore qualification remain separate.",
       "occurrences": [
         {
           "controller_run": "be7b4ae9-c9bc-8324-a290-1e6818c53087",
           "observed_at": "2026-11-28T20:51:52.000Z",
           "evidence": "ops/tlvnet-stability/observations/2026-11-28/be7b4ae9-c9bc-8324-a290-1e6818c53087.json"
         }
-      ]
+      ],
+      "fixed_at": "2026-11-28T21:36:42.000Z",
+      "change": "Browser live-card refresh no longer waits on publication sync, backup and recovery; existing diagnostic response and completion checks remain available.",
+      "tests": [
+        "full foundation/build in isolated fixture",
+        "release CMS Worker integration with independent in-memory D1/R2 and deferred backup: reader responded while backup was held, source snapshot completed after release, and legacy feed reported verified backups",
+        "release homepage publication ordering and syntax/patch checks"
+      ],
+      "deployment": {
+        "version": 774,
+        "source_commit": "ccf241935959107bf334522b6ba8ef51e0cc09b8",
+        "parent_source_commit": "8be20dd63d5e99d061fd3f3e9712a5f4b493b29f",
+        "deployment_id": "appgdep_6b0b49314cf08191b3c18c358c430abe",
+        "status": "succeeded",
+        "completed_at": "2026-11-28T21:35:57.987645+00:00",
+        "archive_checksum": "sha256:91a362a0cb3916e1c7f8468cc0e463d7e7ee43ea372ad2ec7ebe3c0cf3a9da81"
+      },
+      "latest_verification": {
+        "evidence": "ops/tlvnet-stability/observations/2026-11-28/5af916e7-352c-8324-818f-fc8717b63dbb.json",
+        "verified_at": "2026-11-28T21:36:42.000Z",
+        "reader_feed_http": 200,
+        "reader_feed_seconds": 7.898253,
+        "homepage_http": 200,
+        "client_uses_reader_feed": true,
+        "backup_continues_under_held_test": true,
+        "production_percentile": null
+      }
     }
   ],
-  "last_review_runKey": "ops-2026-11-28-be7b4ae9-c9bc-8324-a290-1e6818c53087",
+  "last_review_runKey": "ops-2026-11-28-5af916e7-352c-8324-818f-fc8717b63dbb",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
