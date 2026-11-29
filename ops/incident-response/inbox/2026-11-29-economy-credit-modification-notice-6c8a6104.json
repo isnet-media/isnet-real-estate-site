@@ -1,0 +1,27 @@
+{
+  "reported_at": "2026-11-29T10:27:40.133Z",
+  "task_id": "Automation_a32c48a7ae848191a5769078a5c74a09",
+  "runKey": "6c8a6104-f99e-44c7-83eb-e2d85113970c",
+  "subsystem": "TLVNET photo credit",
+  "fingerprint": "editorial_sources.clean_photo_credit-removes-CC-modification-notice",
+  "status": "mitigated_pending_live_readback",
+  "target": "TLVNET-site",
+  "article_id": "anshei-hair-rothstein-share-sale-dispute-1001564484",
+  "url": "https://tlvnet.com/news/anshei-hair-rothstein-share-sale-dispute-1001564484",
+  "asset_id": "stock-exchange-2014",
+  "asset_sha256": "0f08a7d88573ec424fe6236bcc97e32caefb740396de264d9e197fdb275ec4cd",
+  "evidence": {
+    "deployment": "appgdep_6b0bfd9991288191a221f841e478628e",
+    "version": 780,
+    "checked_at": "2026-11-29T10:26:00.986988+00:00",
+    "full_body": true,
+    "image_hash": true,
+    "source_and_license_links": true,
+    "visible_credit": "אילוסטרציה · בניין הבורסה בתל אביב, ארכיון 2014 · צילום: פארוק · CC BY-SA 3.0",
+    "missing": "Source credit's indication of resize/recompression was stripped."
+  },
+  "root_cause": "scripts/editorial_sources.py clean_photo_credit drops technical-prefixed segments, also used by news_images.registry and build-seo.",
+  "scoped_mitigation": "Re-read exact Commons license and viewed existing local asset; retained same author/license/source/hash, reworded bank credit as גרסה מוקטנת ודחוסה של תצלום המקור so required change indication survives reader display. No gate/baseline or source date changes.",
+  "next_action": "Verify corrected live caption after owner deployment. Controller can separately review open-license required modification notices elsewhere; do not run another writer or assume all credits fixed.",
+  "controller_triggered": false
+}
