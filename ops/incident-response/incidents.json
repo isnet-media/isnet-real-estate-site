@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T10:51:40.000Z",
+  "updated_at": "2026-11-29T12:00:14.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -9642,7 +9642,7 @@
       "prevention": "Check destination free space before a full fetch and reuse a verified current local object cache for large site histories.",
       "next_action": "Check capacity on the actual execution volume, reuse a matching source checkout or select an authorized volume with capacity for working tree, build and package, then let the existing magazine owner verify and release the exact prepared item.",
       "inbox": "ops/incident-response/inbox/sports-20261126-morning-6b4924bf-a2c4-8322-a976-b4718e716b78-1.json",
-      "last_seen_at": "2026-11-29T09:15:53.000Z",
+      "last_seen_at": "2026-11-29T12:00:14.000Z",
       "evidence": "ops/tlvnet-stability/observations/2026-11-26/cef26c64-f1e0-8324-856d-481608589c47.json",
       "occurrences": [
         {
@@ -9674,9 +9674,19 @@
           "stage": "npm run install:ci, before build",
           "free_space": "27M after owner's partial dependency cleanup and in the controller's subsequent df read of /workspace",
           "qualification": "Existing writer retains pending article. Storage recovery on a supported build volume is required before owner resumes."
+        },
+        {
+          "controller_run": "790977b3-d524-8320-bb75-347ebfdd5940",
+          "observed_at": "2026-11-29T12:00:14.000Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/790977b3-d524-8320-bb75-347ebfdd5940.json",
+          "inbox": "ops/incident-response/inbox/20261129-community-1f4cc76e.json",
+          "owner_run_id": "72d31500-3730-832e-b750-7c7b9aaaf7ca",
+          "owner_source_run_key": "community-20261129T110457Z-1f4cc76e-ff8a-46ab-991c-312136ac4c10",
+          "stage": "fresh source clone",
+          "qualification": "Original source checkout reopened after owner cleaned only its own release archive and fetched current source. Build capacity and standing workspace repair not verified."
         }
       ],
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/f5c8da03-5afc-8324-9dce-c26ccbbc910e.json",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/790977b3-d524-8320-bb75-347ebfdd5940.json",
       "latest_workaround": "Publisher succeeded in a fresh isolated /tmp checkout after ENOSPC in /workspace; permanent capacity not verified.",
       "latest_recheck": {
         "observed_at": "2026-11-28T08:31:39.870Z",
@@ -9686,15 +9696,14 @@
         "build_headroom": "unverified"
       },
       "latest_occurrence": {
-        "controller_run": "f5c8da03-5afc-8324-9dce-c26ccbbc910e",
-        "observed_at": "2026-11-29T09:15:53.000Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-11-29/f5c8da03-5afc-8324-9dce-c26ccbbc910e.json",
-        "inbox": "ops/incident-response/inbox/20261129T0856Z-culture-CMS33-verified-TLV-build-blocked-7a093a68.json",
-        "owner_task_id": "Automation_46f4cacaaa288191aad7b49de5a04ae7",
-        "owner_run_id": "7a093a68-46dc-8320-980f-249edea3ff06",
-        "stage": "npm run install:ci, before build",
-        "free_space": "27M after owner's partial dependency cleanup and in the controller's subsequent df read of /workspace",
-        "qualification": "Existing writer retains pending article. Storage recovery on a supported build volume is required before owner resumes."
+        "controller_run": "790977b3-d524-8320-bb75-347ebfdd5940",
+        "observed_at": "2026-11-29T12:00:14.000Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/790977b3-d524-8320-bb75-347ebfdd5940.json",
+        "inbox": "ops/incident-response/inbox/20261129-community-1f4cc76e.json",
+        "owner_run_id": "72d31500-3730-832e-b750-7c7b9aaaf7ca",
+        "owner_source_run_key": "community-20261129T110457Z-1f4cc76e-ff8a-46ab-991c-312136ac4c10",
+        "stage": "fresh source clone",
+        "qualification": "Original source checkout reopened after owner cleaned only its own release archive and fetched current source. Build capacity and standing workspace repair not verified."
       }
     },
     {
@@ -10708,9 +10717,37 @@
           "source": "ops/incident-response/inbox/2026-11-29-economy-credit-modification-notice-6c8a6104.json"
         }
       ]
+    },
+    {
+      "id": "isnet-yavne-sports-thumbnail-red-text",
+      "signature": "legacy_yavne_sports_home_red_text_over_thumbnail",
+      "status": "mitigated",
+      "first_seen_at": "2026-11-29T11:21:58Z",
+      "last_seen_at": "2026-11-29T12:00:14.000Z",
+      "site": "https://www.yavnenet.co.il/",
+      "section": "Sports homepage cards",
+      "observed_defect": "Publisher supplied screenshot shows red text on top of four sports thumbnails. The difference between the earlier screenshot and the current render is established. Historical code path and change attribution remain unverified.",
+      "facts": {
+        "known_post_id": 813295,
+        "known_site_id": 28,
+        "known_image_id": 853444,
+        "plain_thumbnail": "https://www.yavnenet.co.il/dyncontent/tmp/243/2026_11_27_6ba9e994-5fbd-4f26-a0bf-01bcafa8778e_113_90_Crop_.jpg",
+        "plain_thumbnail_viewed": true,
+        "desktop_rendered_four_cards": true,
+        "blurb_position_all_checked": "below image",
+        "red_overlay_in_current_screenshot": false,
+        "category_badge_remains": true,
+        "mobile_review": "pending",
+        "other_sites": "No shared renderer or current occurrence demonstrated elsewhere.",
+        "repair_deployed_by_controller": false
+      },
+      "impact": "Earlier reported publisher-facing presentation regression; absent on the four sampled desktop cards.",
+      "next_action": "If it recurs, capture the exact URL and viewport. Identify the live element drawing the red copy, then fix the affected card template, with before/after mobile and desktop verification while preserving original photo and credits.",
+      "evidence": "ops/tlvnet-stability/observations/2026-11-29/790977b3-d524-8320-bb75-347ebfdd5940.json",
+      "inbox": "ops/incident-response/inbox/20261129-yavne-sports-red-text-visual-check.json"
     }
   ],
-  "last_review_runKey": "ops-2026-11-29-2501eaf4-dc28-8320-ba43-eead6db5207f",
+  "last_review_runKey": "ops-2026-11-29-790977b3-d524-8320-bb75-347ebfdd5940",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
