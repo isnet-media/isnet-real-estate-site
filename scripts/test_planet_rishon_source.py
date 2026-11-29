@@ -18,7 +18,10 @@ class PlanetTests(unittest.TestCase):
   self.assertEqual(session['dubbed_language'],'he');self.assertEqual(session['subtitled_language'],'he')
  def test_other_city_cannot_enter_branch_snapshot(self):
   self.body['events'][0]['cinemaId']='1073'
-  with self.assertRaisesRegex(ValueError,'Non-Rishon'):p.parse_day(self.body,'2026-10-17',{})
+  rows={}
+  with self.assertRaisesRegex(ValueError,r'^Unexpected Planet branch in schedule response$'):
+   p.parse_day(self.body,'2026-10-17',rows)
+  self.assertEqual(rows,{})
  def test_missing_film_invalidates_snapshot(self):
   self.body['films']=[]
   with self.assertRaisesRegex(ValueError,'missing'):p.parse_day(self.body,'2026-10-17',{})
