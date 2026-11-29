@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T09:15:53.000Z",
+  "updated_at": "2026-11-29T10:51:40.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -10668,9 +10668,49 @@
       "public_credit": "אילוסטרציה – AI",
       "inbox": "ops/incident-response/inbox/2026-11-29-culture-bank-caption-daf7cd27.json",
       "evidence": "ops/tlvnet-stability/observations/2026-11-29/d52dd622-a4a8-8324-ae70-04a7e67aa1c1.json"
+    },
+    {
+      "id": "tlvnet-photo-credit-cc-modification-notice-filter",
+      "signature": "editorial_sources.clean_photo_credit-removes-CC-modification-notice",
+      "status": "mitigated",
+      "article_status": "fixed_verified",
+      "first_seen_at": "2026-11-29T10:27:40.133Z",
+      "last_seen_at": "2026-11-29T10:51:40.000Z",
+      "source_inbox": "ops/incident-response/inbox/2026-11-29-economy-credit-modification-notice-6c8a6104.json",
+      "root_cause": "scripts/editorial_sources.py clean_photo_credit drops technical-prefixed segments, also used by news_images.registry and build-seo.",
+      "mitigation": "Re-read exact Commons license and viewed existing local asset; retained same author/license/source/hash, reworded bank credit as גרסה מוקטנת ודחוסה של תצלום המקור so required change indication survives reader display. No gate/baseline or source date changes.",
+      "verified_public_url": "https://tlvnet.com/news/anshei-hair-rothstein-share-sale-dispute-1001564484",
+      "release": {
+        "version": 781,
+        "source_commit": "f69f57d1d83386d283eb70a4d525dbbececbcb7a",
+        "deployment_id": "appgdep_6b0bff23751c81918f912422820c4b7b",
+        "status": "succeeded",
+        "completed_at": "2026-11-29T10:32:18.196171+00:00",
+        "archive_checksum": "sha256:ad6b07e7dac94ab978d18dc27dfa5eea4809bcc2b949fa53d405d735aefd4500"
+      },
+      "proof": {
+        "notice": true,
+        "source_license": true,
+        "image_sha256": "0f08a7d88573ec424fe6236bcc97e32caefb740396de264d9e197fdb275ec4cd",
+        "body_paragraphs_read": 8,
+        "section_link": true,
+        "homepage_link": true
+      },
+      "remaining": "General shared sanitizer behavior has not been regression-tested. Mobile visual review is pending.",
+      "next_action": "Review the shared sanitizer against representative credit examples in the approved source lane before changing it; independently verify any identified affected article.",
+      "evidence": "ops/tlvnet-stability/observations/2026-11-29/2501eaf4-dc28-8320-ba43-eead6db5207f.json",
+      "occurrences": [
+        {
+          "owner_run_id": "785d57ee-df18-832d-b637-5b973ec67169",
+          "owner_source_run_key": "6c8a6104-f99e-44c7-83eb-e2d85113970c",
+          "version": 780,
+          "observed_at": "2026-11-29T10:27:40.133Z",
+          "source": "ops/incident-response/inbox/2026-11-29-economy-credit-modification-notice-6c8a6104.json"
+        }
+      ]
     }
   ],
-  "last_review_runKey": "ops-2026-11-29-f5c8da03-5afc-8324-9dce-c26ccbbc910e",
+  "last_review_runKey": "ops-2026-11-29-2501eaf4-dc28-8320-ba43-eead6db5207f",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
