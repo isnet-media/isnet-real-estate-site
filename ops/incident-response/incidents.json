@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T14:22:55.000Z",
+  "updated_at": "2026-11-29T15:55:05.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -5544,7 +5544,7 @@
       "root_cause": "Live IMS response issued16Nov16:23Israel contains only20:00onward periods for213/210. Current local time not covered. Validation correctly rejects; no current replacement exists in the observed source.",
       "impact": "The current official source passed the exact parser, while the live and repository datasets remain expired. Successful forecast workflow completion is not wired directly to Pages.",
       "first_seen_at": "2026-11-09T22:24:11Z",
-      "last_seen_at": "2026-11-28T18:23:10Z",
+      "last_seen_at": "2026-11-29T15:55:05.000Z",
       "updated_at": "2026-11-28T18:23:10Z",
       "evidence": "ops/incident-response/evidence/ops-2026-11-16-b28a8a3c-a510-8332-b4c5-feedac37ad04.json",
       "change": "No code change, data overwrite, manual rerun or deployment. Existing guard passed regression.",
@@ -5660,85 +5660,19 @@
       },
       "canonical_incident_id": "ims-no-valid-current-period",
       "last_controller_observed_at": "2026-11-21T16:11:33.000Z",
-      "last_evidence": "ops/tlvnet-stability/observations/2026-11-28/81f2d430-1540-8328-a46b-1b643e4e93c0.json",
+      "last_evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json",
       "current_recurrence": {
-        "incident_id": "ims-sea-no-currently-valid-period",
-        "run_id": 46035068206,
-        "job_id": 140628278377,
-        "source_commit": "54bc0d041543f68b471ca2b46549702675ad1b9a",
-        "signature": "No currently valid forecast; retaining last good file",
-        "actual_current_source": {
-          "sha256": "ceb513d93cc0bfa86c946f2baccabe886f05b4f00e4c7104842351b2516f6f00",
-          "issued": "2026-11-27 16:33",
-          "regions": [
-            {
-              "id": "213",
-              "periods": [
-                [
-                  "2026-11-27 20:00",
-                  "2026-11-28 08:00"
-                ],
-                [
-                  "2026-11-28 08:00",
-                  "2026-11-28 20:00"
-                ]
-              ],
-              "current": false
-            },
-            {
-              "id": "210",
-              "periods": [
-                [
-                  "2026-11-27 20:00",
-                  "2026-11-28 08:00"
-                ],
-                [
-                  "2026-11-28 08:00",
-                  "2026-11-28 20:00"
-                ]
-              ],
-              "current": false
-            }
-          ],
-          "now": "2026-11-27 19:41"
-        },
-        "public_southern": {
-          "status": "200 application/json; charset=utf-8",
-          "regionId": 213,
-          "issuedAtLocal": "2026-11-23T16:14",
-          "fetchedAt": "2026-11-23T18:02:10.982Z",
-          "periods": [
-            {
-              "from": "2026-11-23T20:00",
-              "to": "2026-11-24T08:00"
-            },
-            {
-              "from": "2026-11-24T08:00",
-              "to": "2026-11-24T20:00"
-            }
-          ]
-        },
-        "public_central": {
-          "status": "200 application/json; charset=utf-8",
-          "regionId": 210,
-          "issuedAtLocal": "2026-11-23T16:14",
-          "fetchedAt": "2026-11-23T18:02:10.997Z",
-          "periods": [
-            {
-              "from": "2026-11-23T20:00",
-              "to": "2026-11-24T08:00"
-            },
-            {
-              "from": "2026-11-24T08:00",
-              "to": "2026-11-24T20:00"
-            }
-          ]
-        },
-        "inbox": "ops/incident-response/inbox/46035068206-1.json",
-        "impact": "Public forecast files do not cover 27 November; last supplied periods ended 24 November at 20:00. Fresh IMS file starts at 20:00 on 27 November in both regions and did not cover the check at 19:41.",
-        "next_action": "When source period becomes current, existing sea forecast owner can run normal validated refresh and verify both published files. No guard or schedule change.",
-        "evidence": "ops/tlvnet-stability/observations/2026-11-27/74d368d0-4adc-8330-94e6-7027d1f620ae.json",
-        "observed_at": "2026-11-27T17:44:08Z"
+        "id": 46278698085,
+        "name": "Refresh Ashdod sea forecast",
+        "status": "completed",
+        "conclusion": "failure",
+        "sha": "f6e9139502bbf1a4b426cd8d2f513f47f6a8e908",
+        "created_at": "2026-11-29T15:29:33Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46278698085",
+        "job_id": 141395745469,
+        "root": "Existing IMS validity-window guard rejected missing current forecast and retained last good file",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json",
+        "observed_at": "2026-11-29T15:55:05.000Z"
       },
       "last_observation": {
         "incident_id": "ims-sea-no-currently-valid-period",
@@ -11093,8 +11027,16 @@
       "inbox": "ops/incident-response/inbox/20261129-rishon-cinema-branch-test-isolated-fix.json",
       "stage": "verified_isolated_patch",
       "next_action": "During the next authorized source window, merge the tested change and verify the existing Rishon workflow and its public cinema feed. No workflow replay or shared release change from this controller run.",
-      "last_seen_at": "2026-11-29T14:22:55.000Z",
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/b095554f-99f4-8320-823c-fb52af806a25.json"
+      "last_seen_at": "2026-11-29T15:55:05.000Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json",
+      "latest_recurrence": {
+        "run_id": 46273144037,
+        "job_id": 141378361411,
+        "signature_unchanged": true,
+        "at": "2026-11-29T14:30:02Z",
+        "verified_in_main": false,
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json"
+      }
     },
     {
       "id": "isnet-beer-sheva-public-release-layout-and-seo-registration",
@@ -11112,12 +11054,191 @@
         "layout_error": "Missing Beer Sheva banner anchor for home",
         "qualification": "Later source includes Beer Sheva in search editions and later publish runs advanced past layout/SEO to event-identity validation. Full Beer Sheva update still not live."
       },
-      "next_action": "Reconcile public Beer Sheva release and restaurant grouping after the shared integrity gate passes.",
-      "last_seen_at": "2026-11-29T14:22:55.000Z",
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/b095554f-99f4-8320-823c-fb52af806a25.json"
+      "next_action": "Beer Sheva culinary cards and navigation are live. Check city home and search registration independently before closing the layout and SEO root.",
+      "last_seen_at": "2026-11-29T15:55:05.000Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/b095554f-99f4-8320-823c-fb52af806a25.json",
+      "latest_public_recovery": {
+        "production_marker": {
+          "source_commit": "b9a2ddbc43439ecf42b565b2eb2f90912b7476ac",
+          "run_id": 46280458784,
+          "run_attempt": 1
+        },
+        "marker_url": "https://isnet.co.il/deployment-version.json",
+        "pages_job_succeeded": true,
+        "later_pages_run": {
+          "id": 46280536925,
+          "job_succeeded": true,
+          "public_marker_not_sampled_for_this_run": true
+        },
+        "public": {
+          "beer_sheva": {
+            "url": "https://isnet.co.il/events-preview/beer-sheva/restaurants.html",
+            "browser_rendered": true,
+            "kampai_card_has_image_credit_and_booking_link": true,
+            "section_counts": {
+              "pizza": 6,
+              "icecream": 3,
+              "hummus": 3
+            },
+            "visible_duplicate_name": {
+              "name": "או לה לה",
+              "address": "ראובן רובין 3",
+              "instances": 2
+            }
+          }
+        },
+        "qualification": "Shared Pages release resumed; JSON parity and event identity follow-up remain independently tracked.",
+        "observed_at": "2026-11-29T15:55:05.000Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json"
+      }
+    },
+    {
+      "id": "rishon-public-events-readback-size-limit",
+      "status": "mitigated",
+      "first_seen_at": "2026-11-29T14:25:13Z",
+      "last_seen_at": "2026-11-29T15:55:05.000Z",
+      "root_cause": "The public Rishon events JSON returned HTTP 200 but the readback verifier rejected the response above its fixed 12 MiB bound. The audit has not compared the live Rishon document to source.",
+      "public_sample": {
+        "url": "https://isnet.co.il/events-preview/rishon-lezion/data/events.json",
+        "http_status": 200,
+        "github_count": 2412,
+        "verified_exact_parity": false
+      },
+      "public_ashdod": {
+        "http_status": 200,
+        "exact_parity": true,
+        "count": 1273,
+        "duplicate_id_groups": 0
+      },
+      "source_blob_bytes": 12143083,
+      "failed_step_run_ids": [
+        46280298419,
+        46280069509,
+        46279195828,
+        46278608158,
+        46278256228,
+        46277190614,
+        46276345099,
+        46275342119,
+        46274842806,
+        46274277967,
+        46274068002,
+        46273891836,
+        46273047277,
+        46272727726
+      ],
+      "confirmed_signature_run_ids": [
+        46272727726,
+        46276345099,
+        46280298419
+      ],
+      "representative_job_id": 141400709053,
+      "change": {
+        "branch": "fix/rishon-event-readback-size-20261129",
+        "commit": "4d7a84f0b336a72fde8320a67d771da87150f7f5",
+        "base": "128db3ebbd9318367497224312c038d24e4b2475",
+        "scope": "scripts/verify_public_event_readback.py",
+        "minimum_mib": 12,
+        "headroom_mib": 2,
+        "hard_cap_mib": 24,
+        "remote_readback": true
+      },
+      "tests": "Baseline reproduced. Four checks passed: parity above 12 MiB, mismatch, bounded rejection, hard cap.",
+      "main_merged": false,
+      "public_verified_after_fix": false,
+      "reported_runKey": "ops-2026-11-29-374a009f-3108-8320-a2cb-ae9406fb33c6",
+      "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json",
+      "next_action": "Integrate the isolated verifier patch once the active shared release owner has handed over, and compare both public feeds to the matching deployed source. Keep any real content discrepancy visible.",
+      "inbox": "ops/incident-response/inbox/20261129-rishon-event-readback-size-limit.json",
+      "occurrences": [
+        {
+          "run_id": 46280298419,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46280298419",
+          "signature_confirmed": true,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json"
+        },
+        {
+          "run_id": 46280069509,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46280069509",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json"
+        },
+        {
+          "run_id": 46279195828,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46279195828",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json"
+        },
+        {
+          "run_id": 46278608158,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46278608158",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json"
+        },
+        {
+          "run_id": 46278256228,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46278256228",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json"
+        },
+        {
+          "run_id": 46277190614,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46277190614",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json"
+        },
+        {
+          "run_id": 46276345099,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46276345099",
+          "signature_confirmed": true,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json"
+        },
+        {
+          "run_id": 46275342119,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46275342119",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json"
+        },
+        {
+          "run_id": 46274842806,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46274842806",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json"
+        },
+        {
+          "run_id": 46274277967,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46274277967",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json"
+        },
+        {
+          "run_id": 46274068002,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46274068002",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json"
+        },
+        {
+          "run_id": 46273891836,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46273891836",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json"
+        },
+        {
+          "run_id": 46273047277,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46273047277",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json"
+        },
+        {
+          "run_id": 46272727726,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46272727726",
+          "signature_confirmed": true,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json"
+        }
+      ]
     }
   ],
-  "last_review_runKey": "ops-2026-11-29-b095554f-99f4-8320-823c-fb52af806a25",
+  "last_review_runKey": "ops-2026-11-29-374a009f-3108-8320-a2cb-ae9406fb33c6",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
