@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T17:13:06.000Z",
+  "updated_at": "2026-11-29T18:54:14.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -11588,9 +11588,60 @@
           "evidence": "ops/tlvnet-stability/observations/2026-11-29/57606ca8-85b0-8320-b3a8-4f6c2f75e6e9.json"
         }
       ]
+    },
+    {
+      "id": "herzliya-cinema-shared-editorial-uptake-missing",
+      "status": "awaiting_external_action",
+      "city": "herzliya",
+      "owner_task_id": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
+      "url": "https://herzliyanet.co.il/events-preview/herzliya/movie?id=herzliya-film-34bee727882c",
+      "root_cause": "The shared release contains a reviewed entry and explicit alias for the local Perla card, while the separately served Herzliya film still renders its earlier body. The public homepage-to-film link works.",
+      "evidence": "ops/tlvnet-stability/observations/2026-11-29/da4eb19e-4af0-8320-b5f5-8b6b1f73e28f.json",
+      "source_inbox": "ops/incident-response/inbox/2026-11-29-film-guide-uptake-media-7681ae04.json",
+      "catalog_commit": "c769bf5facea9002b37b16048502927f80c9da35",
+      "catalog_path": "events-preview/shared/data/movie-editorial.json",
+      "catalog_pages_run": 46291205058,
+      "exact_alias": "herzliya-film-34bee727882c",
+      "canonical_id": "cinema-city-6647",
+      "expected_body_sha256": "456e86470cab0af93ac89788ebf27fdee22b512f3d0c48edb84475497f136c5f",
+      "public": {
+        "homepage_click": true,
+        "poster_accessible": true,
+        "trailer_link": true,
+        "screening_local": "2026-12-01T16:00:00+02:00",
+        "new_reviewed_copy": false,
+        "actual_opening": "וינה, 1981.",
+        "expected_opening": "כמה רחוק",
+        "scope": "Perla only, desktop."
+      },
+      "next_action": "Existing Herzliya publisher should use the reviewed alias/canonical mapping from the exact shared snapshot, ingest the approved copy, and verify all six already reviewed local cards after the authorized release.",
+      "first_seen_at": "2026-11-29T18:54:14.000Z",
+      "last_seen_at": "2026-11-29T18:54:14.000Z",
+      "reported_runKey": "ops-2026-11-29-da4eb19e-4af0-8320-b5f5-8b6b1f73e28f"
+    },
+    {
+      "id": "tlvnet-wolfgang-existing-card-poster-missing",
+      "status": "open",
+      "city": "tel-aviv",
+      "owner_task_id": "Automation_f54c7428b898819199ebd8595d71aa14",
+      "url": "https://tlvnet.com/guide/movie.html?id=lev-tlv-313c5f468c31",
+      "root_cause": "The enriched Wolfgang card renders the synopsis and trailer; a poster was absent in the desktop sample. The owner reports there is no matching poster in the configured map.",
+      "evidence": "ops/tlvnet-stability/observations/2026-11-29/da4eb19e-4af0-8320-b5f5-8b6b1f73e28f.json",
+      "source_inbox": "ops/incident-response/inbox/2026-11-29-film-guide-uptake-media-7681ae04.json",
+      "public": {
+        "title_present": true,
+        "synopsis_present": true,
+        "visible_trailer": true,
+        "poster_present": false,
+        "scope": "Desktop card sample."
+      },
+      "next_action": "Existing film owner should source and verify a rights-cleared matching poster, record the credit and hash, and verify the published card.",
+      "first_seen_at": "2026-11-29T18:54:14.000Z",
+      "last_seen_at": "2026-11-29T18:54:14.000Z",
+      "reported_runKey": "ops-2026-11-29-da4eb19e-4af0-8320-b5f5-8b6b1f73e28f"
     }
   ],
-  "last_review_runKey": "ops-2026-11-29-57606ca8-85b0-8320-b3a8-4f6c2f75e6e9",
+  "last_review_runKey": "ops-2026-11-29-da4eb19e-4af0-8320-b5f5-8b6b1f73e28f",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
