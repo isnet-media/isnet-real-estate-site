@@ -44,6 +44,11 @@ def decorate(content, name, suffix):
 
 
 RESTAURANT_ARCHIVE_PHOTOS = {
+    "הבגאט של אורי": {
+        "image": "https://www.b7net.co.il/File/560613.jpg",
+        "credit": "הבאגט של אורי, ארכיון באר שבע נט",
+        "image_alt": "חזית הבאגט של אורי בבאר שבע",
+    },
     "קבב אמונה": {
         "image": "https://www.b7net.co.il/File/559361.jpeg",
         "credit": "קבב אמונה באר שבע",
