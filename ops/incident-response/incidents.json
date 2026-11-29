@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T18:54:14.000Z",
+  "updated_at": "2026-11-29T20:49:35Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -5234,28 +5234,70 @@
       "remaining": "Inspect scheduler/context isolation and result attribution for these exact two runs/conversations through the platform runtime; this connector exposes task prompt/result metadata but not execution routing logs or an isolation-repair operation. Do not replay/trigger tasks or change schedules to simulate repair.",
       "last_observed_at": "2026-11-28T08:31:39.870Z",
       "new_runtime_evidence": {
-        "sports_run_id": "37cbf175-5f34-8320-b921-abb82295b707",
-        "controller_previous_run_id": "66f4eaea-b874-8326-9b23-1510b4bf3d77",
+        "schema_version": 1,
+        "kind": "automation_result_attribution_mismatch",
+        "incident_id": "controller-active-scope-inherited-writer-approval",
+        "observed_at": "2026-11-29T20:49:35Z",
+        "controller_task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "controller_run_id": "6eab34f5-2d3c-8320-8293-d161fef0e0e9",
+        "controller_chat_ref": {
+          "type": "chatgpt",
+          "id": "6b0326e4-939c-83eb-aff1-efd0afdd68df"
+        },
+        "sports_task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
+        "sports_run_id": "5327517c-6cbc-832e-8ad7-09224533e5f6",
+        "sports_chat_ref": {
+          "type": "chatgpt",
+          "id": "6af80764-2768-83ed-8f61-4262b0bbbb17"
+        },
+        "sports_completed_at": "2026-11-29T19:19:39.256382Z",
         "results_exact_equal": true,
         "distinct_chat_refs": true,
-        "correct_saved_prompts": true,
-        "sports_completed_without_evening_publication": true,
-        "source_unchanged": true
+        "result_text_length": 298,
+        "sports_private_policy": {
+          "revision": 5,
+          "checksum_matches": true,
+          "last_read_at": "2026-11-29 18:56:21.269595+00"
+        },
+        "existing_checkpoint": {
+          "source_commit": "16c1ba1db458129bf7048b128f3108aea93569c2",
+          "checkpoint": "ops/sports-publication-20261129-evening.json",
+          "original_inbox": "ops/incident-response/inbox/6eab34f5-2d3c-8320-8293-d161fef0e0e9-sports-scope-checkpoint.json",
+          "drafts": [
+            "maccabi-baskonia-away-preview-20261203",
+            "maccabi-hapoel-petah-tikva-home-win-20261128",
+            "maccabi-1977-presidential-meeting-20261122"
+          ],
+          "owner_approval": "pending",
+          "deployed": false
+        },
+        "live_sports_section": "https://tlvnet.com/news/sports",
+        "live_site": {
+          "version": 788,
+          "deployment_id": "appgdep_6b0c5d3cf4c4819196672b4c1c46586d",
+          "source_commit": "223c73bbcad44b3e7db3dd3014c3f3552c153e65"
+        },
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/46995374-4e50-8330-af90-ada3546d8159.json",
+        "classification": "Exact same controller text returned in separate completed sports result. Runtime mechanism unverified, no owner-approved evening release verified.",
+        "inbox": "ops/incident-response/inbox/20261129-tlvnet-sports-controller-matching-result.json",
+        "inbox_sha": "2c9635385faa6654b5fe6b627883beb770e5ae2e",
+        "controller_evidence": "ops/tlvnet-stability/observations/2026-11-29/46995374-4e50-8330-af90-ada3546d8159.json",
+        "next_action": "Platform runtime owner must inspect the two exact task/run/chat bindings. Connector does not expose execution routing logs or an attribution repair."
       },
-      "last_seen_at": "2026-11-29T09:15:53.000Z",
+      "last_seen_at": "2026-11-29T20:49:35Z",
       "latest_occurrence": {
-        "controller_run": "f5c8da03-5afc-8324-9dce-c26ccbbc910e",
-        "observed_at": "2026-11-29T09:15:53.000Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-11-29/f5c8da03-5afc-8324-9dce-c26ccbbc910e.json",
-        "culture_run_id": "35627138-33b4-8327-b96f-b635eab805de",
-        "events_run_id": "4b3d4d16-5824-8330-990e-67c306315c49",
+        "controller_run": "46995374-4e50-8330-af90-ada3546d8159",
+        "observed_at": "2026-11-29T20:49:35Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/46995374-4e50-8330-af90-ada3546d8159.json",
+        "sports_run_id": "5327517c-6cbc-832e-8ad7-09224533e5f6",
+        "previous_controller_run_id": "6eab34f5-2d3c-8320-8293-d161fef0e0e9",
         "distinct_chat_refs": true,
         "results_exact_equal": true,
-        "inbox": "ops/incident-response/inbox/20261129-tlvnet-culture-events-matching-result.json",
-        "qualification": "Two exact terminal run results are equal despite different task, run and chat identities. Each private policy receipt falls within the latest recorded attempt. Live releases independently establish guide and local culture output. Internal execution or result attribution cause is unverified."
+        "inbox": "ops/incident-response/inbox/20261129-tlvnet-sports-controller-matching-result.json",
+        "qualification": "Exact same controller text returned in separate completed sports result. Runtime mechanism unverified, no owner-approved evening release verified."
       },
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/f5c8da03-5afc-8324-9dce-c26ccbbc910e.json",
-      "next_action": "Runtime owner to reconcile the two exact task/run/chat bindings and restore task-specific results.",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/46995374-4e50-8330-af90-ada3546d8159.json",
+      "next_action": "Platform runtime owner must inspect the two exact task/run/chat bindings. Connector does not expose execution routing logs or an attribution repair.",
       "latest_pending_run_observation": {
         "observed_at": "2026-11-19T20:50:22Z",
         "evidence": "ops/tlvnet-stability/observations/2026-11-19/eb664208-f2e0-832a-a49d-4e3bb644dd6a.json",
@@ -5335,9 +5377,20 @@
           "results_exact_equal": true,
           "inbox": "ops/incident-response/inbox/20261129-tlvnet-culture-events-matching-result.json",
           "qualification": "Two exact terminal run results are equal despite different task, run and chat identities. Each private policy receipt falls within the latest recorded attempt. Live releases independently establish guide and local culture output. Internal execution or result attribution cause is unverified."
+        },
+        {
+          "controller_run": "46995374-4e50-8330-af90-ada3546d8159",
+          "observed_at": "2026-11-29T20:49:35Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/46995374-4e50-8330-af90-ada3546d8159.json",
+          "sports_run_id": "5327517c-6cbc-832e-8ad7-09224533e5f6",
+          "previous_controller_run_id": "6eab34f5-2d3c-8320-8293-d161fef0e0e9",
+          "distinct_chat_refs": true,
+          "results_exact_equal": true,
+          "inbox": "ops/incident-response/inbox/20261129-tlvnet-sports-controller-matching-result.json",
+          "qualification": "Exact same controller text returned in separate completed sports result. Runtime mechanism unverified, no owner-approved evening release verified."
         }
       ],
-      "impact": "27 Nov morning TLVNET sports attempt ended with a controller report and no new sports article verified; prior evening publication remains live in index. Do not treat completed as sports delivery."
+      "impact": "29 November evening TLVNET sports result repeats the controller result. No owner-approved publication under revision 5 verified; three draft checkpoints retained, including an alternate draft of an already published match."
     },
     {
       "id": "historical-super-batyam-private-write-http400",
@@ -10496,18 +10549,55 @@
         "receiver_contract_current": "Direct editorial inbox accepts only culture and future bags. No scope change, duplicate publication or Desk write. Retained in operations queue for existing Herzliya owner to confirm approved route and reconcile."
       },
       "observed_at": "2026-11-28T07:39:42.242Z",
-      "last_seen_at": "2026-11-29T07:27:37.000Z",
+      "last_seen_at": "2026-11-29T20:49:35Z",
       "evidence": "ops/tlvnet-stability/observations/2026-11-28/17c42cd0-1908-832c-b2ed-5b5fd7d2a68c.json",
-      "latest_owner_handoff": "ops/incident-response/inbox/20261129-sports-owner-and-rishon-public-readback.json",
-      "latest_controller_evidence": "ops/tlvnet-stability/observations/2026-11-29/80680f7d-ecd8-8324-8932-e7210211744f.json",
+      "latest_owner_handoff": "ops/incident-response/inbox/20261129-evening-sports-pending.json",
+      "latest_controller_evidence": "ops/tlvnet-stability/observations/2026-11-29/46995374-4e50-8330-af90-ada3546d8159.json",
       "latest_observation": {
-        "observed_at": "2026-11-29T07:27:37.000Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-11-29/80680f7d-ecd8-8324-8932-e7210211744f.json",
-        "inbox": "ops/incident-response/inbox/20261129-sports-owner-and-rishon-public-readback.json",
-        "owner_task_id": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
-        "owner_run_id": "c9911b17-f25c-8328-b453-1c89277afacf",
-        "additional_match_source": "https://www.football.org.il/leagues/games/game/?game_id=1126906&season_id=28",
-        "approved_sports_intake": "unconfirmed"
+        "observed_at": "2026-11-29T20:49:35Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/46995374-4e50-8330-af90-ada3546d8159.json",
+        "task": {
+          "task_id": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
+          "title": "מערכת הרצליה נט",
+          "enabled": true,
+          "run_id": "d27d37d7-6f2c-8324-9b3c-46f2ee418d09",
+          "status": "completed",
+          "scheduled_for": "2026-11-29T17:30:00Z",
+          "started_at": "2026-11-29T17:32:29.748538Z",
+          "completed_at": "2026-11-29T17:41:26.097080Z",
+          "result_run_id": "d27d37d7-6f2c-8324-9b3c-46f2ee418d09",
+          "result_created_at": "2026-11-29T17:41:25.846356Z",
+          "result_matches_attempt": true
+        },
+        "inbox": "ops/incident-response/inbox/20261129-evening-sports-pending.json",
+        "blob": "1ed833d6a77d19133f4728189740c07a9c82d8cf",
+        "local_owner_task": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
+        "public_sports": "https://herzliyanet.co.il/news/sports/",
+        "rendered": true,
+        "new_matches_linked_in_sample": false,
+        "reported_published_source": "f0be6292dfd29efcb8acd13a823081c20e58e71b",
+        "source_sample": {
+          "commit": "f0be6292dfd29efcb8acd13a823081c20e58e71b",
+          "receiver": "scripts/ingest-editorial-inbox.py",
+          "accepts": [
+            "culture",
+            "future"
+          ]
+        },
+        "reported_verified_results": [
+          {
+            "source": "https://www.football.org.il/leagues/games/game/?game_id=1125448",
+            "date": "2026-11-28T11:00:00+02:00"
+          },
+          {
+            "source": "https://www.football.org.il/leagues/games/game/?game_id=1126036",
+            "date": "2026-11-29T19:00:00+02:00"
+          }
+        ],
+        "statistics_page_pending": 809731,
+        "staging_queued": 0,
+        "approved_sports_intake": "unconfirmed",
+        "retained_for_original_owner": true
       }
     },
     {
@@ -11641,7 +11731,7 @@
       "reported_runKey": "ops-2026-11-29-da4eb19e-4af0-8320-b5f5-8b6b1f73e28f"
     }
   ],
-  "last_review_runKey": "ops-2026-11-29-da4eb19e-4af0-8320-b5f5-8b6b1f73e28f",
+  "last_review_runKey": "ops-2026-11-29-46995374-4e50-8330-af90-ada3546d8159",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
