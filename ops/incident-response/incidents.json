@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T07:27:37.000Z",
+  "updated_at": "2026-11-29T08:11:58.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -7868,7 +7868,7 @@
         "occurrences": 1
       },
       "next_action": "Observe once for recurrence or impact on a real TLVNET route. If reproduced on a supported route, inspect current routing/response body ownership under the authorized source path, then verify a local regression before production change.",
-      "last_seen_at": "2026-11-27T16:24:42Z",
+      "last_seen_at": "2026-11-29T08:11:58.000Z",
       "latest_observation": {
         "sample_exceptions": [
           {
@@ -7888,21 +7888,19 @@
         "known_public_route_impact": null
       },
       "latest_recurrence": {
-        "observed_at": "2026-11-27T05:01:42Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-11-27/ddacf28c-de18-8320-8ee5-bdcdc85271af.json",
-        "event_at": "2026-11-27T04:05:55.676Z",
+        "controller_run": "d52dd622-a4a8-8324-ae70-04a7e67aa1c1",
+        "observed_at": "2026-11-29T08:11:58.000Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/d52dd622-a4a8-8324-ae70-04a7e67aa1c1.json",
         "events": [
           {
-            "at": "2026-11-27T04:05:55.676Z",
-            "path": "/v1/chat/completions"
-          },
-          {
-            "at": "2026-11-27T04:05:55.609Z",
-            "path": "/v1/chat/completions"
+            "at": "2026-11-29T08:09:12.534Z",
+            "method": "HEAD",
+            "request_id": "adc515edacd49d97cbe1ae91875c01de",
+            "signature": "disturbed_response_body"
           }
         ],
-        "status": "same_signature_unsupported_route",
-        "supported_route_impact_observed": false
+        "status": "same_signature_route_unconfirmed",
+        "supported_route_impact": null
       },
       "occurrences": [
         {
@@ -7915,6 +7913,21 @@
           "path": "/xmlrpc.php",
           "signal": "Consumed response stream observed on unsupported WordPress path. No affected normal publication or navigation route verified.",
           "evidence": "ops/tlvnet-stability/observations/2026-11-27/cbc29aba-48c8-8330-86e9-d482653bedc7.json"
+        },
+        {
+          "controller_run": "d52dd622-a4a8-8324-ae70-04a7e67aa1c1",
+          "observed_at": "2026-11-29T08:11:58.000Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/d52dd622-a4a8-8324-ae70-04a7e67aa1c1.json",
+          "events": [
+            {
+              "at": "2026-11-29T08:09:12.534Z",
+              "method": "HEAD",
+              "request_id": "adc515edacd49d97cbe1ae91875c01de",
+              "signature": "disturbed_response_body"
+            }
+          ],
+          "status": "same_signature_route_unconfirmed",
+          "supported_route_impact": null
         }
       ]
     },
@@ -10613,9 +10626,39 @@
       "updated_at": "2026-11-29T07:27:37.000Z",
       "evidence": "ops/tlvnet-stability/observations/2026-11-29/80680f7d-ecd8-8324-8932-e7210211744f.json",
       "inbox": "ops/incident-response/inbox/20261129-purple-line-lev-tel-aviv-neighborhood-tag.json"
+    },
+    {
+      "id": "tlvnet-photo-bank-ai-caption-label-housing-eligibility-2027",
+      "status": "fixed_verified",
+      "classification": "publication_gate_metadata",
+      "owner_task_id": "Automation_53543605ce188191ba90f3f1979203dc",
+      "owner_run_key": "daf7cd27-bd26-442e-b0e0-c6491618df8b",
+      "first_seen_at": "2026-11-29T08:01:14.669Z",
+      "last_seen_at": "2026-11-29T08:11:58.000Z",
+      "root_cause": "Existing generated image's caption lacked the required illustration label, causing check-photo-bank.py to stop publication validation.",
+      "change": "Added the required אילוסטרציה prefix to the already-generated asset caption. No gate, rights, file bytes, permissions or schema changed.",
+      "regression": "check-photo-bank.py passed for 219 local JPGs after the metadata correction. Full release build running.",
+      "deployment": {
+        "version": 778,
+        "id": "appgdep_6b0bdc651504819181858fa8179a5874",
+        "status": "succeeded",
+        "source_sha": "091213dccda48a4e0f250091ec58a19a6a8d5f1b"
+      },
+      "public_photo_bank": {
+        "id": "tlv-housing-eligibility-2027",
+        "url": "/photo-bank/assets/tlv-housing-eligibility-2027.jpg",
+        "rights_status": "verified",
+        "checksum_sha256": "5ae05f9d252a725a6bec778f48e56a7a65afe848600ffd7e809bda5ca266992c",
+        "caption": "אילוסטרציה · מפתח לדירה על רקע רחוב תל־אביבי מדומיין. להמחשה.",
+        "blocked": false
+      },
+      "public_article": "https://tlvnet.com/news/tel-aviv-affordable-rent-eligibility-20261129",
+      "public_credit": "אילוסטרציה – AI",
+      "inbox": "ops/incident-response/inbox/2026-11-29-culture-bank-caption-daf7cd27.json",
+      "evidence": "ops/tlvnet-stability/observations/2026-11-29/d52dd622-a4a8-8324-ae70-04a7e67aa1c1.json"
     }
   ],
-  "last_review_runKey": "ops-2026-11-29-80680f7d-ecd8-8324-8932-e7210211744f",
+  "last_review_runKey": "ops-2026-11-29-d52dd622-a4a8-8324-ae70-04a7e67aa1c1",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
