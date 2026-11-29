@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T12:00:14.000Z",
+  "updated_at": "2026-11-29T13:07:42.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -8617,8 +8617,35 @@
       },
       "evidence": "ops/tlvnet-stability/observations/2026-11-22/e1ae6a19-e4b8-8330-aa59-c9eb310e2a0a.json",
       "next_action": "Retain last verified public projection. Identify the new colliding film rows within the failed refresh output, restore film-specific lawful images or withhold unresolved rows through the existing owner path, and keep the media integrity checks.",
-      "last_seen_at": "2026-11-22T12:10:44Z",
-      "reported_runKey": "ops-2026-11-22-e1ae6a19-e4b8-8330-aa59-c9eb310e2a0a"
+      "last_seen_at": "2026-11-29T13:07:42.000Z",
+      "reported_runKey": "ops-2026-11-22-e1ae6a19-e4b8-8330-aa59-c9eb310e2a0a",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/367799f2-1704-8320-936d-ce02aec77d57.json",
+      "latest_occurrence": {
+        "controller_run": "367799f2-1704-8320-936d-ce02aec77d57",
+        "observed_at": "2026-11-29T13:07:42.000Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/367799f2-1704-8320-936d-ce02aec77d57.json",
+        "inbox": "ops/incident-response/inbox/46262091486-1.json",
+        "workflow_run": 46262091486,
+        "job_id": 141343839003,
+        "root_signature": "ValueError: Films must have distinct artwork",
+        "public_movie_count": 29,
+        "public_distinct_posters": 29,
+        "publication_skipped": true
+      },
+      "occurrences": [
+        {
+          "controller_run": "367799f2-1704-8320-936d-ce02aec77d57",
+          "observed_at": "2026-11-29T13:07:42.000Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/367799f2-1704-8320-936d-ce02aec77d57.json",
+          "inbox": "ops/incident-response/inbox/46262091486-1.json",
+          "workflow_run": 46262091486,
+          "job_id": 141343839003,
+          "root_signature": "ValueError: Films must have distinct artwork",
+          "public_movie_count": 29,
+          "public_distinct_posters": 29,
+          "publication_skipped": true
+        }
+      ]
     },
     {
       "id": "raanana-culture-media-upload-commons-http403",
@@ -9716,7 +9743,7 @@
       "prevention": "Run byte and rights checks independently from CMS metadata and distinguish source bytes from served crops.",
       "next_action": "Provide tested public JPEG URLs and SHA-256 as comparison samples in the existing incident. Existing writer must obtain a relevant asset with reuse rights and verify its exact bytes through the supported route; verify new article takes the homepage lead. The sports desk should review repeated illustration IDs in this target, with distinct authorized media if its policy requires replacement.",
       "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
-      "last_seen_at": "2026-11-29T06:10:29.000Z",
+      "last_seen_at": "2026-11-29T13:07:42.000Z",
       "evidence": "ops/tlvnet-stability/observations/2026-11-27/e1e7bd73-82e4-8330-8432-8811075361c4.json",
       "occurrences": [
         {
@@ -9763,6 +9790,62 @@
             813252
           ],
           "image_id": 853403
+        },
+        {
+          "controller_run": "367799f2-1704-8320-936d-ce02aec77d57",
+          "observed_at": "2026-11-29T13:07:42.000Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/367799f2-1704-8320-936d-ce02aec77d57.json",
+          "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
+          "run_id": "b91639f9-c9c0-832b-82a8-5b15e2d01ef0",
+          "queued": 21,
+          "independent_homepage_sample": {
+            "http": "200",
+            "seconds": 7.106144,
+            "title": "רעננה נט – חדשות רעננה, קהילה ותרבות",
+            "cards": {
+              "813363": "https://raanananet.co.il/dyncontent/tmp/132/2026_11_27_06cbcaa8-d6e1-45a2-883d-2056f345b6f3_113_90_Crop_.jpg",
+              "813364": "https://raanananet.co.il/dyncontent/tmp/132/2026_11_27_06cbcaa8-d6e1-45a2-883d-2056f345b6f3_113_90_Crop_.jpg",
+              "813393": "https://raanananet.co.il/dyncontent/tmp/132/2026_11_27_06cbcaa8-d6e1-45a2-883d-2056f345b6f3_113_90_Crop_.jpg",
+              "813397": "https://raanananet.co.il/dyncontent/tmp/251/2026_11_23_a7fa02eb-9292-4a7d-a3b4-e754a379ae3d_113_90_Crop_.jpg"
+            },
+            "assets": {
+              "https://raanananet.co.il/dyncontent/tmp/132/2026_11_27_06cbcaa8-d6e1-45a2-883d-2056f345b6f3_113_90_Crop_.jpg": {
+                "http": "200",
+                "bytes": 3137,
+                "jpeg": true,
+                "sha": "4efd989c2be7f7a7d9d326d35f25d244437fa58f22d2f34f3a2c5ffa00b942f2"
+              },
+              "https://raanananet.co.il/dyncontent/tmp/251/2026_11_23_a7fa02eb-9292-4a7d-a3b4-e754a379ae3d_113_90_Crop_.jpg": {
+                "http": "200",
+                "bytes": 3391,
+                "jpeg": true,
+                "sha": "39c7af95c59fc2f4ba03983a0ae56ceaa80965da7277625445fca1976993aef9"
+              }
+            }
+          },
+          "owner_reported_reuse": {
+            "soccer": {
+              "image_id": 853403,
+              "articles": [
+                813252,
+                813336,
+                813361,
+                813363,
+                813364,
+                813393
+              ]
+            },
+            "basketball": {
+              "image_id": 852594,
+              "articles": [
+                812793,
+                813302,
+                813304,
+                813397
+              ]
+            }
+          },
+          "qualification": "Three football homepage cards independently share one canonical 113x90 JPEG and one SHA-256. Existing public crop retrieval works in controller environment, while approved candidate exact media and owner-side fetch remain pending. No post or file changed."
         }
       ],
       "first_reported_date": "2026-11-24",
@@ -9792,6 +9875,63 @@
           813252
         ],
         "image_id": 853403
+      },
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/367799f2-1704-8320-936d-ce02aec77d57.json",
+      "latest_occurrence": {
+        "controller_run": "367799f2-1704-8320-936d-ce02aec77d57",
+        "observed_at": "2026-11-29T13:07:42.000Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/367799f2-1704-8320-936d-ce02aec77d57.json",
+        "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
+        "run_id": "b91639f9-c9c0-832b-82a8-5b15e2d01ef0",
+        "queued": 21,
+        "independent_homepage_sample": {
+          "http": "200",
+          "seconds": 7.106144,
+          "title": "רעננה נט – חדשות רעננה, קהילה ותרבות",
+          "cards": {
+            "813363": "https://raanananet.co.il/dyncontent/tmp/132/2026_11_27_06cbcaa8-d6e1-45a2-883d-2056f345b6f3_113_90_Crop_.jpg",
+            "813364": "https://raanananet.co.il/dyncontent/tmp/132/2026_11_27_06cbcaa8-d6e1-45a2-883d-2056f345b6f3_113_90_Crop_.jpg",
+            "813393": "https://raanananet.co.il/dyncontent/tmp/132/2026_11_27_06cbcaa8-d6e1-45a2-883d-2056f345b6f3_113_90_Crop_.jpg",
+            "813397": "https://raanananet.co.il/dyncontent/tmp/251/2026_11_23_a7fa02eb-9292-4a7d-a3b4-e754a379ae3d_113_90_Crop_.jpg"
+          },
+          "assets": {
+            "https://raanananet.co.il/dyncontent/tmp/132/2026_11_27_06cbcaa8-d6e1-45a2-883d-2056f345b6f3_113_90_Crop_.jpg": {
+              "http": "200",
+              "bytes": 3137,
+              "jpeg": true,
+              "sha": "4efd989c2be7f7a7d9d326d35f25d244437fa58f22d2f34f3a2c5ffa00b942f2"
+            },
+            "https://raanananet.co.il/dyncontent/tmp/251/2026_11_23_a7fa02eb-9292-4a7d-a3b4-e754a379ae3d_113_90_Crop_.jpg": {
+              "http": "200",
+              "bytes": 3391,
+              "jpeg": true,
+              "sha": "39c7af95c59fc2f4ba03983a0ae56ceaa80965da7277625445fca1976993aef9"
+            }
+          }
+        },
+        "owner_reported_reuse": {
+          "soccer": {
+            "image_id": 853403,
+            "articles": [
+              813252,
+              813336,
+              813361,
+              813363,
+              813364,
+              813393
+            ]
+          },
+          "basketball": {
+            "image_id": 852594,
+            "articles": [
+              812793,
+              813302,
+              813304,
+              813397
+            ]
+          }
+        },
+        "qualification": "Three football homepage cards independently share one canonical 113x90 JPEG and one SHA-256. Existing public crop retrieval works in controller environment, while approved candidate exact media and owner-side fetch remain pending. No post or file changed."
       }
     },
     {
@@ -10643,10 +10783,37 @@
       "impact": "Update missing from the live Lev Tel Aviv neighborhood page and neighborhood feed listing for that area; full article, city news section, Old North and Neve Shaanan verified.",
       "next_action": "Existing news owner to confirm intended coverage, correct source metadata to registered lev-tel-aviv if location belongs there, and check feed and area on normal release. Preserve article UUID and publication date. Use canonical-slug validation before subsequent submissions.",
       "first_seen_at": "2026-11-29T07:27:37.000Z",
-      "last_seen_at": "2026-11-29T07:27:37.000Z",
+      "last_seen_at": "2026-11-29T13:07:42.000Z",
       "updated_at": "2026-11-29T07:27:37.000Z",
       "evidence": "ops/tlvnet-stability/observations/2026-11-29/80680f7d-ecd8-8324-8932-e7210211744f.json",
-      "inbox": "ops/incident-response/inbox/20261129-purple-line-lev-tel-aviv-neighborhood-tag.json"
+      "inbox": "ops/incident-response/inbox/20261129-purple-line-lev-tel-aviv-neighborhood-tag.json",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/367799f2-1704-8320-936d-ce02aec77d57.json",
+      "latest_occurrence": {
+        "controller_run": "367799f2-1704-8320-936d-ce02aec77d57",
+        "observed_at": "2026-11-29T13:07:42.000Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/367799f2-1704-8320-936d-ce02aec77d57.json",
+        "classification": "Verified gap persists after three substantive reader-facing news updates; metro story has no Lev Tel Aviv link either. Exact tag for each must be confirmed by existing news owner.",
+        "live_route": "https://tlvnet.com/neighborhoods/lev-tel-aviv",
+        "article_ids": [
+          "metropoline-hashmonaim-la-guardia-ibn-gabirol-20261129",
+          "purple-line-allenby-levinsky-night-closures-20261129"
+        ],
+        "source_run_id": "cdba5580-f080-832c-945e-3ba535cee8a0"
+      },
+      "occurrences": [
+        {
+          "controller_run": "367799f2-1704-8320-936d-ce02aec77d57",
+          "observed_at": "2026-11-29T13:07:42.000Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/367799f2-1704-8320-936d-ce02aec77d57.json",
+          "classification": "Verified gap persists after three substantive reader-facing news updates; metro story has no Lev Tel Aviv link either. Exact tag for each must be confirmed by existing news owner.",
+          "live_route": "https://tlvnet.com/neighborhoods/lev-tel-aviv",
+          "article_ids": [
+            "metropoline-hashmonaim-la-guardia-ibn-gabirol-20261129",
+            "purple-line-allenby-levinsky-night-closures-20261129"
+          ],
+          "source_run_id": "cdba5580-f080-832c-945e-3ba535cee8a0"
+        }
+      ]
     },
     {
       "id": "tlvnet-photo-bank-ai-caption-label-housing-eligibility-2027",
@@ -10745,9 +10912,88 @@
       "next_action": "If it recurs, capture the exact URL and viewport. Identify the live element drawing the red copy, then fix the affected card template, with before/after mobile and desktop verification while preserving original photo and credits.",
       "evidence": "ops/tlvnet-stability/observations/2026-11-29/790977b3-d524-8320-bb75-347ebfdd5940.json",
       "inbox": "ops/incident-response/inbox/20261129-yavne-sports-red-text-visual-check.json"
+    },
+    {
+      "id": "herzliya-metropoline-no-editorial-image-in-source-render",
+      "signature": "herzliya_article_and_home_card_lack_editorial_image_reference",
+      "status": "open",
+      "observed_at": "2026-11-29T13:07:42.000Z",
+      "task_id": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
+      "article_url": "https://herzliyanet.co.il/חדשות/herzliya-metropoline-timetable-change-20261129/",
+      "public_proof": {
+        "article": {
+          "http": "200 https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-metropoline-timetable-change-20261129/",
+          "bytes": 14551,
+          "title": "מהיום: שינויי שעות בקווי מטרופולין בהרצליה ולתל אביב | הרצליה נט",
+          "og_image": null,
+          "article_asset_elements": [],
+          "schema_images": []
+        },
+        "homepage_transport_cards": [
+          {
+            "card": [
+              "local-card",
+              "brief-item"
+            ],
+            "picture": [],
+            "classes": [
+              [
+                "a",
+                [
+                  "card-image"
+                ]
+              ]
+            ]
+          },
+          {
+            "card": [
+              "local-card",
+              "brief-item"
+            ],
+            "picture": [],
+            "classes": [
+              [
+                "a",
+                [
+                  "card-image"
+                ]
+              ]
+            ]
+          },
+          {
+            "card": [
+              "local-card",
+              "brief-item"
+            ],
+            "picture": [],
+            "classes": [
+              [
+                "a",
+                [
+                  "card-image"
+                ]
+              ]
+            ]
+          }
+        ],
+        "working_public_jpeg": "https://herzliyanet.co.il/media/cms/1900000029.jpg",
+        "working_jpeg_metadata": {
+          "http": "200",
+          "bytes": 770253,
+          "jpeg": true,
+          "sha256": "1d642343c805dd553a31de7aba28d51009b665d0256720707b373a6e1e90695c"
+        }
+      },
+      "evidence": "ops/tlvnet-stability/observations/2026-11-29/367799f2-1704-8320-936d-ce02aec77d57.json",
+      "qualification": "Verified on this story and its homepage card. Existing Herzliya owner is active. No evidence of a site-wide delivery failure. No asset was assigned by the controller.",
+      "next_action": "Existing Herzliya owner selects a relevant licensed photo, or a clearly labeled subject-specific original illustration if no approved photo is available. Assign it to the existing story through the owned editor, retain URL and original date, and verify article and home card together.",
+      "first_seen_at": "2026-11-29T13:07:42.000Z",
+      "last_seen_at": "2026-11-29T13:07:42.000Z",
+      "inbox": "ops/incident-response/inbox/20261129-herzliya-metropoline-missing-editorial-image.json",
+      "root_cause": "No article image reference or img in associated homepage card for this published item. Separate public image bytes verified."
     }
   ],
-  "last_review_runKey": "ops-2026-11-29-790977b3-d524-8320-bb75-347ebfdd5940",
+  "last_review_runKey": "ops-2026-11-29-367799f2-1704-8320-936d-ce02aec77d57",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
