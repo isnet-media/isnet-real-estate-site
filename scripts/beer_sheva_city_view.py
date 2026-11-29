@@ -29,11 +29,17 @@ def decorate(content, name, suffix):
         content += "\n@media(max-width:600px){html,body{overflow-x:clip}}\n"
     if name == "index.html":
         canonical = (ROOT / "ashdod/index.html").read_text()
-        match = re.search(r'<a\b[^>]*data-ashdod-culinary[^>]*>[\s\S]*?</a>', canonical)
+        match = re.search(r'<a\b[^>]*\bculinaryHomepageFeature\b[^>]*>[\s\S]*?</a>', canonical)
         if match:
-            card = match[0].replace(" data-ashdod-culinary", "").replace("אשדוד", "באר שבע")
-            menu = '<nav class="isnetNavDiscovery__lifestyle" aria-label="בילויים וקולינריה">'
-            content = content.replace(menu, menu + card, 1)
+            card = match[0].replace(' data-ashdod-culinary=""', '').replace(" data-ashdod-culinary", "")
+            content, count = re.subn(
+                r'(<a\b[^>]*\bsaturdayHomepageFeature\b[^>]*>[\s\S]*?</a>)',
+                lambda anchor: anchor[0] + card,
+                content,
+                count=1,
+            )
+            if count != 1:
+                raise ValueError("Missing Saturday card in the Beer Sheva guide")
     return content
 
 
