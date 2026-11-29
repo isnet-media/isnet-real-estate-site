@@ -179,6 +179,7 @@ def collect_city():
             continue
         row = rows.setdefault(ident, {'source_id': ident, 'title': feature.get('name') or session['featureName'],
             'source_url': CITY + '/movie/' + ident, 'venue_id': 'cinema-city',
+            'source_branch_id': int(location['locationId']),
             'synopsis': plain(feature.get('synopsis')), 'genres': feature.get('genre') or [],
             'runtime_minutes': int(feature.get('duration') or payload.get('durationInMinutes') or 0) or None,
             'age_rating': feature.get('ratingName') or session.get('featureRatingName'),

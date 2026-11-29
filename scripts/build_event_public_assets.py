@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo
 from event_overrides import merge_event
 from event_seo import build_seo
 ROOT=Path(__file__).resolve().parents[1]
-CITIES=('ashdod','rishon-lezion','yavne','kiryat-gat')
+CITIES=('ashdod','rishon-lezion','yavne','kiryat-gat','beer-sheva')
 API='https://qomkxhafrprooekwgsxf.supabase.co/rest/v1/cms_event_records'
 PUBLIC_KEY='sb_publishable_njxvSKmgkOQqkGL3JbWiIA_od-9l3wb'
 LONG_FIELDS=('description','series_description','source_description','long_description','editorial_description')
@@ -89,7 +89,7 @@ def build(with_cms=False):
             urls.update(seo_urls)
         for path in ('','restaurants.html','category.html?category=stage','category.html?category=music','category.html?category=theatre','category.html?category=standup','category.html?category=lecture','category.html?category=sport','category.html?category=exhibition','category.html?category=community','category.html?category=kids','category.html?category=seniors','cinema.html','saturday.html','attractions.html'):
             if with_cms and (path.startswith('category.html') or path=='cinema.html'):continue
-            if path=='restaurants.html' and city not in {'ashdod','yavne'}:continue
+            if path=='restaurants.html' and city not in {'ashdod','yavne','beer-sheva'}:continue
             urls.add(f'https://isnet.co.il/events-preview/{city}/'+path)
         event_urls={f'https://isnet.co.il/events-preview/{city}/event.html?'+urlencode({'slug':slug(e)}) for e in events if visible(e,day)}
         if not with_cms:urls.update(event_urls)
