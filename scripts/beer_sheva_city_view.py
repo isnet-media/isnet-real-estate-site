@@ -300,6 +300,90 @@ RESTAURANT_PROFILES = {
     }
 }
 
+FOOD_DIRECTORY_ADDITIONS = [
+    {
+        "id": "bs-food-pizza-gold",
+        "name": "פיצה גולד",
+        "kind": "pizza",
+        "label": "פיצרייה",
+        "address": "יצחק בן צבי 10, מגדל הרכבת",
+        "description": "פיצרייה ליד תחנת באר שבע מרכז, במגדל הרכבת. מתאימה לעצירה לפיצה באזור התחנה.",
+        "source_url": "https://easy.co.il/list/Pizza?region=19",
+        "site": "https://easy.co.il/list/Pizza?region=19",
+        "moods": [
+            "family"
+        ]
+    },
+    {
+        "id": "bs-food-pizza-guta",
+        "name": "פיצה גוטה",
+        "kind": "pizza",
+        "label": "פיצרייה",
+        "address": "חיים נחמן ביאליק 26, שכונה ב׳",
+        "description": "פיצרייה שכונתית ברחוב ביאליק. מגישה פיצות ומציעה גם משלוחים.",
+        "source_url": "https://easy.co.il/list/Pizza?region=619126",
+        "site": "https://easy.co.il/list/Pizza?region=619126",
+        "moods": [
+            "family"
+        ]
+    },
+    {
+        "id": "bs-food-pizza-hagesher",
+        "name": "פיצה הגשר",
+        "kind": "pizza",
+        "label": "פיצרייה",
+        "address": "שדרות יעלים 40, שכונה ה׳",
+        "description": "פיצרייה בשדרות יעלים עם פיצות בגדלים שונים ותוספות לבחירה. בתפריט יש גם סלטים.",
+        "source_url": "https://www.israel.com/he/businesses/beer-sheva/restaurants/pizza-hagesher-beer-sheva",
+        "site": "https://www.israel.com/he/businesses/beer-sheva/restaurants/pizza-hagesher-beer-sheva",
+        "moods": [
+            "family"
+        ]
+    },
+    {
+        "id": "bs-food-hummus-tchina",
+        "name": "החומוס של טחינה",
+        "kind": "hummus",
+        "label": "חומוסייה",
+        "address": "יוסף בן מתתיהו 70",
+        "description": "הסניף הבאר־שבעי של החומוסייה שהתחילה בשדרות. מקום לארוחת חומוס בצהריים, ליד האוניברסיטה.",
+        "source_url": "https://hummustchina.co.il/",
+        "site": "https://hummustchina.co.il/",
+        "moods": [
+            "family"
+        ],
+        "phone": "077-701-5360"
+    },
+    {
+        "id": "bs-food-hummus-eliyahu-negev",
+        "name": "חומוס אליהו – מרכז הנגב",
+        "kind": "hummus",
+        "label": "חומוסייה",
+        "address": "דרך מצדה 6, מרכז הנגב",
+        "description": "סניף חומוס אליהו במרכז הנגב. התפריט מתמקד במנות חומוס חמות שמוגשות עם פיתות.",
+        "source_url": "https://easy.co.il/page/26145498",
+        "site": "https://easy.co.il/page/26145498",
+        "moods": [
+            "family"
+        ]
+    }
+]
+
+FOOD_DIRECTORY_SECTIONS = {
+    "אפטר פיצה": "pizza",
+    "פיצה אדוארד": "pizza",
+    "פיצה אנטוניו": "pizza",
+    "שפרה": "icecream",
+    "גלידה באר שבע": "icecream",
+    "היי קוקי": "icecream",
+    "ליביה": "hummus",
+    "פיצה גולד": "pizza",
+    "פיצה גוטה": "pizza",
+    "פיצה הגשר": "pizza",
+    "החומוס של טחינה": "hummus",
+    "חומוס אליהו – מרכז הנגב": "hummus"
+}
+
 TABLE_BOOKINGS = {
     "קמפאי": "https://tabitisrael.co.il/online-reservations/create-reservation?step=search&orgId=5e5e56e8f0a9eeb6856f4163&source=website",
     "קפאסה": "https://tabitisrael.co.il/online-reservations/create-reservation?step=search&orgId=5e7b28fbe652accd9762fcf9&source=website",
@@ -402,13 +486,14 @@ def restaurant_illustration(item):
         ("#2b2633", "#d4b6e4"), ("#322a1f", "#e9c98b"), ("#26303a", "#e8be9a"),
     )[seed % 6]
     motif = {
-        "italian": '<path d="M-54 27L-5-61 62 30Q8 58-54 27ZM-54 27Q3 45 62 30"/><circle cx="-8" cy="-21" r="8"/><circle cx="9" cy="11" r="9"/><circle cx="33" cy="25" r="6"/>',
+        "pizza": '<path d="M-54 27L-5-61 62 30Q8 58-54 27ZM-54 27Q3 45 62 30"/><circle cx="-8" cy="-21" r="8"/><circle cx="9" cy="11" r="9"/><circle cx="33" cy="25" r="6"/>',
+        "hummus": '<ellipse cx="0" cy="8" rx="65" ry="43"/><ellipse cx="0" cy="8" rx="50" ry="30"/><path d="M-30 10Q0-11 29 7Q11 23-12 15"/><circle cx="11" cy="-4" r="4"/><circle cx="-14" cy="-5" r="4"/>',
         "cafe": '<path d="M-54-25H40V12A36 36 0 0 1 4 48H-18A36 36 0 0 1-54 12ZM40-15H52Q77-15 68 7Q61 24 39 21M-66 49H62M-38-42Q-48-56-38-68M-9-42Q-19-56-9-68M19-42Q9-56 19-68"/>',
         "bar": '<path d="M-54-48H54L0 12ZM0 12V64M-28 64H28M-41-34H41M9-33L29-59"/><circle cx="7" cy="-24" r="6"/>',
         "asian": '<path d="M-66 1H66Q57 55 24 55H-24Q-57 55-66 1ZM-40 4L43-56M-28 8L67-45M-40-11Q-48-23-42-34M-15-13Q-23-26-15-41"/>',
         "meat": '<path d="M-54 45L49-54M-42 36L-62 14-35-12-13 9M-12 8L-33-15-6-41 15-19M16-20L-4-43 22-65 43-43"/>',
         "local": '<path d="M-65 30H65M-56 25A56 56 0 0 1 56 25M-13-33A13 13 0 0 1 13-33M-48 42H48M-32 11Q-27-9-8-16"/>',
-    }.get(item["kind"])
+    }.get("pizza" if item["kind"] == "italian" else item["kind"])
     if motif is None:
         motif = '<circle cx="0" cy="0" r="46"/><circle cx="0" cy="0" r="34"/>'
     label_size = min(43, 820 // max(1, len(item["name"])))
@@ -438,6 +523,7 @@ def build_food(check=False):
     featured_names = {name for item in featured for name in (item["name"], *item.get("search_aliases", []))}
     items = [*featured, *(item for item in items
                          if item["id"] not in featured_ids and item["name"] not in featured_names)]
+    items.extend(FOOD_DIRECTORY_ADDITIONS)
     illustrations = "../kiryat-gat/assets/food/"
     illustration = illustrations + "home-illustration.jpg"
     cards = []
@@ -455,6 +541,7 @@ def build_food(check=False):
                 "image_alt": "תמונת המחשה עבור " + item["name"],
             }
         cards.append({
+            "section": FOOD_DIRECTORY_SECTIONS.get(item["name"], ""),
             "city": SLUG, "kosher": "יש לבדוק מול המקום",
             "booking": TABLE_BOOKINGS.get(item["name"]),
             "kosherVerified": False, "saturdayVerified": False,
@@ -483,7 +570,16 @@ def build_food(check=False):
             content = content.replace("</dd><dt>כשרות</dt><dd>'+esc(p.kosher)+'</dd><dt>שבת</dt><dd>'+esc(p.saturday_note||(p.saturdayVerified?'פתוח בשבת ביום לפי המקור; מומלץ לבדוק שעות לפני הגעה':'לא אומתה פתיחה בשבת ביום'))+'</dd>", "</dd>'+(p.kosherVerified?'<dt>כשרות</dt><dd>'+esc(p.kosher)+'</dd>':'')+(p.saturdayVerified?'<dt>שבת</dt><dd>'+esc(p.saturday_note||'פתוח בשבת ביום')+'</dd>':'')+'")
             content = content.replace("url:p.site", "url:new URL('?place='+encodeURIComponent(p.id),location.href).href")
             content = content.replace("Object.entries(kinds).map", "Object.entries(kinds).filter(([k])=>k==='all'||places.some(p=>p.kind===k)).map")
+        if name == "restaurants.js":
+            content = content.replace("const params=new URLSearchParams(location.search);", "const params=new URLSearchParams(location.search);\nconst directorySections={pizza:'פיצריות בבאר שבע',icecream:'גלידריות וקינוחים בבאר שבע',hummus:'חומוסיות מומלצות בבאר שבע'};\nconst requestedSection=params.get('section');\nconst directorySection=Object.hasOwn(directorySections,requestedSection)?requestedSection:'';\nconst directoryPlaces=places.filter(p=>directorySection?p.section===directorySection:!p.section||p.name==='ליביה');\ndocument.querySelector('[data-food-section=\"'+directorySection+'\"]')?.setAttribute('aria-current','page');\nif(directorySection){\n const title=directorySections[directorySection];\n document.title=title+' | באר שבע נט';\n document.querySelector('#listTitle').textContent=title;\n document.querySelector('#foodSearch').setAttribute('aria-label','חיפוש ב'+title);\n document.querySelector('.hero').hidden=true;\n}")
+            content = content.replace("const list=places.filter(", "const list=directoryPlaces.filter(")
+            content = content.replace("||places.some(p=>p.kind===k)", "||directoryPlaces.some(p=>p.kind===k)")
+            content = content.replace("function foodHome(){reset();", "function foodHome(){if(directorySection){location.assign('restaurants.html');return}reset();")
+            content = content.replace("url:new URL('?place='+encodeURIComponent(p.id),location.href).href", "url:new URL('restaurants.html?'+new URLSearchParams({...((p.section&&p.name!=='ליביה')?{section:p.section}:{}),place:p.id}),location.href).href")
+        if name == "restaurants.css":
+            content += "\n.food-directory-menu{display:flex;flex-wrap:wrap;gap:8px;padding-block:14px}\n.food-directory-menu a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:999px;color:var(--cream);text-decoration:none}\n.food-directory-menu a:hover,.food-directory-menu a[aria-current=\"page\"]{border-color:var(--gold);color:var(--gold)}\n.hero[hidden]{display:none}\n"
         if name == "restaurants.html":
+            content = content.replace("</header>", "</header><nav class=\"food-directory-menu wrap\" aria-label=\"מדורי אוכל\"><a data-food-section=\"\" href=\"restaurants.html\">מסעדות</a><a data-food-section=\"pizza\" href=\"restaurants.html?section=pizza\">פיצריות</a><a data-food-section=\"icecream\" href=\"restaurants.html?section=icecream\">גלידריות</a><a data-food-section=\"hummus\" href=\"restaurants.html?section=hummus\">חומוסיות מומלצות</a></nav>", 1)
             content = re.sub(r'<section\b[^>]*aria-labelledby="moodTitle"[^>]*>[\s\S]*?</section>', "", content, count=1)
             content = re.sub(r'<meta[^>]*property="og:image"[^>]*>', "", content)
             text = {
