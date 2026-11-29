@@ -1,0 +1,27 @@
+{
+  "task_id": "Automation_82add5edecd8819197814e83bac85a75",
+  "runKey": "real-estate-72eefbf4-0249-4217-9856-0d926d446b15",
+  "target": "TLVNET-site",
+  "recorded_at": "2026-11-29 15:09:00 UTC",
+  "status": "mitigated",
+  "failure_signature": "TLVNET-local-vinext-rsc-exit1-without-diagnostic",
+  "observed_failure": {
+    "step": "vinext build [3/5] build rsc environment",
+    "exit_code": 1,
+    "diagnostic": "Log ended at rendering chunks with no exception. Root cause remains unconfirmed."
+  },
+  "recovery": {
+    "attempts": 1,
+    "environment": {
+      "NODE_OPTIONS": "--max-old-space-size=768",
+      "RAYON_NUM_THREADS": "1",
+      "TMPDIR": "/dev/shm"
+    },
+    "result": "Complete build succeeded. Source and quality gates preserved."
+  },
+  "source_commit": "549fb67bbc226cc91a9adde167b18b3a04a2e274",
+  "deployment_id": "appgdep_6b0c3fe92d4c81918f08eab581e9cf8b",
+  "deployment_status": "succeeded",
+  "next_action": "Group with matching build failures, inspect runtime termination diagnostics if this recurs. No permanent repair claim.",
+  "controller_invoked": false
+}
