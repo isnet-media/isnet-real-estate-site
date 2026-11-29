@@ -11,6 +11,57 @@ SLUG = "beer-sheva"
 BRAND = "באר שבע נט"
 
 
+# Optional campaign by placement. Each entry has desktop, mobile, alt, and href.
+# Creatives are displayed at 970×120 on desktop and 320×100 on mobile.
+BANNERS = {}
+
+
+def add_banner(content, placement, anchor):
+    from html import escape
+
+    campaign = BANNERS.get(placement)
+    if campaign:
+        desktop, mobile, alt, href = (
+            escape(campaign[key], quote=True) for key in ("desktop", "mobile", "alt", "href")
+        )
+        creative = (
+            f'<a class="bsBanner__creative" href="{href}" rel="sponsored">'
+            f'<picture><source media="(max-width: 600px)" srcset="{mobile}" width="320" height="100">'
+            f'<img src="{desktop}" alt="{alt}" width="970" height="120" decoding="async"></picture></a>'
+        )
+        visibility = ""
+        preview = ""
+    else:
+        creative = '<div class="bsBanner__creative bsBanner__sample">שטח פרסום <span>תצוגה מקדימה</span></div>'
+        visibility = " hidden"
+        preview = (
+            '<script>if(new URLSearchParams(location.search).get("banner-preview")==="1")'
+            'document.currentScript.previousElementSibling.hidden=false;</script>'
+        )
+
+    css = """
+.bsBanner[hidden]{display:none}
+.bsBanner{box-sizing:border-box;width:min(calc(100% - 24px),970px);margin:24px auto;color:#e2c68b}
+.bsBanner__label{display:block;margin:0 4px 5px;font-size:.75rem;color:#c6b894}
+.bsBanner__creative{display:grid;align-items:center;overflow:hidden;border:1px solid #77623e;
+border-radius:14px;background:#191d27;box-shadow:0 8px 24px #0002}
+.bsBanner__creative:focus-visible{outline:2px solid #efcc85;outline-offset:3px}
+.bsBanner img{display:block;width:100%;height:auto}
+.bsBanner__sample{min-height:110px;justify-items:center;align-content:center;gap:5px;
+background:linear-gradient(115deg,#222532,#1b1d25 65%,#30291f);font-size:1.05rem;font-weight:700}
+.bsBanner__sample span{font-size:.75rem;font-weight:400;color:#d1c6ad}
+@media(max-width:600px){.bsBanner{width:min(calc(100% - 16px),320px);margin:18px auto}
+.bsBanner__sample{min-height:98px}}
+"""
+    banner = (
+        f'<aside class="bsBanner" aria-label="פרסומת"{visibility}>'
+        f'<span class="bsBanner__label">פרסומת</span>{creative}</aside>{preview}'
+    )
+    if anchor not in content:
+        raise ValueError(f"Missing Beer Sheva banner anchor for {placement}")
+    return content.replace("</head>", f"<style>{css}</style></head>", 1).replace(anchor, banner + anchor, 1)
+
+
 def decorate(content, name, suffix):
     content = content.replace("בראשון לציון", "בבאר שבע").replace("ראשון לציון", "באר שבע")
     content = content.replace("לגלות תרבות בראשון", "לגלות תרבות בבאר שבע")
@@ -40,6 +91,10 @@ def decorate(content, name, suffix):
             )
             if count != 1:
                 raise ValueError("Missing Saturday card in the Beer Sheva guide")
+    if name == "index.html":
+        content = add_banner(content, "home", '<section aria-label="כל האפשרויות לבילוי בבאר שבע"')
+    elif name == "category.html":
+        content = add_banner(content, "category", '<section id="cards"')
     return content
 
 
