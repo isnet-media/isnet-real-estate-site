@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T06:10:29.000Z",
+  "updated_at": "2026-11-29T07:27:37.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -10317,7 +10317,7 @@
       "status": "open",
       "classification": "editorial_handoff",
       "root_cause": "Existing direct editorial inbox explicitly accepts culture and future only. New football result handoff is in operations inbox; no approved active sports receiver is confirmed.",
-      "next_action": "Herzliya's existing publishing owner should check for unpublished duplicates and use its authorized intake after restoring writer lease acquisition.",
+      "next_action": "Existing local publisher to review already queued sports items, check local drafts for duplicates, and identify an authorized sports intake. No site-wide publication failure inferred.",
       "occurrence": {
         "inbox": "ops/incident-response/inbox/20261127-herzliya-sports-results-owner-handoff.json",
         "blob": "9fd394d87630ad67276cf084824f00dbafe47553",
@@ -10327,10 +10327,19 @@
         "receiver_contract_current": "Direct editorial inbox accepts only culture and future bags. No scope change, duplicate publication or Desk write. Retained in operations queue for existing Herzliya owner to confirm approved route and reconcile."
       },
       "observed_at": "2026-11-28T07:39:42.242Z",
-      "last_seen_at": "2026-11-28T19:58:25.352Z",
+      "last_seen_at": "2026-11-29T07:27:37.000Z",
       "evidence": "ops/tlvnet-stability/observations/2026-11-28/17c42cd0-1908-832c-b2ed-5b5fd7d2a68c.json",
-      "latest_owner_handoff": "ops/incident-response/inbox/20261128-sports-stats-and-herzliya-handoff.json",
-      "latest_controller_evidence": "ops/tlvnet-stability/observations/2026-11-28/3ab7149d-57d8-8328-8ebc-5b36393dc70f.json"
+      "latest_owner_handoff": "ops/incident-response/inbox/20261129-sports-owner-and-rishon-public-readback.json",
+      "latest_controller_evidence": "ops/tlvnet-stability/observations/2026-11-29/80680f7d-ecd8-8324-8932-e7210211744f.json",
+      "latest_observation": {
+        "observed_at": "2026-11-29T07:27:37.000Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/80680f7d-ecd8-8324-8932-e7210211744f.json",
+        "inbox": "ops/incident-response/inbox/20261129-sports-owner-and-rishon-public-readback.json",
+        "owner_task_id": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
+        "owner_run_id": "c9911b17-f25c-8328-b453-1c89277afacf",
+        "additional_match_source": "https://www.football.org.il/leagues/games/game/?game_id=1126906&season_id=28",
+        "approved_sports_intake": "unconfirmed"
+      }
     },
     {
       "id": "tlvnet-culture-final-body-after-generator",
@@ -10503,11 +10512,11 @@
     },
     {
       "id": "rishon-youth-sports-stats-stored-utf8-replacement",
-      "status": "open",
+      "status": "mitigated",
       "classification": "cms_content_encoding",
       "root_cause": "Confirmed U+FFFD already stored in CMS article content, so rendering alone is not the cause. Originating import/encoding step remains unverified.",
       "first_seen_at": "2026-11-28T19:58:25.352Z",
-      "last_seen_at": "2026-11-28T19:58:25.352Z",
+      "last_seen_at": "2026-11-29T07:27:37.000Z",
       "affected": "https://www.rishonet.com/ספורט/מחלקת-הנוער-והילדים-הפועל-ראשון-לציון-בכדורגל-808190",
       "occurrence": {
         "article_id": 808190,
@@ -10520,7 +10529,17 @@
         "remaining": "Recover intact UTF-8 snapshot for remaining age groups or reconstruct using official per-team records. Gate importer on round-trip UTF-8 and replacement-character detection before publishing. Historical encoder not identified."
       },
       "evidence": "ops/tlvnet-stability/observations/2026-11-28/3ab7149d-57d8-8328-8ebc-5b36393dc70f.json",
-      "next_action": "Recover intact UTF-8 snapshot for remaining age groups or reconstruct using official per-team records. Gate importer on round-trip UTF-8 and replacement-character detection before publishing. Historical encoder not identified."
+      "next_action": "Trace the originating writer/import step and verify an encoding regression check before closing the incident.",
+      "latest_observation": {
+        "observed_at": "2026-11-29T07:27:37.000Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/80680f7d-ecd8-8324-8932-e7210211744f.json",
+        "inbox": "ops/incident-response/inbox/20261129-sports-owner-and-rishon-public-readback.json",
+        "public_url": "https://www.rishonet.com/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/%D7%9E%D7%97%D7%9C%D7%A7%D7%AA-%D7%94%D7%A0%D7%95%D7%A2%D7%A8-%D7%95%D7%94%D7%99%D7%9C%D7%93%D7%99%D7%9D-%D7%94%D7%A4%D7%95%D7%A2%D7%9C-%D7%A8%D7%90%D7%A9%D7%95%D7%9F-%D7%9C%D7%A6%D7%99%D7%95%D7%9F-%D7%91%D7%9B%D7%93%D7%95%D7%A8%D7%92%D7%9C-808190",
+        "replacement_characters": 0,
+        "public_tables_observed": 28,
+        "owner_restored_groups": 16,
+        "status": "mitigated_public_content_restored_encoder_unverified"
+      }
     },
     {
       "id": "tlvnet-public-articles-blocking-maintenance-latency",
@@ -10577,9 +10596,26 @@
         "backup_continues_under_held_test": true,
         "production_percentile": null
       }
+    },
+    {
+      "id": "tlvnet-news-purple-line-unrecognized-lev-ha-ir-neighborhood",
+      "status": "open",
+      "classification": "editorial_source_metadata",
+      "owner_task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+      "owner_run_id": "5fb9a8d3-1960-8330-a17f-1db9c9fa3a41",
+      "article_id": "purple-line-allenby-levinsky-night-closures-20261129",
+      "public_article": "https://tlvnet.com/news/purple-line-allenby-levinsky-night-closures-20261129",
+      "root_cause": "Article source sets explicit slug lev-ha-ir, which has no area page and is dropped in public feed. The registry has lev-tel-aviv. Other explicit article mappings are live.",
+      "impact": "Update missing from the live Lev Tel Aviv neighborhood page and neighborhood feed listing for that area; full article, city news section, Old North and Neve Shaanan verified.",
+      "next_action": "Existing news owner to confirm intended coverage, correct source metadata to registered lev-tel-aviv if location belongs there, and check feed and area on normal release. Preserve article UUID and publication date. Use canonical-slug validation before subsequent submissions.",
+      "first_seen_at": "2026-11-29T07:27:37.000Z",
+      "last_seen_at": "2026-11-29T07:27:37.000Z",
+      "updated_at": "2026-11-29T07:27:37.000Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-11-29/80680f7d-ecd8-8324-8932-e7210211744f.json",
+      "inbox": "ops/incident-response/inbox/20261129-purple-line-lev-tel-aviv-neighborhood-tag.json"
     }
   ],
-  "last_review_runKey": "ops-2026-11-29-4c85df01-b558-8324-b475-bbc728c56d5c",
+  "last_review_runKey": "ops-2026-11-29-80680f7d-ecd8-8324-8932-e7210211744f",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
