@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T13:07:42.000Z",
+  "updated_at": "2026-11-29T13:25:53.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -7902,7 +7902,23 @@
           "status": "same_signature_route_unconfirmed",
           "supported_route_impact": null
         }
-      ]
+      ],
+      "latest_related_sample": {
+        "sample_size": 12,
+        "http_404": 11,
+        "unsupported_route_exceptions": [
+          {
+            "at": "2026-11-29T13:19:22.448Z",
+            "route": "POST /v1/chat/completions",
+            "exception_detail_present": false
+          }
+        ],
+        "related_known_incident": "tlvnet-worker-fallback-disturbed-response-stream",
+        "qualification": "One exception on the same unsupported route seen historically; the sample has no stack or response status, so exact error signature and public impact are not established. No replay.",
+        "observed_at": "2026-11-29T13:25:53.000Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/26d388dd-f844-8320-80cf-4f343be15917.json",
+        "controller_run": "26d388dd-f844-8320-80cf-4f343be15917"
+      }
     },
     {
       "id": "tlvnet-duplicate-banner-runtime",
@@ -10916,7 +10932,7 @@
     {
       "id": "herzliya-metropoline-no-editorial-image-in-source-render",
       "signature": "herzliya_article_and_home_card_lack_editorial_image_reference",
-      "status": "open",
+      "status": "fixed_verified",
       "observed_at": "2026-11-29T13:07:42.000Z",
       "task_id": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
       "article_url": "https://herzliyanet.co.il/חדשות/herzliya-metropoline-timetable-change-20261129/",
@@ -10988,12 +11004,38 @@
       "qualification": "Verified on this story and its homepage card. Existing Herzliya owner is active. No evidence of a site-wide delivery failure. No asset was assigned by the controller.",
       "next_action": "Existing Herzliya owner selects a relevant licensed photo, or a clearly labeled subject-specific original illustration if no approved photo is available. Assign it to the existing story through the owned editor, retain URL and original date, and verify article and home card together.",
       "first_seen_at": "2026-11-29T13:07:42.000Z",
-      "last_seen_at": "2026-11-29T13:07:42.000Z",
+      "last_seen_at": "2026-11-29T13:25:53.000Z",
       "inbox": "ops/incident-response/inbox/20261129-herzliya-metropoline-missing-editorial-image.json",
-      "root_cause": "No article image reference or img in associated homepage card for this published item. Separate public image bytes verified."
+      "root_cause": "No article image reference or img in associated homepage card for this published item. Separate public image bytes verified.",
+      "updated_at": "2026-11-29T13:25:53.000Z",
+      "fixed_verified_at": "2026-11-29T13:25:53.000Z",
+      "resolution": {
+        "description": "Existing Herzliya owner assigned a labeled original illustration; same image independently verified in article, section and homepage. Four other existing article illustrations also verified.",
+        "owner_run_id": "60d73f55-4098-8320-842e-1c6873b8745f",
+        "release": {
+          "version": 55,
+          "source_commit": "9e0f85229b6d147ea82311f69a638e801d77fd36",
+          "deployment_id": "appgdep_6b0c25e0e1708191a1a321994d216796",
+          "status": "succeeded",
+          "completed_at": "2026-11-29T13:17:38.192498+00:00"
+        },
+        "proof": {
+          "article": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-metropoline-timetable-change-20261129/",
+          "image": "https://herzliyanet.co.il/media/cms/1900000054.png",
+          "sha256": "5438168ede4ab30c05ba7f87381d3bcb4ae8f119e1051a10d46658b82ad20e4e",
+          "caption": [
+            "המחשה שנוצרה ב‑AI · מערכת הרצליה נט. אינו צילום של קו, תחנה או רחוב מסוימים."
+          ],
+          "homepage_card": true,
+          "section_card": true
+        },
+        "physical_mobile": "not_checked",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/26d388dd-f844-8320-80cf-4f343be15917.json"
+      },
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/26d388dd-f844-8320-80cf-4f343be15917.json"
     }
   ],
-  "last_review_runKey": "ops-2026-11-29-367799f2-1704-8320-936d-ce02aec77d57",
+  "last_review_runKey": "ops-2026-11-29-26d388dd-f844-8320-80cf-4f343be15917",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
