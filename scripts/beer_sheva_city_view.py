@@ -300,6 +300,23 @@ RESTAURANT_PROFILES = {
     }
 }
 
+TABLE_BOOKINGS = {
+    "קמפאי": "https://tabitisrael.co.il/online-reservations/create-reservation?step=search&orgId=5e5e56e8f0a9eeb6856f4163&source=website",
+    "קפאסה": "https://tabitisrael.co.il/online-reservations/create-reservation?step=search&orgId=5e7b28fbe652accd9762fcf9&source=website",
+    "קו תאי": "https://ontopo.com/he/il/page/80942284",
+    "הספריה": "https://tabitisrael.co.il/online-reservations/create-reservation?step=search&orgId=5e7b22a0590ec8e8fd6adf49",
+    "CHI CHI": "https://tabitisrael.co.il/online-reservations/create-reservation?step=search&orgId=5e5e56e8f0a9eeb6856f4163&source=website",
+    "ויוינו": "https://ontopo.com/he/il/page/33030649",
+    "פיטמאסטר ב״ש": "https://ontopo.com/he/il/page/97455667",
+    "בוצ’רי- אחוזת בשר": "https://tabitisrael.co.il/%D7%94%D7%96%D7%9E%D7%A0%D7%AA-%D7%9E%D7%A7%D7%95%D7%9D/create-reservation?step=search&orgId=6639e70bbea74b3d9a7c1414&locale=he-IL&source=website&type=future_reservation",
+    "קולורטו": "https://tabitisrael.co.il/site/colorato",
+    "מסעדת כרמים": "https://ontopo.com/he/il/page/cramimbeersheva",
+    "משק": "https://ontopo.com/he/il/page/98331180",
+    "יקוטה": "https://ontopo.com/he/il/page/60878839",
+    "מילבה": "https://ontopo.com/he/il/page/53576291",
+    "טרומפלדור 69": "https://ontopo.com/he/il/page/26544773"
+}
+
 RESTAURANT_ARCHIVE_PHOTOS = {
     "הבגאט של אורי": {
         "image": "https://www.b7net.co.il/File/560613.jpg",
@@ -439,6 +456,7 @@ def build_food(check=False):
             }
         cards.append({
             "city": SLUG, "kosher": "יש לבדוק מול המקום",
+            "booking": TABLE_BOOKINGS.get(item["name"]),
             "kosherVerified": False, "saturdayVerified": False,
             **item, **(RESTAURANT_PROFILES.get(item["id"], {}) if item["id"] not in featured_ids else {}), **media,
         })
@@ -459,7 +477,7 @@ def build_food(check=False):
             content = content.replace("bar:'ברים ואוכל'", "bar:'ברים ואוכל',icecream:'גלידה וקינוחים'")
             content = content.replace("'sea','evening','coffee'", "'family','evening','coffee'")
             content = content.replace("מקור המידע: <a target=\"_blank\" rel=\"noopener\" href=\"'+esc(p.source_url||p.site)+'\">'+esc(p.source_label||'אתר המקום')+'</a>. צילום: '+esc(p.credit)+'. נבדק ב־19.10.2026. מומלץ לוודא שעות פעילות ותפריט לפני הגעה.", "'+esc(p.credit==='תמונת המחשה'?p.credit:'צילום: '+p.credit)+'")
-            content = content.replace("<a class=\"book-link\" target=\"_blank\" rel=\"noopener\" href=\"'+esc(p.booking||p.site)+'\">'+(p.booking?'הזמנת שולחן':'לאתר המקום')+' ↗</a>", "")
+            content = content.replace("<a class=\"book-link\" target=\"_blank\" rel=\"noopener\" href=\"'+esc(p.booking||p.site)+'\">'+(p.booking?'הזמנת שולחן':'לאתר המקום')+' ↗</a>", "'+(p.booking?'<a class=\"book-link\" target=\"_blank\" rel=\"noopener\" href=\"'+esc(p.booking)+'\">הזמנת שולחן ↗</a>':'')+'")
             content = content.replace(":'<a target=\"_blank\" rel=\"noopener\" href=\"'+p.site+'\">אתר המקום ↗</a>'", " :''")
             content = content.replace("+(p.menu?'<a target=\"_blank\" rel=\"noopener\" href=\"'+p.menu+'\">לתפריט ↗</a>':'')", "")
             content = content.replace("</dd><dt>כשרות</dt><dd>'+esc(p.kosher)+'</dd><dt>שבת</dt><dd>'+esc(p.saturday_note||(p.saturdayVerified?'פתוח בשבת ביום לפי המקור; מומלץ לבדוק שעות לפני הגעה':'לא אומתה פתיחה בשבת ביום'))+'</dd>", "</dd>'+(p.kosherVerified?'<dt>כשרות</dt><dd>'+esc(p.kosher)+'</dd>':'')+(p.saturdayVerified?'<dt>שבת</dt><dd>'+esc(p.saturday_note||'פתוח בשבת ביום')+'</dd>':'')+'")
