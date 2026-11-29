@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "category": "neighborhood_projection",
+  "target": "TLVNET-site",
+  "agent_id": "Automation_9776808c73848191a9d748dd09315960",
+  "runKey": "ops-2026-11-29-80680f7d-ecd8-8324-8932-e7210211744f",
+  "first_seen_at": "2026-11-29T07:27:37.000Z",
+  "status": "open",
+  "id": "tlvnet-news-purple-line-unrecognized-lev-ha-ir-neighborhood",
+  "classification": "editorial_source_metadata",
+  "owner_task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+  "owner_run_id": "5fb9a8d3-1960-8330-a17f-1db9c9fa3a41",
+  "article_id": "purple-line-allenby-levinsky-night-closures-20261129",
+  "public_article": "https://tlvnet.com/news/purple-line-allenby-levinsky-night-closures-20261129",
+  "root_cause": "Article source sets explicit slug lev-ha-ir, which has no area page and is dropped in public feed. The registry has lev-tel-aviv. Other explicit article mappings are live.",
+  "impact": "Update missing from the live Lev Tel Aviv neighborhood page and neighborhood feed listing for that area; full article, city news section, Old North and Neve Shaanan verified.",
+  "next_action": "Existing news owner to confirm intended coverage, correct source metadata to registered lev-tel-aviv if location belongs there, and check feed and area on normal release. Preserve article UUID and publication date. Use canonical-slug validation before subsequent submissions.",
+  "last_seen_at": "2026-11-29T07:27:37.000Z",
+  "updated_at": "2026-11-29T07:27:37.000Z",
+  "evidence": "ops/tlvnet-stability/observations/2026-11-29/80680f7d-ecd8-8324-8932-e7210211744f.json",
+  "inbox": "ops/incident-response/inbox/20261129-purple-line-lev-tel-aviv-neighborhood-tag.json",
+  "source_commit": "6da9306813bad8bc665876a4499116d7b64cc2cc",
+  "observed": {
+    "invalid_slug": "lev-ha-ir",
+    "canonical_candidate": "lev-tel-aviv",
+    "canonical_area_url": "https://tlvnet.com/city-hub/areas/lev-tel-aviv/",
+    "canonical_area_http": 200,
+    "public_feed": "https://tlvnet.com/city-hub/updates.json",
+    "other_neighborhood_links_verified": [
+      "old-north",
+      "neve-shaanan"
+    ]
+  },
+  "recipient": "Automation_b3345c399b988191a1ba9848e3e3668b"
+}
