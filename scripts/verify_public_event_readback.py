@@ -14,6 +14,11 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+MIB = 1024 * 1024
+MIN_READBACK_BYTES = 12 * MIB
+MAX_READBACK_BYTES = 24 * MIB
+READBACK_HEADROOM_BYTES = 2 * MIB
+
 CITIES = ("ashdod", "rishon-lezion")
 CHECK_FIELDS = ("title", "date", "date_time", "time", "description", "image",
                 "image_url", "tickets_url", "ticket_url", "venue", "category", "subcategory")
@@ -28,13 +33,19 @@ def index(events):
 def compare_city(city, root):
     result = {"city": city, "status": "unknown", "scope": "public JSON feed; not rendered cards"}
     local_path = root / "events-preview" / city / "data" / "events.json"
-    local_data = json.loads(local_path.read_text(encoding="utf-8"))
+    expected_payload = local_path.read_bytes()
+    result["github_payload_bytes"] = len(expected_payload)
+    readback_limit = min(MAX_READBACK_BYTES,
+                         max(MIN_READBACK_BYTES, len(expected_payload) + READBACK_HEADROOM_BYTES))
+    result["readback_limit_bytes"] = readback_limit
+    local_data = json.loads(expected_payload)
+    del expected_payload
     local = local_data.get("events")
     if not isinstance(local, list):
         raise ValueError(f"Unexpected GitHub events shape for {city}")
     result["github_count"] = len(local)
 
-    # Cache bypass, no API keys and no write privileges. Allow maximum 12 MiB.
+    # Allow for serialization differences without removing the response size cap.
     url = f"https://isnet.co.il/events-preview/{city}/data/events.json"
     request = urllib.request.Request(
         url,
@@ -50,9 +61,10 @@ def compare_city(city, root):
             result["http_status"] = response.status
             result["http_last_modified"] = response.headers.get("Last-Modified")
             result["http_cache_status"] = response.headers.get("CF-Cache-Status")
-            payload = response.read(12 * 1024 * 1024 + 1)
-            if len(payload) > 12 * 1024 * 1024:
-                raise ValueError("Public JSON exceeds readback safety limit")
+            payload = response.read(readback_limit + 1)
+            if len(payload) > readback_limit:
+                raise ValueError(f"Public JSON exceeds readback safety limit ({readback_limit} bytes)")
+            result["public_payload_bytes"] = len(payload)
             live_data = json.loads(payload)
     except Exception as exc:
         result["status"] = "fetch_failed"
