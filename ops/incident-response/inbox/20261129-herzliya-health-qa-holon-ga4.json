@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "herzliya-health-qa-holon-ga4-generator-drift",
+  "kind": "controller_repair_handoff",
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "run_key": "ops-2026-11-29-57606ca8-85b0-8320-b3a8-4f6c2f75e6e9",
+  "recorded_at": "2026-11-29T17:12:06.000Z",
+  "evidence": "ops/tlvnet-stability/observations/2026-11-29/57606ca8-85b0-8320-b3a8-4f6c2f75e6e9.json",
+  "target": "Herzliya health release checks",
+  "source_of_drift": "8e184c074afc61ce8b11dabbdfb43afd68417637",
+  "root_cause": "The checked-in Holon health page includes the approved Holon-only GA4 script, but its generator omitted that exact tag, so the cross-city output-parity assertion in Herzliya's suite failed.",
+  "run_ids": [
+    46287210019,
+    46287207237,
+    46287203270,
+    46287134535,
+    46287010030,
+    46287008297,
+    46287006451,
+    46287005222,
+    46287002296,
+    46286958153
+  ],
+  "representative_failure_job": 141422448637,
+  "repair": {
+    "commit": "177b99e438f463bd49c507e59e28ff99eddc6082",
+    "path": "scripts/build_holon_health.py",
+    "html_outputs_byte_identical": true,
+    "local_regression": "Reproduced the original failure. Three repository tests, Herzliya --check, and byte-identical Holon regeneration passed."
+  },
+  "compatibility_followup": {
+    "existing_incident": "playwright155-ubuntu2604-browser-install",
+    "failed_run": 46288017364,
+    "repair_commit": "a3e1d5fd3a8838e048ec9ff28959bf3a8007558d",
+    "runner": "ubuntu-24.04",
+    "followup_run": 46288170034
+  },
+  "site_deployment_started": false
+}
