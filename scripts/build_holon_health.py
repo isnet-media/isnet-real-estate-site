@@ -24,6 +24,8 @@ def build(check=False,city_dir=None):
   page=page.replace('<script defer src="/assets/isnet-top-navigation.js?v=holon-health1"></script>','<meta name="health-city" content="herzliya"><script defer src="../shared/event-share.js?v=20261030-1"></script>')
   page=page.replace('<body class="health-page">','<body class="health-page"><nav class="health-topbar" aria-label="בריאות וחירום בהרצליה"><a class="health-brand" href="health.html">בריאות וחירום בהרצליה <small>ISNET · ישראל נט</small></a><button type="button" class="isnetSiteShare" aria-label="שיתוף עמוד הבריאות">'+chr(8599)+' שיתוף</button></nav>')
   page=page.replace('<a class="health-back" href="./">← מה עושים בהרצליה</a>','').replace('<h1>בריאות וחירום</h1>','<h1>בריאות וחירום בהרצליה</h1>').replace('<a href="./">חזרה למה עושים בהרצליה ←</a>','<a href="https://isnet.co.il/">ישראל נט ←</a>')
+ if data['city']=='holon':
+  page=page.replace('</head>', '<script defer src="/assets/holon-ga4.js"></script>\n</head>', 1)
  p=target/'health.html' ;changed=not p.exists() or p.read_text()!=page
  if changed and not check:p.write_text(page)
  return changed
