@@ -112,6 +112,7 @@ def collect(spec):
     result = {"id": sid, "name": label, "url": url, "published": 0}
     try:
         page, final_url = fetch(url)
+        posters = {}
         info = {"name": sid, "url": final_url, "venue": label if parser == "smarticket" else CITY}
         if parser == "friends":
             from friends_city_source import collect as collect_friends
@@ -122,6 +123,11 @@ def collect(spec):
                 urljoin(final_url, anchor["href"]): compact(place.get_text(" ", strip=True))
                 for anchor in page.select("a[href]") if (place := anchor.select_one(".theater_name"))
             }
+            for anchor in page.select('a[href] img[data-src^="/uploads/thumbs/"]'):
+                event_url = urljoin(final_url, anchor.find_parent("a")["href"])
+                poster = urljoin(final_url, anchor["data-src"])
+                if urlsplit(event_url).netloc == urlsplit(final_url).netloc:
+                    posters[event_url] = poster
             for row in rows:
                 row["venue"] = venues.get(row["ticket_url"]) or row["venue"]
         else:
@@ -145,7 +151,7 @@ def collect(spec):
         category, subcategory = categories(title, venue)
         price = row.get("price_min_ils")
         tid = "bs-" + digest("|".join((identity(title), day, clock, identity(venue))))
-        events.append({
+        event = {
             "event_id": tid, "title": title, "venue": venue, "city": CITY, "city_slug": SLUG,
             "start_date": day, "start_time": clock, "category": category, "subcategory": subcategory,
             "description": f"{title} · {venue}. מועד לפי הלוח של {label}.",
@@ -153,7 +159,15 @@ def collect(spec):
             "ticket_status": row.get("ticket_status", "unknown"), "price_min_ils": price,
             "is_active": True, "publication_status": "published",
             "sources": [{"name": label, "url": url}],
-        })
+        }
+        if poster := posters.get(url):
+            event.update(
+                image_url=poster, image_source=url, image_origin_url=url,
+                image_credit=f"תמונת יח״צ באדיבות {label}",
+                image_rights_status="official_promotional", source_image_kind="official_promotional",
+                image_publishable=True, image_verified=True, image_represents_event=True,
+            )
+        events.append(event)
     return events, dict(result, status="collected" if events else "directory_only", published=len(events))
 
 
