@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "kind": "controller_repair_handoff",
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "runKey": "ops-2026-11-29-374a009f-3108-8320-a2cb-ae9406fb33c6",
+  "recorded_at": "2026-11-29T15:55:05.000Z",
+  "id": "rishon-public-events-readback-size-limit",
+  "status": "mitigated",
+  "first_seen_at": "2026-11-29T14:25:13Z",
+  "last_seen_at": "2026-11-29T15:55:05.000Z",
+  "root_cause": "The public Rishon events JSON returned HTTP 200 but the readback verifier rejected the response above its fixed 12 MiB bound. The audit has not compared the live Rishon document to source.",
+  "public_sample": {
+    "url": "https://isnet.co.il/events-preview/rishon-lezion/data/events.json",
+    "http_status": 200,
+    "github_count": 2412,
+    "verified_exact_parity": false
+  },
+  "public_ashdod": {
+    "http_status": 200,
+    "exact_parity": true,
+    "count": 1273,
+    "duplicate_id_groups": 0
+  },
+  "source_blob_bytes": 12143083,
+  "failed_step_run_ids": [
+    46280298419,
+    46280069509,
+    46279195828,
+    46278608158,
+    46278256228,
+    46277190614,
+    46276345099,
+    46275342119,
+    46274842806,
+    46274277967,
+    46274068002,
+    46273891836,
+    46273047277,
+    46272727726
+  ],
+  "confirmed_signature_run_ids": [
+    46272727726,
+    46276345099,
+    46280298419
+  ],
+  "representative_job_id": 141400709053,
+  "change": {
+    "branch": "fix/rishon-event-readback-size-20261129",
+    "commit": "4d7a84f0b336a72fde8320a67d771da87150f7f5",
+    "base": "128db3ebbd9318367497224312c038d24e4b2475",
+    "scope": "scripts/verify_public_event_readback.py",
+    "minimum_mib": 12,
+    "headroom_mib": 2,
+    "hard_cap_mib": 24,
+    "remote_readback": true
+  },
+  "tests": "Baseline reproduced. Four checks passed: parity above 12 MiB, mismatch, bounded rejection, hard cap.",
+  "main_merged": false,
+  "public_verified_after_fix": false,
+  "reported_runKey": "ops-2026-11-29-374a009f-3108-8320-a2cb-ae9406fb33c6",
+  "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json",
+  "next_action": "Integrate the isolated verifier patch once the active shared release owner has handed over, and compare both public feeds to the matching deployed source. Keep any real content discrepancy visible."
+}
