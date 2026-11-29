@@ -26,7 +26,7 @@ STAGES = {"mishkan", "theatre", "fringe", "tammuz", "goodman"}
 COMMUNITY = {"kivunim", "bat-dor"}
 
 
-def place(item):
+def place(item, media):
     tags = item.get("tags", [])
     if "culture" in item["groups"]:
         category = "stage" if item["id"] in STAGES else "community" if item["id"] in COMMUNITY else "museums"
@@ -34,8 +34,7 @@ def place(item):
     return dict(
         id=item["id"], name=item["title"], title=item["title"], description=item["description"],
         source_url=item["url"], operator_website_url=item["url"],
-        image=BASE + item["image"], image_credit="תמונת המחשה", image_alt="תמונת המחשה",
-        image_role="illustration", location=item["address"],
+        location=item["address"], **media.get(item["id"], {}),
         map_query=item["title"] + ", " + item["address"] + ("" if item.get("area") == "nearby" else ", " + CITY),
         checked_at=item.get("checked_at", TODAY), kind=item.get("kind", "nature"),
         tagline=item.get("tagline"), highlights=[item["address"], *item.get("highlights", [])],
@@ -51,10 +50,12 @@ def build():
     write("events-cards", dict(events, events=[compact(e) for e in events["events"]], listing_only=True))
     write("events-hubs", dict(events, events=[hub_event(e) for e in events["events"]], hub_schema=1))
     places = read("local-places", [])
+    enhancements = read("attraction-overrides", {})
+    media = enhancements.get("overrides", {})
     groups = {}
     for key, (title, image) in GROUPS.items():
         intro, label, choices = CATEGORY_DETAILS.get(key, ("", "", []))
-        items = [place(item) for item in places if key in item["groups"]]
+        items = [place(item, media) for item in places if key in item["groups"]]
         tags = {tag for item in items for tag in item["tags"]}
         filters = [{"id": value, "label": label} for value, label in choices if value in tags]
         groups[key] = dict(title=title, intro=intro, item_label=label,
@@ -65,7 +66,12 @@ def build():
                            items=items)
     write("places", {"categories": groups})
     write("institutions", {"institutions": groups["culture"]["items"]})
-    write("attractions-guide", {"items": [], "verified_sources": groups["attractions"]["items"]})
+    attractions = [
+        place(item, media) for item in places
+        if set(item["groups"]) & {"attractions", "parks", "nature"}
+    ]
+    attractions.extend(enhancements.get("additional", []))
+    write("attractions-guide", {"items": [], "verified_sources": attractions})
     write("family-guide", {"links": [[ART + item["image"], item["title"], item["description"], "attraction.html?guide=" + item["id"]]
                                      for item in places if "attractions" in item["groups"] and "kids" in item.get("audiences", [])]})
     write("senior-guide", {"links": [{"title": "כיוונים — פעילויות ותרבות", "description": "מרכזים קהילתיים ומידע על תוכניות בעיר.", "url": "https://kivunim7.co.il/"},

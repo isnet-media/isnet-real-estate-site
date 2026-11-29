@@ -39,7 +39,19 @@ def decorate(content, name, suffix):
         content = content.replace("{...x,local:false,area:\"ashdod\"}", "{...x,local:false,area:x.area===\"nearby\"?\"nearby\":\"ashdod\"}")
         content = content.replace("+esc((x.description||x.tagline||\"\").slice(0,175))+", "+esc(x.description||x.tagline||\"\")+")
         content = content.replace("+'</div><div class=\"body\"><div class=\"tags\">", "+(x.image_credit?'<small class=\"attractionImageCredit\">'+esc(x.image_credit)+'</small>':'')+'</div><div class=\"body\"><div class=\"tags\">")
-        content = content.replace("</head>", '<style>.media{position:relative}.attractionImageCredit{position:absolute;inset:auto 8px 8px auto;padding:3px 6px;background:#111c;color:#fff;border-radius:4px}</style></head>', 1)
+        content = content.replace("const goodUrl=x=>{try", "const goodUrl=x=>{if(typeof x!==\"string\"||!x.trim())return \"\";try")
+        content = content.replace("function render(){const arr=entries.filter(x=>(state.kind===\"all\"||x.kind===state.kind)&&(state.audience===\"all\"||x.audiences.includes(state.audience))&&(state.area===\"all\"||x.area===state.area)&&", "function render(){const available=entries.filter(x=>(state.audience===\"all\"||x.audiences.includes(state.audience))&&(state.area===\"all\"||x.area===state.area));if(state.kind!==\"all\"&&!available.some(x=>x.kind===state.kind))state.kind=\"all\";document.getElementById(\"chips\").innerHTML=attractionChips(available);const arr=available.filter(x=>(state.kind===\"all\"||x.kind===state.kind)&&")
+        content = content.replace("arr.length+\" אטרקציות\"", "arr.length+(arr.length===1?\" אטרקציה\":\" אטרקציות\")")
+        content = content.replace("return '<article class=\"card\"><div class=\"media\">'+(goodUrl(x.image)?", "return '<article class=\"card\">'+(goodUrl(x.image)?'<div class=\"media\">'+")
+        content = content.replace("':'<span>תמונת המקום תתווסף לאחר אימות</span>')+(x.image_credit?'<small class=\"attractionImageCredit\">'+esc(x.image_credit)+'</small>':'')+'</div><div class=\"body\"><div class=\"tags\">", "'+(x.image_credit?'<small class=\"attractionImageCredit\">'+esc(x.image_credit)+'</small>':'')+'</div>':'')+'<div class=\"body\"><div class=\"tags\">")
+        content = content.replace("+(!goodUrl(x.booking_url)&&goodUrl(x.operator_website_url)?'<a class=\"secondary\" target=\"_blank\" rel=\"noopener\" href=\"'+esc(x.operator_website_url)+'\">אתר המקום ↗</a>':'')", "")
+        content = content.replace("document.getElementById(\"chips\").innerHTML=Object.entries(kinds).map", "const attractionChips=available=>Object.entries(kinds).filter(([k])=>k===\"all\"||available.some(x=>x.kind===k)).map")
+        content = content.replace("</head>", '<style>.media img{width:100%;height:100%;object-fit:cover}.media{position:relative}.attractionImageCredit{position:absolute;inset:auto 8px 8px auto;padding:3px 6px;background:#111c;color:#fff;border-radius:4px}</style></head>', 1)
+    if name == "attraction.html":
+        content = content.replace("const safe=s=>{try", "const safe=s=>{if(typeof s!==\"string\"||!s.trim())return \"\";try")
+        content = content.replace("+(website?'<a class=\"btn secondary\" target=\"_blank\" rel=\"noopener\" href=\"'+esc(website)+'\">לאתר הרשמי של המקום ↗</a>':'')", "")
+        content = content.replace("const website=safe(p.operator_website_url||'');const actions=", "const actions=")
+        content = content.replace(":'<div class=\"missing\">צילום המקום יעלה לאחר אימות</div>'", ":''")
     if name == "category-landing.css":
         content += "\n@media(max-width:600px){html,body{overflow-x:clip}}\n"
     if name == "index.html":
