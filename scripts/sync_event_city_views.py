@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1] / "events-preview"
 MASTER = ROOT / "ashdod"
 TARGETS = {
+    "beer-sheva": {"slug":"beer-sheva","name":"באר שבע","brand":"באר שבע נט","website":"https://www.b7net.co.il/","second_cinema":"פלאנט","second_cinema_id":"planet","brand_slug":"beer-sheva"},
     "herzliya": {"slug":"herzliya","name":"הרצליה","brand":"הרצליה נט","website":"https://www.herzliyanet.co.il/","second_cinema":"סינמטק הרצליה","second_cinema_id":"cinematheque","brand_slug":"herzliya"},
     "holon": {"slug":"holon","name":"חולון","brand":"חולון נט","website":"https://holonnet.co.il/","second_cinema":"HOT CINEMA DREAM STAGE","second_cinema_id":"hot-cinema","brand_slug":"holon"},
     "kiryat-gat": {"slug":"kiryat-gat","name":"קריית גת","brand":"קריית גת נט","website":"https://kgatnet.co.il/","second_cinema":"היכל התרבות","second_cinema_id":"municipal-hall"},
@@ -276,6 +277,9 @@ def _localize(content: str, name: str, city: dict, suffix: str) -> str:
     if city["slug"] == "holon":
         from holon_city_view import decorate
         content = decorate(content, name, suffix)
+    if city["slug"] == "beer-sheva":
+        from beer_sheva_city_view import decorate
+        content = decorate(content, name, suffix)
     if suffix == ".html":
         def cache_bust(match):
             filename = match.group(1)
@@ -384,6 +388,9 @@ def run(check: bool = False) -> int:
     if 'holon' in TARGETS:
         from holon_city_view import build_food
         stale.extend('holon/'+name for name in build_food(check=check))
+    if "beer-sheva" in TARGETS:
+        from beer_sheva_city_view import build_food as build_beer_sheva_food
+        stale.extend("beer-sheva/"+name for name in build_beer_sheva_food(check=check))
     status = "OUT OF SYNC" if check and stale else "UPDATED" if stale else "IN SYNC"
     print(f"Event UI {status}; {len(source_files)} frontend files sourced from Ashdod; "
           f"{len(TARGETS)} target city; {len(stale)} changed files.")

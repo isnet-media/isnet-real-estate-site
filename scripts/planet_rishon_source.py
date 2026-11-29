@@ -22,10 +22,10 @@ TZ=ZoneInfo('Asia/Jerusalem')
 def get(url):
  r=requests.get(url,timeout=30);r.raise_for_status();return r.json()
 
-def parse_day(body,requested_day,rows):
+def parse_day(body,requested_day,rows,branch=BRANCH,branch_url=BRANCH_URL):
  films={str(f['id']):f for f in body['films']}
  for e in body['events']:
-  if str(e['cinemaId'])!=BRANCH:raise ValueError('Non-Rishon event in Planet branch response')
+  if str(e['cinemaId'])!=branch:raise ValueError('Unexpected Planet branch in schedule response')
   if e['businessDay']!=requested_day:raise ValueError('Unexpected Planet business date')
   f=films.get(str(e['filmId']))
   if not f:raise ValueError('Planet event missing its film metadata')
@@ -38,24 +38,24 @@ def parse_day(body,requested_day,rows):
   if not booking or not (urlparse(booking).hostname or '').endswith('.planetcinema.co.il'):raise ValueError('Unverified Planet booking destination')
   if e.get('soldOut')or e.get('compositeBookingLink',{}).get('blockOnlineSales'):continue
   attrs=f.get('attributeIds',[])
-  row=rows.setdefault(str(f['id']),dict(source_id=str(f['id']),title=f['name'],source_url=f['link'],venue_id='planet',source_branch_id=BRANCH,schedule_source_url=BRANCH_URL,synopsis='',genres=[],runtime_minutes=f.get('length'),poster_source_url=f.get('posterLink'),poster_alternatives=[f.get('posterLink')],trailer_url=f.get('videoLink'),is_family=any(a in attrs for a in ['family','animation','kids']),schedule={},sessions=[]))
+  row=rows.setdefault(str(f['id']),dict(source_id=str(f['id']),title=f['name'],source_url=f['link'],venue_id='planet',source_branch_id=branch,schedule_source_url=branch_url,synopsis='',genres=[],runtime_minutes=f.get('length'),poster_source_url=f.get('posterLink'),poster_alternatives=[f.get('posterLink')],trailer_url=f.get('videoLink'),is_family=any(a in attrs for a in ['family','animation','kids']),schedule={},sessions=[]))
   row['schedule'].setdefault(day,set()).add(clock)
   row['sessions'].append(dict(date=day,time=clock,source_event_id=str(e['id']),booking_url=booking,screen=e.get('auditorium'),languages=e.get('languages',{}),dubbed_language=next(iter(e.get('languages',{}).get('dubbed',[])),None),subtitled_language=next(iter(e.get('languages',{}).get('subtitles',[])),None)))
  return rows
 
-def collect():
- r=requests.get(BRANCH_URL,timeout=30);r.raise_for_status();p=BeautifulSoup(r.text,'html.parser');component=p.select_one('schedule-component')
- if not component or component.get('data-default-cinema')!=BRANCH or 'ראשון לציון'not in component.get('data-title-param',''):raise ValueError('Planet Rishon branch identity changed')
+def collect(branch=BRANCH, branch_url=BRANCH_URL, city_name='ראשון לציון'):
+ r=requests.get(branch_url,timeout=30);r.raise_for_status();p=BeautifulSoup(r.text,'html.parser');component=p.select_one('schedule-component')
+ if not component or component.get('data-default-cinema')!=branch or city_name not in component.get('data-title-param',''):raise ValueError('Planet branch identity could not be verified')
  today=datetime.now(TZ).date();until=(today+timedelta(days=35)).isoformat()
- dates=get(QUICK+'/dates/in-cinema/'+BRANCH+'/until/'+until+'?attr=')['body']['dates']
+ dates=get(QUICK+'/dates/in-cinema/'+branch+'/until/'+until+'?attr=')['body']['dates']
  if not dates or any(not re.fullmatch(r'\d{4}-\d{2}-\d{2}',d)for d in dates):raise ValueError('Incomplete Planet dates response')
  dates=sorted(set(d for d in dates if today.isoformat()<=d<=until))
- def read(day):return day,get(QUICK+'/film-events/in-cinema/'+BRANCH+'/at-date/'+day+'?attr=')['body']
- print('Planet Rishon: reading',len(dates),'published dates',flush=True)
+ def read(day):return day,get(QUICK+'/film-events/in-cinema/'+branch+'/at-date/'+day+'?attr=')['body']
+ print('Planet', city_name, ': reading',len(dates),'published dates',flush=True)
  rows={}
  with ThreadPoolExecutor(max_workers=4)as pool:
-  for day,body in pool.map(read,dates):parse_day(body,day,rows)
- print('Planet Rishon: collected',len(rows),'film versions',flush=True)
+  for day,body in pool.map(read,dates):parse_day(body,day,rows,branch,branch_url)
+ print('Planet', city_name, ': collected',len(rows),'film versions',flush=True)
  if not rows:raise ValueError('No verified Planet sessions; preserve previous schedules')
  for row in rows.values():row['schedule']={d:sorted(t)for d,t in row['schedule'].items()}
  def details(row):
