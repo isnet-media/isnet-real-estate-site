@@ -1,0 +1,246 @@
+{
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "run_id": "790977b3-d524-8320-bb75-347ebfdd5940",
+  "runKey": "ops-2026-11-29-790977b3-d524-8320-bb75-347ebfdd5940",
+  "policy_version": "2026-11-15/1.2",
+  "private_definition_revision": 4,
+  "observed_at": "2026-11-29T12:00:14.000Z",
+  "evidence": "ops/tlvnet-stability/observations/2026-11-29/790977b3-d524-8320-bb75-347ebfdd5940.json",
+  "status": "yavne_sports_desktop_clear_community_queue_reconciled",
+  "private_policy_read": {
+    "revision": 4,
+    "checksum": "4afe874dabf4c5c745e4e83b526f92a39f63efd8d8186994308c778c82339806",
+    "last_read_at": "2026-11-29 11:55:24.353854+00"
+  },
+  "deployment": {
+    "version": 781,
+    "source_commit": "f69f57d1d83386d283eb70a4d525dbbececbcb7a",
+    "deployment_id": "appgdep_6b0bff23751c81918f912422820c4b7b",
+    "status": "succeeded",
+    "completed_at": "2026-11-29T10:32:18.196171+00:00",
+    "archive_checksum": "sha256:ad6b07e7dac94ab978d18dc27dfa5eea4809bcc2b949fa53d405d735aefd4500"
+  },
+  "community": {
+    "task_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+    "title": "קהילה ושכונות — TLVNET יומי",
+    "enabled": true,
+    "run_id": "72d31500-3730-832e-b750-7c7b9aaaf7ca",
+    "scheduled_for": "2026-11-29T11:00:00Z",
+    "started_at": "2026-11-29T10:56:59.413701Z",
+    "completed_at": "2026-11-29T11:08:29.476041Z",
+    "result_run_id": "72d31500-3730-832e-b750-7c7b9aaaf7ca",
+    "result_created_at": "2026-11-29T11:08:28.374420Z",
+    "result_matches_attempt": true,
+    "source_run_key": "community-20261129T110457Z-1f4cc76e-ff8a-46ab-991c-312136ac4c10",
+    "source_commit": "1b4ce5b277d037b7983fa7d1b325bb644b21c259",
+    "release_lease_state": "free",
+    "source_receipt_matches": true,
+    "private_policy_read": {
+      "agent_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "revision": 4,
+      "read_revision": 4,
+      "checksum_matches": true,
+      "last_read_at": "2026-11-29 10:57:52.005385+00"
+    },
+    "status": "checkpoint_saved_no_new_publication",
+    "publications": 0,
+    "metrics": {
+      "discovered": 4,
+      "verified": 0,
+      "newly_published": 0,
+      "updated": 0,
+      "rejected": 2,
+      "pending_ready": 0,
+      "pending_verification": 17,
+      "blocked_real": 17,
+      "duplicate": 3
+    },
+    "coverage_complete": false,
+    "next_source_cursor": "Page 4 read; next page 5. Historical gap is not fully closed.",
+    "recovery": {
+      "signature": "workspace-disk-full-source-open",
+      "status": "mitigated_source_open_only",
+      "evidence": "New clone failed with ENOSPC. Deleted only own already-published community28-release.tar, reused clean own checkout and freshly fetched official source. Source open succeeded at 0cad7ad. Remaining capacity about 162 MB; not claimed infrastructure repair.",
+      "next_action": "Controller reviews workspace capacity; no build/deploy for journal."
+    },
+    "source_limits": [
+      "Municipal repair detail title accessible through search service but full body Angular; actual browser Access Denied 473.",
+      "Hillel Tuesday full detail timed out. No retry without meaningful changed cause.",
+      "Inherited unchanged per-item verification gaps retained; no blanket editor/image approvals."
+    ],
+    "risk": "Existing municipal document access and per-item requirements remain. Source-only recovery did not establish build capacity.",
+    "inbox": "ops/incident-response/inbox/20261129-community-1f4cc76e.json",
+    "observed_at": "2026-11-29T12:00:14.000Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-11-29/790977b3-d524-8320-bb75-347ebfdd5940.json"
+  },
+  "yavne": {
+    "id": "isnet-yavne-sports-thumbnail-red-text",
+    "signature": "legacy_yavne_sports_home_red_text_over_thumbnail",
+    "status": "mitigated",
+    "first_seen_at": "2026-11-29T11:21:58Z",
+    "last_seen_at": "2026-11-29T12:00:14.000Z",
+    "site": "https://www.yavnenet.co.il/",
+    "section": "Sports homepage cards",
+    "observed_defect": "Publisher supplied screenshot shows red text on top of four sports thumbnails. The difference between the earlier screenshot and the current render is established. Historical code path and change attribution remain unverified.",
+    "facts": {
+      "known_post_id": 813295,
+      "known_site_id": 28,
+      "known_image_id": 853444,
+      "plain_thumbnail": "https://www.yavnenet.co.il/dyncontent/tmp/243/2026_11_27_6ba9e994-5fbd-4f26-a0bf-01bcafa8778e_113_90_Crop_.jpg",
+      "plain_thumbnail_viewed": true,
+      "desktop_rendered_four_cards": true,
+      "blurb_position_all_checked": "below image",
+      "red_overlay_in_current_screenshot": false,
+      "category_badge_remains": true,
+      "mobile_review": "pending",
+      "other_sites": "No shared renderer or current occurrence demonstrated elsewhere.",
+      "repair_deployed_by_controller": false
+    },
+    "impact": "Earlier reported publisher-facing presentation regression; absent on the four sampled desktop cards.",
+    "next_action": "If it recurs, capture the exact URL and viewport. Identify the live element drawing the red copy, then fix the affected card template, with before/after mobile and desktop verification while preserving original photo and credits.",
+    "evidence": "ops/tlvnet-stability/observations/2026-11-29/790977b3-d524-8320-bb75-347ebfdd5940.json"
+  },
+  "desk": {
+    "health": {
+      "handoff_failed": 3,
+      "last_backup_at": "2026-11-29T01:15:00.084447+00:00",
+      "last_migration": "20261127_100000_alert_log",
+      "failed_backups_7d": 0,
+      "hours_since_backup": 10.679541872222222,
+      "autopublish_enabled": false,
+      "handoff_stuck_over_2h": 0
+    },
+    "backups": [
+      {
+        "ok": true,
+        "kind": "db",
+        "created_at": "2026-11-29T02:41:03.080848+00:00"
+      },
+      {
+        "ok": true,
+        "kind": "media",
+        "created_at": "2026-11-29T03:10:05.673417+00:00"
+      }
+    ],
+    "reconcile": {
+      "runid": 464,
+      "status": "succeeded",
+      "end_time": "2026-11-29T11:50:00.061914+00:00",
+      "start_time": "2026-11-29T11:50:00.057916+00:00"
+    },
+    "herzliya": {
+      "count": 0,
+      "oldest_created_at": null
+    },
+    "scope": "staging_read_only",
+    "alert": false,
+    "observed_at": "2026-11-29T12:00:14.000Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-11-29/790977b3-d524-8320-bb75-347ebfdd5940.json"
+  },
+  "actions": {
+    "from": "2026-11-29T10:24:19Z",
+    "watermark": "2026-11-29T11:53:56Z",
+    "boundary_ids": [
+      46252154958
+    ],
+    "new": [
+      {
+        "id": 46259492767,
+        "created_at": "2026-11-29T11:53:56Z",
+        "name": "Record operation failures",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 46259488895,
+        "created_at": "2026-11-29T11:53:53Z",
+        "name": "Record operation failures",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 46259433180,
+        "created_at": "2026-11-29T11:53:11Z",
+        "name": "Record operation failures",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 46259433156,
+        "created_at": "2026-11-29T11:53:11Z",
+        "name": "Public events health checks",
+        "conclusion": "success"
+      },
+      {
+        "id": 46259433234,
+        "created_at": "2026-11-29T11:53:11Z",
+        "name": "Verify public event feed read-back",
+        "conclusion": "success"
+      },
+      {
+        "id": 46259258499,
+        "created_at": "2026-11-29T11:51:01Z",
+        "name": "Record operation failures",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 46259258507,
+        "created_at": "2026-11-29T11:51:01Z",
+        "name": "Publish priceboard",
+        "conclusion": "success"
+      },
+      {
+        "id": 46259090743,
+        "created_at": "2026-11-29T11:48:57Z",
+        "name": "Refresh Ashdod bus schedules",
+        "conclusion": "success"
+      }
+    ],
+    "new_failures": 0
+  },
+  "worker": {
+    "request_volume": null,
+    "p95_ms": null,
+    "sampled": 16,
+    "counts": {
+      "favicon_or_meta_404": 5,
+      "other_get_404": 11
+    },
+    "limitation": "Filtered sample, no application outage inferred."
+  },
+  "social": {
+    "rows": [
+      {
+        "slot": "2026-11-29T11",
+        "status": "published",
+        "article_url": "https://tlvnet.com/news/anshei-hair-rothstein-share-sale-dispute-1001564484.html",
+        "post_id": "1520426491146188_122115621717545268",
+        "detail": null,
+        "started_at": "2026-11-29T11:00:01.606Z",
+        "finished_at": "2026-11-29T11:00:10.528Z"
+      }
+    ],
+    "public_verification": "Public Facebook reader returned DisabledError. Database receipt only; no replay."
+  },
+  "public_health": {
+    "url": "https://tlvnet.com/",
+    "http": 200,
+    "seconds": 8.833885,
+    "no_p95": true,
+    "featured_links": [
+      "/news/tel-aviv-affordable-rent-eligibility-20261129",
+      "/news/tel-aviv-affordable-rent-eligibility-20261129",
+      "/news/yad-eliyahu-affordable-rent-count-20261126",
+      "/news/anshei-hair-rothstein-share-sale-dispute-1001564484",
+      "/news/liebling-public-space-policy-20261214"
+    ]
+  },
+  "pending_run_ids": [
+    "f177b9fd-b3e0-832f-8c0e-29cd750fa2ce",
+    "35627138-33b4-8327-b96f-b635eab805de"
+  ],
+  "unchanged_stability_gates": {
+    "automated_full_offsite_backup": "not_verified",
+    "full_production_data_restore": "actual_d1_r2_data_restored_running_site_not_verified",
+    "isolated_capacity_test": "offline_application_handlers_passed_hosted_capacity_not_measured",
+    "scheduled_publication_reconciliation": "partial"
+  },
+  "content_or_schedule_changes": 0
+}
