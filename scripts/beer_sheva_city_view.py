@@ -55,6 +55,17 @@ def decorate(content, name, suffix):
     if name == "category-landing.css":
         content += "\n@media(max-width:600px){html,body{overflow-x:clip}}\n"
     if name == "index.html":
+        shortcuts = {
+            "lecture": ("attractions.html", "✦", "אטרקציות"),
+            "exhibition": ("places.html?category=nature", "◇", "טיולים"),
+            "sport": ("places.html?category=must-see", "◎", "מקומות להכיר"),
+        }
+        for category, (href, icon, label) in shortcuts.items():
+            content = re.sub(
+                rf'<a class="isnetNavSmall" href="category\.html\?category={category}">.*?</a>',
+                f'<a class="isnetNavSmall" href="{href}"><span aria-hidden="true">{icon}</span><strong>{label}</strong></a>',
+                content, count=1,
+            )
         canonical = (ROOT / "ashdod/index.html").read_text()
         match = re.search(r'<a\b[^>]*\bculinaryHomepageFeature\b[^>]*>[\s\S]*?</a>', canonical)
         if match:
