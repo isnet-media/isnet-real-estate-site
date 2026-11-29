@@ -47,15 +47,22 @@ def build_food(check=False):
     from sync_event_city_views import localize, TARGETS
 
     items = json.loads((CITY / "data/restaurants.json").read_text())["items"]
+    featured = json.loads((CITY / "data/kampai-restaurants.json").read_text())
+    featured_ids = {item["id"] for item in featured}
+    featured_names = {name for item in featured for name in (item["name"], *item.get("search_aliases", []))}
+    items = [*featured, *(item for item in items
+                         if item["id"] not in featured_ids and item["name"] not in featured_names)]
     illustrations = "../kiryat-gat/assets/food/"
     illustration = illustrations + "home-illustration.jpg"
     kinds = {"cafe": "cafe", "italian": "italian", "asian": "asian", "meat": "grill", "bar": "street"}
     cards = []
     for item in items:
-        # The directory lists businesses, but does not grant image reuse.
-        cards.append(dict(item, image=illustrations + kinds.get(item["kind"], "home") + "-illustration.jpg",
-                          credit="תמונת המחשה", image_alt="תמונת המחשה", city=SLUG,
-                          kosher="יש לבדוק מול המקום", kosherVerified=False, saturdayVerified=False))
+        cards.append({
+            "image": illustrations + kinds.get(item["kind"], "home") + "-illustration.jpg",
+            "credit": "תמונת המחשה", "image_alt": "תמונת המחשה", "city": SLUG,
+            "kosher": "יש לבדוק מול המקום", "kosherVerified": False, "saturdayVerified": False,
+            **item,
+        })
     files = {}
     changed = []
     for name in ("restaurants.js", "restaurants.css", "restaurants.html"):
@@ -69,6 +76,8 @@ def build_food(check=False):
         content = content.replace("ashdodnet.com", "www.b7net.co.il").replace("isnet-ashdod-food", "isnet-beer-sheva-food")
         content = re.sub(r'(?:\.\./ashdod/)?assets/restaurants/[^"\s\'\)]+', illustration, content)
         if name == "restaurants.js":
+            content = content.replace("bar:'ברים ואוכל'", "bar:'ברים ואוכל',icecream:'גלידה וקינוחים'")
+            content = content.replace("'sea','evening','coffee'", "'family','evening','coffee'")
             content = content.replace("נבדק ב־19.10.2026.", "נבדק ב־'+esc(p.checked_at)+'.")
             content = content.replace("Object.entries(kinds).map", "Object.entries(kinds).filter(([k])=>k==='all'||places.some(p=>p.kind===k)).map")
         if name == "restaurants.html":
