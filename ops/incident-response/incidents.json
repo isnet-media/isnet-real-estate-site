@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T13:25:53.000Z",
+  "updated_at": "2026-11-29T14:22:55.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -5921,7 +5921,7 @@
       "status": "open",
       "severity": "historical",
       "first_seen_at": "2026-11-16T20:32:20.276Z",
-      "last_seen_at": "2026-11-17T05:39:57.593Z",
+      "last_seen_at": "2026-11-29T14:22:55.000Z",
       "root_cause": "11Nov event-integrity gate reported one unresolved Ashdod candidate at scripts/test-event-integrity.cjs126; exact candidate identity/deeper cause not established from log.",
       "workflow": ".github/workflows/pages.yml",
       "run_id": 43049169659,
@@ -5929,7 +5929,7 @@
       "verification": "Historical deployment skipped after failed integrity check; no current outage or recurrence claim.",
       "prevention": "Preserve editorial identity gate; never merge/change candidates just to pass.",
       "evidence": "ops/incident-response/evidence/ops-2026-11-16-d694d4c0-e3d8-832e-a862-30a655abe5be.json",
-      "next_action": "Inspect retained historical candidate evidence only if available/changed; continue bounded backlog. Current production not changed.",
+      "next_action": "Existing publication owner identifies the exact unresolved Rishon candidates and verifies their identity before updating the event data. Leave validation gates enabled.",
       "occurrences": [
         {
           "run_id": 43041331035,
@@ -6148,6 +6148,14 @@
           "at": "2026-11-09T07:48:08.4810759Z",
           "error": "test-event-integrity.cjs121: Ashdod unresolved candidates before release",
           "evidence": "ops/incident-response/evidence/ops-2026-11-18-5fe36865-8854-8326-b224-abb6e30ab9ae.json"
+        },
+        {
+          "controller_run": "b095554f-99f4-8320-823c-fb52af806a25",
+          "observed_at": "2026-11-29T14:22:55.000Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/b095554f-99f4-8320-823c-fb52af806a25.json",
+          "run_id": 46272320162,
+          "source_commit": "a7355ddaaae23ce04298b8071063cd111216c107",
+          "classification": "rishon-lezion has unresolved candidates before release"
         }
       ],
       "remaining_historical_review": "208 historical entries across8workflow groups; no new current failure established.",
@@ -6189,7 +6197,24 @@
           42581486272
         ],
         "current_recurrence": false
-      }
+      },
+      "latest_observation": {
+        "controller_run": "b095554f-99f4-8320-823c-fb52af806a25",
+        "observed_at": "2026-11-29T14:22:55.000Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/b095554f-99f4-8320-823c-fb52af806a25.json",
+        "previous_failed_city": "ashdod",
+        "last_failed_city": "rishon-lezion",
+        "source_commit": "a7355ddaaae23ce04298b8071063cd111216c107",
+        "latest_pages_run": 46272320162,
+        "latest_integrity_run": 46272320167,
+        "ashdod_repair": "Source change reconciled the confirmed Reshef Levi occurrence. The validator subsequently advanced past Ashdod to block on Rishon. This source correction is not live.",
+        "live_marker": {
+          "source_commit": "e7589f9a9c6c0cf304e9bf0b9d20442876e9765f",
+          "run_id": "46270207532",
+          "run_attempt": "1"
+        }
+      },
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/b095554f-99f4-8320-823c-fb52af806a25.json"
     },
     {
       "id": "controller-source-report-scratch-cache-unavailable",
@@ -9038,7 +9063,7 @@
           "observed_at": "2026-11-26T03:51:58Z"
         }
       ],
-      "last_seen_at": "2026-11-26T03:31:08.9156177Z",
+      "last_seen_at": "2026-11-29T14:22:55.000Z",
       "last_occurrence_evidence": "ops/tlvnet-stability/observations/2026-11-26/12e4fc1e-4994-8328-b563-ea4eb1f1ac1b.json",
       "snapshot_path_corrected": {
         "path": "events-preview/admin/data/ashdod-local-snapshot.json",
@@ -9061,6 +9086,13 @@
         },
         "evidence": "ops/tlvnet-stability/observations/2026-11-26/12e4fc1e-4994-8328-b563-ea4eb1f1ac1b.json",
         "observed_at": "2026-11-26T03:51:58Z"
+      },
+      "latest_observation": {
+        "controller_run": "b095554f-99f4-8320-823c-fb52af806a25",
+        "observed_at": "2026-11-29T14:22:55.000Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/b095554f-99f4-8320-823c-fb52af806a25.json",
+        "run_id": 46272320162,
+        "kind": "Existing Ofek empty-future warning persisted; the independent event-identity gate blocked final publication."
       }
     },
     {
@@ -11033,9 +11065,59 @@
         "evidence": "ops/tlvnet-stability/observations/2026-11-29/26d388dd-f844-8320-80cf-4f343be15917.json"
       },
       "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/26d388dd-f844-8320-80cf-4f343be15917.json"
+    },
+    {
+      "id": "rishon-cinema-branch-guard-test-message-mismatch",
+      "first_seen_at": "2026-11-29T14:22:55.000Z",
+      "status": "mitigated",
+      "observed_at": "2026-11-29T14:21:46.000Z",
+      "controller_run": "b095554f-99f4-8320-823c-fb52af806a25",
+      "workflow_run": 46268738072,
+      "worker_job": 141364570986,
+      "root_cause": "Shared Planet parser correctly rejects a foreign branch, but the Rishon regression test still expected the old city-specific error text.",
+      "repair": {
+        "branch": "fix/rishon-cinema-branch-test-20261129",
+        "commit": "18c20ebaecb43a30f432267bf0ee8bc9e0342845",
+        "base": "27ec6d0375b8d281f3985de0682c5d6625243b20",
+        "path": "scripts/test_planet_rishon_source.py",
+        "diff": "Assert exact current branch-mismatch exception and no entries inserted into the output map. Parser and allowlist unchanged.",
+        "baseline": "Reproduced one failure in eight tests",
+        "tests": {
+          "rishon": 8,
+          "ashdod": 7
+        },
+        "remote_readback": true
+      },
+      "evidence": "ops/tlvnet-stability/observations/2026-11-29/b095554f-99f4-8320-823c-fb52af806a25.json",
+      "production": "Existing public cinema page still available. Patch isolated due to active shared release; no main merge, workflow trigger or publication.",
+      "inbox": "ops/incident-response/inbox/20261129-rishon-cinema-branch-test-isolated-fix.json",
+      "stage": "verified_isolated_patch",
+      "next_action": "During the next authorized source window, merge the tested change and verify the existing Rishon workflow and its public cinema feed. No workflow replay or shared release change from this controller run.",
+      "last_seen_at": "2026-11-29T14:22:55.000Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/b095554f-99f4-8320-823c-fb52af806a25.json"
+    },
+    {
+      "id": "isnet-beer-sheva-public-release-layout-and-seo-registration",
+      "first_seen_at": "2026-11-29T14:22:55.000Z",
+      "status": "mitigated",
+      "classification": "source_fix_observed_public_release_pending",
+      "evidence": "ops/tlvnet-stability/observations/2026-11-29/b095554f-99f4-8320-823c-fb52af806a25.json",
+      "root_cause": "Shared build encounters missing search edition and homepage banner insertion anchor during Beer Sheva integration.",
+      "historical_inboxes": [
+        "ops/incident-response/inbox/46268865250-1.json",
+        "ops/incident-response/inbox/46271432289-1.json"
+      ],
+      "latest_observation": {
+        "seo_error": "KeyError: 'beer-sheva'",
+        "layout_error": "Missing Beer Sheva banner anchor for home",
+        "qualification": "Later source includes Beer Sheva in search editions and later publish runs advanced past layout/SEO to event-identity validation. Full Beer Sheva update still not live."
+      },
+      "next_action": "Reconcile public Beer Sheva release and restaurant grouping after the shared integrity gate passes.",
+      "last_seen_at": "2026-11-29T14:22:55.000Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/b095554f-99f4-8320-823c-fb52af806a25.json"
     }
   ],
-  "last_review_runKey": "ops-2026-11-29-26d388dd-f844-8320-80cf-4f343be15917",
+  "last_review_runKey": "ops-2026-11-29-b095554f-99f4-8320-823c-fb52af806a25",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
