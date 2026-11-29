@@ -1,0 +1,29 @@
+{
+  "id": "isnet-yavne-sports-thumbnail-red-text",
+  "signature": "legacy_yavne_sports_home_red_text_over_thumbnail",
+  "status": "mitigated",
+  "first_seen_at": "2026-11-29T11:21:58Z",
+  "last_seen_at": "2026-11-29T12:00:14.000Z",
+  "site": "https://www.yavnenet.co.il/",
+  "section": "Sports homepage cards",
+  "observed_defect": "Publisher supplied screenshot shows red text on top of four sports thumbnails. The difference between the earlier screenshot and the current render is established. Historical code path and change attribution remain unverified.",
+  "facts": {
+    "known_post_id": 813295,
+    "known_site_id": 28,
+    "known_image_id": 853444,
+    "plain_thumbnail": "https://www.yavnenet.co.il/dyncontent/tmp/243/2026_11_27_6ba9e994-5fbd-4f26-a0bf-01bcafa8778e_113_90_Crop_.jpg",
+    "plain_thumbnail_viewed": true,
+    "desktop_rendered_four_cards": true,
+    "blurb_position_all_checked": "below image",
+    "red_overlay_in_current_screenshot": false,
+    "category_badge_remains": true,
+    "mobile_review": "pending",
+    "other_sites": "No shared renderer or current occurrence demonstrated elsewhere.",
+    "repair_deployed_by_controller": false
+  },
+  "impact": "Earlier reported publisher-facing presentation regression; absent on the four sampled desktop cards.",
+  "next_action": "If it recurs, capture the exact URL and viewport. Identify the live element drawing the red copy, then fix the affected card template, with before/after mobile and desktop verification while preserving original photo and credits.",
+  "evidence": "ops/tlvnet-stability/observations/2026-11-29/790977b3-d524-8320-bb75-347ebfdd5940.json",
+  "reported_at": "2026-11-29T12:00:14.000Z",
+  "controller_run_id": "790977b3-d524-8320-bb75-347ebfdd5940"
+}
