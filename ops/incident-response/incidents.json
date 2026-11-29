@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T16:50:04.000Z",
+  "updated_at": "2026-11-29T17:13:06.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -7610,7 +7610,7 @@
     {
       "id": "playwright155-ubuntu2604-browser-install",
       "status": "fixed_verified",
-      "updated_at": "2026-11-28T12:45:00.282Z",
+      "updated_at": "2026-11-29T17:13:06.000Z",
       "root_cause": "Playwright 1.55 chromium install rejects ubuntu26.04-x64",
       "runs": [
         44560679071,
@@ -7622,7 +7622,8 @@
         44999592859,
         46145597647,
         46145612383,
-        46145640786
+        46145640786,
+        46288017364
       ],
       "evidence": "ops/tlvnet-stability/observations/2026-11-22/0684e0df-ebf0-8320-aa9f-608bd79c72c1.json",
       "next_action": "Both city browser-smoke jobs use a compatible runner for the pinned Playwright version. Verify compatibility before changing the runner or pinned version.",
@@ -7751,6 +7752,18 @@
             46145612383,
             46145640786
           ]
+        },
+        "herzliya_health": {
+          "id": "playwright155-ubuntu2604-browser-install",
+          "status": "fixed_verified",
+          "failed_run": 46288017364,
+          "failed_job": 141424989476,
+          "failure": "Playwright 1.55.0 refused Chromium on ubuntu26.04-x64.",
+          "repair_commit": "a3e1d5fd3a8838e048ec9ff28959bf3a8007558d",
+          "config_blob": "c18a032e5037e64f4eefbabbd2fb9b883a68098a",
+          "verified_run": 46288170034,
+          "scope": ".github/workflows/herzliya-health-tests.yml",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/57606ca8-85b0-8320-b3a8-4f6c2f75e6e9.json"
         }
       }
     },
@@ -11094,9 +11107,9 @@
     },
     {
       "id": "rishon-public-events-readback-size-limit",
-      "status": "mitigated",
+      "status": "fixed_verified",
       "first_seen_at": "2026-11-29T14:25:13Z",
-      "last_seen_at": "2026-11-29T16:50:04.000Z",
+      "last_seen_at": "2026-11-29T17:13:06.000Z",
       "root_cause": "The public Rishon events JSON returned HTTP 200 but the readback verifier rejected the response above its fixed 12 MiB bound. The audit has not compared the live Rishon document to source.",
       "public_sample": {
         "url": "https://isnet.co.il/events-preview/rishon-lezion/data/events.json",
@@ -11145,10 +11158,10 @@
       },
       "tests": "Baseline reproduced. Four checks passed: parity above 12 MiB, mismatch, bounded rejection, hard cap.",
       "main_merged": true,
-      "public_verified_after_fix": false,
+      "public_verified_after_fix": true,
       "reported_runKey": "ops-2026-11-29-374a009f-3108-8320-a2cb-ae9406fb33c6",
       "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json",
-      "next_action": "Capture the next normal verifier run launched after the integration commit. Confirm exact Rishon JSON parity or retain and investigate a real field difference.",
+      "next_action": "Continue normal readback and retain the size bound. Cinema refresh incidents have separate evidence.",
       "inbox": "ops/incident-response/inbox/20261129-rishon-event-readback-size-limit.json",
       "occurrences": [
         {
@@ -11323,11 +11336,261 @@
           "expected_rishon_rows": 2412
         }
       },
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/d7f20828-c570-8320-9f36-94d3e9adf9bc.json",
-      "last_integration_reported_runKey": "ops-2026-11-29-d7f20828-c570-8320-9f36-94d3e9adf9bc"
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/57606ca8-85b0-8320-b3a8-4f6c2f75e6e9.json",
+      "last_integration_reported_runKey": "ops-2026-11-29-d7f20828-c570-8320-9f36-94d3e9adf9bc",
+      "public_proof": {
+        "id": "rishon-public-events-readback-size-limit",
+        "status": "fixed_verified",
+        "fix_commit": "0296a6a25df93a3793208fd204b29635db8f5c9f",
+        "audit_code_blob": "d8fb050735d4411fd0a9ff784157ee001d77dca0",
+        "observed_at": "2026-11-29T17:13:06.000Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/57606ca8-85b0-8320-b3a8-4f6c2f75e6e9.json",
+        "verified_runs": [
+          {
+            "id": 46287347193,
+            "job": 141422881507,
+            "expected_source": "3a8056fd61a15493fd78b5bd19c582b5f5382ca0",
+            "checked_at": "2026-11-29T17:03:11Z"
+          },
+          {
+            "id": 46287581654,
+            "job": 141423632679,
+            "expected_source": "3b66bbe806dbdc2b513ffacbaaa3f8802de62b64",
+            "checked_at": "2026-11-29T17:05:39Z"
+          }
+        ],
+        "cities": {
+          "rishon": {
+            "status": "match",
+            "source_count": 2412,
+            "public_count": 2412,
+            "payload_bytes": 12649527,
+            "limit_bytes": 14746679,
+            "duplicate_event_id_groups": 0,
+            "url": "https://isnet.co.il/events-preview/rishon-lezion/data/events.json"
+          },
+          "ashdod": {
+            "status": "match",
+            "public_count": 1273,
+            "source_count": 1273,
+            "duplicate_event_id_groups": 0,
+            "url": "https://isnet.co.il/events-preview/ashdod/data/events.json"
+          }
+        },
+        "scope": "Exact normalized public JSON readback; cinema pipeline and rendered cards not covered by the audit."
+      },
+      "fixed_verified_at": "2026-11-29T17:13:06.000Z",
+      "reported_resolution_runKey": "ops-2026-11-29-57606ca8-85b0-8320-b3a8-4f6c2f75e6e9"
+    },
+    {
+      "id": "herzliya-health-qa-holon-ga4-generator-drift",
+      "status": "fixed_verified",
+      "observed_at": "2026-11-29T17:13:06.000Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-11-29/57606ca8-85b0-8320-b3a8-4f6c2f75e6e9.json",
+      "inbox": "ops/incident-response/inbox/20261129-herzliya-health-qa-holon-ga4.json",
+      "root_cause": "The Holon page included the approved GA4 script from 8e184c07, but the generator omitted it, so the Herzliya cross-city parity assertion failed.",
+      "failed_checks": [
+        {
+          "id": 46287210019,
+          "name": "Herzliya health release checks",
+          "status": "completed",
+          "conclusion": "failure",
+          "sha": "3b66bbe806dbdc2b513ffacbaaa3f8802de62b64",
+          "created_at": "2026-11-29T17:01:07Z",
+          "attempt": 1,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46287210019"
+        },
+        {
+          "id": 46287207237,
+          "name": "Herzliya health release checks",
+          "status": "completed",
+          "conclusion": "failure",
+          "sha": "8aed36f30a28566529de59ef7ed96e500a58a438",
+          "created_at": "2026-11-29T17:01:05Z",
+          "attempt": 1,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46287207237"
+        },
+        {
+          "id": 46287203270,
+          "name": "Herzliya health release checks",
+          "status": "completed",
+          "conclusion": "failure",
+          "sha": "1fb9f0b831c0ade5324f0f1de0d8053e0b60eea5",
+          "created_at": "2026-11-29T17:01:03Z",
+          "attempt": 1,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46287203270"
+        },
+        {
+          "id": 46287134535,
+          "name": "Herzliya health release checks",
+          "status": "completed",
+          "conclusion": "failure",
+          "sha": "86d815d694fdb714d012afc70622576b440b77eb",
+          "created_at": "2026-11-29T17:00:25Z",
+          "attempt": 1,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46287134535"
+        },
+        {
+          "id": 46287010030,
+          "name": "Herzliya health release checks",
+          "status": "completed",
+          "conclusion": "failure",
+          "sha": "3a8056fd61a15493fd78b5bd19c582b5f5382ca0",
+          "created_at": "2026-11-29T16:59:06Z",
+          "attempt": 1,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46287010030"
+        },
+        {
+          "id": 46287008297,
+          "name": "Herzliya health release checks",
+          "status": "completed",
+          "conclusion": "failure",
+          "sha": "30c968848eccac46f5e1ffaafaa639654f5eccbd",
+          "created_at": "2026-11-29T16:59:05Z",
+          "attempt": 1,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46287008297"
+        },
+        {
+          "id": 46287006451,
+          "name": "Herzliya health release checks",
+          "status": "completed",
+          "conclusion": "failure",
+          "sha": "d24637ac9fd48239071d751e1271eabbfa1862cd",
+          "created_at": "2026-11-29T16:59:04Z",
+          "attempt": 1,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46287006451"
+        },
+        {
+          "id": 46287005222,
+          "name": "Herzliya health release checks",
+          "status": "completed",
+          "conclusion": "failure",
+          "sha": "91ef0c0b9950c8987672df235079c60c4cdae769",
+          "created_at": "2026-11-29T16:59:03Z",
+          "attempt": 1,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46287005222"
+        },
+        {
+          "id": 46287002296,
+          "name": "Herzliya health release checks",
+          "status": "completed",
+          "conclusion": "failure",
+          "sha": "9965ee4a299fb6c2e8f8bdfb9d811331484961a4",
+          "created_at": "2026-11-29T16:59:01Z",
+          "attempt": 1,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46287002296"
+        },
+        {
+          "id": 46286958153,
+          "name": "Herzliya health release checks",
+          "status": "completed",
+          "conclusion": "failure",
+          "sha": "09f3eaf1e66bb16cdcb60d7029efbb9f0b5a2462",
+          "created_at": "2026-11-29T16:58:29Z",
+          "attempt": 1,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46286958153"
+        }
+      ],
+      "repair": {
+        "main_commit": "177b99e438f463bd49c507e59e28ff99eddc6082",
+        "blob": "de8168fea279a9f91836c02d425d979600fd2556",
+        "exact_readback": true,
+        "html_outputs_byte_identical": true,
+        "local_tests": "Reproduced the original failure. Three repository tests, Herzliya --check, and byte-identical Holon regeneration passed."
+      },
+      "herzliya_verification": {
+        "run_id": 46288170034,
+        "job_id": 141425453820,
+        "conclusion": "success",
+        "runner": "ubuntu-24.04",
+        "steps": [
+          [
+            "Run python scripts/build_herzliya_health.py --check",
+            "success"
+          ],
+          [
+            "Run npx playwright install --with-deps chromium",
+            "success"
+          ],
+          [
+            "Run node scripts/test-herzliya-health.cjs",
+            "success"
+          ]
+        ]
+      },
+      "holon_regression": {
+        "run_id": 46288017383,
+        "local_browser": true,
+        "live_smoke": true
+      },
+      "public_deployment_started": false,
+      "first_seen_at": "2026-11-29T16:58:29Z",
+      "reported_runKey": "ops-2026-11-29-57606ca8-85b0-8320-b3a8-4f6c2f75e6e9",
+      "occurrences": [
+        {
+          "run_id": 46287210019,
+          "source_commit": "3b66bbe806dbdc2b513ffacbaaa3f8802de62b64",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46287210019",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/57606ca8-85b0-8320-b3a8-4f6c2f75e6e9.json"
+        },
+        {
+          "run_id": 46287207237,
+          "source_commit": "8aed36f30a28566529de59ef7ed96e500a58a438",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46287207237",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/57606ca8-85b0-8320-b3a8-4f6c2f75e6e9.json"
+        },
+        {
+          "run_id": 46287203270,
+          "source_commit": "1fb9f0b831c0ade5324f0f1de0d8053e0b60eea5",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46287203270",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/57606ca8-85b0-8320-b3a8-4f6c2f75e6e9.json"
+        },
+        {
+          "run_id": 46287134535,
+          "source_commit": "86d815d694fdb714d012afc70622576b440b77eb",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46287134535",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/57606ca8-85b0-8320-b3a8-4f6c2f75e6e9.json"
+        },
+        {
+          "run_id": 46287010030,
+          "source_commit": "3a8056fd61a15493fd78b5bd19c582b5f5382ca0",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46287010030",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/57606ca8-85b0-8320-b3a8-4f6c2f75e6e9.json"
+        },
+        {
+          "run_id": 46287008297,
+          "source_commit": "30c968848eccac46f5e1ffaafaa639654f5eccbd",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46287008297",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/57606ca8-85b0-8320-b3a8-4f6c2f75e6e9.json"
+        },
+        {
+          "run_id": 46287006451,
+          "source_commit": "d24637ac9fd48239071d751e1271eabbfa1862cd",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46287006451",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/57606ca8-85b0-8320-b3a8-4f6c2f75e6e9.json"
+        },
+        {
+          "run_id": 46287005222,
+          "source_commit": "91ef0c0b9950c8987672df235079c60c4cdae769",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46287005222",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/57606ca8-85b0-8320-b3a8-4f6c2f75e6e9.json"
+        },
+        {
+          "run_id": 46287002296,
+          "source_commit": "9965ee4a299fb6c2e8f8bdfb9d811331484961a4",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46287002296",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/57606ca8-85b0-8320-b3a8-4f6c2f75e6e9.json"
+        },
+        {
+          "run_id": 46286958153,
+          "source_commit": "09f3eaf1e66bb16cdcb60d7029efbb9f0b5a2462",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46286958153",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/57606ca8-85b0-8320-b3a8-4f6c2f75e6e9.json"
+        }
+      ]
     }
   ],
-  "last_review_runKey": "ops-2026-11-29-d7f20828-c570-8320-9f36-94d3e9adf9bc",
+  "last_review_runKey": "ops-2026-11-29-57606ca8-85b0-8320-b3a8-4f6c2f75e6e9",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
