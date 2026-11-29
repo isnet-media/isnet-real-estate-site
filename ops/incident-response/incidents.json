@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T15:55:05.000Z",
+  "updated_at": "2026-11-29T16:50:04.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -11096,7 +11096,7 @@
       "id": "rishon-public-events-readback-size-limit",
       "status": "mitigated",
       "first_seen_at": "2026-11-29T14:25:13Z",
-      "last_seen_at": "2026-11-29T15:55:05.000Z",
+      "last_seen_at": "2026-11-29T16:50:04.000Z",
       "root_cause": "The public Rishon events JSON returned HTTP 200 but the readback verifier rejected the response above its fixed 12 MiB bound. The audit has not compared the live Rishon document to source.",
       "public_sample": {
         "url": "https://isnet.co.il/events-preview/rishon-lezion/data/events.json",
@@ -11144,11 +11144,11 @@
         "remote_readback": true
       },
       "tests": "Baseline reproduced. Four checks passed: parity above 12 MiB, mismatch, bounded rejection, hard cap.",
-      "main_merged": false,
+      "main_merged": true,
       "public_verified_after_fix": false,
       "reported_runKey": "ops-2026-11-29-374a009f-3108-8320-a2cb-ae9406fb33c6",
       "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json",
-      "next_action": "Integrate the isolated verifier patch once the active shared release owner has handed over, and compare both public feeds to the matching deployed source. Keep any real content discrepancy visible.",
+      "next_action": "Capture the next normal verifier run launched after the integration commit. Confirm exact Rishon JSON parity or retain and investigate a real field difference.",
       "inbox": "ops/incident-response/inbox/20261129-rishon-event-readback-size-limit.json",
       "occurrences": [
         {
@@ -11234,11 +11234,100 @@
           "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46272727726",
           "signature_confirmed": true,
           "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json"
+        },
+        {
+          "run_id": 46285117802,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46285117802",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/d7f20828-c570-8320-9f36-94d3e9adf9bc.json"
+        },
+        {
+          "run_id": 46284899476,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46284899476",
+          "signature_confirmed": true,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/d7f20828-c570-8320-9f36-94d3e9adf9bc.json"
+        },
+        {
+          "run_id": 46284312668,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46284312668",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/d7f20828-c570-8320-9f36-94d3e9adf9bc.json"
+        },
+        {
+          "run_id": 46283595867,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46283595867",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/d7f20828-c570-8320-9f36-94d3e9adf9bc.json"
+        },
+        {
+          "run_id": 46283054441,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46283054441",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/d7f20828-c570-8320-9f36-94d3e9adf9bc.json"
+        },
+        {
+          "run_id": 46282133789,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46282133789",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/d7f20828-c570-8320-9f36-94d3e9adf9bc.json"
+        },
+        {
+          "run_id": 46281424481,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46281424481",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/d7f20828-c570-8320-9f36-94d3e9adf9bc.json"
+        },
+        {
+          "run_id": 46281280720,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46281280720",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/d7f20828-c570-8320-9f36-94d3e9adf9bc.json"
+        },
+        {
+          "run_id": 46281025438,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46281025438",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/d7f20828-c570-8320-9f36-94d3e9adf9bc.json"
+        },
+        {
+          "run_id": 46280855613,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46280855613",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/d7f20828-c570-8320-9f36-94d3e9adf9bc.json"
+        },
+        {
+          "run_id": 46280631657,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46280631657",
+          "signature_confirmed": false,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/d7f20828-c570-8320-9f36-94d3e9adf9bc.json"
         }
-      ]
+      ],
+      "latest_integration": {
+        "main_commit": "0296a6a25df93a3793208fd204b29635db8f5c9f",
+        "content_sha": "d8fb050735d4411fd0a9ff784157ee001d77dca0",
+        "scope": "scripts/verify_public_event_readback.py",
+        "production_pages_triggered": false,
+        "main_readback_exact": true,
+        "regressions": "Baseline reproduced; four checks passed with replay fixture near observed source size.",
+        "stage_safety_ci": {
+          "id": 46285901846,
+          "conclusion": "success"
+        },
+        "live_comparison": {
+          "status": "pending_corrected_workflow",
+          "browser_feed_timeout": true,
+          "latest_existing_comparison_job_id": 141415198280,
+          "live_rishon_http_before_fix": 200,
+          "prior_rule": "fixed 12 MiB",
+          "public_ashdod_match_count": 1273,
+          "expected_rishon_rows": 2412
+        }
+      },
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/d7f20828-c570-8320-9f36-94d3e9adf9bc.json",
+      "last_integration_reported_runKey": "ops-2026-11-29-d7f20828-c570-8320-9f36-94d3e9adf9bc"
     }
   ],
-  "last_review_runKey": "ops-2026-11-29-374a009f-3108-8320-a2cb-ae9406fb33c6",
+  "last_review_runKey": "ops-2026-11-29-d7f20828-c570-8320-9f36-94d3e9adf9bc",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
