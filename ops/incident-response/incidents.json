@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T21:36:42.000Z",
+  "updated_at": "2026-11-29T06:10:29.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -9697,9 +9697,9 @@
       "impact": "17 active owner items; no new local article at the 28 Nov evening checkpoint. Desktop headline refresh works, but its lead is still the expired road-closure notice from 25 Nov. Existing public crop samples accessible; candidate license and owner path remain unresolved.",
       "mitigation": "Resolve non-private get_file URL against the matching public website, follow its canonical redirect, verify status, MIME and image signature, then hash served bytes. Keep same file variant for comparisons and separately check candidate authorization.",
       "prevention": "Run byte and rights checks independently from CMS metadata and distinguish source bytes from served crops.",
-      "next_action": "Use the verified public URLs as observed adjacent-image samples through the existing owner route. The existing writer still needs an exact reusable asset and intact source/upload/hash/readback in the owner environment. The homepage mechanism rendered later dates without a code change. Verify a new published local story replaces the expired lead.",
+      "next_action": "Provide tested public JPEG URLs and SHA-256 as comparison samples in the existing incident. Existing writer must obtain a relevant asset with reuse rights and verify its exact bytes through the supported route; verify new article takes the homepage lead. The sports desk should review repeated illustration IDs in this target, with distinct authorized media if its policy requires replacement.",
       "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
-      "last_seen_at": "2026-11-28T17:55:45Z",
+      "last_seen_at": "2026-11-29T06:10:29.000Z",
       "evidence": "ops/tlvnet-stability/observations/2026-11-27/e1e7bd73-82e4-8330-8432-8811075361c4.json",
       "occurrences": [
         {
@@ -9733,98 +9733,48 @@
           "evidence": "ops/tlvnet-stability/observations/2026-11-28/5f3e437d-1258-8328-936f-f37de6810007.json",
           "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
           "kind": "controller verified updated desktop headlines and adjacent public image bytes; owner still has no approved candidate media"
+        },
+        {
+          "controller_run": "4c85df01-b558-8324-b475-bbc728c56d5c",
+          "owner_run_id": "7270ab82-a694-832f-bceb-8447364f42b9",
+          "observed_at": "2026-11-29T06:10:29.000Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-29/4c85df01-b558-8324-b475-bbc728c56d5c.json",
+          "inbox": "ops/incident-response/inbox//20261124-raanana-media-byte-verification-blocked.json",
+          "kind": "Matched Raanana morning output; 18 retained, zero new publications. New pair of sports posts shares the exact public JPEG; approved candidate media and owner-side binary readback are pending.",
+          "article_ids": [
+            813336,
+            813252
+          ],
+          "image_id": 853403
         }
       ],
       "first_reported_date": "2026-11-24",
       "first_timestamped_evidence_at": "2026-11-24T12:07:22.859Z",
-      "latest_media_scope": "Verified different publicly served JPEG bytes from controller environment. Owner DNS and rights for draft images remain unresolved. The tested file addresses represent public bytes, not proof of underlying original-source bytes or publication permission.",
-      "next": "Existing owner can use the observed public article-image URLs via ordinary HTTP for adjacent-image comparison. Confirm the candidate's own binary, rights and writer-environment access before release.",
-      "updated_at": "2026-11-28T17:55:45Z",
-      "last_evidence": "ops/tlvnet-stability/observations/2026-11-28/5f3e437d-1258-8328-936f-f37de6810007.json",
-      "last_observation": {
-        "incident_id": "raanana-exact-binary-retrieval-and-adjacent-hash-gate",
-        "status": "open",
-        "observed_at": "2026-11-28T17:55:45Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-11-28/5f3e437d-1258-8328-936f-f37de6810007.json",
-        "owner": {
-          "task_id": "Automation_845f7ef0033c8191b7490e0dc5748754",
-          "title": "כתב חדשות — רעננה",
-          "enabled": true,
-          "run_id": "9482a027-b924-8333-be9a-c82da8e7b760",
-          "last_run_id": "9482a027-b924-8333-be9a-c82da8e7b760",
-          "started_at": "2026-11-28T17:03:29.757098Z",
-          "completed_at": "2026-11-28T17:05:16.659590Z",
-          "scheduled_for": "2026-11-28T17:00:00Z",
-          "status": "completed",
-          "recorded_status": "completed",
-          "result_run_id": "9482a027-b924-8333-be9a-c82da8e7b760",
-          "result_created_at": "2026-11-28T17:05:15.340822Z",
-          "result_matches_attempt": true,
-          "observed_at": "2026-11-28T17:55:45Z",
-          "evidence": "ops/tlvnet-stability/observations/2026-11-28/5f3e437d-1258-8328-936f-f37de6810007.json"
-        },
-        "report": "ops/agent-harmony/releases/raanana-news-2026-11-28-1900.json",
-        "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
-        "counts": {
-          "discovered_new": 1,
-          "verified_new": 0,
-          "previous_queue_verified_new": 0,
-          "drafted_new": 0,
-          "published_cms": 0,
-          "published_verified_new": 0,
-          "blocked": 17,
-          "expired_new": 0,
-          "expired_total": 2,
-          "duplicates_prevented": 0,
-          "google_alert_messages": 0,
-          "google_alert_unique_candidates": 0,
-          "scooper_unique_candidates": 0,
-          "scooper_sports_only_leads": 1
-        },
-        "home": {
-          "url": "https://raanananet.co.il/",
-          "http": 200,
-          "static_fallback_dates": [
-            "2026-11-18",
-            "2026-11-19"
-          ],
-          "desktop_rendered_dates": [
-            "2026-11-25",
-            "2026-11-24",
-            "2026-11-24",
-            "2026-11-23"
-          ],
-          "rendered_lead_article_id": 812989,
-          "rendered_lead_article_subject": "Road closures for 25–26 November still occupy the main card.",
-          "auto_refresh_verified": true,
-          "mobile_390_visual_review": "pending"
-        },
-        "public_crop_comparisons": [
-          {
-            "article_id": "812989",
-            "public_url": "https://raanananet.co.il/%d7%97%d7%93%d7%a9%d7%95%d7%aa/%d7%94%d7%99%d7%95%d7%9d-%d7%95%d7%9e%d7%97%d7%a8-%d7%91%d7%a8%d7%a2%d7%a0%d7%a0%d7%94-%d7%97%d7%a1%d7%99%d7%9e%d7%95%d7%aa-%d7%91%d7%a8%d7%97%d7%95%d7%91%d7%95%d7%aa-%d7%9e%d7%9b%d7%91%d7%99-%d7%95%d7%90%d7%9c%d7%a4%d7%a1%d7%99-%d7%91%d7%a9%d7%a2%d7%95%d7%aa-%d7%94%d7%99%d7%95%d7%9d-812989",
-            "public_image_url": "https://raanananet.co.il/dyncontent/tmp/194/2026_11_25_bb786d2d-adc6-46c7-9c2e-e14f4b8d40e2_1200_628_Fit_.jpg",
-            "response": "200 image/jpeg",
-            "sha256": "b8ad69d3ee875a01adec8c2fb3b52cb91dfe8fb4b6b36d4cf260ef4022d3996b"
-          },
-          {
-            "article_id": "813302",
-            "public_url": "https://raanananet.co.il/%d7%a1%d7%a4%d7%95%d7%a8%d7%98/35-%d7%a0%d7%a7%d7%95%d7%93%d7%95%d7%aa-%d7%91%d7%a8%d7%91%d7%a2-%d7%94%d7%90%d7%97%d7%a8%d7%95%d7%9f-%d7%a8%d7%a2%d7%a0%d7%a0%d7%94-%d7%a0%d7%99%d7%a6%d7%97%d7%94-107-104-%d7%91%d7%a4%d7%aa%d7%97-%d7%aa%d7%a7%d7%95%d7%95%d7%94-%d7%91%d7%94%d7%90%d7%a8%d7%9b%d7%94-813302",
-            "public_image_url": "https://raanananet.co.il/dyncontent/tmp/251/2026_11_23_a7fa02eb-9292-4a7d-a3b4-e754a379ae3d_1200_628_Fit_.jpg",
-            "response": "200 image/jpeg",
-            "sha256": "963374d5172688950312277bea4eb214baa2f6577fbe841777927e3d7d7b7936"
-          },
-          {
-            "article_id": "813304",
-            "public_url": "https://raanananet.co.il/%d7%a1%d7%a4%d7%95%d7%a8%d7%98/%d7%a0%d7%95%d7%a2%d7%a8-%d7%9e%d7%9b%d7%91%d7%99-%d7%a8%d7%a2%d7%a0%d7%a0%d7%94-%d7%99%d7%95%d7%a8%d7%9d-%d7%94%d7%a4%d7%a1%d7%99%d7%93-104-75-%d7%9c%d7%91%d7%a0%d7%99-%d7%94%d7%a8%d7%a6%d7%9c%d7%99%d7%94-%d7%9e%d7%a8%d7%93%d7%9b%d7%99-813304",
-            "public_image_url": "https://raanananet.co.il/dyncontent/tmp/251/2026_11_23_a7fa02eb-9292-4a7d-a3b4-e754a379ae3d_1200_628_Fit_.jpg",
-            "response": "200 image/jpeg",
-            "sha256": "963374d5172688950312277bea4eb214baa2f6577fbe841777927e3d7d7b7936"
-          }
+      "latest_media_scope": {
+        "status": "public_adjacent_binary_verified_candidate_unapproved",
+        "sports_article_ids": [
+          813336,
+          813252
         ],
-        "sports_public_duplicate_bytes": true,
-        "limits": "Public controller read path succeeds for existing public media. No exact candidate approved asset was specified, and this does not establish the owner automation can access source bytes or that any reuse lacks permission.",
-        "next_action": "Use the verified public URLs as observed adjacent-image samples through the existing owner route. The existing writer still needs an exact reusable asset and intact source/upload/hash/readback in the owner environment. The homepage mechanism rendered later dates without a code change. Verify a new published local story replaces the expired lead."
+        "sports_image_id": 853403,
+        "shared_public_sha256": "2e23f900b35bd17742e1a2b66687a4dcca5e190ebcd70b2307c66b3b96df2396",
+        "queued": 18
+      },
+      "next": "Existing owner can use the observed public article-image URLs via ordinary HTTP for adjacent-image comparison. Confirm the candidate's own binary, rights and writer-environment access before release.",
+      "updated_at": "2026-11-29T06:10:29.000Z",
+      "last_evidence": "ops/tlvnet-stability/observations/2026-11-29/4c85df01-b558-8324-b475-bbc728c56d5c.json",
+      "last_observation": {
+        "controller_run": "4c85df01-b558-8324-b475-bbc728c56d5c",
+        "owner_run_id": "7270ab82-a694-832f-bceb-8447364f42b9",
+        "observed_at": "2026-11-29T06:10:29.000Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-29/4c85df01-b558-8324-b475-bbc728c56d5c.json",
+        "inbox": "ops/incident-response/inbox//20261124-raanana-media-byte-verification-blocked.json",
+        "kind": "Matched Raanana morning output; 18 retained, zero new publications. New pair of sports posts shares the exact public JPEG; approved candidate media and owner-side binary readback are pending.",
+        "article_ids": [
+          813336,
+          813252
+        ],
+        "image_id": 853403
       }
     },
     {
@@ -10629,7 +10579,7 @@
       }
     }
   ],
-  "last_review_runKey": "ops-2026-11-28-5af916e7-352c-8324-818f-fc8717b63dbb",
+  "last_review_runKey": "ops-2026-11-29-4c85df01-b558-8324-b475-bbc728c56d5c",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
