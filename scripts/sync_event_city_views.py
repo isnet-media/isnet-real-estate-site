@@ -153,6 +153,8 @@ def _localize(content: str, name: str, city: dict, suffix: str) -> str:
             import json
             places=json.loads((ROOT/city['slug']/'data/places.json').read_text())['categories']
             key={'park':'parks','beach':'beaches','attraction':'attractions','city':'must-see'}.get(kind,kind)
+            if key == 'beaches' and city['slug'] == 'beer-sheva':
+                return ''
             image=places[key]['hero_image']
             card=re.sub(r'<img src="[^"]+"',lambda _: '<img src="'+image+'"',card)
             from html import escape

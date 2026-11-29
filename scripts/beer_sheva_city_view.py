@@ -25,6 +25,21 @@ def decorate(content, name, suffix):
     if suffix == ".html":
         content = re.sub(r'<a\b[^>]*href="places\.html\?category=beaches"[^>]*>[\s\S]*?</a>', "", content)
         content = content.replace("assets/branding/site-logo.png", "assets/branding/what-to-do-beer-sheva-dark.svg")
+    if name == "places.js":
+        content = re.sub(r'^\s*beaches:.*\n', "", content, count=1, flags=re.M)
+        content = re.sub(r'function renderBeachInfo\(cat\)\{[\s\S]*?(?=function renderComingSoon)', "", content, count=1)
+        content = content.replace("    renderBeachInfo(cat);\n", "")
+        content = content.replace('(state.category==="beaches"?"חוף בבאר שבע":"מקום בבאר שבע")', '"מקום בבאר שבע"')
+    if name == "places.html":
+        content = re.sub(r'<section id="beachInfo"[\s\S]*?</section>', "", content, count=1)
+        content = content.replace("לעדכון הרשמי על החופים", "לעדכון הרשמי")
+    if name == "attractions.html":
+        content = content.replace('water:"ים ושיט",', '')
+        content = content.replace('/שיט|ים|גלישה|אדווה|לי־גל/.test(t)?"water":', '')
+        content = content.replace("{...x,local:false,area:\"ashdod\"}", "{...x,local:false,area:x.area===\"nearby\"?\"nearby\":\"ashdod\"}")
+        content = content.replace("+esc((x.description||x.tagline||\"\").slice(0,175))+", "+esc(x.description||x.tagline||\"\")+")
+        content = content.replace("+'</div><div class=\"body\"><div class=\"tags\">", "+(x.image_credit?'<small class=\"attractionImageCredit\">'+esc(x.image_credit)+'</small>':'')+'</div><div class=\"body\"><div class=\"tags\">")
+        content = content.replace("</head>", '<style>.media{position:relative}.attractionImageCredit{position:absolute;inset:auto 8px 8px auto;padding:3px 6px;background:#111c;color:#fff;border-radius:4px}</style></head>', 1)
     if name == "category-landing.css":
         content += "\n@media(max-width:600px){html,body{overflow-x:clip}}\n"
     if name == "index.html":

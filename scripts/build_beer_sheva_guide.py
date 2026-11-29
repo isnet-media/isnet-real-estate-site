@@ -11,17 +11,37 @@ GROUPS = {
     "nature": ("טיולים ופינות פתוחות בבאר שבע", "nature.jpg"),
     "attractions": ("אטרקציות בבאר שבע", "park.jpg"),
     "must-see": ("מקומות להכיר בבאר שבע", "nature.jpg"),
-    "beaches": ("מקומות פתוחים בבאר שבע", "park.jpg"),
 }
 
 
+CATEGORY_DETAILS = {
+    "parks": ("גני משחקים, מדשאות ומרחבים פתוחים בשכונות העיר ולאורך הנחל.", "פארק בבאר שבע", [("families", "עם ילדים")]),
+    "culture": ("מוזיאונים, גלריות, במות והופעות בבאר שבע, מהעיר העתיקה ועד המשכן.", "תרבות בבאר שבע", [("museums", "מוזיאונים וגלריות"), ("stage", "במה ומוזיקה"), ("community", "קהילה ולימוד")]),
+    "nature": ("מסלולים קצרים בעיר, תצפיות על הנגב וטיולים מחוץ לעיר.", "טיול בבאר שבע והסביבה", [("city", "בתוך העיר"), ("nearby", "מחוץ לעיר"), ("families", "עם ילדים")]),
+    "attractions": ("מוזיאונים, מרכזי מבקרים, משחקים ואטרקציות פעילות למשפחות.", "אטרקציה", [("families", "עם ילדים"), ("culture", "מדע ומורשת"), ("sport", "ספורט ואקסטרים"), ("games", "משחקים ובאולינג")]),
+    "must-see": ("אתרי המורשת והתחנות שעוזרים להכיר את העיר, מהשוק ומדרחוב סמילנסקי עד תל באר שבע.", "מקום שכדאי להכיר", [("culture", "תרבות ומורשת"), ("nature", "מרחבים פתוחים וסיורים")]),
+}
+
+STAGES = {"mishkan", "theatre", "fringe", "tammuz", "goodman"}
+COMMUNITY = {"kivunim", "bat-dor"}
+
+
 def place(item):
-    return dict(id=item["id"], name=item["title"], title=item["title"], description=item["description"],
-                source_url=item["url"], operator_website_url=item["url"], museum_url=item["url"],
-                image=BASE + item["image"], image_credit="תמונת המחשה", image_alt="תמונת המחשה",
-                image_role="illustration", location=item["address"], map_query=item["address"] + " " + CITY,
-                checked_at=TODAY, kind="culture" if "culture" in item["groups"] else "outdoor",
-                audiences=["families", "kids", "adults"])
+    tags = item.get("tags", [])
+    if "culture" in item["groups"]:
+        category = "stage" if item["id"] in STAGES else "community" if item["id"] in COMMUNITY else "museums"
+        tags = [*tags, category]
+    return dict(
+        id=item["id"], name=item["title"], title=item["title"], description=item["description"],
+        source_url=item["url"], operator_website_url=item["url"],
+        image=BASE + item["image"], image_credit="תמונת המחשה", image_alt="תמונת המחשה",
+        image_role="illustration", location=item["address"],
+        map_query=item["title"] + ", " + item["address"] + ("" if item.get("area") == "nearby" else ", " + CITY),
+        checked_at=item.get("checked_at", TODAY), kind=item.get("kind", "nature"),
+        tagline=item.get("tagline"), highlights=[item["address"], *item.get("highlights", [])],
+        badges=item.get("badges", []), tags=tags, area=item.get("area", "beer-sheva"),
+        audiences=item.get("audiences", ["adults"]),
+    )
 
 
 def build():
@@ -33,15 +53,21 @@ def build():
     places = read("local-places", [])
     groups = {}
     for key, (title, image) in GROUPS.items():
-        groups[key] = dict(title=title, intro="המדריך המקומי לתרבות ולבילוי בעיר.",
+        intro, label, choices = CATEGORY_DETAILS.get(key, ("", "", []))
+        items = [place(item) for item in places if key in item["groups"]]
+        tags = {tag for item in items for tag in item["tags"]}
+        filters = [{"id": value, "label": label} for value, label in choices if value in tags]
+        groups[key] = dict(title=title, intro=intro, item_label=label,
                            hero_image=BASE + image, hero_credit="תמונת המחשה",
                            hero_alt="תמונת המחשה", hero_image_role="illustration",
-                           items=[place(item) for item in places if key in item["groups"]])
+                           filters=[{"id": "all", "label": "הכול"}, *filters] if filters else [],
+                           stats=[{"value": len(items), "label": "מקומות במדריך"}] if items else [],
+                           items=items)
     write("places", {"categories": groups})
     write("institutions", {"institutions": groups["culture"]["items"]})
     write("attractions-guide", {"items": [], "verified_sources": groups["attractions"]["items"]})
-    write("family-guide", {"links": [[ART + item["image"], item["title"], item["description"], item["url"]]
-                                     for item in places if "attractions" in item["groups"]]})
+    write("family-guide", {"links": [[ART + item["image"], item["title"], item["description"], "attraction.html?guide=" + item["id"]]
+                                     for item in places if "attractions" in item["groups"] and "kids" in item.get("audiences", [])]})
     write("senior-guide", {"links": [{"title": "כיוונים — פעילויות ותרבות", "description": "מרכזים קהילתיים ומידע על תוכניות בעיר.", "url": "https://kivunim7.co.il/"},
                                      {"title": "המשכן לאמנויות הבמה", "description": "הרצאות, מופעים ותוכניות לקהל בוגר.", "url": "https://tickets.mishkan7.co.il/"}]})
     for name, sample in (("editorial", {"events": {}}), ("senior-culture", {"programs": []}),
