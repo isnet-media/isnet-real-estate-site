@@ -484,17 +484,15 @@ def build_food(check=False):
             content = content.replace("url:p.site", "url:new URL('?place='+encodeURIComponent(p.id),location.href).href")
             content = content.replace("Object.entries(kinds).map", "Object.entries(kinds).filter(([k])=>k==='all'||places.some(p=>p.kind===k)).map")
         if name == "restaurants.html":
+            content = re.sub(r'<section\b[^>]*aria-labelledby="moodTitle"[^>]*>[\s\S]*?</section>', "", content, count=1)
             content = re.sub(r'<meta[^>]*property="og:image"[^>]*>', "", content)
             text = {
                 "עיר של ים.": "עיר של טעמים.",
                 "ים אחד.": "עיר אחת.",
-                "עם הפנים לים": "עם המשפחה",
                 "ים תיכון. שולחן פתוח.": "באר שבע. שולחן פתוח.",
-                "נוף, בריזה ושולחן טוב": "ארוחה, קפה ושולחן טוב",
                 "מהדגים של הנמל לקפה של הבוקר, מארוחה טובה לערב שנשארים בו עוד קצת. בואו למצוא את המקום שלכם.": "מסעדות, בתי קפה ואוכל מקומי בבאר שבע, מהעיר העתיקה ועד השכונות.",
                 "צילום: אתר Kira Rooftop": "תמונת המחשה",
                 "האווירה בקירה רופטופ בבאר שבע": "תמונת המחשה של בית קפה",
-                'data-mood="sea"': 'data-mood="family"',
                 'value="sea"': 'value="family"',
             }
             for old, new in text.items():
