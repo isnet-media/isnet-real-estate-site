@@ -52,15 +52,22 @@ def build():
     places = read("local-places", [])
     enhancements = read("attraction-overrides", {})
     media = enhancements.get("overrides", {})
+    heroes = {
+        "culture": "locomotive", "parks": "children-park", "attractions": "funky-world",
+        "nature": "negev-river", "must-see": "old-city",
+    }
     groups = {}
     for key, (title, image) in GROUPS.items():
         intro, label, choices = CATEGORY_DETAILS.get(key, ("", "", []))
         items = [place(item, media) for item in places if key in item["groups"]]
         tags = {tag for item in items for tag in item["tags"]}
         filters = [{"id": value, "label": label} for value, label in choices if value in tags]
+        hero = next((item for item in items if item["id"] == heroes.get(key) and item.get("image")), {})
         groups[key] = dict(title=title, intro=intro, item_label=label,
-                           hero_image=BASE + image, hero_credit="תמונת המחשה",
-                           hero_alt="תמונת המחשה", hero_image_role="illustration",
+                           hero_image=hero.get("image", BASE + image),
+                           hero_credit=hero.get("image_credit", "תמונת המחשה"),
+                           hero_alt=hero.get("name", "תמונת המחשה"),
+                           hero_image_role=hero.get("image_role", "illustration"),
                            filters=[{"id": "all", "label": "הכול"}, *filters] if filters else [],
                            stats=[{"value": len(items), "label": "מקומות במדריך"}] if items else [],
                            items=items)
@@ -70,7 +77,7 @@ def build():
         place(item, media) for item in places
         if set(item["groups"]) & {"attractions", "parks", "nature"}
     ]
-    attractions.extend(enhancements.get("additional", []))
+    attractions.extend({**item, **media.get(item["id"], {})} for item in enhancements.get("additional", []))
     write("attractions-guide", {"items": [], "verified_sources": attractions})
     write("family-guide", {"links": [[ART + item["image"], item["title"], item["description"], "attraction.html?guide=" + item["id"]]
                                      for item in places if "attractions" in item["groups"] and "kids" in item.get("audiences", [])]})
