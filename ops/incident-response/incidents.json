@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T12:49:13Z",
+  "updated_at": "2026-11-30T16:40:41Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -7938,7 +7938,7 @@
         "occurrences": 1
       },
       "next_action": "Observe once for recurrence or impact on a real TLVNET route. If reproduced on a supported route, inspect current routing/response body ownership under the authorized source path, then verify a local regression before production change.",
-      "last_seen_at": "2026-11-29T08:11:58.000Z",
+      "last_seen_at": "2026-11-30T15:44:43.160Z",
       "latest_observation": {
         "sample_exceptions": [
           {
@@ -7958,19 +7958,20 @@
         "known_public_route_impact": null
       },
       "latest_recurrence": {
-        "controller_run": "d52dd622-a4a8-8324-ae70-04a7e67aa1c1",
-        "observed_at": "2026-11-29T08:11:58.000Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-11-29/d52dd622-a4a8-8324-ae70-04a7e67aa1c1.json",
+        "controller_run": "5eb3291b-0be0-8332-9fea-30dcb78a3c4a",
+        "observed_at": "2026-11-30T16:40:41Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-30/5eb3291b-0be0-8332-9fea-30dcb78a3c4a.json",
         "events": [
           {
-            "at": "2026-11-29T08:09:12.534Z",
-            "method": "HEAD",
-            "request_id": "adc515edacd49d97cbe1ae91875c01de",
-            "signature": "disturbed_response_body"
+            "at": "2026-11-30T15:44:43.160Z",
+            "route": "POST /xmlrpc.php",
+            "signature": "disturbed_response_body",
+            "request_id": "6e9950f77780ac89f8524f2f409e7918",
+            "incident": "tlvnet-worker-fallback-disturbed-response-stream"
           }
         ],
-        "status": "same_signature_route_unconfirmed",
-        "supported_route_impact": null
+        "classification": "known_signature_on_unsupported_route",
+        "supported_route_impact": "Both supported public night routes rendered."
       },
       "occurrences": [
         {
@@ -8019,6 +8020,22 @@
           ],
           "classification": "known_signature_on_unsupported_path_probes",
           "supported_route_impact": "Homepage loaded in actual browser; no supported-route outage demonstrated."
+        },
+        {
+          "controller_run": "5eb3291b-0be0-8332-9fea-30dcb78a3c4a",
+          "observed_at": "2026-11-30T16:40:41Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-30/5eb3291b-0be0-8332-9fea-30dcb78a3c4a.json",
+          "events": [
+            {
+              "at": "2026-11-30T15:44:43.160Z",
+              "route": "POST /xmlrpc.php",
+              "signature": "disturbed_response_body",
+              "request_id": "6e9950f77780ac89f8524f2f409e7918",
+              "incident": "tlvnet-worker-fallback-disturbed-response-stream"
+            }
+          ],
+          "classification": "known_signature_on_unsupported_route",
+          "supported_route_impact": "Both supported public night routes rendered."
         }
       ],
       "latest_related_sample": {
@@ -8037,8 +8054,8 @@
         "evidence": "ops/tlvnet-stability/observations/2026-11-29/26d388dd-f844-8320-80cf-4f343be15917.json",
         "controller_run": "26d388dd-f844-8320-80cf-4f343be15917"
       },
-      "last_observed_at": "2026-11-30T07:29:31.629Z",
-      "last_review_evidence": "ops/tlvnet-stability/observations/2026-11-30/2ac85bdf-d99c-8322-8d01-95527df54677.json"
+      "last_observed_at": "2026-11-30T16:40:41Z",
+      "last_review_evidence": "ops/tlvnet-stability/observations/2026-11-30/5eb3291b-0be0-8332-9fea-30dcb78a3c4a.json"
     },
     {
       "id": "tlvnet-duplicate-banner-runtime",
@@ -12042,7 +12059,7 @@
       "last_observed_at": "2026-11-30T09:48:25Z"
     }
   ],
-  "last_review_runKey": "ops-2026-11-30-3c8cac13-3378-8332-8923-caba2ca8b91c",
+  "last_review_runKey": "ops-2026-11-30-5eb3291b-0be0-8332-9fea-30dcb78a3c4a",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
