@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T16:40:41Z",
+  "updated_at": "2026-11-30T20:04:49.588Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -10183,7 +10183,7 @@
         },
         "qualification": "Three football homepage cards independently share one canonical 113x90 JPEG and one SHA-256. Existing public crop retrieval works in controller environment, while approved candidate exact media and owner-side fetch remain pending. No post or file changed."
       },
-      "last_observed_at": "2026-11-30T12:49:13Z",
+      "last_observed_at": "2026-11-30T20:04:49.588Z",
       "latest_owner_queue_observation": {
         "status": "open_existing_owner_runtime_media_gate",
         "owner_run_id": "fa920cd4-c5c8-8329-b42b-25d0f64c8658",
@@ -10199,6 +10199,12 @@
         "source_report": "ops/agent-harmony/releases/raanana-news-2026-11-30-1400.json",
         "observed_at": "2026-11-30T12:49:13Z",
         "evidence": "ops/tlvnet-stability/observations/2026-11-30/3c8cac13-3378-8332-8923-caba2ca8b91c.json"
+      },
+      "latest_controller_readback": {
+        "status": "partially_mitigated_owner_runtime_unverified",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-30/f947850e-73c8-8332-b883-96924075fe76.json",
+        "queue": 24,
+        "readback_path": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json"
       }
     },
     {
@@ -12056,7 +12062,13 @@
           "inbox": "ops/incident-response/inbox/culture-night-2026-11-30T07-53-30Z-67c6630745be08.json"
         }
       ],
-      "last_observed_at": "2026-11-30T09:48:25Z"
+      "last_observed_at": "2026-11-30T09:48:25Z",
+      "latest_cycle_readback": {
+        "observed_at": "2026-11-30T20:04:49.588Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-30/f947850e-73c8-8332-b883-96924075fe76.json",
+        "status": "known_open_no_future_events_stale_card_now_absent",
+        "future_7d": 0
+      }
     }
   ],
   "last_review_runKey": "ops-2026-11-30-5eb3291b-0be0-8332-9fea-30dcb78a3c4a",
