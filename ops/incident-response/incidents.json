@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T08:52:58.576Z",
+  "updated_at": "2026-11-30T09:48:25Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -5232,7 +5232,7 @@
       "checkpoint": "ops/incident-response/inbox/66f4eaea-b874-8326-9b23-1510b4bf3d77-sports-research-identity-checkpoint.json",
       "prevention": "Keep actual executor identity separate from intended owner; explicit active-role reconciliation before approval/CAS. Procedural mitigation only; no runtime fixed_verified claim.",
       "remaining": "Inspect scheduler/context isolation and result attribution for these exact two runs/conversations through the platform runtime; this connector exposes task prompt/result metadata but not execution routing logs or an isolation-repair operation. Do not replay/trigger tasks or change schedules to simulate repair.",
-      "last_observed_at": "2026-11-30T08:52:58.576Z",
+      "last_observed_at": "2026-11-30T09:48:25Z",
       "new_runtime_evidence": {
         "schema_version": 1,
         "kind": "automation_result_attribution_mismatch",
@@ -5442,7 +5442,27 @@
         "code_deployed": false,
         "lease_released": true
       },
-      "latest_result_attribution_verified": true
+      "latest_result_attribution_verified": true,
+      "latest_related_attribution_observation": {
+        "kind": "shared_result_text_distinct_owner_runs",
+        "status": "attribution_unconfirmed",
+        "task_ids": [
+          "Automation_46f4cacaaa288191aad7b49de5a04ae7",
+          "Automation_09c630803fe481919ccd2f476f0d6916"
+        ],
+        "run_ids": [
+          "5fccfa55-3524-8332-98a1-0b49b9ce9917",
+          "076a1e45-12c4-8320-84a9-bc87f93f9b9f"
+        ],
+        "result_text_equal": true,
+        "distinct_chat_refs": true,
+        "publication_verified_separately": true,
+        "culture_owner_source_release_receipt": "ops/incident-response/inbox/20261130T0859Z-culture-TLV-published-01a1a705.json",
+        "future_latest_separately_verified_release": 795,
+        "qualification": "Same combined terminal report was attached to two separate attempts. Culture's owner receipt identifies its release; the already verified Future live release is no evidence of a second new release. Runtime mechanism unconfirmed.",
+        "evidence": "ops/tlvnet-stability/observations/2026-11-30/aa1ecc08-0664-8322-8829-d5b3e0e58f05.json",
+        "observed_at": "2026-11-30T09:48:25Z"
+      }
     },
     {
       "id": "historical-super-batyam-private-write-http400",
@@ -12002,10 +12022,10 @@
           "inbox": "ops/incident-response/inbox/culture-night-2026-11-30T07-53-30Z-67c6630745be08.json"
         }
       ],
-      "last_observed_at": "2026-11-30T08:52:58.576Z"
+      "last_observed_at": "2026-11-30T09:48:25Z"
     }
   ],
-  "last_review_runKey": "ops-2026-11-30-5f4617d6-9918-8322-b32d-abd977ef56db",
+  "last_review_runKey": "ops-2026-11-30-aa1ecc08-0664-8322-8829-d5b3e0e58f05",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
