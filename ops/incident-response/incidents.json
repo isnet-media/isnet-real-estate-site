@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T20:49:35Z",
+  "updated_at": "2026-11-30T04:17:06Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -9061,9 +9061,22 @@
           },
           "evidence": "ops/tlvnet-stability/observations/2026-11-26/12e4fc1e-4994-8328-b563-ea4eb1f1ac1b.json",
           "observed_at": "2026-11-26T03:51:58Z"
+        },
+        {
+          "incident_id": "ashdod-ofek-future-snapshot-empty",
+          "workflow_run": 46347601282,
+          "job_id": 141613465084,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46347601282",
+          "observed_at": "2026-11-30T04:17:06Z",
+          "status": "known_qa_failure_recurred",
+          "assertion": "Ofek verified future snapshot is empty; refresh the source evidence",
+          "assertion_at": "2026-11-30T03:31:54.8242429Z",
+          "source_commit": "88321dbfafb8cb45987d4ede2b2a6ac050ee659a",
+          "deployment_not_blocked": true,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-30/ac087bd9-d30c-8322-97ff-1516a3ea71ed.json"
         }
       ],
-      "last_seen_at": "2026-11-29T14:22:55.000Z",
+      "last_seen_at": "2026-11-30T03:31:54.8242429Z",
       "last_occurrence_evidence": "ops/tlvnet-stability/observations/2026-11-26/12e4fc1e-4994-8328-b563-ea4eb1f1ac1b.json",
       "snapshot_path_corrected": {
         "path": "events-preview/admin/data/ashdod-local-snapshot.json",
@@ -11729,9 +11742,66 @@
       "first_seen_at": "2026-11-29T18:54:14.000Z",
       "last_seen_at": "2026-11-29T18:54:14.000Z",
       "reported_runKey": "ops-2026-11-29-da4eb19e-4af0-8320-b5f5-8b6b1f73e28f"
+    },
+    {
+      "id": "isnet-pages-yavne-listing-regression-uses-live-clock",
+      "signature": "ISNET/Pages/test-yavne-quality/lecture loads after fixture date expires",
+      "status": "fixed_verified",
+      "first_seen_at": "2026-11-30T03:32:30.3580274Z",
+      "last_seen_at": "2026-11-30T03:32:30.3580274Z",
+      "updated_at": "2026-11-30T04:17:06Z",
+      "failed_workflow": {
+        "id": 46347601282,
+        "workflow": "Publish priceboard",
+        "created_at": "2026-11-30T03:31:25Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "source_commit": "88321dbfafb8cb45987d4ede2b2a6ac050ee659a",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46347601282",
+        "job_id": 141613465084,
+        "step": "Build compact event listings and canonical sitemap",
+        "assertion": "lecture loads"
+      },
+      "root_cause": "The Yavne listing test used wall-clock dates against a rolling editorial data snapshot. The last health lecture was on 2026-11-29, so the real listing correctly returned an empty state on November 30 and the assertion blocked shared Pages.",
+      "impact": "The November 30 astrology forecast remained on the previous day until the shared Pages deployment was restored.",
+      "repair": {
+        "source_commit": "8d762ad95c2cd5413802f111f4a08d088a3d39ea",
+        "source_files": [
+          "scripts/test-yavne-quality.cjs",
+          ".github/workflows/pages.yml"
+        ],
+        "change": "Inject fixture clock for populated category checks, cover successful empty-filter rendering after the last health occurrence expires, and include the regression script in Pages push paths. Event data and rendering code were untouched.",
+        "test_results": "Local targeted reproduction failed before and passed after with matching current listing data and an incomplete historic image checkout. Full Pages compact event step and deployment passed.",
+        "workflow_run_id": 46351915411,
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46351915411",
+        "job_id": 141627166441
+      },
+      "verification": {
+        "observed_at": "2026-11-30T04:17:06Z",
+        "public_deployment": {
+          "url": "https://isnet.co.il/deployment-version.json",
+          "run_id": 46351915411,
+          "attempt": 1,
+          "source_commit": "8d762ad95c2cd5413802f111f4a08d088a3d39ea"
+        },
+        "astrology": {
+          "url": "https://isnet.co.il/astrology/",
+          "before": "2026-11-29",
+          "after": "2026-11-30",
+          "rendered": true
+        },
+        "yavne_health_lectures": {
+          "url": "https://isnet.co.il/events-preview/yavne/category.html?category=lecture&subcategory=health-medicine",
+          "rendered": true,
+          "cards": 0,
+          "empty_state_visible": true
+        }
+      },
+      "source_inbox": "ops/incident-response/inbox/46347601282-1.json",
+      "evidence": "ops/tlvnet-stability/observations/2026-11-30/ac087bd9-d30c-8322-97ff-1516a3ea71ed.json"
     }
   ],
-  "last_review_runKey": "ops-2026-11-29-46995374-4e50-8330-af90-ada3546d8159",
+  "last_review_runKey": "ops-2026-11-30-ac087bd9-d30c-8322-97ff-1516a3ea71ed",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
