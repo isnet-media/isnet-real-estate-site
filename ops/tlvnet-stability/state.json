@@ -17,7 +17,7 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-11-30T20:04:49.588Z",
+  "last_observation_at": "2026-11-30T20:19:24.445Z",
   "last_daily_summary_at": "2026-11-30T12:00:55Z",
   "observations": [
     {
@@ -1173,6 +1173,12 @@
       "path": "ops/tlvnet-stability/observations/2026-11-30/f947850e-73c8-8332-b883-96924075fe76.json",
       "evidence": "ops/tlvnet-stability/observations/2026-11-30/f947850e-73c8-8332-b883-96924075fe76.json",
       "observed_at": "2026-11-30T20:04:49.588Z"
+    },
+    {
+      "run_id": "4a768127-6610-832e-8168-28ac96f7d08b",
+      "path": "ops/tlvnet-stability/observations/2026-11-30/4a768127-6610-832e-8168-28ac96f7d08b.json",
+      "evidence": "ops/tlvnet-stability/observations/2026-11-30/4a768127-6610-832e-8168-28ac96f7d08b.json",
+      "observed_at": "2026-11-30T20:19:24.445Z"
     }
   ],
   "remaining": [
@@ -1262,8 +1268,8 @@
       }
     ]
   },
-  "last_observation": "ops/tlvnet-stability/observations/2026-11-30/f947850e-73c8-8332-b883-96924075fe76.json",
-  "updated_at": "2026-11-30T20:04:49.588Z",
+  "last_observation": "ops/tlvnet-stability/observations/2026-11-30/4a768127-6610-832e-8168-28ac96f7d08b.json",
+  "updated_at": "2026-11-30T20:19:24.445Z",
   "latest_daily_summary": {
     "at": "2026-11-30T12:00:55Z",
     "date_local": "2026-11-30",
@@ -1599,25 +1605,20 @@
     "observed_at": "2026-11-30T20:04:49.588Z"
   },
   "latest_public_health_sample": {
-    "path": "https://tlvnet.com/",
-    "http": 200,
-    "wall_time_seconds": 7.405459,
-    "scope": "one client request, not production p95 or continuous availability",
+    "home_http": 200,
+    "wall_time_seconds": 7.989466,
     "worker_sample": {
-      "returned": 15,
-      "status_codes": {
-        "404": 15
+      "returned": 11,
+      "status_counts": {
+        "403": 2,
+        "404": 9,
+        "500": 0
       },
-      "paths": [
-        "favicon.ico",
-        "apple-touch-icon.png",
-        "meta.json"
-      ],
-      "exceptions_observed": 0,
-      "scope": "filtered bounded sample"
+      "exceptions_in_sample": 0
     },
-    "evidence": "ops/tlvnet-stability/observations/2026-11-30/f947850e-73c8-8332-b883-96924075fe76.json",
-    "observed_at": "2026-11-30T20:04:49.588Z"
+    "scope": "single public sample and bounded worker log, not uptime or p95",
+    "evidence": "ops/tlvnet-stability/observations/2026-11-30/4a768127-6610-832e-8168-28ac96f7d08b.json",
+    "observed_at": "2026-11-30T20:19:24.445Z"
   },
   "latest_editorial_gap": {
     "culture": {
@@ -1723,38 +1724,10 @@
     }
   },
   "latest_desk_health_observation": {
-    "checked_at": "2026-11-30 20:00:50.020087+00",
-    "health": {
-      "handoff_failed": 3,
-      "last_backup_at": "2026-11-30T01:15:00.074004+00:00",
-      "last_migration": "20261130_100000_dev_tester_channel",
-      "failed_backups_7d": 0,
-      "hours_since_backup": 18.763873911944444,
-      "autopublish_enabled": false,
-      "handoff_stuck_over_2h": 0
-    },
-    "backups": [
-      {
-        "ok": true,
-        "kind": "db",
-        "created_at": "2026-11-30T02:41:02.939285+00:00"
-      },
-      {
-        "ok": true,
-        "kind": "media",
-        "created_at": "2026-11-30T03:10:07.354955+00:00"
-      }
-    ],
-    "reconcile": {
-      "runid": 659,
-      "status": "succeeded",
-      "end_time": "2026-11-30T20:00:00.136419+00:00",
-      "start_time": "2026-11-30T20:00:00.121635+00:00"
-    },
-    "queued": 0,
     "scope": "staging read only",
     "threshold_alerts": [],
-    "evidence": "ops/tlvnet-stability/observations/2026-11-30/f947850e-73c8-8332-b883-96924075fe76.json"
+    "observed_at": "2026-11-30T20:19:24.445Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-11-30/4a768127-6610-832e-8168-28ac96f7d08b.json"
   },
   "latest_verified_culture": {
     "kind": "new_publication",
@@ -2170,6 +2143,13 @@
       "result_run_id": "736e8f23-2c34-8325-bf36-71dcacff4e1a",
       "result_matches": true,
       "completed_at": "2026-11-30T07:57:23.665883Z"
+    },
+    "latest_check": {
+      "observed_at": "2026-11-30T20:19:24.445Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-11-30/4a768127-6610-832e-8168-28ac96f7d08b.json",
+      "job_id": "4a768127-6610-832e-8168-28ac96f7d08b",
+      "future_7d": 0,
+      "status": "existing_gap_unchanged"
     }
   },
   "latest_verified_future": {
