@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T07:29:31.629Z",
+  "updated_at": "2026-11-30T08:52:58.576Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -5232,7 +5232,7 @@
       "checkpoint": "ops/incident-response/inbox/66f4eaea-b874-8326-9b23-1510b4bf3d77-sports-research-identity-checkpoint.json",
       "prevention": "Keep actual executor identity separate from intended owner; explicit active-role reconciliation before approval/CAS. Procedural mitigation only; no runtime fixed_verified claim.",
       "remaining": "Inspect scheduler/context isolation and result attribution for these exact two runs/conversations through the platform runtime; this connector exposes task prompt/result metadata but not execution routing logs or an isolation-repair operation. Do not replay/trigger tasks or change schedules to simulate repair.",
-      "last_observed_at": "2026-11-30T07:29:31.629Z",
+      "last_observed_at": "2026-11-30T08:52:58.576Z",
       "new_runtime_evidence": {
         "schema_version": 1,
         "kind": "automation_result_attribution_mismatch",
@@ -5401,6 +5401,33 @@
           "publication_approved": false,
           "content_deployed": false,
           "lease_release_verified": true
+        },
+        {
+          "incident_id": "controller-active-scope-inherited-writer-approval",
+          "status": "awaiting_external_action",
+          "controller_previous_run_id": "2ac85bdf-d99c-8322-8d01-95527df54677",
+          "controller_result_at": "2026-11-30T07:32:12.003554Z",
+          "sports_run_id": "765a8048-7b6c-8330-802c-3618ffe4b0d2",
+          "sports_result_at": "2026-11-30T07:32:17.010323Z",
+          "sports_run_status": "completed",
+          "matched_result_to_sports_record": true,
+          "results_exact_equal": true,
+          "distinct_chat_refs": true,
+          "chat_refs": {
+            "controller": "6b0326e4-939c-83eb-aff1-efd0afdd68df",
+            "sports": "6af80764-2768-83ed-8f61-4262b0bbbb17"
+          },
+          "checkpoint": "ops/sports-publication-20261130-morning.json",
+          "checkpoint_source_commit": "11d68fd30f1763d8d89cc378b2e31ddb42c8d558",
+          "proposed_articles": 3,
+          "original_owner_approval_pending": true,
+          "baskonia_home_or_section_link_present": false,
+          "qualified_as": "Same controller result recorded for separately completed sports run. No runtime routing diagnostics exposed.",
+          "next_action": "Platform runtime owner to trace the two result bindings. Original sports owner resumes its private handoff under normal scope and schedule.",
+          "controller_run": "5f4617d6-9918-8322-b32d-abd977ef56db",
+          "observed_at": "2026-11-30T08:52:58.576Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-30/5f4617d6-9918-8322-b32d-abd977ef56db.json",
+          "inbox": "ops/incident-response/inbox/5f4617d6-9918-8322-b32d-abd977ef56db-sports-result-attribution-recurrence.json"
         }
       ],
       "impact": "29 November evening TLVNET sports result repeats the controller result. No owner-approved publication under revision 5 verified; three draft checkpoints retained, including an alternate draft of an already published match.",
@@ -5414,7 +5441,8 @@
         "publication_approved": false,
         "code_deployed": false,
         "lease_released": true
-      }
+      },
+      "latest_result_attribution_verified": true
     },
     {
       "id": "historical-super-batyam-private-write-http400",
@@ -11959,10 +11987,25 @@
       "evidence": "ops/tlvnet-stability/observations/2026-11-30/f524cbbe-e520-8322-9d33-9f51044365e0.json",
       "first_seen_at": "2026-11-30T06:59:37Z",
       "last_seen_at": "2026-11-30T06:59:37Z",
-      "updated_at": "2026-11-30T06:59:37Z"
+      "updated_at": "2026-11-30T06:59:37Z",
+      "occurrences": [
+        {
+          "controller_run": "5f4617d6-9918-8322-b32d-abd977ef56db",
+          "observed_at": "2026-11-30T08:52:58.576Z",
+          "owner_run_id": "736e8f23-2c34-8325-bf36-71dcacff4e1a",
+          "future_7d": 1,
+          "after_today": 0,
+          "owner_runtime_access_signature": "TLVNET-runtime-public-readback-403",
+          "controller_both_routes_loaded": true,
+          "candidates_pending": 4,
+          "evidence": "ops/tlvnet-stability/observations/2026-11-30/5f4617d6-9918-8322-b32d-abd977ef56db.json",
+          "inbox": "ops/incident-response/inbox/culture-night-2026-11-30T07-53-30Z-67c6630745be08.json"
+        }
+      ],
+      "last_observed_at": "2026-11-30T08:52:58.576Z"
     }
   ],
-  "last_review_runKey": "ops-2026-11-30-2ac85bdf-d99c-8322-8d01-95527df54677",
+  "last_review_runKey": "ops-2026-11-30-5f4617d6-9918-8322-b32d-abd977ef56db",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
