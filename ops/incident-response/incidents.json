@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T06:59:37Z",
+  "updated_at": "2026-11-30T07:29:31.629Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -5232,7 +5232,7 @@
       "checkpoint": "ops/incident-response/inbox/66f4eaea-b874-8326-9b23-1510b4bf3d77-sports-research-identity-checkpoint.json",
       "prevention": "Keep actual executor identity separate from intended owner; explicit active-role reconciliation before approval/CAS. Procedural mitigation only; no runtime fixed_verified claim.",
       "remaining": "Inspect scheduler/context isolation and result attribution for these exact two runs/conversations through the platform runtime; this connector exposes task prompt/result metadata but not execution routing logs or an isolation-repair operation. Do not replay/trigger tasks or change schedules to simulate repair.",
-      "last_observed_at": "2026-11-28T08:31:39.870Z",
+      "last_observed_at": "2026-11-30T07:29:31.629Z",
       "new_runtime_evidence": {
         "schema_version": 1,
         "kind": "automation_result_attribution_mismatch",
@@ -5388,9 +5388,33 @@
           "results_exact_equal": true,
           "inbox": "ops/incident-response/inbox/20261129-tlvnet-sports-controller-matching-result.json",
           "qualification": "Exact same controller text returned in separate completed sports result. Runtime mechanism unverified, no owner-approved evening release verified."
+        },
+        {
+          "controller_run": "2ac85bdf-d99c-8322-8d01-95527df54677",
+          "observed_at": "2026-11-30T07:29:31.629Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-30/2ac85bdf-d99c-8322-8d01-95527df54677.json",
+          "sports_run_id": "765a8048-7b6c-8330-802c-3618ffe4b0d2",
+          "classification": "sports_preparation_followed_by_explicit_controller_scope_context",
+          "root_cause_qualification": "Runtime routing mechanism unverified; no identical completed result for this in-progress pair asserted.",
+          "inbox": "ops/incident-response/inbox/2ac85bdf-d99c-8322-8d01-95527df54677-sports-scope-handoff.json",
+          "private_checkpoint_commit": "11d68fd30f1763d8d89cc378b2e31ddb42c8d558",
+          "publication_approved": false,
+          "content_deployed": false,
+          "lease_release_verified": true
         }
       ],
-      "impact": "29 November evening TLVNET sports result repeats the controller result. No owner-approved publication under revision 5 verified; three draft checkpoints retained, including an alternate draft of an already published match."
+      "impact": "29 November evening TLVNET sports result repeats the controller result. No owner-approved publication under revision 5 verified; three draft checkpoints retained, including an alternate draft of an already published match.",
+      "last_review_evidence": "ops/tlvnet-stability/observations/2026-11-30/2ac85bdf-d99c-8322-8d01-95527df54677.json",
+      "latest_mitigation": {
+        "observed_at": "2026-11-30T07:29:31.629Z",
+        "status": "scope_restored_before_source_publication",
+        "drafts_preserved": 3,
+        "checkpoint": "ops/sports-publication-20261130-morning.json",
+        "source_commit": "11d68fd30f1763d8d89cc378b2e31ddb42c8d558",
+        "publication_approved": false,
+        "code_deployed": false,
+        "lease_released": true
+      }
     },
     {
       "id": "historical-super-batyam-private-write-http400",
@@ -7926,6 +7950,27 @@
           ],
           "status": "same_signature_route_unconfirmed",
           "supported_route_impact": null
+        },
+        {
+          "controller_run": "2ac85bdf-d99c-8322-8d01-95527df54677",
+          "observed_at": "2026-11-30T07:29:31.629Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-11-30/2ac85bdf-d99c-8322-8d01-95527df54677.json",
+          "events": [
+            {
+              "at": "2026-11-30T07:26:16.843Z",
+              "path": "/https://tlvnet.com/",
+              "method": "HEAD",
+              "error": "This ReadableStream is disturbed (has already been read from), and cannot be used as a body."
+            },
+            {
+              "at": "2026-11-30T07:26:16.497Z",
+              "path": "/wp-content/themes/cameleon/includes/fileuploader/upload_handler.php",
+              "method": "GET",
+              "error": "This ReadableStream is disturbed (has already been read from), and cannot be used as a body."
+            }
+          ],
+          "classification": "known_signature_on_unsupported_path_probes",
+          "supported_route_impact": "Homepage loaded in actual browser; no supported-route outage demonstrated."
         }
       ],
       "latest_related_sample": {
@@ -7943,7 +7988,9 @@
         "observed_at": "2026-11-29T13:25:53.000Z",
         "evidence": "ops/tlvnet-stability/observations/2026-11-29/26d388dd-f844-8320-80cf-4f343be15917.json",
         "controller_run": "26d388dd-f844-8320-80cf-4f343be15917"
-      }
+      },
+      "last_observed_at": "2026-11-30T07:29:31.629Z",
+      "last_review_evidence": "ops/tlvnet-stability/observations/2026-11-30/2ac85bdf-d99c-8322-8d01-95527df54677.json"
     },
     {
       "id": "tlvnet-duplicate-banner-runtime",
@@ -11915,7 +11962,7 @@
       "updated_at": "2026-11-30T06:59:37Z"
     }
   ],
-  "last_review_runKey": "ops-2026-11-30-f524cbbe-e520-8322-9d33-9f51044365e0",
+  "last_review_runKey": "ops-2026-11-30-2ac85bdf-d99c-8322-8d01-95527df54677",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
