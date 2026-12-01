@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-30T20:04:49.588Z",
+  "updated_at": "2026-12-01T04:39:28.523Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -9186,9 +9186,17 @@
           "source_commit": "88321dbfafb8cb45987d4ede2b2a6ac050ee659a",
           "deployment_not_blocked": true,
           "evidence": "ops/tlvnet-stability/observations/2026-11-30/ac087bd9-d30c-8322-97ff-1516a3ea71ed.json"
+        },
+        {
+          "observed_at": "2026-12-01T04:39:28.523Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-01/848802de-51e0-832e-ba79-072b7f0b1c01.json",
+          "failed_runs": [
+            46574195875,
+            46574282401
+          ]
         }
       ],
-      "last_seen_at": "2026-11-30T03:31:54.8242429Z",
+      "last_seen_at": "2026-12-01T04:39:28.523Z",
       "last_occurrence_evidence": "ops/tlvnet-stability/observations/2026-11-26/12e4fc1e-4994-8328-b563-ea4eb1f1ac1b.json",
       "snapshot_path_corrected": {
         "path": "events-preview/admin/data/ashdod-local-snapshot.json",
@@ -9218,7 +9226,8 @@
         "evidence": "ops/tlvnet-stability/observations/2026-11-29/b095554f-99f4-8320-823c-fb52af806a25.json",
         "run_id": 46272320162,
         "kind": "Existing Ofek empty-future warning persisted; the independent event-identity gate blocked final publication."
-      }
+      },
+      "updated_at": "2026-12-01T04:39:28.523Z"
     },
     {
       "schema_version": 1,
@@ -12069,9 +12078,128 @@
         "status": "known_open_no_future_events_stale_card_now_absent",
         "future_7d": 0
       }
+    },
+    {
+      "id": "isnet-holon-event-title-resets-shared-search",
+      "signature": "ISNET/event-search/reset-command-matches-Lanka-substring",
+      "status": "open",
+      "failed_runs": [
+        46575461313
+      ],
+      "root_cause": "The unanchored Hebrew reset command נקה also matches the end of לנקה in a full event title. Executing the public Holon worker against the reported title confirmed it returns reset:true.",
+      "impact": "Title searches containing the command text can clear the search instead of returning the event; the Holon browser regression failed.",
+      "repair": {
+        "pull_request": "https://github.com/isnet-media/isnet-real-estate-site/pull/81",
+        "commit": "2700f35bb15527c10071049d647bdbc04039887a",
+        "status": "isolated_draft",
+        "cities": 7,
+        "verified_local": "Full repository search harness plus title match and deliberate reset in all seven engines."
+      },
+      "verification": {
+        "public_worker": "https://isnet.co.il/events-preview/holon/site-search-engine.js?v=20261019-titlelookup1",
+        "public_worker_reset": true,
+        "workflow_runs": [
+          {
+            "id": 46577165174,
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46577165174"
+          },
+          {
+            "id": 46577149090,
+            "status": "in_progress",
+            "conclusion": null,
+            "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46577149090"
+          }
+        ]
+      },
+      "next_action": "Existing guide release owner reviews and releases the isolated fix, then rechecks the same full title and a deliberate reset on the public guide.",
+      "first_seen_at": "2026-12-01T04:39:28.523Z",
+      "last_seen_at": "2026-12-01T04:39:28.523Z",
+      "updated_at": "2026-12-01T04:39:28.523Z",
+      "occurrences": [
+        {
+          "observed_at": "2026-12-01T04:39:28.523Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-01/848802de-51e0-832e-ba79-072b7f0b1c01.json",
+          "failed_runs": [
+            46575461313
+          ]
+        }
+      ],
+      "evidence": "ops/tlvnet-stability/observations/2026-12-01/848802de-51e0-832e-ba79-072b7f0b1c01.json"
+    },
+    {
+      "id": "isnet-pages-kiryat-gat-cinema-archive-nav-assertion",
+      "signature": "ISNET/Pages/movie-editorial/Kiryat-Gat-hidden-nav-archive-link-assertion",
+      "status": "fixed_verified",
+      "failed_runs": [
+        46574195875,
+        46574282401
+      ],
+      "root_cause": "The former frontend build assertion required the archive link in Kiryat Gat navigation after navigation stopped promoting cinema.",
+      "impact": "Two shared Pages build attempts failed before publication.",
+      "verification": {
+        "deployment": {
+          "source_commit": "cc72cbe6a224902be6be2d67ebdbefbb4b7c1707",
+          "run_id": "46575461310",
+          "run_attempt": "1"
+        },
+        "release_url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46575461310",
+        "public_url": "https://isnet.co.il/events-preview/kiryat-gat/movies/cinema-city-6483/",
+        "public_http": 200,
+        "public_title": "הבדחן",
+        "later_feed_readback": 46575762969
+      },
+      "first_seen_at": "2026-12-01T04:39:28.523Z",
+      "last_seen_at": "2026-12-01T04:39:28.523Z",
+      "updated_at": "2026-12-01T04:39:28.523Z",
+      "occurrences": [
+        {
+          "observed_at": "2026-12-01T04:39:28.523Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-01/848802de-51e0-832e-ba79-072b7f0b1c01.json",
+          "failed_runs": [
+            46574195875,
+            46574282401
+          ]
+        }
+      ],
+      "evidence": "ops/tlvnet-stability/observations/2026-12-01/848802de-51e0-832e-ba79-072b7f0b1c01.json"
+    },
+    {
+      "id": "isnet-holon-cinema-artwork-synopsis-qa",
+      "signature": "ISNET/Holon/cinema-qa/shared-artwork-and-unreviewed-pending-synopses",
+      "status": "mitigated",
+      "failed_runs": [
+        46574251453,
+        46574251455,
+        46574806650
+      ],
+      "root_cause": "One refresh rejected duplicated film art; the subsequent failures rejected unreviewed copy on entries marked as synopsis pending.",
+      "verification": {
+        "owner_refresh": 46574806570,
+        "owner_python_regression": "success",
+        "next_release_reached_browser_check": 46575461313,
+        "public_guide_loaded": 200
+      },
+      "next_action": "Retain proof boundaries: an item-by-item public artwork/synopsis review was not performed.",
+      "first_seen_at": "2026-12-01T04:39:28.523Z",
+      "last_seen_at": "2026-12-01T04:39:28.523Z",
+      "updated_at": "2026-12-01T04:39:28.523Z",
+      "occurrences": [
+        {
+          "observed_at": "2026-12-01T04:39:28.523Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-01/848802de-51e0-832e-ba79-072b7f0b1c01.json",
+          "failed_runs": [
+            46574251453,
+            46574251455,
+            46574806650
+          ]
+        }
+      ],
+      "evidence": "ops/tlvnet-stability/observations/2026-12-01/848802de-51e0-832e-ba79-072b7f0b1c01.json"
     }
   ],
-  "last_review_runKey": "ops-2026-11-30-5eb3291b-0be0-8332-9fea-30dcb78a3c4a",
+  "last_review_runKey": "ops-2026-12-01-848802de-51e0-832e-ba79-072b7f0b1c01",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
