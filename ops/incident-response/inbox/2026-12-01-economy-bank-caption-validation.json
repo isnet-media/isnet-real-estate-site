@@ -1,0 +1,22 @@
+{
+  "task_id": "Automation_a32c48a7ae848191a5769078a5c74a09",
+  "runKey": "fba9c327-ab5c-4500-8d9c-6c510f1b8f7b",
+  "target": "TLVNET-site",
+  "recorded_at": "2026-12-01T10:21:22.352Z",
+  "status": "mitigated_pending_publication",
+  "signature": "check-photo-bank:AI-bank-caption-required-illustration-word",
+  "evidence": {
+    "script": "scripts/check-photo-bank.py",
+    "asset_id": "afterschool-backpack-editorial-20261201",
+    "failure": "AssertionError: afterschool-backpack-editorial-20261201",
+    "before": "תיק גן תלוי לצד ספסל וקופסת אוכל, להמחשה",
+    "after": "אילוסטרציה: תיק גן תלוי לצד ספסל וקופסת אוכל, להמחשה"
+  },
+  "correction": "Actual full JPG viewed; existing caption metadata gained illustration classification. Asset bytes, article content, original approvals and validation script unchanged.",
+  "tests": {
+    "check_photo_bank": "passed_after_correction",
+    "full_site_build": "running",
+    "public_verification": "pending"
+  },
+  "next_action": "Owner completing publication; controller inspect existing text classification validator against publisher display policy without weakening rights checks. Do not launch another writer."
+}
