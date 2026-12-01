@@ -61,8 +61,9 @@ def build():
   vid='hot-cinema' if 'hotcinema.co.il' in e['source_url'] else 'kids-cinema' if e['source_id'] in ('mediatheque','kids-cinema') else 'cinema-city';v=next((v for v in m['venues'] if v['id']==vid),None)
   if v is None:v=dict(id=vid,name='HOT CINEMA DREAM STAGE חולון' if vid=='hot-cinema' else 'סינמטק הילדים — מדיטק' if vid=='kids-cinema' else 'סינמטק חולון',article_url=e['source_url'],schedule={},sessions=[]);m['venues'].append(v)
   v['schedule'].setdefault(e['start_date'],[]).append(e['start_time']);v['sessions'].append(dict(date=e['start_date'],time=e['start_time'],booking_url=e['purchase_url']))
- from holon_cinema_metadata import enrich_movies,write_media_report
+ from holon_cinema_metadata import enrich_movies,hold_shared_film_art,write_media_report
  enrich_movies(list(movies.values()),events)
+ hold_shared_film_art(list(movies.values()))
  write_media_report(events,list(movies.values()))
  save('cinema',{'city':'חולון','source_name':'לוחות המארגנים הרשמיים בחולון','updated_at':raw['generated_at'],'movies':list(movies.values())})
  branding=C/'assets/branding';branding.mkdir(exist_ok=True)

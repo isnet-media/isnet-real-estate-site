@@ -58,6 +58,20 @@ class CinemaProjectionRegression(unittest.TestCase):
   self.movies[0]['poster_verification']['url']=self.movies[1]['poster_url']
   with self.assertRaisesRegex(ValueError,'distinct artwork'):validate_cinema_projection(self.events,self.movies)
 
+ def test_quarantine_reused_source_art_without_losing_screenings(self):
+  sys.path.insert(0,str(R/'scripts'))
+  from holon_cinema_metadata import hold_shared_film_art
+  shared=self.movies[0]['poster_url']
+  self.movies[1].update(poster_url=shared,poster_candidates=[shared],
+      poster_verification={'url':shared,'kind':'official_promotional','source':'https://cinema.example/1'})
+  hold_shared_film_art(self.movies)
+  validate_cinema_projection(self.events,self.movies)
+  for movie in self.movies[:2]:
+   self.assertEqual(movie['poster_verification']['reason'],'source_art_shared_across_titles')
+   self.assertIsNone(movie['poster_url'])
+   self.assertFalse(movie['poster_candidates'])
+  self.assertTrue(self.movies[2]['poster_url'])
+
  def test_missing_artwork_can_use_title_cards(self):
   for movie in self.movies[:2]:
    movie.update(poster_url=None,poster_credit=None,poster_verification={'url':None,'kind':'pending_official_art'})

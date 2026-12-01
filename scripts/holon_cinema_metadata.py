@@ -61,6 +61,21 @@ def apply_descriptions(events):
  for e in events:
   if e['category']=='cinema' and descriptions.get(norm(e['title'])):e['description']=descriptions[norm(e['title'])]
 
+def hold_shared_film_art(movies):
+ """A source photo reused across titles is not verified title-specific art."""
+ by_url={}
+ for movie in movies:
+  if movie.get('poster_url') and movie.get('poster_verification',{}).get('kind')=='official_promotional':
+   by_url.setdefault(movie['poster_url'],[]).append(movie)
+ for group in by_url.values():
+  if len({movie['title'] for movie in group})<2:continue
+  for movie in group:
+   verification=movie['poster_verification']
+   movie.update(poster_url=None,poster_credit=None,poster_alt=None,poster_candidates=[],
+                poster_verification={'url':None,'kind':'pending_official_art',
+                                     'source':verification.get('source'),'reason':'source_art_shared_across_titles'})
+  print('FILM_ART_HELD', ' | '.join(sorted(movie['title'] for movie in group)))
+
 def write_media_report(events,movies):
  p=D/'quality-report.json';report=json.loads(p.read_text()) if p.exists() else {}
  report['media_audit']={'checked_at':__import__('datetime').date.today().isoformat(),'occurrences':len(events),'official_image_occurrences':sum(e.get('image_role')=='official_promotional' for e in events),'unique_official_images':len({e['image']for e in events if e.get('image_role')=='official_promotional'}),'films':len(movies),'films_with_source_art':sum(m['poster_verification']['kind']=='official_promotional'for m in movies),'verified_trailers':sum(bool(m.get('trailer_youtube_id'))for m in movies),'pending_source_art':[{'id':e['id'],'title':e['title'],'source_url':e['source_url']}for e in events if e.get('image_role')!='official_promotional'],'fallback_policy':'Readable title card; no repeated generic event photograph'}
