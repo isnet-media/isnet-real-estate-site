@@ -163,7 +163,12 @@ def stage(root, output, *, cities=None, source_commit=None, preserve_news_releas
         parts = path.relative_to(root).parts
         return len(parts) >= 3 and parts[0] in {'SUPER.'+c for c in cities} and parts[1] == 'data'
     source_files = [p for entry in entries for p in (entry.rglob('*') if entry.is_dir() else [entry]) if p.is_file()]
-    payload_files = [p for p in source_files if not offloaded(p)]
+    # Keep the new route private until the first validated train/bus/street refresh.
+    b7_bus = root / 'bus' / 'beer-sheva'
+    b7_ready = all((b7_bus / 'data' / name).is_file()
+                   for name in ('network.json', 'rail.json', 'streets.json'))
+    payload_files = [p for p in source_files
+                     if not offloaded(p) and (b7_ready or b7_bus not in p.parents)]
     script = delivery_script(cities, source_commit) if cities else ''
     check_capacity(sum(p.stat().st_size for p in payload_files) + len(script.encode())*sum(p.suffix == '.html' and p.relative_to(root).parts[0] in {'SUPER.'+c for c in cities} for p in payload_files) + 4096)
     output.mkdir(parents=True)
