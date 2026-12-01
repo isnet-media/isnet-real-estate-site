@@ -4,11 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - scripts/sync_holon_events.py
-      - scripts/build_holon_events.py
-      - scripts/polish_holon_catalog.py
-      - scripts/test_holon_events.py
-      - .github/workflows/holon-events.yml
+      # A reviewed local source change can request a refresh immediately.
+      - events-preview/holon/data/sources.json
   schedule:
     - cron: '35 3 * * 0'
 permissions:
@@ -18,7 +15,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
-    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

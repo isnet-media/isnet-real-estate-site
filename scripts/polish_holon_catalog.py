@@ -33,7 +33,7 @@ def main():
  for e in events:
   if e['source_id'].startswith('papi') and 'חולון' not in e['venue']:held.append({'title':e['title'],'source_url':e['source_url'],'reason':'outside Holon'});continue
   e['title']=re.split(r'[\x00-\x08]',e['title'])[0].strip();e['venue']=e['venue'].replace('חולון חולון','חולון')
-  if e['source_id'] in ['hth','mediatheque','cinematheque','design','tarbut'] and 'חולון' not in e['venue']:e['venue']+=' · חולון'
+  if e['source_id'] in ['hth','mediatheque','cinematheque','kids-cinema','design','tarbut'] and 'חולון' not in e['venue']:e['venue']+=' · חולון'
   match=next((x for x in out if base(x['title'])==base(e['title']) and x['start_date']==e['start_date'] and (x['start_time']==e['start_time'] or e['source_id']=='mevalim' and abs(int(x['start_time'][:2])*60+int(x['start_time'][3:])-int(e['start_time'][:2])*60-int(e['start_time'][3:]))<=60)),None)
   if match:held.append({'title':e['title'],'date':e['start_date'],'time':e['start_time'],'source_url':e['source_url'],'reason':'same show and date; primary organizer occurrence retained'});continue
   if e['category']=='community' and e['source_id']=='hth':e['category']='theatre';e['subcategory']='theatre'
@@ -51,7 +51,7 @@ def main():
    e['description']=kind+' ב'+e['venue']+'. פרטי התוכנית, הגיל המתאים וההשתתפות מפורסמים אצל המארגן.'
   aud=set(e.get('audiences',[]))
   if re.search(r'על הבוקר|בין ערביים|קלאסיקל|הפוגת זמר|שרים מכל הלב',e['title']):aud.add('seniors')
-  if e['category']=='kids' or re.search(r'לכל המשפחה|גילי \d|ילדים',e['title']):aud.update(['kids','families'])
+  if e['source_id']=='kids-cinema' or e['category']=='kids' or re.search(r'לכל המשפחה|גילי \d|ילדים',e['title']):aud.update(['kids','families'])
   e['audiences']=sorted(aud);out.append(e)
  # Match official content pages, including cinema and Mediatheque; ticket dates remain untouched.
  from enrich_holon_media import enrich

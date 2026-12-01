@@ -1,8 +1,22 @@
 """Film metadata is shared by identity; sessions always remain Holon-owned."""
-import copy,json
+import copy,json,re
+from urllib.parse import urlsplit
 from pathlib import Path
 from enrich_holon_media import norm
 ROOT=Path(__file__).resolve().parents[1];D=ROOT/'events-preview/holon/data'
+def public_source(url):
+ parts=urlsplit(url or '')
+ return parts.scheme=='https' and bool(parts.hostname)
+
+def verified_trailer(movie):
+ ident=movie.get('trailer_youtube_id') or ''
+ claim=movie.get('trailer_verification') or {}
+ source=movie.get('trailer_source_url')
+ if not re.fullmatch(r'[A-Za-z0-9_-]{11}',ident) or not public_source(source):return False
+ if claim.get('publisher_kind')=='cinema_portal':
+  return claim.get('source_url')==source
+ return claim.get('publisher_kind')=='official_publisher' and claim.get('youtube_id')==ident and public_source(claim.get('author_url'))
+
 def enrich_movies(movies,events):
  registry=json.loads((ROOT/'events-preview/shared/data/movie-editorial.json').read_text())['movies']
  shared={}
@@ -12,20 +26,29 @@ def enrich_movies(movies,events):
  by_title={norm(k):v for k,v in reviewed.items()}
  for m in movies:
   original_id=m['id'];m['editorial']={'title':m['title'],'original_text':by_title.get(norm(m['title']),''),'synopsis_sources':[]}
+  exact_local_review=bool(m['editorial']['original_text'])
   match=shared.get(norm(m['title']))
   if match:
    for key in ['trailer_youtube_id','trailer_source_url','trailer_source_name','trailer_verification','runtime_minutes','age_rating','genres','director','cast','year','poster_candidates']:
     if match.get(key):m[key]=copy.deepcopy(match[key])
    record=next((v for v in registry.values() if norm(v['title'])==norm(m['title'])),None)
-   if record:m['editorial']=copy.deepcopy(record)
-   elif not m['editorial']['original_text']:m['editorial']['original_text']=match.get('synopsis','')
+   if record and not exact_local_review:m['editorial']=copy.deepcopy(record)
   event=next((e for e in events if e['category']=='cinema' and e['title']==m['title']),None)
   if event:
-   if event.get('image_source_url'):m['editorial']['synopsis_sources']=[event['image_source_url']]
+   if exact_local_review:
+    m['editorial']['synopsis_sources']=[event.get('image_source_url') or event.get('source_url')]
    if event.get('trailer_youtube_id'):
     m['trailer_youtube_id']=event['trailer_youtube_id'];m['trailer_source_url']=event.get('trailer_source_url');m['trailer_verification']={'publisher_kind':'cinema_portal','source_url':event.get('trailer_source_url')}
-  if m['editorial']['original_text']:
-   m['editorial_text']=m['editorial']['original_text'];m['synopsis']=m['editorial_text'][:260]
+  original=m['editorial'].get('original_text') or ''
+  sources=[u for u in m['editorial'].get('synopsis_sources',[]) if isinstance(u,str) and public_source(u)]
+  same_title=norm(m['editorial'].get('title') or '')==norm(m['title'])
+  if same_title and original and sources and 'פרטי התוכנית' not in original:
+   m['editorial_text']=original;m['synopsis']=original[:260];m['synopsis_status']='reviewed'
+  else:
+   m['editorial']={'title':m['title'],'original_text':'','synopsis_sources':[]}
+   m['editorial_text']=None;m['synopsis']='';m['synopsis_status']='pending_review'
+  if not verified_trailer(m):
+   for key in ('trailer_youtube_id','trailer_source_url','trailer_source_name','trailer_verification'):m.pop(key,None)
   m['metadata_scope']='film_only; local venues and sessions preserved'
   assert m['id']==original_id
 
@@ -41,5 +64,10 @@ def apply_descriptions(events):
 def write_media_report(events,movies):
  p=D/'quality-report.json';report=json.loads(p.read_text()) if p.exists() else {}
  report['media_audit']={'checked_at':__import__('datetime').date.today().isoformat(),'occurrences':len(events),'official_image_occurrences':sum(e.get('image_role')=='official_promotional' for e in events),'unique_official_images':len({e['image']for e in events if e.get('image_role')=='official_promotional'}),'films':len(movies),'films_with_source_art':sum(m['poster_verification']['kind']=='official_promotional'for m in movies),'verified_trailers':sum(bool(m.get('trailer_youtube_id'))for m in movies),'pending_source_art':[{'id':e['id'],'title':e['title'],'source_url':e['source_url']}for e in events if e.get('image_role')!='official_promotional'],'fallback_policy':'Readable title card; no repeated generic event photograph'}
+ report['film_metadata_pending']={
+  'artwork':[m['title'] for m in movies if m['poster_verification']['kind']=='pending_official_art'],
+  'reviewed_synopsis':[m['title'] for m in movies if m['synopsis_status']=='pending_review'],
+  'verified_trailer':[m['title'] for m in movies if not m.get('trailer_youtube_id')],
+ }
  report['event_photos']=report['media_audit']['official_image_occurrences']
  p.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')

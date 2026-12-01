@@ -17,7 +17,7 @@ def get(url):
 def clean(s):return re.sub(r'\s+',' ',s or '').strip()
 def classify(title,text,sid):
  s=title+' '+text[:450]
- if sid=='cinematheque' or re.search(r'בדיבוב|הקרנת|שנת יציאה|[Cc]inema',s):return 'cinema'
+ if sid in ('cinematheque','kids-cinema') or re.search(r'בדיבוב|הקרנת|שנת יציאה|[Cc]inema',s):return 'cinema'
  if re.search(r'סטנד.?אפ|דניאל סטיופין|רועי לוי|אלי פיניש|אורי חזקיה|אסף יצחקי|גיורא זינגר|דניאל חן|הדר לוי|חן מזרחי|יובל סמו|יונתן ברק|לירון אופיר',s):return 'standup'
  if re.search(r'לגיל|גילי|ילדים|שעת סיפור|קטנטנים|כראמל|האריה שבפנים|נילס|קרקס|חוג איור|סדנ|אוצר החברות|בשביל עם חברים|ג.ק ואפון|דני דני|הממלכה הקטנטנה|המסע של|זהבה ושלושת|טרזן|לולי שבלולי|מוכר הכובעים|מחסן השטוזים|מעשה בחמישה|מר צפרדע|סבתא בישלה|סיפור טעים|עמי ותמי|קסם של|רחוב חנוכה|שוליית האור|שוקו וניל|אליסה בארץ|אצבעוני|הילד שהדליק|המכבים|מלכת השלג|סיפור לקטנטנים',s) and not re.search(r'לגילאי 60|גיל השלישי',s):return 'kids'
  if re.search(r'הרצא|מאחורי הקלעים|שיחה עם|תרבות ודעת|מסע עולמי|אלצהיימר|נשואה לפשע|דרמה בסיפורי|מה זה להיות יהודי',s):return 'lecture'
@@ -113,7 +113,7 @@ def enrich(e):
   paras=[clean(p.get_text(' ',strip=True)) for p in main.select('p')]
   paras=[p for p in paras if 50<len(p)<1500 and not re.search(r'עוגיות|זכויות|נגישות|הזנת|סיסמה|התחברות|מדיניות|ניוזלטר|דואר אלקטרוני',p)]
   e['description']='\n\n'.join(dict.fromkeys(paras))[:1800]
-  if e['source_id']!='cinematheque':
+  if e['source_id'] not in ('cinematheque','kids-cinema'):
    updated=classify(e['title'],e['description'],e['source_id'])
    if updated!='community':e['category']=updated
    e['subcategory']=subcat(e['category'],e['title'],e['source_id'])

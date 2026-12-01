@@ -13,12 +13,37 @@ def validate_cinema_projection(events,movies):
  if len(movies)!=len({m['title'] for m in movies}):raise ValueError('Duplicate film cards')
  if len(actual)!=len(set(actual)):raise ValueError('Duplicate screening sessions')
  if set(actual)!=expected:raise ValueError('Cinema cards do not match the owned screening feed')
- if len({m['poster_url'] for m in movies})!=len(movies):raise ValueError('Films must have distinct artwork')
+ official=[]
+ for m in movies:
+  poster=m.get('poster_url');verification=m.get('poster_verification',{})
+  if verification.get('kind')=='pending_official_art':
+   if poster is not None or verification.get('url') is not None or m.get('poster_credit') or m.get('poster_alt'):
+    raise ValueError('Pending artwork must not display an image or credit')
+  elif verification.get('kind')=='official_promotional' and poster and verification.get('url')==poster:
+   if not m.get('poster_credit'):raise ValueError('Official artwork must have a credit')
+   official.append(poster)
+  else:raise ValueError('Unverified film artwork')
+ if len(official)!=len(set(official)):raise ValueError('Films must have distinct artwork')
+
+def validate_film_text_and_trailer(movie):
+ sys.path.insert(0,str(R/'scripts'))
+ from holon_cinema_metadata import norm,public_source,verified_trailer
+ text=movie.get('editorial_text') or ''
+ synopsis=movie.get('synopsis') or ''
+ editorial=movie.get('editorial') or {}
+ if movie.get('synopsis_status')=='reviewed':
+  sources=editorial.get('synopsis_sources') or []
+  if not text or 'פרטי התוכנית' in text or text!=editorial.get('original_text') or synopsis!=text[:260] or norm(movie['title'])!=norm(editorial.get('title') or '') or not sources or not all(public_source(u) for u in sources):
+   raise ValueError('Reviewed synopsis lacks exact film identity or provenance')
+ elif movie.get('synopsis_status')!='pending_review' or text or synopsis or editorial.get('original_text'):
+  raise ValueError('Pending synopsis must not display unreviewed text')
+ if any(movie.get(k) for k in ('trailer_youtube_id','trailer_verification','trailer_source_url')) and not verified_trailer(movie):
+  raise ValueError('Trailer lacks verified identity or source')
 
 class CinemaProjectionRegression(unittest.TestCase):
  def setUp(self):
   self.events=[dict(title=f'Film {i}',category='cinema',start_date='2026-11-09',start_time='18:00',booking_url=f'https://cinema.example/{i}') for i in range(29)]
-  self.movies=[dict(title=e['title'],poster_url=f'https://cinema.example/{i}.jpg',venues=[dict(sessions=[dict(date=e['start_date'],time=e['start_time'],booking_url=e['booking_url'])])]) for i,e in enumerate(self.events)]
+  self.movies=[dict(title=e['title'],poster_url=f'https://cinema.example/{i}.jpg',poster_credit='Cinema',poster_verification={'url':f'https://cinema.example/{i}.jpg','kind':'official_promotional'},venues=[dict(sessions=[dict(date=e['start_date'],time=e['start_time'],booking_url=e['booking_url'])])]) for i,e in enumerate(self.events)]
  def test_29_real_films_are_valid(self):validate_cinema_projection(self.events,self.movies)
  def test_missing_film_is_rejected(self):
   with self.assertRaisesRegex(ValueError,'do not match'):validate_cinema_projection(self.events,self.movies[:-1])
@@ -30,7 +55,36 @@ class CinemaProjectionRegression(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,'Duplicate screening'):validate_cinema_projection(self.events,self.movies)
  def test_reused_art_is_rejected(self):
   self.movies[0]['poster_url']=self.movies[1]['poster_url']
+  self.movies[0]['poster_verification']['url']=self.movies[1]['poster_url']
   with self.assertRaisesRegex(ValueError,'distinct artwork'):validate_cinema_projection(self.events,self.movies)
+
+ def test_missing_artwork_can_use_title_cards(self):
+  for movie in self.movies[:2]:
+   movie.update(poster_url=None,poster_credit=None,poster_verification={'url':None,'kind':'pending_official_art'})
+  validate_cinema_projection(self.events,self.movies)
+ def test_pending_artwork_cannot_display_placeholder(self):
+  self.movies[0]['poster_verification']={'url':None,'kind':'pending_official_art'}
+  with self.assertRaisesRegex(ValueError,'Pending artwork'):validate_cinema_projection(self.events,self.movies)
+
+class FilmMetadataRegression(unittest.TestCase):
+ def setUp(self):
+  self.film={'title':'סרט בדיקה','synopsis_status':'pending_review','synopsis':'','editorial_text':None}
+ def test_schedule_may_ship_without_unreviewed_text_or_trailer(self):
+  validate_film_text_and_trailer(self.film)
+ def test_pending_synopsis_cannot_display_generic_filler(self):
+  self.film['synopsis']='פרטי התוכנית מפורסמים אצל המארגן'
+  with self.assertRaisesRegex(ValueError,'Pending synopsis'):validate_film_text_and_trailer(self.film)
+ def test_reviewed_synopsis_requires_matching_title_and_source(self):
+  self.film.update(synopsis_status='reviewed',synopsis='טקסט מקורי',editorial_text='טקסט מקורי',editorial={'title':self.film['title'],'original_text':'טקסט מקורי','synopsis_sources':['https://cinema.example/verified']})
+  validate_film_text_and_trailer(self.film)
+  self.film['editorial']['title']='סרט אחר'
+  with self.assertRaisesRegex(ValueError,'exact film identity'):validate_film_text_and_trailer(self.film)
+ def test_trailer_requires_valid_video_id_and_matching_source(self):
+  source='https://cinema.example/verified'
+  self.film.update(trailer_youtube_id='abcdefg0123',trailer_source_url=source,trailer_verification={'publisher_kind':'cinema_portal','source_url':source})
+  validate_film_text_and_trailer(self.film)
+  self.film['trailer_verification']['source_url']='https://cinema.example/other'
+  with self.assertRaisesRegex(ValueError,'Trailer lacks'):validate_film_text_and_trailer(self.film)
 
 class HolonRelease(unittest.TestCase):
  def test_dated_local_occurrences(self):
@@ -88,9 +142,7 @@ class HolonRelease(unittest.TestCase):
   self.assertEqual(classify('סרט חדש','בימוי: במאי הסרט','cinematheque'),'cinema')
  def test_cinema_has_specific_art_and_real_synopses(self):
   movies=read('cinema')['movies'];validate_cinema_projection(read('events')['events'],movies)
-  self.assertTrue(all(m['poster_verification']['kind']=='official_promotional' for m in movies),[(m['title'],m['poster_verification']) for m in movies if m['poster_verification']['kind']!='official_promotional'])
-  self.assertTrue(all(m.get('editorial_text') and 'פרטי התוכנית' not in m['synopsis'] for m in movies))
-  self.assertGreaterEqual(sum(bool(m.get('trailer_youtube_id'))for m in movies),10)
+  for m in movies:validate_film_text_and_trailer(m)
   for m in movies:
    for v in m['venues']:
     self.assertIn('חולון' if v['id']=='cinema-city' else 'מדיטק',v['name'])

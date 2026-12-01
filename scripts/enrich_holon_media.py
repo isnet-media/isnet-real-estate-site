@@ -62,7 +62,7 @@ def enrich(events):
   except Exception as ex:print('SOURCE_UNAVAILABLE',host,str(ex)[:100],flush=True)
  jobs={}
  for e in events:
-  allowed=['mediatheque.org.il','cinemaholon.org.il','kids-cinema.org.il'] if e['source_id'] in ['mediatheque','cinematheque','design'] else ['hth.co.il'] if e['source_id']=='hth' else ['mediatheque.org.il','hth.co.il'] if e['source_id']=='mevalim' else []
+  allowed=['mediatheque.org.il','cinemaholon.org.il','kids-cinema.org.il'] if e['source_id'] in ['mediatheque','cinematheque','kids-cinema','design'] else ['hth.co.il'] if e['source_id']=='hth' else ['mediatheque.org.il','hth.co.il'] if e['source_id']=='mevalim' else []
   candidates=[(max(score(e['title'],x) for x in names),u) for u,names in urls.items() if any(h in u for h in allowed)]
   candidates=[x for x in candidates if x[0]>=.9]
   if 'עולם הדיבוב' in e['title'] and 'האי הנעלם' in e['title']:
