@@ -56,7 +56,9 @@ def build():
     for slug,city in EVENTS.items():
         folder=ROOT/'events-preview'/slug
         pages=[(folder/rel,topic) for rel,topic in EVENT_TOPICS.items() if (folder/rel).exists() and '<head' in (folder/rel).read_text().lower()]
-        links=[(url(path),topic+' ב'+city) for path,topic in pages if path.name!='index.html']
+        # Kiryat Gat has occasional local screenings, not a promoted cinema section.
+        links=[(url(path),topic+' ב'+city) for path,topic in pages
+               if path.name!='index.html' and (slug!='kiryat-gat' or path.name!='cinema.html')]
         # Existing static category pages already enforce publication and expiry rules.
         manifest=folder/'data/seo-index.json'
         if manifest.exists():

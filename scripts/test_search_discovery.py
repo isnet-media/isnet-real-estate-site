@@ -20,7 +20,13 @@ for city,c in EDITIONS.items():
  assert identity['spatialCoverage']['name']==c['name']
  assert identity['publisher']['name']==c['publisher']
  assert identity['publisher']['url']==c['publisher_url']
- assert home.find('a',href=home_url+'cinema/')
+ if city=='kiryat-gat':
+  assert not home.find('a',href=home_url+'cinema/')
+  assert not home.find('a',href=home_url+'cinema.html')
+  assert not home.select_one('nav[aria-label="דפי הסרטים"]')
+  assert home.select_one('.searchDiscoveryLinks a[href*="/discover/"]')
+ else:
+  assert home.find('a',href=home_url+'cinema/')
  manifest=json.loads((folder/'data/seo-index.json').read_text())
  assert manifest['events'],city
  for record in list(manifest['events'].values())+list(manifest['pages'].values()):
