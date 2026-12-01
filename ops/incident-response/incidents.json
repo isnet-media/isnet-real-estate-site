@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T06:23:02.376Z",
+  "updated_at": "2026-12-01T09:07:24Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -5232,7 +5232,7 @@
       "checkpoint": "ops/incident-response/inbox/66f4eaea-b874-8326-9b23-1510b4bf3d77-sports-research-identity-checkpoint.json",
       "prevention": "Keep actual executor identity separate from intended owner; explicit active-role reconciliation before approval/CAS. Procedural mitigation only; no runtime fixed_verified claim.",
       "remaining": "Inspect scheduler/context isolation and result attribution for these exact two runs/conversations through the platform runtime; this connector exposes task prompt/result metadata but not execution routing logs or an isolation-repair operation. Do not replay/trigger tasks or change schedules to simulate repair.",
-      "last_observed_at": "2026-11-30T09:48:25Z",
+      "last_observed_at": "2026-12-01T09:07:24Z",
       "new_runtime_evidence": {
         "schema_version": 1,
         "kind": "automation_result_attribution_mismatch",
@@ -5428,6 +5428,28 @@
           "observed_at": "2026-11-30T08:52:58.576Z",
           "evidence": "ops/tlvnet-stability/observations/2026-11-30/5f4617d6-9918-8322-b32d-abd977ef56db.json",
           "inbox": "ops/incident-response/inbox/5f4617d6-9918-8322-b32d-abd977ef56db-sports-result-attribution-recurrence.json"
+        },
+        {
+          "observed_at": "2026-12-01T09:07:24Z",
+          "controller_run_id": "4e26e121-c154-832e-9865-057604f7c2c2",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-01/4e26e121-c154-832e-9865-057604f7c2c2.json",
+          "kind": "distinct_task_pairs_identical_result_text",
+          "pairs": [
+            {
+              "recorded_task": "supermarkets",
+              "run_id": "cdc90dbd-59a8-8323-b041-57d3749be908",
+              "same_text_as": "news",
+              "correct_scope_run_id": "76cbbbf3-f0c4-8326-bcf9-bccaba7c3723"
+            },
+            {
+              "recorded_task": "controller_previous",
+              "run_id": "ed12afe1-34c4-832e-83ce-709c5364a480",
+              "same_text_as": "sports",
+              "correct_scope_run_id": "a7635b64-3fb0-8328-8171-07cc6cff75c8"
+            }
+          ],
+          "root": "unconfirmed",
+          "effect": "Supermarket refresh outcome not attributable; sports independently published."
         }
       ],
       "impact": "29 November evening TLVNET sports result repeats the controller result. No owner-approved publication under revision 5 verified; three draft checkpoints retained, including an alternate draft of an already published match.",
@@ -5462,6 +5484,13 @@
         "qualification": "Same combined terminal report was attached to two separate attempts. Culture's owner receipt identifies its release; the already verified Future live release is no evidence of a second new release. Runtime mechanism unconfirmed.",
         "evidence": "ops/tlvnet-stability/observations/2026-11-30/aa1ecc08-0664-8322-8829-d5b3e0e58f05.json",
         "observed_at": "2026-11-30T09:48:25Z"
+      },
+      "updated_at": "2026-12-01T09:07:24Z",
+      "latest_result_attribution_observation": {
+        "observed_at": "2026-12-01T09:07:24Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-01/4e26e121-c154-832e-9865-057604f7c2c2.json",
+        "root_confirmed": false,
+        "supermarket_result_verified": false
       }
     },
     {
@@ -12032,7 +12061,7 @@
     },
     {
       "id": "tlvnet-night-continuity-no-future-after-today-wrong-scope-receipt",
-      "status": "open",
+      "status": "mitigated",
       "signature": "TLVNET/night/week-window/only-today-plus-guide-result-on-night-owner",
       "last_owner_run_id": "35627138-33b4-8327-b96f-b635eab805de",
       "owner_task_id": "Automation_53543605ce188191ba90f3f1979203dc",
@@ -12060,12 +12089,12 @@
         "scope": "night research checkpoint without a new release; no fresh dated event found at Teder and Levontin ticket terms not verified"
       },
       "automatic_execution_root_cause": "Unconfirmed. Verified result attribution mismatch plus thin live inventory. Owner source journal shows some correctly scoped research.",
-      "next_action": "Reconcile the next existing owner terminal receipt with the night ledger and real public URLs. Require same task/run attribution and distinguish evidence-based no_update from reported publication. Retain only approved and genuinely future occurrences.",
+      "next_action": "Monitor the next owner cycle and upcoming inventory after expiry. Earlier result association fault remains unconfirmed under the runtime incident.",
       "inbox": "ops/incident-response/inbox/f524cbbe-e520-8322-9d33-9f51044365e0-tlvnet-night-continuity.json",
       "evidence": "ops/tlvnet-stability/observations/2026-11-30/f524cbbe-e520-8322-9d33-9f51044365e0.json",
       "first_seen_at": "2026-11-30T06:59:37Z",
       "last_seen_at": "2026-11-30T06:59:37Z",
-      "updated_at": "2026-11-30T06:59:37Z",
+      "updated_at": "2026-12-01T09:07:24Z",
       "occurrences": [
         {
           "controller_run": "5f4617d6-9918-8322-b32d-abd977ef56db",
@@ -12078,14 +12107,34 @@
           "candidates_pending": 4,
           "evidence": "ops/tlvnet-stability/observations/2026-11-30/5f4617d6-9918-8322-b32d-abd977ef56db.json",
           "inbox": "ops/incident-response/inbox/culture-night-2026-11-30T07-53-30Z-67c6630745be08.json"
+        },
+        {
+          "observed_at": "2026-12-01T09:07:24Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-01/4e26e121-c154-832e-9865-057604f7c2c2.json",
+          "owner_run_id": "e9231d15-80e8-8331-b8f5-2f86c63df34e",
+          "results_match": true,
+          "future_7d": 3,
+          "after_today": 2,
+          "public_routes": [
+            "https://tlvnet.com/night/",
+            "https://tlvnet.com/night/sections/tonight"
+          ],
+          "status": "live_upcoming_inventory_recovered"
         }
       ],
-      "last_observed_at": "2026-11-30T09:48:25Z",
+      "last_observed_at": "2026-12-01T09:07:24Z",
       "latest_cycle_readback": {
-        "observed_at": "2026-11-30T20:04:49.588Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-11-30/f947850e-73c8-8332-b883-96924075fe76.json",
-        "status": "known_open_no_future_events_stale_card_now_absent",
-        "future_7d": 0
+        "observed_at": "2026-12-01T09:07:24Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-01/4e26e121-c154-832e-9865-057604f7c2c2.json",
+        "owner_run_id": "e9231d15-80e8-8331-b8f5-2f86c63df34e",
+        "results_match": true,
+        "future_7d": 3,
+        "after_today": 2,
+        "public_routes": [
+          "https://tlvnet.com/night/",
+          "https://tlvnet.com/night/sections/tonight"
+        ],
+        "status": "live_upcoming_inventory_recovered"
       }
     },
     {
@@ -12233,7 +12282,7 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/a1432fbc-0e98-832e-b953-c001a754d196.json"
     }
   ],
-  "last_review_runKey": "ops-2026-12-01-a1432fbc-0e98-832e-b953-c001a754d196",
+  "last_review_runKey": "ops-2026-12-01-4e26e121-c154-832e-9865-057604f7c2c2",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
