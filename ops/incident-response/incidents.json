@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T09:07:24Z",
+  "updated_at": "2026-12-01T10:27:29Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -11174,7 +11174,7 @@
     },
     {
       "id": "tlvnet-photo-bank-ai-caption-label-housing-eligibility-2027",
-      "status": "fixed_verified",
+      "status": "mitigated",
       "classification": "publication_gate_metadata",
       "owner_task_id": "Automation_53543605ce188191ba90f3f1979203dc",
       "owner_run_key": "daf7cd27-bd26-442e-b0e0-c6491618df8b",
@@ -11200,7 +11200,36 @@
       "public_article": "https://tlvnet.com/news/tel-aviv-affordable-rent-eligibility-20261129",
       "public_credit": "אילוסטרציה – AI",
       "inbox": "ops/incident-response/inbox/2026-11-29-culture-bank-caption-daf7cd27.json",
-      "evidence": "ops/tlvnet-stability/observations/2026-11-29/d52dd622-a4a8-8324-ae70-04a7e67aa1c1.json"
+      "evidence": "ops/tlvnet-stability/observations/2026-11-29/d52dd622-a4a8-8324-ae70-04a7e67aa1c1.json",
+      "occurrences": [
+        {
+          "observed_at": "2026-12-01T10:27:29Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-01/2faa66fb-c114-832a-b1f7-0dc41238d03c.json",
+          "source_receipt": "ops/incident-response/inbox/2026-12-01-economy-bank-caption-validation.json",
+          "asset_id": "afterschool-backpack-editorial-20261201",
+          "status": "mitigated_in_source_publication_pending",
+          "distinct_asset": true,
+          "shared_cause": "The generated-asset validator requires the explicit Hebrew illustration label. The asset used a generic illustration caption and failed validation.",
+          "photo_bank_validator_exit": 0,
+          "rights_or_asset_hash_changed": false,
+          "public_verification": "pending owner deployment"
+        }
+      ],
+      "last_observed_at": "2026-12-01T10:27:29Z",
+      "updated_at": "2026-12-01T10:27:29Z",
+      "latest_occurrence": {
+        "observed_at": "2026-12-01T10:27:29Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-01/2faa66fb-c114-832a-b1f7-0dc41238d03c.json",
+        "source_receipt": "ops/incident-response/inbox/2026-12-01-economy-bank-caption-validation.json",
+        "asset_id": "afterschool-backpack-editorial-20261201",
+        "status": "mitigated_in_source_publication_pending",
+        "distinct_asset": true,
+        "shared_cause": "The generated-asset validator requires the explicit Hebrew illustration label. The asset used a generic illustration caption and failed validation.",
+        "photo_bank_validator_exit": 0,
+        "rights_or_asset_hash_changed": false,
+        "public_verification": "pending owner deployment"
+      },
+      "next_action": "Use explicit illustration classification at asset registration. Verify the new occurrence after the existing owner's terminal deployment before closing it."
     },
     {
       "id": "tlvnet-photo-credit-cc-modification-notice-filter",
@@ -12282,7 +12311,7 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/a1432fbc-0e98-832e-b953-c001a754d196.json"
     }
   ],
-  "last_review_runKey": "ops-2026-12-01-4e26e121-c154-832e-9865-057604f7c2c2",
+  "last_review_runKey": "ops-2026-12-01-2faa66fb-c114-832a-b1f7-0dc41238d03c",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
