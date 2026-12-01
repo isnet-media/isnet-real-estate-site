@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T03:11:53.541Z",
+  "updated_at": "2026-12-01T04:39:28.523Z",
   "controller_task_id": "Automation_9776808c73848191a9d748dd09315960",
   "last_processed_run_created_at": "2026-11-30T06:54:44.985322Z",
   "initial_history": {
@@ -3120,11 +3120,11 @@
   "last_verified_public_readback_run": "da4eb19e-4af0-8320-b5f5-8b6b1f73e28f",
   "last_cycle": {
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "run_id": "c0516721-4644-832e-9cf8-5b10e7854ad1",
-    "runKey": "ops-2026-12-01-c0516721-4644-832e-9cf8-5b10e7854ad1",
-    "observed_at": "2026-12-01T03:11:53.541Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-01/c0516721-4644-832e-9cf8-5b10e7854ad1.json",
-    "status": "no_material_change",
+    "run_id": "848802de-51e0-832e-ba79-072b7f0b1c01",
+    "runKey": "ops-2026-12-01-848802de-51e0-832e-ba79-072b7f0b1c01",
+    "observed_at": "2026-12-01T04:39:28.523Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-01/848802de-51e0-832e-ba79-072b7f0b1c01.json",
+    "status": "incident_update",
     "private_definition_revision": 5,
     "policy_version": "2026-11-15/1.2"
   },
@@ -3983,7 +3983,9 @@
     "isnet-beer-sheva-public-release-layout-and-seo-registration",
     "herzliya-cinema-shared-editorial-uptake-missing",
     "tlvnet-wolfgang-existing-card-poster-missing",
-    "tlvnet-night-continuity-no-future-after-today-wrong-scope-receipt"
+    "tlvnet-night-continuity-no-future-after-today-wrong-scope-receipt",
+    "isnet-holon-event-title-resets-shared-search",
+    "isnet-holon-cinema-artwork-synopsis-qa"
   ],
   "processed_inbox_entries": [
     "ef60759f-874c-8332-aabc-d09b34980c0b-1.json",
@@ -4449,9 +4451,18 @@
     "ops/incident-response/inbox/e99f02df-d01c-832e-8ed5-aedce9243fe5-1.json",
     "ops/incident-response/inbox/community-20261130T111519Z-f6596d42-e7be-4884-887e-dc7bd5107ab5.json",
     "ops/incident-response/inbox/consumer-20261130T120421095Z-consumer30-1796040261095-40rukh9bf2exrpw4f7dug.json",
-    "ops/incident-response/inbox/20261130-evening-sports-source-followup.json"
+    "ops/incident-response/inbox/20261130-evening-sports-source-followup.json",
+    "ops/incident-response/inbox/20261201-restaurant-network-control.json",
+    "ops/incident-response/inbox/46574195875-1.json",
+    "ops/incident-response/inbox/46574251453-1.json",
+    "ops/incident-response/inbox/46574282401-1.json",
+    "ops/incident-response/inbox/46574806650-1.json",
+    "ops/incident-response/inbox/46575461313-1.json"
   ],
-  "pending_github_run_ids": [],
+  "pending_github_run_ids": [
+    46577165174,
+    46577149090
+  ],
   "cycle_history": [
     {
       "task_id": "Automation_9776808c73848191a9d748dd09315960",
@@ -6599,8 +6610,8 @@
     "evidence": "ops/tlvnet-stability/observations/2026-11-30/f2369f08-1e84-8332-b0b2-0645b2ce8912.json",
     "new_rows_this_cycle": 0,
     "public_verification": "Provider receipt only.",
-    "last_checked_at": "2026-12-01T03:11:53.541Z",
-    "check_evidence": "ops/tlvnet-stability/observations/2026-12-01/c0516721-4644-832e-9cf8-5b10e7854ad1.json"
+    "last_checked_at": "2026-12-01T04:39:28.523Z",
+    "check_evidence": "ops/tlvnet-stability/observations/2026-12-01/848802de-51e0-832e-ba79-072b7f0b1c01.json"
   },
   "publisher_manual_recovery": {
     "observed_at": "2026-11-14T04:55:32.725Z",
@@ -11403,30 +11414,51 @@
     }
   },
   "actions_delta_checkpoint": {
-    "from": "2026-11-30T19:46:41Z",
-    "watermark": "2026-11-30T20:31:03Z",
+    "from": "2026-11-30T20:31:03Z",
+    "watermark": "2026-12-01T04:27:23Z",
     "boundary_crossed": true,
     "boundary_ids": [
-      46352191806,
-      46352191733,
-      46352191696
-    ],
-    "watermark_ids": [
       46506952927
     ],
-    "pages": 1,
-    "seen_count": 19,
-    "new_runs": 4,
-    "failures": [],
+    "watermark_ids": [
+      46575853087
+    ],
+    "pages": 2,
+    "seen_count": 75,
+    "new_runs": 74,
+    "failures": [
+      46575461313,
+      46574806650,
+      46574282401,
+      46574251455,
+      46574251453,
+      46574195875
+    ],
     "recent_audit_success": [
       46292540627,
       46291403994
     ],
-    "full_logs_read": 0,
-    "pending": [],
-    "observed_at": "2026-11-30T22:06:49.420Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-01/d1731733-80d8-832e-9b5f-a2af70ff0aca.json",
-    "pending_run_ids": [],
+    "full_logs_read": 6,
+    "pending": [
+      {
+        "id": 46577165174,
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46577165174"
+      },
+      {
+        "id": 46577149090,
+        "status": "in_progress",
+        "conclusion": null,
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46577149090"
+      }
+    ],
+    "observed_at": "2026-12-01T04:39:28.523Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-01/848802de-51e0-832e-ba79-072b7f0b1c01.json",
+    "pending_run_ids": [
+      46577165174,
+      46577149090
+    ],
     "latest_queue_worker_job": {
       "run_id": 46441761459,
       "job_id": 141928397964,
@@ -11453,8 +11485,8 @@
     ],
     "subsequent_successful_pages_run": 46456887844,
     "public_event_readback_run": 46457382583,
-    "last_checked_at": "2026-12-01T03:11:53.541Z",
-    "check_evidence": "ops/tlvnet-stability/observations/2026-12-01/c0516721-4644-832e-9cf8-5b10e7854ad1.json"
+    "last_checked_at": "2026-12-01T04:39:28.523Z",
+    "check_evidence": "ops/tlvnet-stability/observations/2026-12-01/848802de-51e0-832e-ba79-072b7f0b1c01.json"
   },
   "remaining_followup": [
     "18historical inbox paths",
@@ -11907,1534 +11939,1558 @@
     }
   },
   "inbox_inventory_checkpoint": {
-    "observed_at": "2026-11-30T09:48:25Z",
-    "files": [
-      {
+    "observed_at": "2026-12-01T04:39:28.523Z",
+    "files": {
+      "0": {
         "path": "ops/incident-response/inbox/01a1d3fd-dc9b-7622-91a6-fd0834fae599-1.json",
         "sha": "31eca6c586cdaaa07426282763770293292f9970"
       },
-      {
+      "1": {
         "path": "ops/incident-response/inbox/01a1d3fd-dc9b-7622-91a6-fd0834fae599-2.json",
         "sha": "77628b49c3418109a2b80ec686b5a2337f5eaaf8"
       },
-      {
+      "2": {
         "path": "ops/incident-response/inbox/08a7e9f6-cc00-832e-a764-0743b12984db-news-nested-publication-receipt.json",
         "sha": "8879023cd5893bbcb020c5ff4ff9319e263f665c"
       },
-      {
+      "3": {
         "path": "ops/incident-response/inbox/09a818b2-b278-832a-b5b1-29dff01686d0-1.json",
         "sha": "d33a53d7a0d83081fd571fbd164bb996dcea6522"
       },
-      {
+      "4": {
         "path": "ops/incident-response/inbox/0ba50283-5f4c-832c-a319-5676f8d9f760-sports-research-role-handoff.json",
         "sha": "d86fdbb39b8af11806329705fe48a90ade6321b5"
       },
-      {
+      "5": {
         "path": "ops/incident-response/inbox/0fef72fc-fe30-832a-9259-77015b8a0f3b-dispatch-repair.json",
         "sha": "2ab6809a43026929420fe6f4cf3b353ba9dfa822"
       },
-      {
+      "6": {
         "path": "ops/incident-response/inbox/122b42e1-c6bc-8325-9797-95a2377b76c0-1.json",
         "sha": "cf199524ac40cf01f24813e8cd1a332ff5de232c"
       },
-      {
+      "7": {
         "path": "ops/incident-response/inbox/12c2c4b8-09e4-832e-9dff-a385525c9bc7-historical-holon-search.json",
         "sha": "ddf24e21ab0d461ab4e8ea64e039b98d57528d48"
       },
-      {
+      "8": {
         "path": "ops/incident-response/inbox/14bffc64-84e4-8322-85e1-bbeff20b8240-instagram-web-composer.json",
         "sha": "9bf45786b65bba34a489001f583ec443206bcd67"
       },
-      {
+      "9": {
         "path": "ops/incident-response/inbox/16393a6e-7de0-8331-b22c-ff087e54b7c9-1.json",
         "sha": "502b9fb9648ac75e1394640dd1f0606ca0644495"
       },
-      {
+      "10": {
         "path": "ops/incident-response/inbox/1b1c98bb-0cec-832e-a20b-b2f45dcd4958-1.json",
         "sha": "222893d00672beec65f400dd5e8de7a03c785ebd"
       },
-      {
+      "11": {
         "path": "ops/incident-response/inbox/1eedc47d-d7cc-8324-8e58-88e0610fa17e-sports-attribution-and-cms61-lease.json",
         "sha": "989f18381399af37a2193156c0dc20ca29a70383"
       },
-      {
+      "12": {
         "path": "ops/incident-response/inbox/1eeeaba5-b3a8-832e-b3f5-4322c5faf65d-super-public-approval-scope.json",
         "sha": "756c3d4c790e5e67fa028d3e643cbef041e105e6"
       },
-      {
+      "13": {
         "path": "ops/incident-response/inbox/2026-11-16-economy-tech-fa8047fe-publication-pending.json",
         "sha": "f9457041dea151d5e45415bce3ffc9750b2f1d80"
       },
-      {
+      "14": {
         "path": "ops/incident-response/inbox/2026-11-16T090100Z-future-isnet-create-post-invalid-argument.json",
         "sha": "24d23740e41ab55d59d44e54d50d73f7e8a23547"
       },
-      {
+      "15": {
         "path": "ops/incident-response/inbox/2026-11-17T091825Z-culture-gedera-home-gateway-stale.json",
         "sha": "7331d3a7e397e70a7802196f522bc87e0f4764e0"
       },
-      {
+      "16": {
         "path": "ops/incident-response/inbox/2026-11-19-cinema-v2-continuation-20-cinema-20261119-1795101154.json",
         "sha": "3de0306c8c73b63192f09e589a9a273a3d528ccd"
       },
-      {
+      "17": {
         "path": "ops/incident-response/inbox/2026-11-19-cinema-v2-progress.json",
         "sha": "c92d749304f5bc44627a4bb06d120170a3272937"
       },
-      {
+      "18": {
         "path": "ops/incident-response/inbox/2026-11-19-cinema-v2-verification-cinema-20261119-1795101154.json",
         "sha": "1e8d476903192b9cda203060c7c03cd2ce17c7e8"
       },
-      {
+      "19": {
         "path": "ops/incident-response/inbox/2026-11-19-news-evening-20261119-1795107991-verified.json",
         "sha": "5d253c3ac0b464f328c5e0de983394ff0483a6f2"
       },
-      {
+      "20": {
         "path": "ops/incident-response/inbox/2026-11-19-news-morning-python-bs4.json",
         "sha": "d06aaa413a1236e3c6792b07793f1a9a515fea4e"
       },
-      {
+      "21": {
         "path": "ops/incident-response/inbox/2026-11-19-news-noon-prepared-1795090419252.json",
         "sha": "beff3a1430dad9756b29e0559b03f11c57e5986c"
       },
-      {
+      "22": {
         "path": "ops/incident-response/inbox/2026-11-19-real-estate-home-rail-count-result.json",
         "sha": "3e0840eaa347087fe3dc11bc6ab0bb874a74f8d0"
       },
-      {
+      "23": {
         "path": "ops/incident-response/inbox/2026-11-19-real-estate-home-rail-count.json",
         "sha": "fed05be48174a7f188aaf6e094d01a19f7f613e5"
       },
-      {
+      "24": {
         "path": "ops/incident-response/inbox/2026-11-20-culture-night-20261120-1795160838-readback.json",
         "sha": "64590693888134c3d95ae598645ff51f60217da0"
       },
-      {
+      "25": {
         "path": "ops/incident-response/inbox/2026-11-20-economy-tech-wage-primary-source.json",
         "sha": "e64546e080e680ec17f6eda57ac3d6d1140825d8"
       },
-      {
+      "26": {
         "path": "ops/incident-response/inbox/2026-11-20-news-frishman-closure-date-conflict.json",
         "sha": "b222d40e43a91b83c5e43c5fcf566822beaae773"
       },
-      {
+      "27": {
         "path": "ops/incident-response/inbox/2026-11-20-news-local-transport-index-rate-limited.json",
         "sha": "773e69bdaf0bc317216ec6d6f62ae76ee947da91"
       },
-      {
+      "28": {
         "path": "ops/incident-response/inbox/2026-11-20-real-estate-local-source-access.json",
         "sha": "dd66d86cbedc72b2df5e9ab61e7e4ade3716c7d3"
       },
-      {
+      "29": {
         "path": "ops/incident-response/inbox/2026-11-20-real-estate-neighborhood-reference-recovered.json",
         "sha": "a46f1d2cb5825fda705d1f2c5849007008775d11"
       },
-      {
+      "30": {
         "path": "ops/incident-response/inbox/2026-11-21-tlvnet-news-afternoon-publication-checkpoint.json",
         "sha": "0b2e9c60e7d95e7b21057cf1b79f4b5a2b6c1ffb"
       },
-      {
+      "31": {
         "path": "ops/incident-response/inbox/2026-11-21-tlvnet-real-estate-duplicate-presentation-resolved.json",
         "sha": "c5b3ac63c48b43d1578831ca1f1847ea5d3d294f"
       },
-      {
+      "32": {
         "path": "ops/incident-response/inbox/2026-11-22-tlvnet-news-article-kind-corrected.json",
         "sha": "d1051999768680aad69a6290501d9677f2ed5504"
       },
-      {
+      "33": {
         "path": "ops/incident-response/inbox/2026-11-22-tlvnet-photo-visual-queue-rebuild-overwrite.json",
         "sha": "acbdace15b407b0039af33b62a592069d87daddc"
       },
-      {
+      "34": {
         "path": "ops/incident-response/inbox/2026-11-23-tlvnet-password-auth-test-window-boundary.json",
         "sha": "cd63ca2d00c405dbbf6917a2788b91aa1dd9bcf7"
       },
-      {
+      "35": {
         "path": "ops/incident-response/inbox/2026-11-23-tlvnet-sites-source-credential-400.json",
         "sha": "0156dddcc2b2dd900cf238371b6c57cd545b38df"
       },
-      {
+      "36": {
         "path": "ops/incident-response/inbox/2026-11-25-economy-tech-post-deploy-verification-unavailable-9f5e0ec5.json",
         "sha": "950356df5dadff4b017302dab6091df6c0daa322"
       },
-      {
+      "37": {
         "path": "ops/incident-response/inbox/2026-11-25-news-midday-publish-lease-df676716.json",
         "sha": "92da82b812134f5599a093bba0ad9e60d57d7538"
       },
-      {
+      "38": {
         "path": "ops/incident-response/inbox/2026-11-25-real-estate-browser-read-verification.json",
         "sha": "853b628aed279a4f69b34b0a3b8a6d2143a430f8"
       },
-      {
+      "39": {
         "path": "ops/incident-response/inbox/2026-11-26-network-film-checkpoint-5df63abd.json",
         "sha": "5730cae9416104946d4e93e736edb0649e3f4cd9"
       },
-      {
+      "40": {
         "path": "ops/incident-response/inbox/2026-11-26-real-estate-package-enospc-fa169c6b.json",
         "sha": "7a6cb65b46a25fcee4975f0a72a463fa807f4724"
       },
-      {
+      "41": {
         "path": "ops/incident-response/inbox/2026-11-26-tlvnet-depositphotos-private-bank-adaa98dc.json",
         "sha": "7868f8d508bcc1abbd344b41b440fd460e905b7e"
       },
-      {
+      "42": {
         "path": "ops/incident-response/inbox/2026-11-27-economy-tech-2960a7d3-http-reader.json",
         "sha": "612ce8405c3284caae9279fd0901e97ca70bb4e4"
       },
-      {
+      "43": {
         "path": "ops/incident-response/inbox/2026-11-27-sports-44177cd3-packaging-enospc.json",
         "sha": "f69ec37f4da2479fbba2c6ec13a17698ff94039c"
       },
-      {
+      "44": {
         "path": "ops/incident-response/inbox/2026-11-28-tlv-news-python-bs4-47a72f60.json",
         "sha": "1a41f80939143e5a3e82c878c64fa85aa9844a25"
       },
-      {
+      "45": {
         "path": "ops/incident-response/inbox/2026-11-29-culture-bank-caption-daf7cd27.json",
         "sha": "58b83840d374a832af19390265db6e854fd78d08"
       },
-      {
+      "46": {
         "path": "ops/incident-response/inbox/2026-11-29-economy-credit-modification-notice-6c8a6104.json",
         "sha": "de02ced1d49c8a8484682c640738f2cf66fdca42"
       },
-      {
+      "47": {
         "path": "ops/incident-response/inbox/2026-11-29-film-guide-uptake-media-7681ae04.json",
         "sha": "0e4416bc514d8fb0f514c70d1ec74e311c25844f"
       },
-      {
+      "48": {
         "path": "ops/incident-response/inbox/2026-11-29-network-film-checkpoint-7681ae04.json",
         "sha": "c0e22318182e8b93f4531758d66dc5ac1dd525ad"
       },
-      {
+      "49": {
         "path": "ops/incident-response/inbox/2026-11-29-real-estate-build-exit1-72eefbf4.json",
         "sha": "6ef4ee5e4c61a8b55855921afc08bfd6024163f2"
       },
-      {
+      "50": {
         "path": "ops/incident-response/inbox/20261113-city-writer-runtime-policy11.json",
         "sha": "f81783a7f041e280879602c8f5c2753e31ddf215"
       },
-      {
+      "51": {
         "path": "ops/incident-response/inbox/20261114-community-preview-followup.json",
         "sha": "57ca26c1b2090878e4bc8d2f3dabc11389d2cd3a"
       },
-      {
+      "52": {
         "path": "ops/incident-response/inbox/20261114-consumer-preview-and-source-identity.json",
         "sha": "ca008534bcf22634d63f526cc7f528d0bd144e33"
       },
-      {
+      "53": {
         "path": "ops/incident-response/inbox/20261114-future-cms-create-post-validation.json",
         "sha": "42b00a3487f40d87c691e6cc158b34dd48e274ce"
       },
-      {
+      "54": {
         "path": "ops/incident-response/inbox/20261114-isnet-sports-city-targets.json",
         "sha": "0984baa27b5f32c8b49b6a14d32e2cb0f96b0183"
       },
-      {
+      "55": {
         "path": "ops/incident-response/inbox/20261114-sports-existing-city-owner-correction.json",
         "sha": "de47b0df74aed418d50aba56968e37a3a67e88e8"
       },
-      {
+      "56": {
         "path": "ops/incident-response/inbox/20261115-community-neighborhood-preview-observation.json",
         "sha": "deb027c9a88cfabdefdbf494bb5196a3cb629bb8"
       },
-      {
+      "57": {
         "path": "ops/incident-response/inbox/20261115-community-source-owner-stale.json",
         "sha": "578e02d3d3fc2962dcff38723973ede4cde420c2"
       },
-      {
+      "58": {
         "path": "ops/incident-response/inbox/20261115-consumer-preview-occupied.json",
         "sha": "85dfdc6327d9a0ffca6fe38668a45c953170d233"
       },
-      {
+      "59": {
         "path": "ops/incident-response/inbox/20261116-community-preview-url-policy.json",
         "sha": "aa1b7095f4d19c02df9af2b0454837113eef454f"
       },
-      {
+      "60": {
         "path": "ops/incident-response/inbox/20261116-consumer-visual-followup.json",
         "sha": "de659714444721c21d69872a5a8e5616b48bd209"
       },
-      {
+      "61": {
         "path": "ops/incident-response/inbox/20261116-controller633-public-verification-pending.json",
         "sha": "b3894b67b9255a46ab7e32d0271f84ec0d8cba66"
       },
-      {
+      "62": {
         "path": "ops/incident-response/inbox/20261116-controller635-public-verification-pending.json",
         "sha": "0973942cde09d4788c460a1c57dd170f4e568df4"
       },
-      {
+      "63": {
         "path": "ops/incident-response/inbox/20261116-news-2fbb7d04-publication-pending.json",
         "sha": "30084fd5af10365886be234280536eea9192a449"
       },
-      {
+      "64": {
         "path": "ops/incident-response/inbox/20261116-news-evening-f28e47d1-verified.json",
         "sha": "d05445fde50dc81863a78f09abeac0c318c8a780"
       },
-      {
+      "65": {
         "path": "ops/incident-response/inbox/20261117-community-handoff-reason-mismatch.json",
         "sha": "7d4eb93cc55780de68466b88c62ff188772f12f3"
       },
-      {
+      "66": {
         "path": "ops/incident-response/inbox/20261117-community-image-metadata-checkpoint.json",
         "sha": "6a0c36691da9bce707ee863fea8e0d1462d09e4e"
       },
-      {
+      "67": {
         "path": "ops/incident-response/inbox/20261117-community-publication-evidence.json",
         "sha": "b084868f6fd98509b7af07f3326d86e97d160bb6"
       },
-      {
+      "68": {
         "path": "ops/incident-response/inbox/20261117-consumer-checkpoint-1206Z.json",
         "sha": "08dea05be19f9c64c3f31479771375d854cecca1"
       },
-      {
+      "69": {
         "path": "ops/incident-response/inbox/20261117-culture-a3eee2f2-reference-fix.json",
         "sha": "1bde1a1c1712c2ce78c14c16f93de0c2d51d6b86"
       },
-      {
+      "70": {
         "path": "ops/incident-response/inbox/20261117-super-74aa061d-checkpoint.json",
         "sha": "52df1842111823768665899efb9f067227190a3b"
       },
-      {
+      "71": {
         "path": "ops/incident-response/inbox/20261118-community-publication-evidence.json",
         "sha": "b05c33f043466c548736de3bf68427fecb76d835"
       },
-      {
+      "72": {
         "path": "ops/incident-response/inbox/20261118-consumer-research-checkpoint.json",
         "sha": "84499b6e80f21e4a0e1ba802280b56abc4b6cbf8"
       },
-      {
+      "73": {
         "path": "ops/incident-response/inbox/20261119-community-ready-garage-update.json",
         "sha": "94e2ce9a3e579269a74086be63258cd58cab732e"
       },
-      {
+      "74": {
         "path": "ops/incident-response/inbox/20261119-consumer-publication-675-verified.json",
         "sha": "10baab88205f4a978b253a684d57a557a0bd624f"
       },
-      {
+      "75": {
         "path": "ops/incident-response/inbox/20261119T094834Z-culture-net-herzliya-public-404.json",
         "sha": "d725b2748d2cd48062808391e9d9195ca1a927d9"
       },
-      {
+      "76": {
         "path": "ops/incident-response/inbox/20261119T132513Z-network-footer-logos-restored.json",
         "sha": "690afafa269dd334b47ece0886f7b7723d431b37"
       },
-      {
+      "77": {
         "path": "ops/incident-response/inbox/20261120-community-garage-update-698-verified.json",
         "sha": "c0d039ed01d4b8c7473f7b36a54d0f3e38015150"
       },
-      {
+      "78": {
         "path": "ops/incident-response/inbox/20261120-consumer-checkpoint-ai-credit-regression.json",
         "sha": "c2a52a61cc25692dff1ea243ccca10fee8faf70c"
       },
-      {
+      "79": {
         "path": "ops/incident-response/inbox/20261120-sports-7ae15d34-publication-caption-readback.json",
         "sha": "d1bd3abdf83da75a3a85f5afcba32474ca133e6b"
       },
-      {
+      "80": {
         "path": "ops/incident-response/inbox/20261120T083153Z-future-source-checkpoint-2d6dc628.json",
         "sha": "88b66976ecc5ead3223226ad884a3ba1b5c84fa1"
       },
-      {
+      "81": {
         "path": "ops/incident-response/inbox/20261121-104d6708-090c-8328-96d0-cac56a6c693b-culture-nested-publication-receipt.json",
         "sha": "f6418a02b0ea6feadb03f1223e460b8fb832fdbf"
       },
-      {
+      "82": {
         "path": "ops/incident-response/inbox/20261121-consumer-recall-711-verified.json",
         "sha": "21aecba5291fbd270a29e59a96fdc27bfe269cb2"
       },
-      {
+      "83": {
         "path": "ops/incident-response/inbox/20261121-f6de17e8-2274-8324-b675-efd7fe7709b2-raanana-repeated-culture-image.json",
         "sha": "a3b084f80c66153421da51ed736189f82a4a2e59"
       },
-      {
+      "84": {
         "path": "ops/incident-response/inbox/20261121T084849Z-culture-herzliya-new-media-required.json",
         "sha": "bc5d1bd7a050ef1e3db7f3634591038ef224c313"
       },
-      {
+      "85": {
         "path": "ops/incident-response/inbox/20261122-community-ficus-723-verified.json",
         "sha": "6cfbef974b47efdb10ef695d79bec2a71645e6ac"
       },
-      {
+      "86": {
         "path": "ops/incident-response/inbox/20261122-consumer-two-recalls-media-provenance.json",
         "sha": "9a531cc1b48b9ceacf6930fa6ae8c56c23efa7e5"
       },
-      {
+      "87": {
         "path": "ops/incident-response/inbox/20261122-consumer-two-recalls-publication-pending.json",
         "sha": "d467fe4272afbc083e9c40d14cfcc0eeb86ea072"
       },
-      {
+      "88": {
         "path": "ops/incident-response/inbox/20261122-raanana-culture-media-remote403.json",
         "sha": "efce46e93efad7c2bc8e9cea07d3dd4765c44ac7"
       },
-      {
+      "89": {
         "path": "ops/incident-response/inbox/20261122-raanana-image-reverse-lookup-readback.json",
         "sha": "05e18a5e4da6d1b6399e96dafc0fd82968d65b21"
       },
-      {
+      "90": {
         "path": "ops/incident-response/inbox/20261122T0902Z-future-prepared-release-b9a31d82.json",
         "sha": "4c6ee1a2e477787c9c5d2f3c3d718d534ef0ddbf"
       },
-      {
+      "91": {
         "path": "ops/incident-response/inbox/20261123-consumer-730-verified.json",
         "sha": "0688103a99bf51aaf67b9e7d2ac3cf982603b51d"
       },
-      {
+      "92": {
         "path": "ops/incident-response/inbox/20261123-controller-private-policy-read-empty-recovered.json",
         "sha": "43c7253c9455f709be79e31b12ac5ba260ee002c"
       },
-      {
+      "93": {
         "path": "ops/incident-response/inbox/20261123-raanana-winter-festival-subject-media-blocked.json",
         "sha": "78c7ee551b5fe8fbbfff73e7e00d46edd9fccfce"
       },
-      {
+      "94": {
         "path": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
         "sha": "18442328fd8a1d4f7b0d7c0991b3f7a9360c7f43"
       },
-      {
+      "95": {
         "path": "ops/incident-response/inbox/20261124-raanana-mediation-rendered-image-faint.json",
         "sha": "f8c2bd24a636dae65557feeeba0f069a992836c5"
       },
-      {
+      "96": {
         "path": "ops/incident-response/inbox/20261124-supermarket-scheduled-collection-window-missed.json",
         "sha": "08c791dda39fa19e5a316c131be96370e92d7d86"
       },
-      {
+      "97": {
         "path": "ops/incident-response/inbox/20261125-community-owner-checkpoint.json",
         "sha": "3d6a47e5ac75bdf62fd7780f775889b99022595e"
       },
-      {
+      "98": {
         "path": "ops/incident-response/inbox/20261125-herzliya-basketball-stats-owner-handoff.json",
         "sha": "427275c618702f2f73303853afb01b81e1d53920"
       },
-      {
+      "99": {
         "path": "ops/incident-response/inbox/20261125T0851Z-culture-image-transfer-c2452c1f.json",
         "sha": "908f50cb5b17ca8c583c49bd6bb44b1773313062"
       },
-      {
+      "100": {
         "path": "ops/incident-response/inbox/20261126-community-c2a2cb70.json",
         "sha": "a77ba6edaa8c2a3cb6b8d34b12030c4e0562fda7"
       },
-      {
+      "101": {
         "path": "ops/incident-response/inbox/20261126-consumer-1ca1a7d0.json",
         "sha": "6375ab0d42e455fe5f4d8d2d14623219ce307265"
       },
-      {
+      "102": {
         "path": "ops/incident-response/inbox/20261126T0809Z-future-workspace-full-258c21da.json",
         "sha": "4a9952af859342cd6f10a3fff9c5a9c7f8b8b590"
       },
-      {
+      "103": {
         "path": "ops/incident-response/inbox/20261127-community-a0d1708d.json",
         "sha": "57b1b86d5ee6c54cd7a16b4e8dfa648eff594453"
       },
-      {
+      "104": {
         "path": "ops/incident-response/inbox/20261127-consumer-0s13f7en7ipb.json",
         "sha": "62c399e78e9e610bf100c590e6a99b229adc2f57"
       },
-      {
+      "105": {
         "path": "ops/incident-response/inbox/20261127-desk-staging-external-db-backup-age.json",
         "sha": "4afcc21467ac2c0310a568088b7057b276eef043"
       },
-      {
+      "106": {
         "path": "ops/incident-response/inbox/20261127-desk-staging-external-media-backup-age.json",
         "sha": "57482a8fba4a4083997f74e9274e6f8e8cc9e2dd"
       },
-      {
+      "107": {
         "path": "ops/incident-response/inbox/20261127-herzliya-sports-results-owner-handoff.json",
         "sha": "9fd394d87630ad67276cf084824f00dbafe47553"
       },
-      {
+      "108": {
         "path": "ops/incident-response/inbox/20261127T0821Z-culture-daily-CMS-checkpoint-8d56f04f.json",
         "sha": "6642484c59e301733a106a4b3d52d7917e2c741b"
       },
-      {
+      "109": {
         "path": "ops/incident-response/inbox/20261127T0825Z-culture-source-timeout-and-handoff-8d56f04f.json",
         "sha": "5134048e96174d3279a7a0eef530c534279d928d"
       },
-      {
+      "110": {
         "path": "ops/incident-response/inbox/20261128-community-ysg26y0xrr.json",
         "sha": "ca8fae8775a575b074557edbb5215017a1128505"
       },
-      {
+      "111": {
         "path": "ops/incident-response/inbox/20261128-consumer-08a0deb7.json",
         "sha": "6e2d230ca995d40308c6b12d6fd2629e6c8ffa3b"
       },
-      {
+      "112": {
         "path": "ops/incident-response/inbox/20261128-sports-stats-and-herzliya-handoff.json",
         "sha": "563070e20f04d40b942b85d7b6c7277bcadd99e8"
       },
-      {
+      "113": {
         "path": "ops/incident-response/inbox/20261128-tlvnet-sports-lease-expiration-policy.json",
         "sha": "e0546c8a6163a75add76d5d2997e2f6070717b2f"
       },
-      {
+      "114": {
         "path": "ops/incident-response/inbox/20261128T0819Z-future-prepared-checkpoint-04a4f577.json",
         "sha": "991e70d27e9f17778f7b07e3976e40961be71dcb"
       },
-      {
+      "115": {
         "path": "ops/incident-response/inbox/20261129-community-1f4cc76e.json",
         "sha": "0063e6735bcc3d64fec325b2b9a0bbb9f6b8edc7"
       },
-      {
+      "116": {
         "path": "ops/incident-response/inbox/20261129-consumer-d37081b8.json",
         "sha": "1156f5740034d3037cc6fa63d5059f05d597ea42"
       },
-      {
+      "117": {
         "path": "ops/incident-response/inbox/20261129-evening-sports-pending.json",
         "sha": "1ed833d6a77d19133f4728189740c07a9c82d8cf"
       },
-      {
+      "118": {
         "path": "ops/incident-response/inbox/20261129-herzliya-health-qa-holon-ga4.json",
         "sha": "60c4aad53e1afb835f97ecd100559906bba9fefc"
       },
-      {
+      "119": {
         "path": "ops/incident-response/inbox/20261129-herzliya-metropoline-missing-editorial-image.json",
         "sha": "41334b07abca5dba30427adec5278b2c99a39e09"
       },
-      {
+      "120": {
         "path": "ops/incident-response/inbox/20261129-purple-line-lev-tel-aviv-neighborhood-tag.json",
         "sha": "4d7f176cad9818315271a6e6ef8aaddf8fe591f1"
       },
-      {
+      "121": {
         "path": "ops/incident-response/inbox/20261129-rishon-cinema-branch-test-isolated-fix.json",
         "sha": "2693757e3c2bf6a1352646d42cf471055b69a2af"
       },
-      {
+      "122": {
         "path": "ops/incident-response/inbox/20261129-rishon-event-readback-size-limit.json",
         "sha": "529feca4e63f5b5053d1add015bcda2970a6fafe"
       },
-      {
+      "123": {
         "path": "ops/incident-response/inbox/20261129-sports-owner-and-rishon-public-readback.json",
         "sha": "5adee254d9014a63a1ce573d62beb9e68c5a659c"
       },
-      {
+      "124": {
         "path": "ops/incident-response/inbox/20261129-tlvnet-culture-events-matching-result.json",
         "sha": "4ad488deeb047ac2a4b5bc83a0255953aacd7a1c"
       },
-      {
+      "125": {
         "path": "ops/incident-response/inbox/20261129-tlvnet-sports-controller-matching-result.json",
         "sha": "2c9635385faa6654b5fe6b627883beb770e5ae2e"
       },
-      {
+      "126": {
         "path": "ops/incident-response/inbox/20261129-yavne-sports-red-text-visual-check.json",
         "sha": "84c258b0207a9389bc48f1646d47cd431c771fc9"
       },
-      {
+      "127": {
         "path": "ops/incident-response/inbox/20261129T0856Z-culture-CMS33-verified-TLV-build-blocked-7a093a68.json",
         "sha": "8d2ad8dd1d4e0b841191de5ceb50673ec3287ad1"
       },
-      {
+      "128": {
         "path": "ops/incident-response/inbox/20261130-evening-sports-source-followup.json",
         "sha": "92696572d3769e83e697312a3d35bfcd0c7e7a7c"
       },
-      {
+      "129": {
         "path": "ops/incident-response/inbox/20261130-morning-sports-owner-readback.json",
         "sha": "f278903846236b0a556bee2719fa6292cec768cf"
       },
-      {
+      "130": {
         "path": "ops/incident-response/inbox/20261130T0847Z-future-TLV-published-01a1a705.json",
         "sha": "52dd8312a2b1d7a1cad94d977ad9265f0bb2ee09"
       },
-      {
+      "131": {
         "path": "ops/incident-response/inbox/20261130T0859Z-culture-TLV-published-01a1a705.json",
         "sha": "5aedb2b9a12de4fa47e01e8dadaa2aa9744b9ba3"
       },
-      {
+      "132": {
+        "path": "ops/incident-response/inbox/20261201-restaurant-network-control.json",
+        "sha": "6716d78a616f0fa0f71d5e69538671f4349746c9"
+      },
+      "133": {
         "path": "ops/incident-response/inbox/2ac85bdf-d99c-8322-8d01-95527df54677-sports-scope-handoff.json",
         "sha": "00b391aa08c5b5340f1e600143b9402411c6bc00"
       },
-      {
+      "134": {
         "path": "ops/incident-response/inbox/2d98f2c5-c084-8320-8078-fa7be8913cda-supermarket-legacy-health-route.json",
         "sha": "6acbf4e71f13609cbe1eed77718b30c429035b74"
       },
-      {
+      "135": {
         "path": "ops/incident-response/inbox/3362ff4e-e93c-8330-b03b-e5c5b91a0ebb-worker-fallback-response-stream.json",
         "sha": "d6755b0b52f6239956ba8c0e4e49b638792c8507"
       },
-      {
+      "136": {
         "path": "ops/incident-response/inbox/38a1e803-a5b0-8328-886b-9998b0ec315d-publication-evidence-fixture.json",
         "sha": "d576d5d1e49cbf00e984b93dc8f1d446dafbe869"
       },
-      {
+      "137": {
         "path": "ops/incident-response/inbox/38a1e803-a5b0-8328-886b-9998b0ec315d-sports640-publication-receipt.json",
         "sha": "ab791219d34b2f192b8b17f3574e595b35d0cf15"
       },
-      {
+      "138": {
         "path": "ops/incident-response/inbox/43417323807-1.json",
         "sha": "6ed862083c4ddfa84844ab3380df122dc13071d7"
       },
-      {
+      "139": {
         "path": "ops/incident-response/inbox/43708750732-1.json",
         "sha": "ef4671943b752899973ee982154d183ad086150c"
       },
-      {
+      "140": {
         "path": "ops/incident-response/inbox/43715219054-1.json",
         "sha": "b31b46772254b7d2dbdecd183f70494ee8141042"
       },
-      {
+      "141": {
         "path": "ops/incident-response/inbox/43715912284-1.json",
         "sha": "a50625858ae4245372867f401f00db49b13ed577"
       },
-      {
+      "142": {
         "path": "ops/incident-response/inbox/43871108617-1.json",
         "sha": "b92250e9db7d3fda0f1b344f3d0f1e813df95e21"
       },
-      {
+      "143": {
         "path": "ops/incident-response/inbox/43898943792-1.json",
         "sha": "3a07dcaf0c3552ba95d2e454f76ca2d7b2a3d2fd"
       },
-      {
+      "144": {
         "path": "ops/incident-response/inbox/44120134085-1.json",
         "sha": "f59a6bf8124a03166c094eb42bcb5a6a0ab4c47d"
       },
-      {
+      "145": {
         "path": "ops/incident-response/inbox/44337585068-1.json",
         "sha": "9dfdbe8b136db1b1606b1808b5f49ccbed642141"
       },
-      {
+      "146": {
         "path": "ops/incident-response/inbox/44545279458-1.json",
         "sha": "06753763a7e90a511ebedbe2934647bfec6d39bb"
       },
-      {
+      "147": {
         "path": "ops/incident-response/inbox/44557674232-1.json",
         "sha": "654cf33cb38bf8b17c5161c295dd46377f97ca15"
       },
-      {
+      "148": {
         "path": "ops/incident-response/inbox/44559842579-1.json",
         "sha": "9b2c2eef420169e093e77a9b1529a970234029ed"
       },
-      {
+      "149": {
         "path": "ops/incident-response/inbox/44560022386-1.json",
         "sha": "74b2fdd34618c0a3b51b9a317dcd8b4b637df723"
       },
-      {
+      "150": {
         "path": "ops/incident-response/inbox/44560679071-1.json",
         "sha": "623e4306fe6fbd2f23d82322aa03831785691943"
       },
-      {
+      "151": {
         "path": "ops/incident-response/inbox/44560679082-1.json",
         "sha": "e6236b62829e45b1ee7161cf30743e85ac19045a"
       },
-      {
+      "152": {
         "path": "ops/incident-response/inbox/44561651779-1.json",
         "sha": "c4d029e8e255038c5ddc65c614d4efa46e9952f1"
       },
-      {
+      "153": {
         "path": "ops/incident-response/inbox/44762981803-1.json",
         "sha": "8aaade1b4428037e348f3148c3f437c775a7853c"
       },
-      {
+      "154": {
         "path": "ops/incident-response/inbox/44896827728-1.json",
         "sha": "2ff1bfb6f810c700aeda3773d8b1649598efeec0"
       },
-      {
+      "155": {
         "path": "ops/incident-response/inbox/44914805506-1.json",
         "sha": "f71f88f940da49e53518205e0fd2fd6ea2c83036"
       },
-      {
+      "156": {
         "path": "ops/incident-response/inbox/44994303270-1.json",
         "sha": "cf1a8d96b010d4bb70d78d03b1b16b067907f431"
       },
-      {
+      "157": {
         "path": "ops/incident-response/inbox/44994347870-1.json",
         "sha": "c2b7fec651438deb8b66579d1e8ae5d70ffc9fc3"
       },
-      {
+      "158": {
         "path": "ops/incident-response/inbox/44994686609-1.json",
         "sha": "9cf35b0a38bc408afd0de461eaa40eaea5f8bbde"
       },
-      {
+      "159": {
         "path": "ops/incident-response/inbox/44997562377-1.json",
         "sha": "91e1ef30e4c2436f79159e2c1924fd0c32824450"
       },
-      {
+      "160": {
         "path": "ops/incident-response/inbox/44997607454-1.json",
         "sha": "25f4b2daf3ab58f9535f56a38a8b08a9eb6b36ab"
       },
-      {
+      "161": {
         "path": "ops/incident-response/inbox/44999592859-1.json",
         "sha": "4cbf145078f270432bf9da413ebc6f76a4363408"
       },
-      {
+      "162": {
         "path": "ops/incident-response/inbox/45019340746-1.json",
         "sha": "4c62960c38d5073339de1f29e3f3412205dc14c2"
       },
-      {
+      "163": {
         "path": "ops/incident-response/inbox/45020156928-1.json",
         "sha": "c5c75be2b2c68b38d53d921aeb934d754afbcc6b"
       },
-      {
+      "164": {
         "path": "ops/incident-response/inbox/45023596463-1.json",
         "sha": "615f11d9b1eb6b8c73717df19538d025c469f6f2"
       },
-      {
+      "165": {
         "path": "ops/incident-response/inbox/45023674164-1.json",
         "sha": "f0eddb939c91f800ce31f110607b747d21ed3db3"
       },
-      {
+      "166": {
         "path": "ops/incident-response/inbox/45023688927-1.json",
         "sha": "c3b251ee6d0d631d93c4476845244cf66bc04507"
       },
-      {
+      "167": {
         "path": "ops/incident-response/inbox/45024199985-1.json",
         "sha": "13d16067e28031e3e065340e70a7d2135e1b6b42"
       },
-      {
+      "168": {
         "path": "ops/incident-response/inbox/45024663947-1.json",
         "sha": "5d78c4df174eeca6d4a538ca4a386355a39a0a11"
       },
-      {
+      "169": {
         "path": "ops/incident-response/inbox/45024738688-1.json",
         "sha": "7d457ef2fa798ddccf3b317619a32caed6cc6cda"
       },
-      {
+      "170": {
         "path": "ops/incident-response/inbox/45025032663-1.json",
         "sha": "973f0802d28eae71ca756c0d621190ae4d6ff6b1"
       },
-      {
+      "171": {
         "path": "ops/incident-response/inbox/45025109270-1.json",
         "sha": "3cee964e0df84ad8e1b854ddbd413225a0c68960"
       },
-      {
+      "172": {
         "path": "ops/incident-response/inbox/45026850980-1.json",
         "sha": "cb4cabb2f9acd28823456bb731c5e3db4e320ecf"
       },
-      {
+      "173": {
         "path": "ops/incident-response/inbox/45026961348-1.json",
         "sha": "284a5f0ad6e160f29e97e0401257bdb1d6868eab"
       },
-      {
+      "174": {
         "path": "ops/incident-response/inbox/45027328433-1.json",
         "sha": "851a2dc95ab11524720ee02b01d69ea18e2e0d4b"
       },
-      {
+      "175": {
         "path": "ops/incident-response/inbox/45027341367-1.json",
         "sha": "6ca9b778f6a0d2be14c022035fa99e9cf2c0a744"
       },
-      {
+      "176": {
         "path": "ops/incident-response/inbox/45027417400-1.json",
         "sha": "a0fcde1e9f000a4dcd1ad8f59db37a636425f678"
       },
-      {
+      "177": {
         "path": "ops/incident-response/inbox/45027667067-1.json",
         "sha": "82174b83a2810a1eee02e28253008a764356b652"
       },
-      {
+      "178": {
         "path": "ops/incident-response/inbox/45028533638-1.json",
         "sha": "9233694f047088c920a71d7e2891e9e412ee845b"
       },
-      {
+      "179": {
         "path": "ops/incident-response/inbox/45028608637-1.json",
         "sha": "fa1c306ede92042862c3cca98d438fe76aa4262e"
       },
-      {
+      "180": {
         "path": "ops/incident-response/inbox/45029106417-1.json",
         "sha": "f9b828f9e8a9f005fa5c753d979723fe687e287b"
       },
-      {
+      "181": {
         "path": "ops/incident-response/inbox/45030319591-1.json",
         "sha": "76cfdd8539a169abe2209a451583dad048cece7a"
       },
-      {
+      "182": {
         "path": "ops/incident-response/inbox/45033275600-1.json",
         "sha": "e1221d16a6d6f370933d66d10913b335b8bde35a"
       },
-      {
+      "183": {
         "path": "ops/incident-response/inbox/45034479915-1.json",
         "sha": "77a94548a1b356d0272747c3dd950e9460c83ed5"
       },
-      {
+      "184": {
         "path": "ops/incident-response/inbox/45034991733-1.json",
         "sha": "0fb4dc161a3f3e50f3e22a8c045b780014b9ed39"
       },
-      {
+      "185": {
         "path": "ops/incident-response/inbox/45035067962-1.json",
         "sha": "471542c4df8a0183d2a4ad4b04080b6a4422bb02"
       },
-      {
+      "186": {
         "path": "ops/incident-response/inbox/45035306220-1.json",
         "sha": "7772544e557b703a32dbee913ad428fad1de5eee"
       },
-      {
+      "187": {
         "path": "ops/incident-response/inbox/45035386850-1.json",
         "sha": "1b795a83fedd3747de27679d1fe9d4f39e06ac05"
       },
-      {
+      "188": {
         "path": "ops/incident-response/inbox/45039740410-1.json",
         "sha": "6f680701222566a9d457dd1bb52f62c93a61b30a"
       },
-      {
+      "189": {
         "path": "ops/incident-response/inbox/45039829171-1.json",
         "sha": "bd0edc53ae92bdad9f02cae9fd0979b0c53d5e0d"
       },
-      {
+      "190": {
         "path": "ops/incident-response/inbox/45043295308-1.json",
         "sha": "d3debc6da31194f8a9ad58f655e601af4f17c8b5"
       },
-      {
+      "191": {
         "path": "ops/incident-response/inbox/45048264894-1.json",
         "sha": "3505cedda503bdec3fe2da3f439034e312cb0c2c"
       },
-      {
+      "192": {
         "path": "ops/incident-response/inbox/45107225355-1.json",
         "sha": "6b95661dc606ec6dc2e6f1a2f2c2fb1c22f494f7"
       },
-      {
+      "193": {
         "path": "ops/incident-response/inbox/45121887974-1.json",
         "sha": "b8822180e1100e42b93cfafb99c0b3eeb5a24f7f"
       },
-      {
+      "194": {
         "path": "ops/incident-response/inbox/45122369305-1.json",
         "sha": "c68d9d178ea81a19f21f21c9c9478dd4ac3b155e"
       },
-      {
+      "195": {
         "path": "ops/incident-response/inbox/45122369423-1.json",
         "sha": "6bd9ca85c63d3bad5fcf737c5efa742d4403984c"
       },
-      {
+      "196": {
         "path": "ops/incident-response/inbox/45122481245-1.json",
         "sha": "0eeb4738011f6c429969bab80ef0912358b21d9b"
       },
-      {
+      "197": {
         "path": "ops/incident-response/inbox/45122673841-1.json",
         "sha": "3764ef569ed1b43fe16827b431468bf2fc583bf7"
       },
-      {
+      "198": {
         "path": "ops/incident-response/inbox/45122673848-1.json",
         "sha": "a23ef45d0426d5401c7c8ef0498a7ef4dd99784e"
       },
-      {
+      "199": {
         "path": "ops/incident-response/inbox/45241649943-1.json",
         "sha": "bdf1b2a2b150a14f1957609b55452bbe3c449027"
       },
-      {
+      "200": {
         "path": "ops/incident-response/inbox/45320531816-1.json",
         "sha": "0a530bffb86bae3049b62a69715ca84803b68dd2"
       },
-      {
+      "201": {
         "path": "ops/incident-response/inbox/45450827604-1.json",
         "sha": "8642e2283e926557b959892b661a164d1ea927a5"
       },
-      {
+      "202": {
         "path": "ops/incident-response/inbox/45457608514-1.json",
         "sha": "5f8a73402d0d120ae15759b971db29a6449981eb"
       },
-      {
+      "203": {
         "path": "ops/incident-response/inbox/45616684350-1.json",
         "sha": "edaa7934e3bc0923f739f5f9cd5aeafaacd6b84c"
       },
-      {
+      "204": {
         "path": "ops/incident-response/inbox/45635573542-1.json",
         "sha": "0989834d122b3ff2ea09035071466e4a2db5fb0b"
       },
-      {
+      "205": {
         "path": "ops/incident-response/inbox/45661823328-1.json",
         "sha": "cc5117a9817cd101cc57119969ba598e02569e9d"
       },
-      {
+      "206": {
         "path": "ops/incident-response/inbox/45666429418-1.json",
         "sha": "caa571dd8a6b95659f2f207e59186e0368fd539b"
       },
-      {
+      "207": {
         "path": "ops/incident-response/inbox/45849994637-1.json",
         "sha": "f60c5a51ff5d8830266d0fde60357ffdbb103e4f"
       },
-      {
+      "208": {
         "path": "ops/incident-response/inbox/45851594364-1.json",
         "sha": "a8d1afb1bb522206f75c1c5c13d61f8ee6860f40"
       },
-      {
+      "209": {
         "path": "ops/incident-response/inbox/45862513790-1.json",
         "sha": "9a09334d47f8cdfe159f8707dd12263a2aa5ade9"
       },
-      {
+      "210": {
         "path": "ops/incident-response/inbox/45960892517-1.json",
         "sha": "3dc05d11362a0632ae4fe34ec4467a3ef03eaed1"
       },
-      {
+      "211": {
         "path": "ops/incident-response/inbox/46035068206-1.json",
         "sha": "1c94cbd3628a15c153d8c2893c9c18487aef4d2e"
       },
-      {
+      "212": {
         "path": "ops/incident-response/inbox/46140783231-1.json",
         "sha": "7dcc51b595dc2107db55eac491aa1916c20b9f70"
       },
-      {
+      "213": {
         "path": "ops/incident-response/inbox/46142618876-1.json",
         "sha": "968c9be87d2d852182f42318a42a8efd6b6a28d9"
       },
-      {
+      "214": {
         "path": "ops/incident-response/inbox/46145597647-1.json",
         "sha": "2f573d9c63f0c658a77c617a660808eb15b425e3"
       },
-      {
+      "215": {
         "path": "ops/incident-response/inbox/46145612383-1.json",
         "sha": "e6619c342ac37bb44285ab251074dbf166cabf56"
       },
-      {
+      "216": {
         "path": "ops/incident-response/inbox/46145640786-1.json",
         "sha": "bce76d7359b5d8aa03923098974747263bb7f82d"
       },
-      {
+      "217": {
         "path": "ops/incident-response/inbox/46160011646-1.json",
         "sha": "b7a3634ea378b1a05dc87737f25b011b080e4f12"
       },
-      {
+      "218": {
         "path": "ops/incident-response/inbox/46262091486-1.json",
         "sha": "a30b0f248eb72b429816fc07d71fd57fc0b05e9e"
       },
-      {
+      "219": {
         "path": "ops/incident-response/inbox/46268738072-1.json",
         "sha": "07c9c39b314b465abb0f30b9e9fd747de2d455ac"
       },
-      {
+      "220": {
         "path": "ops/incident-response/inbox/46268865250-1.json",
         "sha": "b199da31c6528059bfcb12c9b09d8a5d0f6e6c3e"
       },
-      {
+      "221": {
         "path": "ops/incident-response/inbox/46271432289-1.json",
         "sha": "5f57b5d8de8c949bc39396220831bb82c2caac6e"
       },
-      {
+      "222": {
         "path": "ops/incident-response/inbox/46271461878-1.json",
         "sha": "309607b1bd17ac4d7cc45ea01dc19d2c416957c5"
       },
-      {
+      "223": {
         "path": "ops/incident-response/inbox/46271525382-1.json",
         "sha": "a49791253937f78d47e008b50d462690764e3b1e"
       },
-      {
+      "224": {
         "path": "ops/incident-response/inbox/46271546589-1.json",
         "sha": "dc1576ce435865edf2bfbdea33c1529595c5b2ff"
       },
-      {
+      "225": {
         "path": "ops/incident-response/inbox/46271616622-1.json",
         "sha": "66f8c58be46728362ffea00c982fa8e94fffa81e"
       },
-      {
+      "226": {
         "path": "ops/incident-response/inbox/46271728843-1.json",
         "sha": "d33a7b1f0012e260e9aad479401e5a96476fae64"
       },
-      {
+      "227": {
         "path": "ops/incident-response/inbox/46272035701-1.json",
         "sha": "ae94a867f4f95c96ce68bcfaab23d27aaf98978f"
       },
-      {
+      "228": {
         "path": "ops/incident-response/inbox/46272073238-1.json",
         "sha": "9cf66322a153463b0cb035bc0efd75c2f14206a5"
       },
-      {
+      "229": {
         "path": "ops/incident-response/inbox/46272233801-1.json",
         "sha": "fa1f03a414cdebae19f76bf01f5fab9c07ecaa75"
       },
-      {
+      "230": {
         "path": "ops/incident-response/inbox/46272320162-1.json",
         "sha": "8f5585004957f93cd5419398cc91369ca5dfaa69"
       },
-      {
+      "231": {
         "path": "ops/incident-response/inbox/46272320167-1.json",
         "sha": "c20205c434bfba32ba374f4a18c55a5408571bb3"
       },
-      {
+      "232": {
         "path": "ops/incident-response/inbox/46272727726-1.json",
         "sha": "65d8f2f56cd88adb673dc490811de75063fba4be"
       },
-      {
+      "233": {
         "path": "ops/incident-response/inbox/46273047277-1.json",
         "sha": "9255594bba457f48b253ac2fa465975b221fc088"
       },
-      {
+      "234": {
         "path": "ops/incident-response/inbox/46273144037-1.json",
         "sha": "f40396084436ff4e23e9c1336e4e6a8f68f6c756"
       },
-      {
+      "235": {
         "path": "ops/incident-response/inbox/46273891836-1.json",
         "sha": "80b9498d896a9a739e09c2cea2c36f158d396358"
       },
-      {
+      "236": {
         "path": "ops/incident-response/inbox/46274068002-1.json",
         "sha": "ba84618f4c36a989c3befe383a1616f2f2bdbe7b"
       },
-      {
+      "237": {
         "path": "ops/incident-response/inbox/46274842806-1.json",
         "sha": "7844388e7d36c5061ed985e5b1f17c1d66fbfbdb"
       },
-      {
+      "238": {
         "path": "ops/incident-response/inbox/46276345099-1.json",
         "sha": "aa10b00e2b76c50b1c5bd03ad0fe46a9af94d9f9"
       },
-      {
+      "239": {
         "path": "ops/incident-response/inbox/46277190614-1.json",
         "sha": "9789d1b04e8aa9a98b753ccd3b8df8e116914874"
       },
-      {
+      "240": {
         "path": "ops/incident-response/inbox/46277704678-1.json",
         "sha": "0baae81edaf0134b20e998ca74f05623f60ae8f9"
       },
-      {
+      "241": {
         "path": "ops/incident-response/inbox/46278256228-1.json",
         "sha": "7041090a6ed542d73b8fedaa7b55463b9cb9adaa"
       },
-      {
+      "242": {
         "path": "ops/incident-response/inbox/46278608158-1.json",
         "sha": "4524cd2e2db4902b5b78f8f29f34eebd0431f5ab"
       },
-      {
+      "243": {
         "path": "ops/incident-response/inbox/46278698085-1.json",
         "sha": "fb1205891b0743373d67997cc812a040666c6c13"
       },
-      {
+      "244": {
         "path": "ops/incident-response/inbox/46279195828-1.json",
         "sha": "b8609ee2fff183399f8b9ad789ffa85c4d0b9aad"
       },
-      {
+      "245": {
         "path": "ops/incident-response/inbox/46280069509-1.json",
         "sha": "7548ea5a04e724ecd202123ce944774edc3de8d6"
       },
-      {
+      "246": {
         "path": "ops/incident-response/inbox/46280298419-1.json",
         "sha": "eed81f04114eb58f4a8bdfac241ed9df15ccce10"
       },
-      {
+      "247": {
         "path": "ops/incident-response/inbox/46281280720-1.json",
         "sha": "040d0c401fe060ad3deffcc75b253d212cb950e1"
       },
-      {
+      "248": {
         "path": "ops/incident-response/inbox/46281424481-1.json",
         "sha": "44e052224b5222eba40a90407bfe23fb48054e3c"
       },
-      {
+      "249": {
         "path": "ops/incident-response/inbox/46282133789-1.json",
         "sha": "79b774fb0dd44ab5508fe87546d2997005c2c4fc"
       },
-      {
+      "250": {
         "path": "ops/incident-response/inbox/46283054441-1.json",
         "sha": "2fb237d5820408a42a9f84c5e450e0cfec0f96c4"
       },
-      {
+      "251": {
         "path": "ops/incident-response/inbox/46283595867-1.json",
         "sha": "210571fbb289788ac4d262f877ad3efc55a55fb5"
       },
-      {
+      "252": {
         "path": "ops/incident-response/inbox/46284312668-1.json",
         "sha": "5005a5fe5a63e1ebe43acc98483b7f2974766520"
       },
-      {
+      "253": {
         "path": "ops/incident-response/inbox/46284899476-1.json",
         "sha": "965c4dc247bdc091661c93c6267b85ca2ad3835e"
       },
-      {
+      "254": {
         "path": "ops/incident-response/inbox/46286958153-1.json",
         "sha": "874adb9acc873d6e410cdc09b33c36334d496b65"
       },
-      {
+      "255": {
         "path": "ops/incident-response/inbox/46287002296-1.json",
         "sha": "136e9f5c54c1ba5039ef9ca8e782ca28096a2225"
       },
-      {
+      "256": {
         "path": "ops/incident-response/inbox/46287006451-1.json",
         "sha": "420e5870aae2babdb2ce58bc80a14cbff6e878c0"
       },
-      {
+      "257": {
         "path": "ops/incident-response/inbox/46287010030-1.json",
         "sha": "b7f0996393ec60fb57923af9e23b3cc3d721fc48"
       },
-      {
+      "258": {
         "path": "ops/incident-response/inbox/46287134535-1.json",
         "sha": "89e8b5d23e99538d5ba5eec3eea0a7c8ccf914e4"
       },
-      {
+      "259": {
         "path": "ops/incident-response/inbox/46287203270-1.json",
         "sha": "5ed7c2e78d07350fcacea22127ccced4fb57a319"
       },
-      {
+      "260": {
         "path": "ops/incident-response/inbox/46287207237-1.json",
         "sha": "e62470945f829a9af3a57b93fd8caf99137150e3"
       },
-      {
+      "261": {
         "path": "ops/incident-response/inbox/46287210019-1.json",
         "sha": "63b862140bce1815a72bf7fc4207b0054bed2549"
       },
-      {
+      "262": {
         "path": "ops/incident-response/inbox/46288017364-1.json",
         "sha": "21cd8a0a69bced6c7604a29b91e16217ef9b0cd3"
       },
-      {
+      "263": {
         "path": "ops/incident-response/inbox/46347601282-1.json",
         "sha": "95a12156a675651189f688c3b3cac0e2d50a0d1f"
       },
-      {
+      "264": {
+        "path": "ops/incident-response/inbox/46574195875-1.json",
+        "sha": "c7dda7b95ef880131d1f39b1c276b65aa40e974b"
+      },
+      "265": {
+        "path": "ops/incident-response/inbox/46574251453-1.json",
+        "sha": "7440a388116b766cf288385fb8c20f979205db4a"
+      },
+      "266": {
+        "path": "ops/incident-response/inbox/46574282401-1.json",
+        "sha": "41127f11194c634189bc9e5b4906630a11b61783"
+      },
+      "267": {
+        "path": "ops/incident-response/inbox/46574806650-1.json",
+        "sha": "ddda7cde285102e6e8141c45643fa72e1f537003"
+      },
+      "268": {
+        "path": "ops/incident-response/inbox/46575461313-1.json",
+        "sha": "8f92cddead14737a98268baf0d1a1508b1089495"
+      },
+      "269": {
         "path": "ops/incident-response/inbox/47abf9a3-eae0-8328-9c3a-36c7c86fcaf5-sports.json",
         "sha": "a37f43fbc10fe2a82cd50ac62842406273c42994"
       },
-      {
+      "270": {
         "path": "ops/incident-response/inbox/47bf95b2-fe5c-8326-98ff-2258baf4e09f-historical-workflow-guard.json",
         "sha": "95c6d1f2d494c4538544f85af41530d11950ac74"
       },
-      {
+      "271": {
         "path": "ops/incident-response/inbox/4856cab8-5264-8326-a0f8-7900e5c8a55c-sports-scope-review-handoff.json",
         "sha": "be9baf1c191de4865076e68d92cfdc2a3bd0519a"
       },
-      {
+      "272": {
         "path": "ops/incident-response/inbox/491a159f-33f8-8322-a053-5453bcb6312d-1.json",
         "sha": "654113a145213cfa62fad7c7007e7993bffc622b"
       },
-      {
+      "273": {
         "path": "ops/incident-response/inbox/51c4b6b4-2598-8328-82ff-aae9fb709dad-sports-research-role-handoff.json",
         "sha": "733ccf3ac592ce3ba62c90905332a964e3b57b52"
       },
-      {
+      "274": {
         "path": "ops/incident-response/inbox/52401ecd-7bb0-8322-9480-d544ac03c997-shared-presentation-id-repair.json",
         "sha": "3e9480470c2e0db395128ffc749a7a93241feec1"
       },
-      {
+      "275": {
         "path": "ops/incident-response/inbox/56a526f7-4760-8320-a519-595bd865e651-1.json",
         "sha": "09c8a5157cab70b10f53a6e18227e55ab5c0bac1"
       },
-      {
+      "276": {
         "path": "ops/incident-response/inbox/571e35f6-ba50-832e-b036-40030d40b061-restaurant-rail-build.json",
         "sha": "30a3b65ea7d8e1544869c5692c1b316816e21f09"
       },
-      {
+      "277": {
         "path": "ops/incident-response/inbox/57a66860-9cf0-832e-8e8f-b37fffef084d-source-report-cache-checkpoint.json",
         "sha": "ffeb59f67bab99a0915462e5dd18b9b5ceceffd3"
       },
-      {
+      "278": {
         "path": "ops/incident-response/inbox/57e4463a-ed38-8330-b346-2a466ba4519a-event-repair-status-retriggers-pages.json",
         "sha": "f08a715a4aedd9cde5ae0a8fa1616b5ba4f48edc"
       },
-      {
+      "279": {
         "path": "ops/incident-response/inbox/59384ee9-483c-832a-9e14-b08fdf8a7561-toha-caption-quality.json",
         "sha": "2dbfbd7e653e0880a68b1f5660740124e6c86b2d"
       },
-      {
+      "280": {
         "path": "ops/incident-response/inbox/5a385977-ca7c-8322-af47-4efed6bfbc13-1.json",
         "sha": "f44d39430d2b39985dffa34099a7eded3f44ba00"
       },
-      {
+      "281": {
         "path": "ops/incident-response/inbox/5f4617d6-9918-8322-b32d-abd977ef56db-sports-result-attribution-recurrence.json",
         "sha": "37f7245d1c572d2e7a2c8392cb2ac2d3c61636be"
       },
-      {
+      "282": {
         "path": "ops/incident-response/inbox/642d4d88-0144-8330-a422-a4a5a18af92f-real-estate-rainbow-neighborhood.json",
         "sha": "057b7813d00cc563798b0bc062133496b33bb60c"
       },
-      {
+      "283": {
         "path": "ops/incident-response/inbox/65110276-c2ac-8324-8e97-f556621e31e8-raanana-culture-caption-followup.json",
         "sha": "4cf5cda2faf6d9b9fecf3c20a302bbabb8c3ea2f"
       },
-      {
+      "284": {
         "path": "ops/incident-response/inbox/65b92745-d7d0-832e-a574-d87e57682c18-bnei-efraim-neighborhood-readback.json",
         "sha": "d37447754466077629738b6b61eab309ad967af6"
       },
-      {
+      "285": {
         "path": "ops/incident-response/inbox/66f4eaea-b874-8326-9b23-1510b4bf3d77-sports-research-identity-checkpoint.json",
         "sha": "a4264c06c5b2fb2d46ffeae9d281673246e6df73"
       },
-      {
+      "286": {
         "path": "ops/incident-response/inbox/68b8bc80-55f0-832e-8203-ebf1af374bff-runtime-and-receipt-reconciliation.json",
         "sha": "488755301be6954373d5c12b2c7fb65a36cde8d3"
       },
-      {
+      "287": {
         "path": "ops/incident-response/inbox/6eab34f5-2d3c-8320-8293-d161fef0e0e9-sports-scope-checkpoint.json",
         "sha": "0c93409907f596ed7ef09f85c8ccc2fba92ac00e"
       },
-      {
+      "288": {
         "path": "ops/incident-response/inbox/6f31adc1-f9dc-8322-b26c-3775cfe0712a-neighborhood-slug-order-repair.json",
         "sha": "455c26f8caff761741a4057e904439b52adf1ecb"
       },
-      {
+      "289": {
         "path": "ops/incident-response/inbox/6fe3b20b-30d4-832e-ba6d-d891ed5bd241-isnet-operational-artifact-boundary.json",
         "sha": "249c830e2a7784612315d1f5181e778176747a8c"
       },
-      {
+      "290": {
         "path": "ops/incident-response/inbox/6fe3b20b-30d4-832e-ba6d-d891ed5bd241-playwright155-ubuntu2604.json",
         "sha": "e076d7b4755551ecb0e7e9b08221e5b43f0e9133"
       },
-      {
+      "291": {
         "path": "ops/incident-response/inbox/74d368d0-4adc-8330-94e6-7027d1f620ae-herzliya-desk-raziel-lease.json",
         "sha": "4f82ea44819a04bc870068857633bccb5e63cd89"
       },
-      {
+      "292": {
         "path": "ops/incident-response/inbox/74d368d0-4adc-8330-94e6-7027d1f620ae-raanana-cms-public-image-readback.json",
         "sha": "c5ac1de119019b4e72f70c517249528bed71639c"
       },
-      {
+      "293": {
         "path": "ops/incident-response/inbox/76b93745-e058-8326-a9d3-755615b03c24-historical-cinema-fixture.json",
         "sha": "ac2a5e31504faa444cca40c516d1bb2295224bf5"
       },
-      {
+      "294": {
         "path": "ops/incident-response/inbox/786c310e-a5ec-832c-8d7d-5ca6e75ac986-1.json",
         "sha": "097065267995ba273028e0a312ad5ddf3a5285c8"
       },
-      {
+      "295": {
         "path": "ops/incident-response/inbox/81d3d078-76bc-8330-a9fa-8a8cdb65531d-social-managed-public-availability.json",
         "sha": "adb58b640955a622d5bf50759b002c458244f788"
       },
-      {
+      "296": {
         "path": "ops/incident-response/inbox/81f2d430-1540-8328-a46b-1b643e4e93c0-ashdod-sea-current-source-and-pages-wiring.json",
         "sha": "be910c754e0eb1fe2e36f8759ba31e0849a02ba8"
       },
-      {
+      "297": {
         "path": "ops/incident-response/inbox/8826d757-cab4-8332-89e6-1f0c69971941-publication-report-normalization.json",
         "sha": "8d73b4a945391dc902b3b906187b6475f462a561"
       },
-      {
+      "298": {
         "path": "ops/incident-response/inbox/8a03b756-2764-8330-a302-b024f7ab97db-1.json",
         "sha": "8d0b061340166f63f9e5ce7702399e68a95fa78f"
       },
-      {
+      "299": {
         "path": "ops/incident-response/inbox/8b5cfe9d-e7e4-832e-8778-93ee58b74ac5-culture-magazine-runtime-publication-gap.json",
         "sha": "62aca58dee7ec8c236903357758a027a65ef83b3"
       },
-      {
+      "300": {
         "path": "ops/incident-response/inbox/8e7a0bb8-4e2c-8330-9ba5-cb22f666339d-1.json",
         "sha": "1ded4bdfe50bdd1b2b40e67a4f410f87de39f69b"
       },
-      {
+      "301": {
         "path": "ops/incident-response/inbox/914f2d10-7650-8328-ba44-bd1f41ff08b7-ashdod-playwright-runner.json",
         "sha": "401a7b058b6260d26890a8298478b84ba47f15c6"
       },
-      {
+      "302": {
         "path": "ops/incident-response/inbox/914f2d10-7650-8328-ba44-bd1f41ff08b7-rail-optional-stop-description.json",
         "sha": "97a7131639abfd81703faea15c9a563eb5189883"
       },
-      {
+      "303": {
         "path": "ops/incident-response/inbox/9386f7de-5bf0-8332-bf04-b81deb328608-investigations-publication-route.json",
         "sha": "7d10be91be395cb6466c13acd878597e1826c13a"
       },
-      {
+      "304": {
         "path": "ops/incident-response/inbox/9dd0685b-e524-8330-816e-2f23a07ea01a-banner-double-runtime.json",
         "sha": "7742a2b8bc9d7bb3c98423b42b0ff90e442e797f"
       },
-      {
+      "305": {
         "path": "ops/incident-response/inbox/README.md",
         "sha": "a4d2c38eb7fe80dad30b3b84aadedb3596e91863"
       },
-      {
+      "306": {
         "path": "ops/incident-response/inbox/a15528f9-e6a8-8330-9256-a5d9276bfce4-ashdod-ofek-future-snapshot.json",
         "sha": "705b4f3a1e6fb02f07d0bb4c3fec6b93427365c7"
       },
-      {
+      "307": {
         "path": "ops/incident-response/inbox/a54ff66b-def8-8322-8f51-13ea81f38301-1.json",
         "sha": "4c5ec2c8e2b785a9236c8824ddafc79545f3613b"
       },
-      {
+      "308": {
         "path": "ops/incident-response/inbox/a892b30a-96b8-832e-8bb9-b1f67c8f8b3b-economy-due-run-evidence.json",
         "sha": "8e46a4a88a22135fc04264a10cfcc4d816054e8a"
       },
-      {
+      "309": {
         "path": "ops/incident-response/inbox/b1852057-da04-832a-9ca9-c6e63ad9a00c-historical-pages-empty-status.json",
         "sha": "f78f772de4861c657a34955ac470d6720159b5ce"
       },
-      {
+      "310": {
         "path": "ops/incident-response/inbox/b1852057-da04-832a-9ca9-c6e63ad9a00c-sea-source-current.json",
         "sha": "081f4c4e67b65e3758dff34b2172738094eb1915"
       },
-      {
+      "311": {
         "path": "ops/incident-response/inbox/b1b3c8d4-a92c-8324-a50d-ad7543d8f77c-tlvnet-public-readback-unavailable.json",
         "sha": "aa7a735dbaaf14af91e1f8ff1627369cf3571607"
       },
-      {
+      "312": {
         "path": "ops/incident-response/inbox/b8641b1e-3cec-8322-a6e7-5c6f1e11a895-1.json",
         "sha": "5be97f8daf88671d1755f4b86e991b4eff4aa5b6"
       },
-      {
+      "313": {
         "path": "ops/incident-response/inbox/baab460c-63b8-8330-96c6-76ab5414c568-ashdod-sea-current-source-handoff.json",
         "sha": "9aafc5668662aa2166024b7d7bd98d20617a9d9c"
       },
-      {
+      "314": {
         "path": "ops/incident-response/inbox/bbc71902-e2b8-8322-a9e5-ca1d812e7928-sports-caption-context-reuse.json",
         "sha": "e06144c15798f9e5f288dca07e15e041fe760c92"
       },
-      {
+      "315": {
         "path": "ops/incident-response/inbox/bd097a3e-9908-8330-b08d-e2a06c290d38-1.json",
         "sha": "3bcec5aca9261be44417a457810fd4625356378b"
       },
-      {
+      "316": {
         "path": "ops/incident-response/inbox/c1f2d516-b7d8-832c-ab62-ed4b7a7da857-news-duplicate-type-label.json",
         "sha": "3a9f9dabe6e9a37da9fda26a1359b627c73b2cde"
       },
-      {
+      "317": {
         "path": "ops/incident-response/inbox/c2f69bff-3de8-832a-9b53-acc86331cf39-receipt-normalization-patch.json",
         "sha": "e658d42c4d06e723ef9d7a2850c1a0603b17867c"
       },
-      {
+      "318": {
         "path": "ops/incident-response/inbox/c4f8d5ba-1d64-8320-9f67-18b831a8ff4a-1.json",
         "sha": "309437359563be3ba0723a75e580a49637ce4ae0"
       },
-      {
+      "319": {
         "path": "ops/incident-response/inbox/c55da3d5-ad98-8328-9b7c-c1013ae64495-community-receipt-projection.json",
         "sha": "5dfd5195b533f4f7ef972fd33416ee7afe59befd"
       },
-      {
+      "320": {
         "path": "ops/incident-response/inbox/c7423892-2320-8332-8334-0ca60137294d-publication-verified-visual-pending.json",
         "sha": "6307649390a9394f564dd18bc5278b6605d05548"
       },
-      {
+      "321": {
         "path": "ops/incident-response/inbox/cf7874b1-48a4-832a-b3fc-af7c8de865e9-1.json",
         "sha": "5c0dedf942ab48f79a0d1a8d82290620e3d0f8b1"
       },
-      {
+      "322": {
         "path": "ops/incident-response/inbox/community-20261130T111519Z-f6596d42-e7be-4884-887e-dc7bd5107ab5.json",
         "sha": "306f888cbbf286f36a978e9a318ab048a3639dfe"
       },
-      {
+      "323": {
         "path": "ops/incident-response/inbox/consumer-20261130T120421095Z-consumer30-1796040261095-40rukh9bf2exrpw4f7dug.json",
         "sha": "546f0193fd688396fd2144fcf4c31f50167be59e"
       },
-      {
+      "324": {
         "path": "ops/incident-response/inbox/continuity-repair-20261115T130716Z.json",
         "sha": "f1309febd7e6d730a327ed2d8cc765612c1714bf"
       },
-      {
+      "325": {
         "path": "ops/incident-response/inbox/culture-20261127-646e1ae9-archive-caption-fixed.json",
         "sha": "66da7a599b69113f3976999093f289fbbbe0ddb3"
       },
-      {
+      "326": {
         "path": "ops/incident-response/inbox/culture-20261128-005432de-render-body-1.json",
         "sha": "644e1f0cc2dbc6cc192d04a040cf4fcea0fb613e"
       },
-      {
+      "327": {
         "path": "ops/incident-response/inbox/culture-night-2026-11-30T07-53-30Z-67c6630745be08.json",
         "sha": "59788257d10de7380e5f312dc527bfab690b62e1"
       },
-      {
+      "328": {
         "path": "ops/incident-response/inbox/culture-night-20261126-04587b87-7f45-4c20-a946-0b95819cdc84-1.json",
         "sha": "9d32ecd02167e651ca7c130102625da7a3840cbb"
       },
-      {
+      "329": {
         "path": "ops/incident-response/inbox/d4367d19-cf9c-8322-b165-2140fcce9361-cross-task-result-attribution.json",
         "sha": "4ff74d5333495b8ab115e5a0d5b7c5ab7ce25f8d"
       },
-      {
+      "330": {
         "path": "ops/incident-response/inbox/d694d4c0-e3d8-832e-a862-30a655abe5be-public-readback-review-block.json",
         "sha": "ffb8c0909a3b82ce4477d5ba1096b6ec9dcb4951"
       },
-      {
+      "331": {
         "path": "ops/incident-response/inbox/d9f867d4-aeac-8330-a315-7f6422ee46f9-consumer-recall-date-readback.json",
         "sha": "c281b8a7e8e0597c70d1e196ea47e8ee532a7d0a"
       },
-      {
+      "332": {
         "path": "ops/incident-response/inbox/db934004-503c-8332-a023-ebaf5f8a3380-1.json",
         "sha": "1d5be6b4adc3f977e1b546c81a67c132cf4c2646"
       },
-      {
+      "333": {
         "path": "ops/incident-response/inbox/db934004-503c-8332-a023-ebaf5f8a3380-2.json",
         "sha": "4c3ef90dbd448430c8110ee4409c417391c5d57b"
       },
-      {
+      "334": {
         "path": "ops/incident-response/inbox/dd4d9e0b-6858-8326-a56e-4365bd312654-1.json",
         "sha": "2383f767b40da64f47f49620053c3f7598b1deff"
       },
-      {
+      "335": {
         "path": "ops/incident-response/inbox/de1b8408-2838-8322-a146-ddc110e00ee7-github-read-transport.json",
         "sha": "e5126fe43fbc01c255d38ee4c5cf5a141d7adfbe"
       },
-      {
+      "336": {
         "path": "ops/incident-response/inbox/e5bb335c-bb60-8330-b57d-ee4eac785e9c-ashdod-event-alias-regression.json",
         "sha": "d9b540c4124641d678517e1745d31648cfbd2848"
       },
-      {
+      "337": {
         "path": "ops/incident-response/inbox/e5f1bc96-a838-8333-be96-c0032383fb71-1.json",
         "sha": "b4fe2231dbd792e05f2e5d7ff48d31954739e2e1"
       },
-      {
+      "338": {
         "path": "ops/incident-response/inbox/e66260dc-41c0-8332-89c9-87a4dbf99048-1.json",
         "sha": "6b0aa87442e4b786ee7c7c976c200723b122f8af"
       },
-      {
+      "339": {
         "path": "ops/incident-response/inbox/e6d4b4b3-779c-8321-850a-cd86b3554385-1.json",
         "sha": "7469958417d57e274639bb0aa64277e22c2a907c"
       },
-      {
+      "340": {
         "path": "ops/incident-response/inbox/e7a34709-e5ac-8322-abcd-3d377a6b50a7-cms-subtitle-validation-handoff.json",
         "sha": "c41608db039ea8360c6251913e915be52298a60d"
       },
-      {
+      "341": {
         "path": "ops/incident-response/inbox/e99f02df-d01c-832e-8ed5-aedce9243fe5-1.json",
         "sha": "02fbb641a36c718fd374e995a26be402a99f7366"
       },
-      {
+      "342": {
         "path": "ops/incident-response/inbox/eb664208-f2e0-832a-a49d-4e3bb644dd6a-sports-controller-scope-recurrence.json",
         "sha": "868837d53fa73b57a73e4da42f188ca6ff26b74f"
       },
-      {
+      "343": {
         "path": "ops/incident-response/inbox/ec310390-60fc-832e-98e4-f71cc8457a0b-gedera-gateway-diagnosis.json",
         "sha": "e1a30a650a3099c2a64ef5edb5a22e13fd8f9b10"
       },
-      {
+      "344": {
         "path": "ops/incident-response/inbox/economy-tech-20261118-presentation-duplicate-src.json",
         "sha": "552fb4a432390d6280f59d9304ff570a6ad61f1b"
       },
-      {
+      "345": {
         "path": "ops/incident-response/inbox/economy-tech-20261122-fdb570bd-local-build-resolved.json",
         "sha": "0113741df89454a14542779ed30d30007e2c2f4f"
       },
-      {
+      "346": {
         "path": "ops/incident-response/inbox/economy-tech-20261126T104106Z-0eaa6450-d27c-4ca3-b020-1580ee01ab19-source-token-expiry.json",
         "sha": "65b94be3f54dc40b824d5fdf0a32ff23d6cd535f"
       },
-      {
+      "347": {
         "path": "ops/incident-response/inbox/ef60759f-874c-8332-aabc-d09b34980c0b-1.json",
         "sha": "91a61f6bf728e82a4854245c5a595226c985e749"
       },
-      {
+      "348": {
         "path": "ops/incident-response/inbox/events-seniors-20261122-83c84e32-city-snapshot-read.json",
         "sha": "044b04bd2f090e3d35782920e1ec61b7cf6cc1b7"
       },
-      {
+      "349": {
         "path": "ops/incident-response/inbox/events-seniors-20261122-83c84e32-source-access.json",
         "sha": "3058acce66eb48fc60a52a9ed810897f3cbc102c"
       },
-      {
+      "350": {
         "path": "ops/incident-response/inbox/events-seniors-20261129-530a5a6c-source-intake.json",
         "sha": "c1ae5d443a9183b27b3452b0de4e7dff5a7fa9e0"
       },
-      {
+      "351": {
         "path": "ops/incident-response/inbox/f4a89fe4-2388-832e-a89b-6caa25891449-source-identity.json",
         "sha": "8df9a8e13b3826420ede810654d0e9cfc04277c9"
       },
-      {
+      "352": {
         "path": "ops/incident-response/inbox/f524cbbe-e520-8322-9d33-9f51044365e0-tlvnet-night-continuity.json",
         "sha": "dff1982d95b84d803ecc57c46e2752f0d5ab3cf3"
       },
-      {
+      "353": {
         "path": "ops/incident-response/inbox/f69ddfba-d18c-8330-b2a9-977150c124ec-tlvnet-social-source-alias.json",
         "sha": "0ea6fa1e5c5d2f8062ffa174fed2029f92f85415"
       },
-      {
+      "354": {
         "path": "ops/incident-response/inbox/fc2fb076-a494-832a-955b-07c686a4ba75-sports-tag.json",
         "sha": "392dffcd34491fcd79645548786513d1ffdd2e11"
       },
-      {
+      "355": {
         "path": "ops/incident-response/inbox/ffbd13a4-92b0-8326-92d0-fcfbd6bcbbe1-1.json",
         "sha": "a84ddc77e2dd061f3f3dd7a891ddd3815d366273"
       },
-      {
+      "356": {
         "path": "ops/incident-response/inbox/isnet-cms-get-post-empty-20261118-morning.json",
         "sha": "0ee2462870814555c633b81003f17cf44dc069ab"
       },
-      {
+      "357": {
         "path": "ops/incident-response/inbox/local-coverage-2026-11-15T11-44-13-230Z.json",
         "sha": "e0f2c67939991f18e13037f414b3872fef48433b"
       },
-      {
+      "358": {
         "path": "ops/incident-response/inbox/manual-depositphotos-2026-11-17T12-43-08-324Z.json",
         "sha": "8be9a9771b6ef31695eeb79dcec1ac1407aa290e"
       },
-      {
+      "359": {
         "path": "ops/incident-response/inbox/manual-facebook-live-repair-20261116-dcc4335d.json",
         "sha": "1a8b8b5b9e9d107e9ab5fffbfd484d569117cfa8"
       },
-      {
+      "360": {
         "path": "ops/incident-response/inbox/manual-facebook-zero-views-20261116-5ab7d2d6.json",
         "sha": "7905185a5a98b2be3cb6e050b043a5a4af55e856"
       },
-      {
+      "361": {
         "path": "ops/incident-response/inbox/manual-flash90-2026-11-17T13-13-34-447Z.json",
         "sha": "6acaf4b51396c47881cd6161700286f4591aad23"
       },
-      {
+      "362": {
         "path": "ops/incident-response/inbox/manual-news-throughput-audit-2026-11-16T04-30-49-134Z.json",
         "sha": "21a528cf32b09138421b663f39f3f1ea24062b41"
       },
-      {
+      "363": {
         "path": "ops/incident-response/inbox/manual-photo-provider-destinations-2026-11-17T13-40-04-593Z.json",
         "sha": "2e04b1d434fcecfb2cbc00af32dd872019b3c9f4"
       },
-      {
+      "364": {
         "path": "ops/incident-response/inbox/manual-photo-provider-instructions-2026-11-17T13-36-46-200Z.json",
         "sha": "af471c9947808d1cf24b6d79a0d6c0d9c6690160"
       },
-      {
+      "365": {
         "path": "ops/incident-response/inbox/manual-policy-completion-20261113-1.json",
         "sha": "56e273224fccd075fa94cd8b107ae82e257906ae"
       },
-      {
+      "366": {
         "path": "ops/incident-response/inbox/manual-policy-rollout-20261113-1.json",
         "sha": "dad44717479bf405e8fa45534199bd95df660184"
       },
-      {
+      "367": {
         "path": "ops/incident-response/inbox/manual-proactive-culture-neighborhoods-2026-11-15T09-14-46-273Z.json",
         "sha": "476e8fd5c2df6489b309b6d64f3c7894291214f1"
       },
-      {
+      "368": {
         "path": "ops/incident-response/inbox/manual-tlv-continuity-2026-11-15T08-44-35-819Z-ec9fe864.json",
         "sha": "44098ca636d390a3567fd0026e1a0033311005b0"
       },
-      {
+      "369": {
         "path": "ops/incident-response/inbox/national-news-priority-2026-11-16T04-48-37-126Z.json",
         "sha": "c0fdd573764221edc4e8aea0983a5f8fadc10f5d"
       },
-      {
+      "370": {
         "path": "ops/incident-response/inbox/neighborhood-groups-20261116T050812Z-408ab6ed.json",
         "sha": "f365f7e5c347a54ab0ec884230229004ec8f5d31"
       },
-      {
+      "371": {
         "path": "ops/incident-response/inbox/neighborhood-mini-sites-20261115T122532Z-37afc15a.json",
         "sha": "f288f8da0f7de63a64b0c81dbc5815ca13acc4e4"
       },
-      {
+      "372": {
         "path": "ops/incident-response/inbox/news-20261126-morning-7d5ce418-9e93-4764-9630-a8f5ebc7f704-1.json",
         "sha": "e96dd039d8fa34f2f61eff95427c9686d4431f4d"
       },
-      {
+      "373": {
         "path": "ops/incident-response/inbox/news-community-20261113T120421Z-binding-check-1.json",
         "sha": "b86d56a0d522653620146294c10494c706409684"
       },
-      {
+      "374": {
         "path": "ops/incident-response/inbox/ops-2026-11-15-51efb7ad-f444-8326-ac9e-e0d1c88ecf19-artifact-metadata.json",
         "sha": "4e38d11027762e1094419dbc78fabba0009bef8a"
       },
-      {
+      "375": {
         "path": "ops/incident-response/inbox/ops-2026-11-15-883cb0e4-4408-8326-adde-38362798ff8f-neighborhood-aggregation.json",
         "sha": "feb46bed5e1672ad5c32b6dc294e2a38c91d3e55"
       },
-      {
+      "376": {
         "path": "ops/incident-response/inbox/publication-throughput-audit-2026-11-15T13-00-39-186Z.json",
         "sha": "4b97d05ed125a756adaa280d0f1d6ded636fc4a6"
       },
-      {
+      "377": {
         "path": "ops/incident-response/inbox/real-estate-20261118-missing-generated-article.json",
         "sha": "684fda905407621b13dbb20d3b5af0cd6905cb79"
       },
-      {
+      "378": {
         "path": "ops/incident-response/inbox/real-estate-20261118-neighborhood-projection.json",
         "sha": "7bb3e837081abf8d44d6fb31625166e2e941e332"
       },
-      {
+      "379": {
         "path": "ops/incident-response/inbox/real-estate-20261118-source-readers.json",
         "sha": "53f5965e06a12d6faa34a8f13ba9acf4d7a8f904"
       },
-      {
+      "380": {
         "path": "ops/incident-response/inbox/sports-20261125-13950c84-context-restored-published.json",
         "sha": "125aa494b5fb3a2b18c0fe40d02eeb9d595a5160"
       },
-      {
+      "381": {
         "path": "ops/incident-response/inbox/sports-20261126-morning-6b4924bf-a2c4-8322-a976-b4718e716b78-1.json",
         "sha": "d3773e17ac808d7e9ee15e1fdc3cf4f67b54d427"
       },
-      {
+      "382": {
         "path": "ops/incident-response/inbox/supermarkets-20261122T070222Z-3770287b73d2.json",
         "sha": "66c7bb6674e664cd1bf32e9446c4b611663f3c7f"
       },
-      {
+      "383": {
         "path": "ops/incident-response/inbox/tlvnet-multiple-agent-no-update-before-policy-read-20261123.json",
         "sha": "b02bcbf160095d185af712b813a0aca6dbefbe44"
       },
-      {
+      "384": {
         "path": "ops/incident-response/inbox/tlvnet-stability-20261115-version619.json",
         "sha": "93120103e5cefaf62666873b2e286f5d105fd740"
       },
-      {
+      "385": {
         "path": "ops/incident-response/inbox/work-readiness-20261115-616.json",
         "sha": "776685a1d097ea753cbad8ce0f6d42e8952fcad0"
       }
-    ],
+    },
     "next_action": "Existing owner reviews private unapproved sports checkpoint. No trigger or substitute publication.",
-    "evidence": "ops/tlvnet-stability/observations/2026-11-30/aa1ecc08-0664-8322-8829-d5b3e0e58f05.json",
-    "last_checked_at": "2026-12-01T03:11:53.541Z",
-    "check_evidence": "ops/tlvnet-stability/observations/2026-12-01/c0516721-4644-832e-9cf8-5b10e7854ad1.json",
-    "count": 380
+    "evidence": "ops/tlvnet-stability/observations/2026-12-01/848802de-51e0-832e-ba79-072b7f0b1c01.json",
+    "last_checked_at": "2026-12-01T04:39:28.523Z",
+    "check_evidence": "ops/tlvnet-stability/observations/2026-12-01/848802de-51e0-832e-ba79-072b7f0b1c01.json",
+    "count": 386
   },
   "source_report_checkpoint": {
     "observed_at": "2026-11-28T12:45:00.282Z",
@@ -14599,9 +14655,9 @@
   },
   "latest_private_policy_read_observation": {
     "revision": 5,
-    "last_read_at": "2026-12-01 03:10:37.699364+00",
-    "observed_at": "2026-12-01T03:11:53.541Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-01/c0516721-4644-832e-9cf8-5b10e7854ad1.json"
+    "last_read_at": "2026-12-01 04:34:18.115867+00",
+    "observed_at": "2026-12-01T04:39:28.523Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-01/848802de-51e0-832e-ba79-072b7f0b1c01.json"
   },
   "latest_homepage_order_observation": {
     "incident_id": "tlvnet-home-news-rail-batch-precedence",
@@ -14730,15 +14786,15 @@
     "mitigation_tested": true,
     "expiry_and_transcript_review": "requires authorized service console"
   },
-  "tasks_last_observed_at": "2026-12-01T03:11:53.541Z",
+  "tasks_last_observed_at": "2026-12-01T04:39:28.523Z",
   "latest_desk_health_observation": {
-    "checked_at": "2026-12-01 03:10:55.638161+00",
+    "checked_at": "2026-12-01 04:34:35.019579+00",
     "health": {
       "handoff_failed": 3,
       "last_backup_at": "2026-12-01T01:15:00.098401+00:00",
       "last_migration": "20261130_100000_dev_tester_channel",
       "failed_backups_7d": 0,
-      "hours_since_backup": 1.9320943777777777,
+      "hours_since_backup": 3.3263669938888887,
       "autopublish_enabled": false,
       "handoff_stuck_over_2h": 0
     },
@@ -14755,21 +14811,21 @@
       }
     ],
     "reconcile": {
-      "runid": 703,
+      "runid": 712,
       "status": "succeeded",
-      "end_time": "2026-12-01T03:10:00.132345+00:00",
-      "start_time": "2026-12-01T03:10:00.123252+00:00"
+      "end_time": "2026-12-01T04:30:00.094595+00:00",
+      "start_time": "2026-12-01T04:30:00.066028+00:00"
     },
     "queued": 0,
     "oldest": null,
     "external_backup_age_hours": {
-      "db": 0.4979311111111111,
-      "media": 0.013986944444444444
+      "db": 1.8922036111111111,
+      "media": 1.4082594444444445
     },
     "scope": "staging read-only",
     "threshold_alerts": [],
-    "observed_at": "2026-12-01T03:11:53.541Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-01/c0516721-4644-832e-9cf8-5b10e7854ad1.json"
+    "observed_at": "2026-12-01T04:39:28.523Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-01/848802de-51e0-832e-ba79-072b7f0b1c01.json"
   },
   "latest_news_owner_publication_observation": {
     "owner_task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
@@ -16225,9 +16281,9 @@
       "completed_at": "2026-11-30T07:57:23.665883Z"
     },
     "latest_check": {
-      "observed_at": "2026-12-01T03:11:53.541Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-12-01/c0516721-4644-832e-9cf8-5b10e7854ad1.json",
-      "job_id": "c0516721-4644-832e-9cf8-5b10e7854ad1",
+      "observed_at": "2026-12-01T04:39:28.523Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-01/848802de-51e0-832e-ba79-072b7f0b1c01.json",
+      "job_id": "848802de-51e0-832e-ba79-072b7f0b1c01",
       "future_7d": 0,
       "status": "existing_gap_unchanged"
     }
@@ -16338,5 +16394,61 @@
         "ok"
       ]
     }
+  },
+  "latest_restaurant_coverage_observation": {
+    "source": "ops/incident-response/inbox/20261201-restaurant-network-control.json",
+    "classification": "rendered sample only",
+    "cities": [
+      {
+        "city": "ashdod",
+        "status": "pending_verification",
+        "data_owner": "Automation_1db28c66207881918ef57966330dca21",
+        "missing_item_verification_dates": 0
+      },
+      {
+        "city": "rishon-lezion",
+        "status": "pending_verification",
+        "data_owner": "Automation_1db28c66207881918ef57966330dca21",
+        "missing_item_verification_dates": 28
+      },
+      {
+        "city": "yavne",
+        "status": "pending_verification",
+        "data_owner": ".github/workflows/yavne-food.yml",
+        "missing_item_verification_dates": 0
+      },
+      {
+        "city": "kiryat-gat",
+        "status": "pending_verification",
+        "data_owner": "Automation_1db28c66207881918ef57966330dca21",
+        "missing_item_verification_dates": 0
+      },
+      {
+        "city": "holon",
+        "status": "pending_verification",
+        "data_owner": "Automation_1db28c66207881918ef57966330dca21",
+        "missing_item_verification_dates": 129
+      },
+      {
+        "city": "beer-sheva",
+        "status": "not_due",
+        "data_owner": ".github/workflows/beer-sheva-guide.yml",
+        "missing_item_verification_dates": 0
+      },
+      {
+        "city": "tel-aviv",
+        "status": "pending_verification",
+        "data_owner": "Automation_1db28c66207881918ef57966330dca21"
+      },
+      {
+        "city": "herzliya",
+        "status": "read_only_control",
+        "data_owner": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a"
+      }
+    ],
+    "full_business_verification": false,
+    "existing_claim_not_located": true,
+    "observed_at": "2026-12-01T04:39:28.523Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-01/848802de-51e0-832e-ba79-072b7f0b1c01.json"
   }
 }
