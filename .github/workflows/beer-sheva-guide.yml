@@ -2,8 +2,23 @@ name: Refresh Beer Sheva events, restaurants and cinema
 
 on:
   workflow_dispatch:
+    inputs:
+      section:
+        description: Beer Sheva section to refresh
+        required: true
+        default: events
+        type: choice
+        options:
+          - events
+          - restaurants
+          - cinema
   schedule:
-    - cron: '20 4 * * *'
+    - cron: '20 6 * * 0'
+      timezone: Asia/Jerusalem
+    - cron: '20 6 1 1,4,7,10 *'
+      timezone: Asia/Jerusalem
+    - cron: '20 6 * * 4'
+      timezone: Asia/Jerusalem
 
 permissions:
   contents: write
@@ -24,8 +39,33 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests beautifulsoup4 pillow
-      - run: python -u scripts/sync_beer_sheva_events.py
-      - run: python -u scripts/refresh_beer_sheva_cinema.py
+      - name: Resolve scheduled section
+        id: cadence
+        env:
+          TRIGGER: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+          MANUAL_SECTION: ${{ inputs.section }}
+        run: |
+          set -eu
+          case "$TRIGGER:$CRON" in
+            'schedule:20 6 * * 0') section=events ;;
+            'schedule:20 6 1 1,4,7,10 *') section=restaurants ;;
+            'schedule:20 6 * * 4') section=cinema ;;
+            workflow_dispatch:*) section="$MANUAL_SECTION" ;;
+            *) echo "Unknown refresh schedule"; exit 1 ;;
+          esac
+          case "$section" in
+            events|restaurants|cinema) printf 'section=%s\n' "$section" >> "$GITHUB_OUTPUT" ;;
+            *) echo "Unknown Beer Sheva section"; exit 1 ;;
+          esac
+      - name: Refresh events or restaurants
+        if: steps.cadence.outputs.section != 'cinema'
+        env:
+          SECTION: ${{ steps.cadence.outputs.section }}
+        run: python -u scripts/sync_beer_sheva_events.py "$SECTION"
+      - name: Refresh cinema listings
+        if: steps.cadence.outputs.section == 'cinema'
+        run: python -u scripts/refresh_beer_sheva_cinema.py
       - run: python scripts/build_beer_sheva_guide.py
       - run: python scripts/sync_event_city_views.py
       - name: Verify Beer Sheva data and frontend

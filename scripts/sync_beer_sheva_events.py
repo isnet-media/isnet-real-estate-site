@@ -2,6 +2,7 @@
 """Refresh the Beer Sheva guide from public, geographically scoped listings."""
 
 import hashlib
+import argparse
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -201,7 +202,7 @@ def restaurants():
     return list(places.values())
 
 
-def refresh():
+def refresh_events():
     specs = [*LOCAL, *national_sources()]
     with ThreadPoolExecutor(max_workers=8) as workers:
         results = list(workers.map(collect, specs))
@@ -221,16 +222,29 @@ def refresh():
         raise RuntimeError("No verified Beer Sheva events; preserving existing public data")
     write("events", {"city": CITY, "city_slug": SLUG, "generated_at": NOW.isoformat(), "events": merged})
     write("source-report", {"checked_at": NOW.isoformat(), "sources": [info for _, info in results]})
+    print(f"Beer Sheva: {len(merged)} upcoming events")
+
+
+def refresh_restaurants():
     try:
         food = restaurants()
-    except requests.RequestException:
-        food = []
-    if food:
-        write("restaurants", {"checked_at": TODAY, "items": food})
-    elif not read("restaurants", {}).get("items"):
-        raise RuntimeError("No verified municipal restaurant directory")
-    print(f"Beer Sheva: {len(merged)} upcoming events, {len(read('restaurants', {})['items'])} restaurants")
+    except requests.RequestException as error:
+        raise RuntimeError("Beer Sheva restaurant source unavailable; preserving the existing directory") from error
+    if not food:
+        raise RuntimeError("No verified Beer Sheva listings; preserving the existing restaurant directory")
+    write("restaurants", {"checked_at": TODAY, "items": food})
+    print(f"Beer Sheva: {len(food)} verified restaurant directory entries")
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("section", choices=("events", "restaurants"), nargs="?", default="events")
+    args = cli.parse_args()
+    if args.section == "events":
+        refresh_events()
+    else:
+        refresh_restaurants()
 
 
 if __name__ == "__main__":
-    refresh()
+    main()
