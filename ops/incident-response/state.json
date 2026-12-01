@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T17:57:30Z",
+  "updated_at": "2026-12-01T18:22:04.676Z",
   "controller_task_id": "Automation_9776808c73848191a9d748dd09315960",
   "last_processed_run_created_at": "2026-11-30T06:54:44.985322Z",
   "initial_history": {
@@ -61,31 +61,6 @@
     "metadata_runs_total": 3102,
     "untriaged_workflow_groups": {
       ".github/workflows/pages.yml": [
-        {
-          "run_id": 42233719350,
-          "workflow": "Publish priceboard",
-          "path": ".github/workflows/pages.yml",
-          "attempt": 1,
-          "created_at": "2026-11-06T14:25:03Z",
-          "status": "completed",
-          "conclusion": "failure",
-          "source_commit": "dfa5f2c953573e58d41a8bf9ff4ce70697a9a6a3",
-          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/42233719350",
-          "classification": "Historical metadata only; exact root unconfirmed, no current outage or repair inferred.",
-          "last_failed_step_metadata": {
-            "observed_at": "2026-11-19T17:43:36.024Z",
-            "jobs": [
-              {
-                "name": "deploy",
-                "conclusion": "failure",
-                "failed_steps": [
-                  "Build compact event listings and canonical sitemap"
-                ]
-              }
-            ],
-            "evidence": "ops/tlvnet-stability/observations/2026-11-19/08a7e9f6-cc00-832e-a764-0743b12984db.json"
-          }
-        },
         {
           "run_id": 42225516633,
           "workflow": "Publish priceboard",
@@ -3030,25 +3005,30 @@
     "metadata_rows_inspected_this_cycle": 1,
     "metadata_last_observed_run_at": "2026-11-06T05:06:48Z",
     "root_triage_checkpoint": {
-      "observed_at": "2026-12-01T16:52:22Z",
+      "observed_at": "2026-12-01T18:22:04.676Z",
       "last_run_ids": [
-        42657814616
+        42233719350
       ],
-      "evidence": "ops/tlvnet-stability/observations/2026-12-01/93da6ffe-aa98-832a-8d9c-8955ddf6c8e6.json",
-      "remaining_run_entries": 116,
+      "evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json",
+      "remaining_run_entries": 115,
       "remaining_workflow_groups": 2,
-      "grouping_basis": "Historical stale-branches failure classified from job log. No current live data inference."
+      "grouping_basis": "Historical Pages build assertions classified from the exact job."
     },
     "latest_root_triage": {
-      "observed_at": "2026-12-01T16:52:22Z",
-      "run_ids": [
-        42657814616
+      "run_id": 42233719350,
+      "job_id": 127945809755,
+      "category": "historical_failed_pages_build",
+      "commit_sha": "dfa5f2c953573e58d41a8bf9ff4ce70697a9a6a3",
+      "failed_step": "Build compact event listings and canonical sitemap",
+      "assertions": [
+        "scripts/test-institution-ui.cjs:22 — Missing source in ashdod",
+        "scripts/test_movie_editorial.py — known Rishon synopsis parity, planet-8309s2r"
       ],
-      "incidents": [
-        "supermarket-public-http-and-stale-branches"
-      ],
-      "remaining": 116,
-      "evidence": "ops/tlvnet-stability/observations/2026-12-01/93da6ffe-aa98-832a-8d9c-8955ddf6c8e6.json"
+      "remaining_run_entries": 115,
+      "remaining_workflow_groups": 2,
+      "qualification": "Terminal historical job; current publication failure is not established.",
+      "observed_at": "2026-12-01T18:22:04.676Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
     },
     "last_review": {
       "runKey": "ops-2026-11-19-a892b30a-96b8-832e-8bb9-b1f67c8f8b3b",
@@ -3067,11 +3047,11 @@
   "last_verified_public_readback_run": "da4eb19e-4af0-8320-b5f5-8b6b1f73e28f",
   "last_cycle": {
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "run_id": "578af1c9-b358-832a-90b9-680f7351b5e7",
-    "runKey": "ops-2026-12-01-578af1c9-b358-832a-90b9-680f7351b5e7",
-    "observed_at": "2026-12-01T17:57:30Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-01/578af1c9-b358-832a-90b9-680f7351b5e7.json",
-    "status": "evening_release_verified_with_neighborhood_projection_regression",
+    "run_id": "6cf06539-a178-832a-95aa-e43bf5f63262",
+    "runKey": "ops-2026-12-01-6cf06539-a178-832a-95aa-e43bf5f63262",
+    "observed_at": "2026-12-01T18:22:04.676Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json",
+    "status": "no_new_active_failure_jaffa_open",
     "private_definition_revision": 5,
     "policy_version": "2026-11-15/1.2"
   },
@@ -3113,8 +3093,8 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/578af1c9-b358-832a-90b9-680f7351b5e7.json",
       "observed_at": "2026-12-01T17:57:30Z",
       "status": "completed",
-      "last_checked_at": "2026-12-01T17:57:30Z",
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/578af1c9-b358-832a-90b9-680f7351b5e7.json"
+      "last_checked_at": "2026-12-01T18:22:04.676Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
     },
     "Automation_499e6c8b36648191a9f8f102b0d5d6fe": {
       "task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
@@ -3132,8 +3112,8 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/4e26e121-c154-832e-9865-057604f7c2c2.json",
       "observed_at": "2026-12-01T09:07:24Z",
       "status": "completed",
-      "last_checked_at": "2026-12-01T17:57:30Z",
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/57b409d5-183c-832a-b54f-e59440b23fa1.json"
+      "last_checked_at": "2026-12-01T18:22:04.676Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
     },
     "Automation_82add5edecd8819197814e83bac85a75": {
       "task_id": "Automation_82add5edecd8819197814e83bac85a75",
@@ -3151,8 +3131,8 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/c7747ad7-ed10-832a-b26c-d32ae39901f7.json",
       "observed_at": "2026-12-01T15:32:38Z",
       "status": "completed",
-      "last_checked_at": "2026-12-01T17:57:30Z",
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/c7747ad7-ed10-832a-b26c-d32ae39901f7.json"
+      "last_checked_at": "2026-12-01T18:22:04.676Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
     },
     "Automation_a32c48a7ae848191a5769078a5c74a09": {
       "task_id": "Automation_a32c48a7ae848191a5769078a5c74a09",
@@ -3168,7 +3148,8 @@
       "status": "completed",
       "observed_at": "2026-12-01T11:10:45Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/57b409d5-183c-832a-b54f-e59440b23fa1.json",
-      "last_checked_at": "2026-12-01T17:57:30Z"
+      "last_checked_at": "2026-12-01T18:22:04.676Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
     },
     "Automation_53543605ce188191ba90f3f1979203dc": {
       "task_id": "Automation_53543605ce188191ba90f3f1979203dc",
@@ -3186,8 +3167,8 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/4e26e121-c154-832e-9865-057604f7c2c2.json",
       "observed_at": "2026-12-01T09:07:24Z",
       "status": "completed",
-      "last_checked_at": "2026-12-01T17:57:30Z",
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/57b409d5-183c-832a-b54f-e59440b23fa1.json"
+      "last_checked_at": "2026-12-01T18:22:04.676Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
     },
     "Automation_e03d80ff914c8191a790fc66e7447826": {
       "task_id": "Automation_e03d80ff914c8191a790fc66e7447826",
@@ -3205,8 +3186,8 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/1927caf2-031c-832a-be97-5f0e736b0730.json",
       "result_truncated": false,
       "last_run_id": "3c8cc8f5-ca90-8324-9ab0-07f6953bb4bf",
-      "last_checked_at": "2026-12-01T17:57:30Z",
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/1927caf2-031c-832a-be97-5f0e736b0730.json"
+      "last_checked_at": "2026-12-01T18:22:04.676Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
     },
     "Automation_e2f02000cdf4819190022b85f4391076": {
       "task_id": "Automation_e2f02000cdf4819190022b85f4391076",
@@ -3224,8 +3205,8 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/1927caf2-031c-832a-be97-5f0e736b0730.json",
       "observed_at": "2026-12-01T12:53:35Z",
       "status": "completed",
-      "last_checked_at": "2026-12-01T17:57:30Z",
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/1927caf2-031c-832a-be97-5f0e736b0730.json"
+      "last_checked_at": "2026-12-01T18:22:04.676Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
     },
     "Automation_46f4cacaaa288191aad7b49de5a04ae7": {
       "task_id": "Automation_46f4cacaaa288191aad7b49de5a04ae7",
@@ -3243,8 +3224,8 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/4e26e121-c154-832e-9865-057604f7c2c2.json",
       "observed_at": "2026-12-01T09:07:24Z",
       "status": "completed",
-      "last_checked_at": "2026-12-01T17:57:30Z",
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/57b409d5-183c-832a-b54f-e59440b23fa1.json"
+      "last_checked_at": "2026-12-01T18:22:04.676Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
     },
     "Automation_09c630803fe481919ccd2f476f0d6916": {
       "task_id": "Automation_09c630803fe481919ccd2f476f0d6916",
@@ -3263,8 +3244,8 @@
       "evidence": "ops/tlvnet-stability/observations/2026-11-30/5f4617d6-9918-8322-b32d-abd977ef56db.json",
       "publication_verified": null,
       "qualification": "Status and result metadata only; see linked verification for independently sampled pages.",
-      "last_checked_at": "2026-12-01T17:57:30Z",
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/57b409d5-183c-832a-b54f-e59440b23fa1.json"
+      "last_checked_at": "2026-12-01T18:22:04.676Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
     },
     "Automation_845f7ef0033c8191b7490e0dc5748754": {
       "task_id": "Automation_845f7ef0033c8191b7490e0dc5748754",
@@ -3282,8 +3263,8 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/578af1c9-b358-832a-90b9-680f7351b5e7.json",
       "observed_at": "2026-12-01T17:57:30Z",
       "status": "completed",
-      "last_checked_at": "2026-12-01T17:57:30Z",
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/578af1c9-b358-832a-90b9-680f7351b5e7.json"
+      "last_checked_at": "2026-12-01T18:22:04.676Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
     },
     "Automation_50ecabf864448191ac5bee0edaecca74": {
       "last_run_id": "4b3d4d16-5824-8330-990e-67c306315c49",
@@ -3311,7 +3292,8 @@
       "matching_result": true,
       "result_attribution_status": "identical_result_also_reported_under_culture",
       "publication_verified": true,
-      "last_checked_at": "2026-12-01T17:57:30Z"
+      "last_checked_at": "2026-12-01T18:22:04.676Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
     },
     "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a": {
       "task_id": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
@@ -3329,8 +3311,8 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/578af1c9-b358-832a-90b9-680f7351b5e7.json",
       "observed_at": "2026-12-01T17:57:30Z",
       "status": "completed",
-      "last_checked_at": "2026-12-01T17:57:30Z",
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/578af1c9-b358-832a-90b9-680f7351b5e7.json"
+      "last_checked_at": "2026-12-01T18:22:04.676Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
     },
     "Automation_c1b175347cc481918eaba3cbaf3582d2": {
       "task_id": "Automation_c1b175347cc481918eaba3cbaf3582d2",
@@ -3348,8 +3330,8 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/4e26e121-c154-832e-9865-057604f7c2c2.json",
       "observed_at": "2026-12-01T09:07:24Z",
       "status": "completed",
-      "last_checked_at": "2026-12-01T17:57:30Z",
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/57b409d5-183c-832a-b54f-e59440b23fa1.json"
+      "last_checked_at": "2026-12-01T18:22:04.676Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
     },
     "Automation_fa808d30470c8191b3eb981f197bbb1d": {
       "task_id": "Automation_fa808d30470c8191b3eb981f197bbb1d",
@@ -3367,8 +3349,8 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/4e26e121-c154-832e-9865-057604f7c2c2.json",
       "observed_at": "2026-12-01T09:07:24Z",
       "status": "completed_result_scope_mismatch",
-      "last_checked_at": "2026-12-01T17:57:30Z",
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/57b409d5-183c-832a-b54f-e59440b23fa1.json"
+      "last_checked_at": "2026-12-01T18:22:04.676Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
     },
     "Automation_29d3e70850b48191a6b03b0aa468fdc9": {
       "task_id": "Automation_29d3e70850b48191a6b03b0aa468fdc9",
@@ -3386,8 +3368,8 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/4e26e121-c154-832e-9865-057604f7c2c2.json",
       "observed_at": "2026-12-01T09:07:24Z",
       "status": "completed",
-      "last_checked_at": "2026-12-01T17:57:30Z",
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/57b409d5-183c-832a-b54f-e59440b23fa1.json"
+      "last_checked_at": "2026-12-01T18:22:04.676Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
     },
     "Automation_bd5d9910af90819197d16e9f82f62bdf": {
       "task_id": "Automation_bd5d9910af90819197d16e9f82f62bdf",
@@ -3413,8 +3395,9 @@
       "matching_result": true,
       "result_truncated": false,
       "advanced": true,
-      "last_checked_at": "2026-12-01T17:57:30Z",
-      "last_prior_evidence": "ops/tlvnet-stability/observations/2026-11-29/f5c8da03-5afc-8324-9dce-c26ccbbc910e.json"
+      "last_checked_at": "2026-12-01T18:22:04.676Z",
+      "last_prior_evidence": "ops/tlvnet-stability/observations/2026-11-29/f5c8da03-5afc-8324-9dce-c26ccbbc910e.json",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
     },
     "Automation_f54c7428b898819199ebd8595d71aa14": {
       "title": "קולנוע לכל הרשת — חמישי",
@@ -3434,8 +3417,9 @@
       "run_id": "05668f56-8428-832c-92be-5a34badf3b8e",
       "result_truncated": false,
       "advanced": true,
-      "last_checked_at": "2026-12-01T17:57:30Z",
-      "last_prior_evidence": "ops/tlvnet-stability/observations/2026-11-26/925aa592-13c4-8324-96a9-8a643f78aac0.json"
+      "last_checked_at": "2026-12-01T18:22:04.676Z",
+      "last_prior_evidence": "ops/tlvnet-stability/observations/2026-11-26/925aa592-13c4-8324-96a9-8a643f78aac0.json",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
     }
   },
   "sites": {
@@ -5478,6 +5462,16 @@
       "observed_at": "2026-12-01T17:57:30Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/578af1c9-b358-832a-90b9-680f7351b5e7.json",
       "status": "evening_release_verified_with_neighborhood_projection_regression",
+      "private_definition_revision": 5,
+      "policy_version": "2026-11-15/1.2"
+    },
+    {
+      "task_id": "Automation_9776808c73848191a9d748dd09315960",
+      "run_id": "6cf06539-a178-832a-95aa-e43bf5f63262",
+      "runKey": "ops-2026-12-01-6cf06539-a178-832a-95aa-e43bf5f63262",
+      "observed_at": "2026-12-01T18:22:04.676Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json",
+      "status": "no_new_active_failure_jaffa_open",
       "private_definition_revision": 5,
       "policy_version": "2026-11-15/1.2"
     }
@@ -11326,7 +11320,10 @@
       "permalink": "https://www.facebook.com/122103410883545268/posts/122114470149545268",
       "observed_at": "2026-11-26T19:50:04Z",
       "evidence": "ops/tlvnet-stability/observations/2026-11-26/d1ec43f8-00e4-8324-a59f-7c4b19ea8ebe.json"
-    }
+    },
+    "latest_cycle_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json",
+    "latest_cycle_status": "provider_receipt_public_verification_pending",
+    "last_checked_at": "2026-12-01T18:22:04.676Z"
   },
   "latest_neighborhood_aggregation": {
     "status": "fixed_verified",
@@ -11649,22 +11646,11 @@
       "evidence": "ops/tlvnet-stability/observations/2026-11-24/959a542f-e1ac-8324-83da-758d4e0c0ed2.json"
     },
     "reviewed": [],
-    "last_path_commit_date": "2026-11-27T06:05:24Z",
-    "last_delta_check": {
-      "observed_at": "2026-11-30T06:59:37Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-11-30/f524cbbe-e520-8322-9d33-9f51044365e0.json",
-      "count": 369,
-      "new_paths": [],
-      "modified_known_blobs": [
-        "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json"
-      ],
-      "controller_created": [
-        "ops/incident-response/inbox/f524cbbe-e520-8322-9d33-9f51044365e0-tlvnet-night-continuity.json"
-      ]
-    },
-    "last_checked_at": "2026-11-30T18:47:26Z",
-    "check_evidence": "ops/tlvnet-stability/observations/2026-11-30/f2369f08-1e84-8332-b0b2-0645b2ce8912.json",
-    "count": 379
+    "last_path_commit_date": "2026-12-01T17:57:37Z",
+    "last_delta_check": "2026-12-01T18:22:04.676Z",
+    "last_checked_at": "2026-12-01T18:22:04.676Z",
+    "check_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json",
+    "count": 400
   },
   "latest_publication_throughput_audit": {
     "runKey": "publication-throughput-audit-2026-11-15T13-00-39-186Z",
@@ -11813,8 +11799,8 @@
     ],
     "full_logs_read": 0,
     "pending": [],
-    "observed_at": "2026-12-01T17:57:30Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-01/578af1c9-b358-832a-90b9-680f7351b5e7.json",
+    "observed_at": "2026-12-01T18:22:04.676Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json",
     "pending_run_ids": [],
     "latest_queue_worker_job": {
       "run_id": 46581861065,
@@ -12181,8 +12167,8 @@
     ],
     "subsequent_successful_pages_run": 46456887844,
     "public_event_readback_run": 46457382583,
-    "last_checked_at": "2026-12-01T09:15:06Z",
-    "check_evidence": "ops/tlvnet-stability/observations/2026-12-01/eabca81e-5d9c-832e-a07e-f3d1fd73d5f6.json",
+    "last_checked_at": "2026-12-01T18:22:04.676Z",
+    "check_evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json",
     "latest_search_fix_ci": {
       "status": "success",
       "run_id": 46577165174,
@@ -15471,39 +15457,37 @@
   },
   "tasks_last_observed_at": "2026-12-01T11:10:45Z",
   "latest_desk_health_observation": {
-    "observed_at": "2026-12-01T11:08:28.117071+00:00",
+    "observed_at": "2026-12-01 18:19:42.894769+00",
     "health": {
-      "last_backup_at": "2026-12-01T01:15:00.098401+00:00",
-      "hours_since_backup": 9.891116297222222,
-      "failed_backups_7d": 0,
-      "handoff_stuck_over_2h": 0,
       "handoff_failed": 3,
+      "last_backup_at": "2026-12-01T01:15:00.098401+00:00",
+      "last_migration": "20261130_100000_dev_tester_channel",
+      "failed_backups_7d": 0,
+      "hours_since_backup": 17.078554546666666,
       "autopublish_enabled": false,
-      "last_migration": "20261130_100000_dev_tester_channel"
+      "handoff_stuck_over_2h": 0
     },
     "backups": [
       {
-        "kind": "db",
         "ok": true,
+        "kind": "db",
         "created_at": "2026-12-01T02:41:03.086746+00:00"
       },
       {
-        "kind": "media",
         "ok": true,
+        "kind": "media",
         "created_at": "2026-12-01T03:10:05.285286+00:00"
       }
     ],
     "reconciliation": {
-      "runid": 751,
+      "runid": 794,
       "status": "succeeded",
-      "start_time": "2026-12-01T11:00:00.08942+00:00",
-      "end_time": "2026-12-01T11:00:00.095103+00:00",
-      "return_message": "1 row"
+      "end_time": "2026-12-01T18:10:00.146872+00:00",
+      "start_time": "2026-12-01T18:10:00.134695+00:00"
     },
-    "herzliya_queue": null,
-    "queue_count": 0,
+    "herzliya_queued": 0,
     "status": "within_thresholds",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-01/57b409d5-183c-832a-b54f-e59440b23fa1.json"
+    "evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
   },
   "latest_news_owner_publication_observation": {
     "owner_task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
@@ -16907,7 +16891,7 @@
     "last_new_live_at": "2026-12-01T08:15:06.711000+00:00",
     "last_new_live_basis": "Version 810 terminal deployment timestamp",
     "last_new_magazine_at": "2026-11-07T18:00:12.650340+00:00",
-    "future_7d": 3,
+    "future_7d": 2,
     "after_today": 2,
     "public_routes": [
       "https://tlvnet.com/night/",
@@ -16944,27 +16928,13 @@
         "https://tlvnet.com/night/",
         "https://tlvnet.com/night/sections/tonight"
       ],
-      "visible_occurrences": [
-        {
-          "url": "https://tlvnet.com/night/stories/nadav-lavi-levontin-20261201",
-          "event_start": "2026-12-01T20:00:00+02:00"
-        },
-        {
-          "url": "https://tlvnet.com/night/stories/nicarus-michal-elisha-20261202",
-          "event_start": "2026-12-02T22:00:00+02:00"
-        },
-        {
-          "url": "https://tlvnet.com/night/stories/avigail-rose-levontin-20261206",
-          "event_start": "2026-12-06T20:00:00+02:00"
-        }
-      ],
-      "future_7d": 3,
+      "future_7d": 2,
       "after_today": 2,
-      "observed_route_links": 3,
-      "local_event_start_applied_at": "2026-12-01T17:57:30Z",
       "version": 818,
-      "observed_at": "2026-12-01T17:57:30Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-12-01/578af1c9-b358-832a-90b9-680f7351b5e7.json"
+      "observed_at": "2026-12-01T18:22:04.676Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json",
+      "scope": "Prior observed routes/occurrences recalculated at local time after one concert started. Exact owner result covers Night and records an unverified candidate withheld. No new owner attempt or deployment.",
+      "last_public_check": "ops/tlvnet-stability/observations/2026-12-01/578af1c9-b358-832a-90b9-680f7351b5e7.json"
     },
     "latest_metadata_check": {
       "owner_run_id": "e9231d15-80e8-8331-b8f5-2f86c63df34e",
@@ -17254,5 +17224,17 @@
     "owner_writer_lease": "NULL",
     "evidence": "ops/tlvnet-stability/observations/2026-12-01/578af1c9-b358-832a-90b9-680f7351b5e7.json",
     "observed_at": "2026-12-01T17:57:30Z"
+  },
+  "latest_neighborhood_routing_defect": {
+    "id": "tlvnet-news-neighborhood-suspect-residence-inferred-as-event-location",
+    "status": "open",
+    "public_url": "https://tlvnet.com/city-hub/areas/jaffa/",
+    "article": "https://tlvnet.com/news/yehoshua-hatalmi-kindergartens-indictment-20261201",
+    "observation": "Article remains visible in חדשות יפו with the Jaffa tag during a fresh independent public browser check.",
+    "source_commit": "a279e300ad69de1e0bc25102a454825cfadfb8ee",
+    "release_owner_inbox": "ops/incident-response/inbox/578af1c9-b358-832a-90b9-680f7351b5e7-tlvnet-neighborhood-yehoshua-hatalmi.json",
+    "blocker": "The available checkpoint is a local mirror. The authorized Sites Git origin returned 'could not read Username', and Sites status did not provide an active source credential. No fresh canonical comparison or safe source push was available. The local intermediate mirror is not evidence of canonical branch regression.",
+    "observed_at": "2026-12-01T18:22:04.676Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-01/6cf06539-a178-832a-95aa-e43bf5f63262.json"
   }
 }
