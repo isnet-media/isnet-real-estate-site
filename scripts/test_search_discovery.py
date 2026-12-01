@@ -23,6 +23,7 @@ for city,c in EDITIONS.items():
  if city=='kiryat-gat':
   assert not home.find('a',href=home_url+'cinema/')
   assert not home.find('a',href=home_url+'cinema.html')
+  assert not home.find('a',href=home_url+'discover/category-cinema.html')
   assert not home.select_one('nav[aria-label="דפי הסרטים"]')
   assert home.select_one('.searchDiscoveryLinks a[href*="/discover/"]')
  else:

@@ -63,6 +63,7 @@ def build():
         manifest=folder/'data/seo-index.json'
         if manifest.exists():
             for entry in json.loads(manifest.read_text()).get('pages',{}).values():
+                if slug=='kiryat-gat' and entry['url'].endswith('/discover/category-cinema.html'): continue
                 if entry.get('indexable') and entry.get('count',0)>0: links.append((entry['url'],entry['title']))
         for path,topic in pages:
             title=('מה עושים ב'+city+'? אירועים, הופעות ופעילויות לילדים') if path.name=='index.html' else topic+' ב'+city+' | מה עושים בעיר'
