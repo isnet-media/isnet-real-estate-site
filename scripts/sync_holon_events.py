@@ -165,6 +165,18 @@ def collect_rest():
  with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:items=[r for r in ex.map(one,sorted(links)) if r]
  return items
 
+def canonicalize_food_aliases(records):
+ """One known directory alias, verified by name and street address."""
+ ids={'rest-80340344','rest-80384525'}
+ matches=[r for r in records if r['id'] in ids and
+          core.text_norm(r['title'])==core.text_norm('דיל בורגר, חולון') and
+          core.text_norm(r.get('address',''))==core.text_norm('קרן היסוד 1 חולון')]
+ if len(matches)<2:return records
+ selected=next(r for r in matches if r['id']=='rest-80340344')
+ if any(r.get('homepage_featured') and r is not selected for r in matches):return records
+ aliases=sorted({r['source_url'] for r in matches} | {u for r in matches for u in r.get('source_aliases',[])})
+ return [dict(r,source_aliases=aliases) if r is selected else r for r in records if r is selected or r not in matches]
+
 def main():
  specs=read('sources')['sources'];events=[];reports=[]
  with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
@@ -213,7 +225,7 @@ def main():
    for field in ['title','subcategory','description','image','image_credit','booking_url']:
     if field in previous:r[field]=previous[field]
   old_auto[r['id']]=r
- food['items']=fixed+[r for r in old_auto.values() if core.text_norm(r['title']) not in names];food['checked_at']=NOW.isoformat();save('restaurants',food)
+ food['items']=canonicalize_food_aliases(fixed+[r for r in old_auto.values() if core.text_norm(r['title']) not in names]);food['checked_at']=NOW.isoformat();save('restaurants',food)
  # Check each authored restaurant at its direct source; a failed fetch does not imply closure.
  def check(item):
   try:s=get(item['source_url']);return {'id':item['id'],'status':'checked' if len(s.get_text())>100 else 'needs_review','url':item['source_url'],'checked_at':NOW.isoformat()}

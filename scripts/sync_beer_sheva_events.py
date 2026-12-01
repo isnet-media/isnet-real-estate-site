@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from html import unescape
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 from zoneinfo import ZoneInfo
 
 import requests
@@ -172,6 +172,33 @@ def collect(spec):
     return events, dict(result, status="collected" if events else "directory_only", published=len(events))
 
 
+# These two tourism entries are confirmed aliases at https://ohlala.co.il/.
+# Use the stable primary ID and keep both paths as evidence, not two cards.
+OH_LA_LA_PATHS = {"/cafe/או-לה-לה", "/cafe/או-לה-לה-2"}
+
+
+def canonicalize_food_aliases(records):
+    aliases = [r for r in records
+               if urlsplit(r.get("source_url", "")).hostname == "visitbr7.co.il"
+               and unquote(urlsplit(r["source_url"]).path).rstrip("/") in OH_LA_LA_PATHS
+               and identity(r.get("name", "")) == "אולהלה"]
+    if not aliases:
+        return records
+    selected = min(aliases, key=lambda row: row["id"] != "bs-food-b3cfd6c9edd7f32b")
+    sources = sorted({r["source_url"] for r in aliases} | {u for r in aliases for u in r.get("source_aliases", [])})
+    one = dict(selected, id="bs-food-b3cfd6c9edd7f32b", address="ראובן רובין 3, באר שבע",
+               site="https://ohlala.co.il/", source_aliases=sources,
+               description="בית קפה ומעדנייה עם מנות עונתיות, פסטות ותפריט יין. שעות ותפריט עדכניים באתר המקום.",
+               address_source_url="https://ohlala.co.il/", address_verified_at="2026-12-01")
+    result=[]
+    for row in records:
+        if row is selected:
+            result.append(one)
+        elif row not in aliases:
+            result.append(row)
+    return result
+
+
 def restaurants():
     page, _ = fetch(TOURISM)
     places = {}
@@ -199,7 +226,7 @@ def restaurants():
             "moods": ["coffee"] if kind == "cafe" else ["evening"], "source_url": href,
             "site": href, "source_label": "תיירות באר שבע", "checked_at": TODAY,
         }
-    return list(places.values())
+    return canonicalize_food_aliases(list(places.values()))
 
 
 def refresh_events():
