@@ -457,5 +457,140 @@
     ],
     "full_business_verification": false,
     "existing_claim_not_located": true
-  }
+  },
+  "repeat_attempts": [
+    {
+      "attempt_started_at": "2026-12-01T04:40:41.819346Z",
+      "observed_at": "2026-12-01T04:42:27.267Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-01/848802de-51e0-832e-ba79-072b7f0b1c01.json",
+      "status": "no_material_change",
+      "private_policy_read": {
+        "revision": 5,
+        "last_read_at": "2026-12-01 04:41:02.008449+00"
+      },
+      "desk": {
+        "checked_at": "2026-12-01 04:41:20.290605+00",
+        "health": {
+          "handoff_failed": 3,
+          "last_backup_at": "2026-12-01T01:15:00.098401+00:00",
+          "last_migration": "20261130_100000_dev_tester_channel",
+          "failed_backups_7d": 0,
+          "hours_since_backup": 3.438942278888889,
+          "autopublish_enabled": false,
+          "handoff_stuck_over_2h": 0
+        },
+        "backups": [
+          {
+            "ok": true,
+            "kind": "db",
+            "created_at": "2026-12-01T02:41:03.086746+00:00"
+          },
+          {
+            "ok": true,
+            "kind": "media",
+            "created_at": "2026-12-01T03:10:05.285286+00:00"
+          }
+        ],
+        "reconcile": {
+          "runid": 713,
+          "status": "succeeded",
+          "end_time": "2026-12-01T04:40:00.083675+00:00",
+          "start_time": "2026-12-01T04:40:00.0736+00:00"
+        },
+        "queued": 0,
+        "oldest": null,
+        "external_backup_age_hours": {
+          "db": 2.004778888888889,
+          "media": 1.5208347222222223
+        },
+        "scope": "staging read-only",
+        "threshold_alerts": []
+      },
+      "health": {
+        "home": {
+          "code": 200,
+          "seconds": 4.7999,
+          "bytes": 157604
+        },
+        "worker_sample": {
+          "404": 5,
+          "records": 5,
+          "exceptions": 0,
+          "routes": [
+            "GET /meta.json",
+            "GET /favicon.ico"
+          ]
+        },
+        "scope": "Single homepage probe and bounded Worker sample."
+      },
+      "night": {
+        "http": {
+          "night": 200,
+          "tonight": 200
+        },
+        "future_7d": 0
+      },
+      "actions": {
+        "boundary_hit": true,
+        "new_runs": [
+          {
+            "id": 46577369697,
+            "conclusion": "skipped",
+            "branch": "main"
+          },
+          {
+            "id": 46577346663,
+            "conclusion": "skipped",
+            "branch": "main"
+          },
+          {
+            "id": 46577333381,
+            "conclusion": "skipped",
+            "branch": "main"
+          },
+          {
+            "id": 46577165186,
+            "conclusion": "success",
+            "branch": "feature/holon-events-search-reset"
+          },
+          {
+            "id": 46577165174,
+            "conclusion": "success",
+            "branch": "feature/holon-events-search-reset"
+          },
+          {
+            "id": 46577149090,
+            "conclusion": "success",
+            "branch": "feature/holon-events-search-reset"
+          }
+        ]
+      },
+      "inbox": {
+        "delta": []
+      },
+      "social": {
+        "latest_slot": "2026-11-30T19",
+        "new_rows": 0
+      },
+      "holon_search": {
+        "draft_open": true,
+        "merged": false,
+        "public_release": {
+          "code": 200,
+          "source_commit": "cc72cbe6a224902be6be2d67ebdbefbb4b7c1707",
+          "run_id": "46575461310",
+          "run_attempt": "1"
+        },
+        "public_engine_retested": false,
+        "browser_ci": {
+          "status": "success",
+          "run_id": 46577165174,
+          "browser_step": "success",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46577165174",
+          "scope": "Draft branch CI. Production remains unchanged."
+        }
+      },
+      "owner_attempts_unchanged": true
+    }
+  ]
 }
