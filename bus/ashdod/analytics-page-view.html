@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="he"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>מתי יש אוטובוס? | אשדוד נט</title>
+<script>
+(() => {
+  // Keep the Google tag outside the journey form, search URL and map-link DOM.
+  if (window.top === window || window.frameElement?.id !== 'ashdod-bus-analytics'
+      || navigator.globalPrivacyControl === true || window.__ashdodBusGaStarted) return;
+  window.__ashdodBusGaStarted = true;
+  const id = 'G-YEFDXMCHB1';
+  const view = {
+    page_location: 'https://isnet.co.il/bus/ashdod/',
+    page_title: document.title,
+    page_referrer: '',
+    content_group: 'bus_ashdod'
+  };
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){ window.dataLayer.push(arguments); }
+  gtag('consent', 'default', {ad_storage:'denied', ad_user_data:'denied', ad_personalization:'denied'});
+  gtag('js', new Date());
+  gtag('config', id, {...view, send_page_view:false, allow_google_signals:false, allow_ad_personalization_signals:false});
+  gtag('event', 'page_view', {...view, send_to:id});
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  document.head.append(tag);
+})();
+</script>
+</head><body></body></html>
