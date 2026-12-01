@@ -1,5 +1,6 @@
 """Stage existing public paths, excluding repository-only source and evidence."""
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -168,6 +169,11 @@ def stage(root, output, *, cities=None, source_commit=None, preserve_news_releas
     output.mkdir(parents=True)
     injected = 0
     units = {} if preserve_news_release else ad_units(root)
+    guide_navigation = root / 'assets' / 'isnet-top-navigation.js'
+    guide_navigation_version = (
+        hashlib.sha256(guide_navigation.read_bytes()).hexdigest()[:12]
+        if not preserve_news_release and guide_navigation.is_file() else None
+    )
     for path in payload_files:
         dest = output / path.relative_to(root)
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -189,6 +195,15 @@ def stage(root, output, *, cities=None, source_commit=None, preserve_news_releas
             injected += 1
         else:
             shutil.copy2(path, dest)
+        if guide_navigation_version and relative.parts[0] == 'events-preview' and path.suffix == '.html':
+            original = dest.read_bytes()
+            rendered = re.sub(
+                rb'''(\bsrc=["']/assets/isnet-top-navigation\.js)(?:\?[^"']*)?(?=["'])''',
+                lambda match: match.group(1) + b'?v=' + guide_navigation_version.encode('ascii'),
+                original,
+            )
+            if rendered != original:
+                dest.write_bytes(rendered)
     offload_bytes = sum(p.stat().st_size for p in source_files if offloaded(p))
     report = {'origin': DELIVERY_ORIGIN if cities else None, 'cities': sorted(cities),
               'data_bytes_offloaded': offload_bytes, 'html_pages_routed': injected,
