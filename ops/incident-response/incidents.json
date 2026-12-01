@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T14:53:45Z",
+  "updated_at": "2026-12-01T15:32:38Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -12451,9 +12451,33 @@
       "current_outage_verified": false,
       "fixed_verified": false,
       "next_action": "If the parity assertion recurs, compare the generated synopsis with the editorial registry and the canonical group fallback at the failing commit before making any source edits. Keep the quality gate enabled."
+    },
+    {
+      "id": "tlvnet-sites-source-helper-automatic-checkout-open",
+      "status": "mitigated",
+      "classification": "source_open",
+      "fingerprint": "sites-source-helper/open/generic-error",
+      "root_cause": "Sites helper automatic checkout preparation failed with a generic exit 1; the underlying cause was not returned.",
+      "mitigation": "Owner verified a checkout with authenticated Git and gave that exact source to the normal Sites helper. Terminal deployment and public content independently verified.",
+      "impact": "No publication remained blocked in this occurrence. Two property articles and their neighborhood routes were independently verified in production.",
+      "related_incident_ids": [
+        "TLVNET/community/source-open/generic-helper-failure"
+      ],
+      "next_action": "With a changed repro, collect sanitized helper diagnostics for automatic checkout selection. No confirmed underlying provider cause.",
+      "first_seen_at": "2026-12-01T15:01:40.165Z",
+      "last_seen_at": "2026-12-01T15:32:38Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-01/c7747ad7-ed10-832a-b26c-d32ae39901f7.json",
+      "occurrences": [
+        {
+          "owner_run_id": "b2f48e27-6fec-832d-ab2e-eafae99dbe49",
+          "owner_run_key": "a5a112ac-12d7-4d76-bade-e5adbf3969c5",
+          "inbox": "ops/incident-response/inbox/a5a112ac-12d7-4d76-bade-e5adbf3969c5-source-open.json",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-01/c7747ad7-ed10-832a-b26c-d32ae39901f7.json"
+        }
+      ]
     }
   ],
-  "last_review_runKey": "ops-2026-12-01-e35a33fe-2730-832a-b451-dd0f6ab8ef04",
+  "last_review_runKey": "ops-2026-12-01-c7747ad7-ed10-832a-b26c-d32ae39901f7",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
