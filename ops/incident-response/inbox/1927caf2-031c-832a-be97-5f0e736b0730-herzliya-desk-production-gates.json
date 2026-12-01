@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "controller_task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "controller_run_id": "1927caf2-031c-832a-be97-5f0e736b0730",
+  "kind": "production_migration_blocker",
+  "incident_id": "herzliya-desk-production-connection-and-permission",
+  "target": "Herzliya Desk production",
+  "status": "awaiting_external_action",
+  "observed_at": "2026-12-01T12:53:35Z",
+  "evidence": "ops/tlvnet-stability/observations/2026-12-01/1927caf2-031c-832a-be97-5f0e736b0730.json",
+  "source_owner_task": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
+  "source_owner_run": "5030ccd3-fd08-832e-ae29-93e829501c17",
+  "observation": "The owner reports the scoped account exists; the production environment's secure connection and server-side publish grant are missing. All three migration switches are off, and the writer lease returned NULL. No publication was attempted. Staging reconciliation independently succeeded and does not authorize production.",
+  "next_action": "The authorized Desk infrastructure owner confirms the existing production secure connection and Herzliya-only server publication grant through the supported configuration, then validates the next normal writer lease before enabling the migration."
+}
