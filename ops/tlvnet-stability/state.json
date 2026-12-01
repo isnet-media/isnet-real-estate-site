@@ -17,7 +17,7 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-01T05:30:09.520Z",
+  "last_observation_at": "2026-12-01T06:23:02.376Z",
   "last_daily_summary_at": "2026-11-30T12:00:55Z",
   "observations": [
     {
@@ -1233,6 +1233,12 @@
       "path": "ops/tlvnet-stability/observations/2026-12-01/5e363495-065c-832e-9f26-4a715e8cb2dd.json",
       "observed_at": "2026-12-01T05:30:09.520Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/5e363495-065c-832e-9f26-4a715e8cb2dd.json"
+    },
+    {
+      "run_id": "a1432fbc-0e98-832e-b953-c001a754d196",
+      "path": "ops/tlvnet-stability/observations/2026-12-01/a1432fbc-0e98-832e-b953-c001a754d196.json",
+      "observed_at": "2026-12-01T06:23:02.376Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-01/a1432fbc-0e98-832e-b953-c001a754d196.json"
     }
   ],
   "remaining": [
@@ -1244,19 +1250,25 @@
   ],
   "scope": "TLVNET.COM only for this stabilization program; no DNS, other-city work, new paid services or security expansion",
   "latest_deployment": {
-    "version": 807,
-    "prior_version": 806,
-    "source_commit": "23a1839f1fc6701d046d5d1e74164a05e1974a05",
-    "deployment_id": "appgdep_6b0de0edec508191b210b977ae5dae7e",
+    "version": 808,
+    "prior_version": 807,
+    "source_commit": "cf8d96f343776bedb07574af6007b882285322b5",
+    "deployment_id": "appgdep_6b0e6706839c8191a532950f70505955",
     "status": "succeeded",
     "completed_at": "2026-11-30T20:47:55.742563+00:00",
     "url": "https://tlvnet.com",
-    "lease": "free",
+    "lease": {
+      "state": "held",
+      "owner": "Automation_b3345c399b988191a1ba9848e3e3668b",
+      "owner_run_key": "c8143104-f82a-463b-a485-d806816cd26c",
+      "lease_until": "2026-12-01T06:39:30.503112+00:00"
+    },
     "last_lease_release_version": 806,
     "write_by_controller": false,
-    "attribution": "Terminal deployment independently verified. No new writer run or matching lease receipt. Change purpose and deployer not established.",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-01/d1731733-80d8-832e-9b5f-a2af70ff0aca.json",
-    "observed_at": "2026-11-30T22:06:49.420Z"
+    "attribution": "Public article independently verified; owner terminal result and source receipt pending.",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-01/a1432fbc-0e98-832e-b953-c001a754d196.json",
+    "observed_at": "2026-12-01T06:23:02.376Z",
+    "local_source_commit_lookup": "Commit was not found in the incident repository; Sites and public readback establish the deployment and render, without an independent source receipt."
   },
   "daily_summary_status": "recorded",
   "access_request": "BACKUP_ACCESS_REQUEST_20261115.md",
@@ -1324,8 +1336,8 @@
       }
     ]
   },
-  "last_observation": "ops/tlvnet-stability/observations/2026-12-01/5e363495-065c-832e-9f26-4a715e8cb2dd.json",
-  "updated_at": "2026-12-01T05:30:09.520Z",
+  "last_observation": "ops/tlvnet-stability/observations/2026-12-01/a1432fbc-0e98-832e-b953-c001a754d196.json",
+  "updated_at": "2026-12-01T06:23:02.376Z",
   "latest_daily_summary": {
     "at": "2026-11-30T12:00:55Z",
     "date_local": "2026-11-30",
@@ -1663,23 +1675,25 @@
   "latest_public_health_sample": {
     "home": {
       "code": 200,
-      "seconds": 8.4257,
-      "bytes": 157604
+      "seconds": 5.7068,
+      "bytes": 157719
     },
     "worker_sample": {
-      "404": 12,
-      "records": 12,
+      "records": 3,
       "exceptions": 0,
       "routes": [
-        "GET /meta.json",
-        "GET /admin/data/taxonomy.json",
-        "GET /favicon.ico"
+        "GET /favicon.ico",
+        "GET /news/news"
       ],
-      "known_taxonomy_incident": "tlvnet-guide-missing-taxonomy-asset"
+      "unlinked_404": {
+        "path": "/news/news",
+        "code": 404,
+        "links_in_sample": false
+      }
     },
-    "scope": "Single TLVNET homepage probe and bounded Worker sample.",
-    "observed_at": "2026-12-01T05:30:09.520Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-01/5e363495-065c-832e-9f26-4a715e8cb2dd.json"
+    "scope": "Bounded Worker sample; no exception observed.",
+    "observed_at": "2026-12-01T06:23:02.376Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-01/a1432fbc-0e98-832e-b953-c001a754d196.json"
   },
   "latest_editorial_gap": {
     "culture": {
@@ -1785,13 +1799,13 @@
     }
   },
   "latest_desk_health_observation": {
-    "checked_at": "2026-12-01 05:28:54.068084+00",
+    "checked_at": "2026-12-01 06:20:46.668702+00",
     "health": {
       "handoff_failed": 3,
       "last_backup_at": "2026-12-01T01:15:00.098401+00:00",
       "last_migration": "20261130_100000_dev_tester_channel",
       "failed_backups_7d": 0,
-      "hours_since_backup": 4.231658245277778,
+      "hours_since_backup": 5.096269528055555,
       "autopublish_enabled": false,
       "handoff_stuck_over_2h": 0
     },
@@ -1808,21 +1822,21 @@
       }
     ],
     "reconcile": {
-      "runid": 717,
+      "runid": 723,
       "status": "succeeded",
-      "end_time": "2026-12-01T05:20:00.142811+00:00",
-      "start_time": "2026-12-01T05:20:00.123601+00:00"
+      "end_time": "2026-12-01T06:20:00.148716+00:00",
+      "start_time": "2026-12-01T06:20:00.139132+00:00"
     },
     "queued": 0,
     "oldest": null,
     "external_backup_age_hours": {
-      "db": 2.797495,
-      "media": 2.3135508333333332
+      "db": 3.662106111111111,
+      "media": 3.1781619444444447
     },
     "scope": "staging read-only",
     "threshold_alerts": [],
-    "observed_at": "2026-12-01T05:30:09.520Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-01/5e363495-065c-832e-9f26-4a715e8cb2dd.json"
+    "observed_at": "2026-12-01T06:23:02.376Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-01/a1432fbc-0e98-832e-b953-c001a754d196.json"
   },
   "latest_verified_culture": {
     "kind": "new_publication",
@@ -2240,9 +2254,9 @@
       "completed_at": "2026-11-30T07:57:23.665883Z"
     },
     "latest_check": {
-      "observed_at": "2026-12-01T05:30:09.520Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-12-01/5e363495-065c-832e-9f26-4a715e8cb2dd.json",
-      "job_id": "5e363495-065c-832e-9f26-4a715e8cb2dd",
+      "observed_at": "2026-12-01T06:23:02.376Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-01/a1432fbc-0e98-832e-b953-c001a754d196.json",
+      "job_id": "a1432fbc-0e98-832e-b953-c001a754d196",
       "future_7d": 0,
       "status": "existing_gap_unchanged"
     }
