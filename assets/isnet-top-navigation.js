@@ -13,3 +13,52 @@ if(section==='events-preview'){
 }
 const foodDialog=document.querySelector('#foodDetail');if(foodDialog){const copy=nav.cloneNode(true);copy.removeAttribute('id');foodDialog.prepend(copy)}let dialog,opener;document.addEventListener('click',event=>{const button=event.target.closest('[data-isnet-marketing-open]');if(!button)return;opener=button;if(!dialog){dialog=document.createElement('dialog');dialog.id='isnet-marketing-dialog';dialog.setAttribute('aria-labelledby','isnet-marketing-title');dialog.innerHTML='<h2 id="isnet-marketing-title">לפרסום באתר</h2><p>מנהלת שיווק פרסום וקידום עסקים - רשת האתרים של ישראל נט</p><p><a class="isnet-marketing-name" href="mailto:elda@isnet.co.il">אלדה נתנאל</a></p><a class="isnet-marketing-contact" href="mailto:elda@isnet.co.il"><bdi>elda@isnet.co.il</bdi></a><a class="isnet-marketing-contact" href="tel:0507870908"><bdi>050-7870908</bdi></a><button type="button">סגירה</button>';document.body.append(dialog);dialog.querySelector('button').addEventListener('click',()=>dialog.close());dialog.addEventListener('close',()=>opener.focus({preventScroll:true}));dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()})}dialog.showModal()});let shareDialog,shareOpener;document.addEventListener('click',async event=>{const button=event.target.closest('[data-isnet-share-open]');if(!button)return;shareOpener=button;const url=location.href,title=document.title;if(navigator.share){try{await navigator.share({title,url});return}catch(error){if(error.name==='AbortError')return}}if(!shareDialog){shareDialog=document.createElement('dialog');shareDialog.className='isnet-share-dialog';shareDialog.setAttribute('aria-labelledby','isnet-share-title');shareDialog.innerHTML='<h2 id="isnet-share-title">שיתוף העמוד</h2><input readonly dir="ltr" aria-label="קישור לשיתוף"><div role="status" aria-live="polite"></div><button type="button" data-copy-link>העתקת קישור</button><button type="button" data-close-share>סגירה</button>';document.body.append(shareDialog);shareDialog.querySelector('[data-close-share]').addEventListener('click',()=>shareDialog.close());shareDialog.addEventListener('close',()=>shareOpener.focus({preventScroll:true}));shareDialog.querySelector('[data-copy-link]').addEventListener('click',async()=>{const input=shareDialog.querySelector('input'),status=shareDialog.querySelector('[role=status]');try{await navigator.clipboard.writeText(input.value);status.textContent='הקישור הועתק'}catch{input.focus();input.select();status.textContent='סמנו והעתיקו את הקישור המוצג'}})}shareDialog.querySelector('input').value=url;shareDialog.querySelector('[role=status]').textContent='';shareDialog.showModal()});
 })();
+
+
+/* Keyboard bypass and accessibility information for the shared city guides. */
+(() => {
+  'use strict';
+  const guide = /^\/events-preview\/(?:ashdod|beer-sheva|rishon-lezion|yavne|holon|kiryat-gat)(?:\/|$)/;
+  if (!guide.test(location.pathname)) return;
+
+  function addAccessibility() {
+    const main = document.querySelector('main, [role="main"]');
+    if (main && !document.querySelector('#isnet-guide-skip')) {
+      if (!main.id) main.id = 'isnet-guide-main';
+      if (!main.hasAttribute('tabindex')) main.tabIndex = -1;
+
+      const skip = document.createElement('a');
+      skip.id = 'isnet-guide-skip';
+      skip.href = '#' + encodeURIComponent(main.id);
+      skip.textContent = 'דילוג לתוכן הראשי';
+      skip.addEventListener('click', event => {
+        event.preventDefault();
+        main.focus({preventScroll: true});
+        main.scrollIntoView({block: 'start'});
+      });
+      const style = document.createElement('style');
+      style.textContent = '#isnet-guide-skip{position:fixed;inset-block-start:12px;inset-inline-start:12px;z-index:2147483647;background:#fff;color:#15212c;padding:.65rem 1rem;border-radius:6px;font:600 1rem/1.5 system-ui,sans-serif}#isnet-guide-skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden;white-space:nowrap}#isnet-guide-skip:focus{outline:3px solid #15212c;outline-offset:2px}';
+      document.head.append(style);
+      document.body.prepend(skip);
+    }
+
+    const path = '/events-preview/accessibility.html';
+    if (document.querySelector('a[href="' + path + '"]')) return;
+    const footer = document.querySelector('body > footer') || document.createElement('footer');
+    if (!footer.isConnected) {
+      footer.style.cssText = 'padding:12px 16px;text-align:center';
+      document.body.append(footer);
+    }
+    const link = document.createElement('a');
+    link.href = path;
+    link.textContent = 'הצהרת נגישות';
+    link.style.cssText = 'display:inline-block;margin:6px 12px;color:inherit;text-decoration:underline;text-underline-offset:.2em';
+    footer.append(link);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', addAccessibility, {once: true});
+  } else {
+    addAccessibility();
+  }
+})();
