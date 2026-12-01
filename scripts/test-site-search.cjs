@@ -10,6 +10,15 @@ assert.equal(run('גכעכטלמ').count,0);
 assert.equal(run('פארק בשבת').count,0); // No invented opening schedule.
 assert.equal(run('הצגת ילדים',null).results[0].subcategory,'הצגות ילדים');
 
+const sriLankaTitle = 'פנינת האוקיינוס ההודי מבעד לעדשה: מסע אל עומק התרבות והטבע של סרי לנקה';
+const sriLankaEvents = E.create({events:[{event_id:'sri-lanka',title:sriLankaTitle,category:'theatre',start_date:'2026-10-17',start_time:'20:00'}]});
+const sriLankaQuery = E.parse(sriLankaTitle);
+assert.equal(sriLankaQuery.reset, undefined);
+assert.equal(E.search(sriLankaEvents, sriLankaQuery, '2026-10-15', 0).results[0]?.id, 'e:sri-lanka');
+for (const command of ['חיפוש חדש', 'התחל מחדש', 'נקה!']) {
+  assert.equal(E.parse(command).reset, true);
+}
+
 console.log('PASS: unified search constraints and grounded routing');
 
 const locationDocs=E.create({events:[
