@@ -57,7 +57,12 @@ for city in CITIES:
         assert soup.select_one('link[rel=canonical]')['href']==url,url
         assert soup.base['href']==f'/events-preview/{city}/'
         assert soup.select_one('a.primaryButton')['href']==url+'#showtimes'
-        assert nav.find('a',href=url),url
+        if city=='kiryat-gat':
+            # Publisher removed cinema from the guide; direct film URLs stay live.
+            assert not nav.select_one('.cinemaEditorialIndex'),url
+            assert not nav.find('a',href=url),url
+        else:
+            assert nav.find('a',href=url),url
         ld=[json.loads(e.string) for e in soup.select('script[type="application/ld+json"]')]
         assert any(e['@type'] in ('Movie','CreativeWork') and e['description']==expected_synopsis for e in ld),url
         assert 'AggregateRating' not in json.dumps(ld) and not any('aggregateRating' in e for e in ld)
