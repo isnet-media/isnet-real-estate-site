@@ -92,6 +92,8 @@ on:
       - "scripts/herzliya_cinema_loading.py"
       - "scripts/apply_yavne_analytics.py"
       - "scripts/apply_holon_analytics.py"
+      - "scripts/apply_b7_guide_analytics.cjs"
+      - "scripts/test_b7_guide_analytics.cjs"
       - "scripts/test-yavne-analytics.cjs"
       - "scripts/test-yavne-quality.cjs"
       - "scripts/test-event-date-chips.cjs"
@@ -360,6 +362,12 @@ jobs:
           node scripts/test_adsense.cjs
           node scripts/apply_adsense.cjs "$RUNNER_TEMP/isnet-pages-public"
           python scripts/apply_holon_analytics.py "$RUNNER_TEMP/isnet-pages-public"
+
+      - name: Apply and verify Beer Sheva guide Analytics in the public artifact
+        run: |
+          node --check assets/b7-guide-analytics.js
+          node scripts/test_b7_guide_analytics.cjs
+          node scripts/apply_b7_guide_analytics.cjs "$RUNNER_TEMP/isnet-pages-public"
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v3

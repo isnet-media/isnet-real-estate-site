@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="he"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer"><title>מה עושים בבאר שבע | באר שבע נט</title>
+<script>
+(() => {
+  const id = 'G-WLEELK1WXG';
+  if (location.origin !== 'https://isnet.co.il' || window.top === window ||
+      window.frameElement?.id !== 'b7-guide-page-view' ||
+      navigator.globalPrivacyControl === true || window.__b7GuideGaStarted) return;
+  const page = new URLSearchParams(location.search).get('page') || '';
+  if (!/^\/events-preview\/beer-sheva\/[a-z0-9_./%-]*(?:\?category=[a-z-]+)?$/i.test(page)) return;
+  const view = new URL(page,location.origin);
+  if (!view.pathname.startsWith('/events-preview/beer-sheva/')) return;
+  const categories = new Set(['stage','music','theatre','standup','dance','kids','lecture','exhibition','community','seniors','sport','other','nature','must-see','culture','parks','cinema','food']);
+  if (view.search && (!categories.has(view.searchParams.get('category')) || !/\/(category|places)\.html$/.test(view.pathname))) return;
+  window.__b7GuideGaStarted = true;
+  const data = {page_location:view.href,page_title:document.title,page_referrer:'',content_group:'events_beer_sheva'};
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){window.dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('js',new Date());
+  gtag('config',id,{...data,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false});
+  gtag('event','page_view',{...data,send_to:id});
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+  document.head.append(tag);
+})();
+</script></head><body></body></html>
