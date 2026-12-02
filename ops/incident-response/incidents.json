@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T02:55:26Z",
+  "updated_at": "2026-12-02T06:56:39.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -10020,12 +10020,12 @@
       "status": "open",
       "classification": "media/binary_access_and_rights",
       "root_cause": "Owner runtime reported DNS failures and could not fetch exact candidate or adjacent-image bytes. That environment capability remains unresolved.",
-      "impact": "19 active owner items, no new local news in latest run; last local news 25 November. Twelve sports posts share two CMS media IDs; two live basketball cards show the same rendered crop.",
+      "impact": "26 active owner items, up from 24. No new local news in the current report. The November 25 article remains in the live news module while the four homepage leads are dated November 18–19.",
       "mitigation": "Resolve non-private get_file URL against the matching public website, follow its canonical redirect, verify status, MIME and image signature, then hash served bytes. Keep same file variant for comparisons and separately check candidate authorization.",
       "prevention": "Run byte and rights checks independently from CMS metadata and distinguish source bytes from served crops.",
       "next_action": "Provide tested public JPEG URLs and SHA-256 as comparison samples in the existing incident. Existing writer must obtain a relevant asset with reuse rights and verify its exact bytes through the supported route; verify new article takes the homepage lead. The sports desk should review repeated illustration IDs in this target, with distinct authorized media if its policy requires replacement.",
       "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
-      "last_seen_at": "2026-12-01T12:53:35Z",
+      "last_seen_at": "2026-12-02T06:56:39.000Z",
       "evidence": "ops/tlvnet-stability/observations/2026-11-27/e1e7bd73-82e4-8330-8432-8811075361c4.json",
       "occurrences": [
         {
@@ -10173,6 +10173,14 @@
           "qualification": "Public adjacent crop renders. Original candidate byte access and rights in the responsible writer's runtime remain unverified. Shared CMS attachment ID is not a rights finding.",
           "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
           "evidence": "ops/tlvnet-stability/observations/2026-11-30/f524cbbe-e520-8322-9d33-9f51044365e0.json"
+        },
+        {
+          "controller_run": "58ba4bf8-f800-8326-a8ad-f55ba6947cda",
+          "owner_run_id": "7d193e19-0e98-8331-b566-4423b8f30a86",
+          "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
+          "queued": 26,
+          "observed_at": "2026-12-02T06:56:39.000Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-02/58ba4bf8-f800-8326-a8ad-f55ba6947cda.json"
         }
       ],
       "first_reported_date": "2026-11-24",
@@ -10188,7 +10196,7 @@
         "queued": 18
       },
       "next": "Existing owner can use the observed public article-image URLs via ordinary HTTP for adjacent-image comparison. Confirm the candidate's own binary, rights and writer-environment access before release.",
-      "updated_at": "2026-12-01T06:23:02.376Z",
+      "updated_at": "2026-12-02T06:56:39.000Z",
       "last_evidence": "ops/tlvnet-stability/observations/2026-11-30/f524cbbe-e520-8322-9d33-9f51044365e0.json",
       "last_observation": {
         "id": "raanana-exact-binary-retrieval-and-adjacent-hash-gate",
@@ -10235,7 +10243,7 @@
         "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
         "evidence": "ops/tlvnet-stability/observations/2026-11-30/f524cbbe-e520-8322-9d33-9f51044365e0.json"
       },
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-30/3c8cac13-3378-8332-8923-caba2ca8b91c.json",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-02/58ba4bf8-f800-8326-a8ad-f55ba6947cda.json",
       "latest_occurrence": {
         "controller_run": "367799f2-1704-8320-936d-ce02aec77d57",
         "observed_at": "2026-11-29T13:07:42.000Z",
@@ -10319,29 +10327,37 @@
         "owner": {
           "task_id": "Automation_845f7ef0033c8191b7490e0dc5748754",
           "title": "כתב חדשות — רעננה",
-          "run_id": "11404dbc-f4d0-8321-8a35-8d8357be313f",
+          "run_id": "7d193e19-0e98-8331-b566-4423b8f30a86",
           "recorded_status": "completed",
-          "scheduled_for": "2026-12-01T17:00:00Z",
-          "started_at": "2026-12-01T16:55:07.919696Z",
-          "completed_at": "2026-12-01T16:57:54.581411Z",
-          "result_run_id": "11404dbc-f4d0-8321-8a35-8d8357be313f",
-          "result_created_at": "2026-12-01T16:57:53.898932Z",
+          "scheduled_for": "2026-12-02T06:00:00Z",
+          "started_at": "2026-12-02T05:55:38.286105Z",
+          "completed_at": "2026-12-02T05:58:53.676606Z",
+          "result_run_id": "7d193e19-0e98-8331-b566-4423b8f30a86",
+          "result_created_at": "2026-12-02T05:58:53.269893Z",
           "result_matches_attempt": true
         },
         "source_inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
-        "owner_checkpoint": "ops/agent-harmony/releases/raanana-news-2026-12-01-1900.json",
-        "access_to_policy": {
-          "path": "ops/agent-harmony/instructions/agents/02_raanana_editor.md",
-          "sha": "3ef45ec5a8e2cd813df9eb48eb9f5ca7befd8e9d",
-          "ok": true
-        },
-        "active_queue": 24,
+        "owner_checkpoint": "ops/agent-harmony/releases/raanana-news-2026-12-02-0800.json",
+        "active_queue": 26,
+        "prior_active_queue": 24,
+        "new_drafts": 2,
         "owner_reported_new_publications": 0,
-        "item": "Municipal warning retained",
-        "existing_blocker": "Required exact candidate/adjacent image bytes and visual checks unavailable in writer environment; no new supported path.",
         "latest_published_local_id": 812989,
-        "observed_at": "2026-12-01T17:57:30Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-01/578af1c9-b358-832a-90b9-680f7351b5e7.json"
+        "latest_local_public_date": "2026-11-25",
+        "desktop_homepage_readback": {
+          "url": "https://raanananet.co.il/",
+          "lead_dates": [
+            "2026-11-19",
+            "2026-11-19",
+            "2026-11-19",
+            "2026-11-18"
+          ],
+          "november_25_local_story_in_news_module": true
+        },
+        "existing_blocker": "Required exact candidate/adjacent JPEG bytes and visual verification unavailable in writer environment. Current CMS connector exposes metadata; previous controller retrieval of comparison assets does not establish writer-side capability.",
+        "status": "open_existing_blocker",
+        "observed_at": "2026-12-02T06:56:39.000Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-02/58ba4bf8-f800-8326-a8ad-f55ba6947cda.json"
       }
     },
     {
@@ -12665,7 +12681,7 @@
       ]
     }
   ],
-  "last_review_runKey": "ops-2026-12-01-578af1c9-b358-832a-90b9-680f7351b5e7",
+  "last_review_runKey": "ops-2026-12-02-58ba4bf8-f800-8326-a8ad-f55ba6947cda",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
