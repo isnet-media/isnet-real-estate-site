@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "task_id": "Automation_53543605ce188191ba90f3f1979203dc",
+  "runKey": "a162416a-73a2-40be-b195-305d2e022d16",
+  "policy_revision": 6,
+  "recorded_at": "2026-12-02T07:33:02.809Z",
+  "target": "TLVNET-site",
+  "signature": "tlvnet-culture-night-reader-source-links-absent",
+  "status": "fixed_verified",
+  "root_cause": "Writer stored organizer/registration URLs as metadata but initially omitted explicit reader links in article bodies; culture renderer does not automatically expose source_urls. Detected by strict full production readback, before any published_verified receipt.",
+  "change": "Added explicit organizer and registration/ticket links in1culture and3night bodies; refreshed exact body-hash approvals and regenerated news HTML before building. Original publication dates and media retained.",
+  "validation": [
+    "build-news",
+    "check-photo-bank",
+    "prepare-public",
+    "build-site",
+    "actual public full-body,title,image JPG SHA256,credit,source links,section and homepage references all passed",
+    "actual desktop article browser review"
+  ],
+  "evidence": {
+    "first_attempt": {
+      "version_number": 821,
+      "deployment_id": "appgdep_6b0fc685cd788191a4d82be1f27ff636",
+      "status": "failed_source_link_readback"
+    },
+    "verified_release": {
+      "version_number": 822,
+      "deployment_id": "appgdep_6b0fc8f3f8988191b1ba1c82824b8d93",
+      "source_commit": "4a06acef0a44436c8c7da3a1d0af4e50404a7a74",
+      "status": "succeeded"
+    },
+    "public_urls": [
+      "https://tlvnet.com/news/taniguchi-beit-ariela-comics-20261206",
+      "https://tlvnet.com/night/stories/tyto-alba-levontin-20261202",
+      "https://tlvnet.com/night/stories/tzuf-zohar-inbal-levontin-20261203",
+      "https://tlvnet.com/night/stories/clowns-of-philosophy-levontin-20261205"
+    ]
+  },
+  "remaining": "Mobile visual review pending in existing photo quality-issues queue; no fabricated mobile approval.23culture and16night research candidates retained.",
+  "next_action": "Before future release, ensure explicit reader-action links survive generated HTML; preserve strict source_links production readback. No controller activation requested."
+}
