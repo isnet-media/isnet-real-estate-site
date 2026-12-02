@@ -17,7 +17,7 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-02T18:19:42Z",
+  "last_observation_at": "2026-12-02T19:29:10Z",
   "last_daily_summary_at": "2026-12-02T13:34:23Z",
   "observations": [
     {
@@ -1431,6 +1431,12 @@
       "path": "ops/tlvnet-stability/observations/2026-12-02/ce640af4-4280-8322-a0de-c2b0d37d9cbc.json",
       "observed_at": "2026-12-02T15:53:03Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-02/ce640af4-4280-8322-a0de-c2b0d37d9cbc.json"
+    },
+    {
+      "at": "2026-12-02T19:29:10Z",
+      "run_id": "5ee81d90-f554-8322-9586-51186577dcac",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json",
+      "status": "scope_transition_mitigated_owner_review_required"
     }
   ],
   "remaining": [
@@ -1449,15 +1455,16 @@
     "completed_at": "2026-12-02T17:25:57.798495+00:00",
     "observed_at": "2026-12-02T17:45:11Z",
     "write_by_controller": false,
-    "evidence": "ops/tlvnet-stability/observations/2026-12-02/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32.json"
+    "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json",
+    "checked_at": "2026-12-02T19:29:10Z"
   },
   "daily_summary_status": "recorded",
   "access_request": "BACKUP_ACCESS_REQUEST_20261115.md",
   "latest_controller_observation": {
-    "run_id": "d4b91e1e-a190-8322-ac56-5ca32774be35",
-    "path": "ops/tlvnet-stability/observations/2026-12-02/d4b91e1e-a190-8322-ac56-5ca32774be35.json",
-    "observed_at": "2026-12-02T18:19:42Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-02/d4b91e1e-a190-8322-ac56-5ca32774be35.json"
+    "run_id": "5ee81d90-f554-8322-9586-51186577dcac",
+    "status": "scope_transition_mitigated_owner_review_required",
+    "observed_at": "2026-12-02T19:29:10Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json"
   },
   "latest_contact_repair": {
     "status": "fixed_verified",
@@ -1518,7 +1525,7 @@
     ]
   },
   "last_observation": "ops/tlvnet-stability/observations/2026-12-02/ce640af4-4280-8322-a0de-c2b0d37d9cbc.json",
-  "updated_at": "2026-12-02T18:19:42Z",
+  "updated_at": "2026-12-02T19:29:10Z",
   "latest_daily_summary": {
     "at": "2026-12-02T13:34:23Z",
     "date_local": "2026-12-02",
@@ -1977,12 +1984,37 @@
     "evidence": "ops/tlvnet-stability/observations/2026-12-02/b51d82e6-6158-8326-97e9-6b416625d43c.json"
   },
   "latest_public_health_sample": {
-    "http": 200,
-    "elapsed_ms": 7727,
-    "qualifier": "Single HTTP sample.",
-    "url": "https://tlvnet.com/",
-    "observed_at": "2026-12-02T17:45:11Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-02/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32.json"
+    "observed_at": "2026-12-02T19:29:10Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json",
+    "status": "unavailable_403_reader_browser_focus_timeout",
+    "public_downtime_established": false,
+    "routes": [
+      {
+        "url": "https://tlvnet.com/",
+        "error": "HTTP Error 403: Forbidden",
+        "ms": 9583
+      },
+      {
+        "url": "https://tlvnet.com/news/bli-heshbon",
+        "error": "HTTP Error 403: Forbidden",
+        "ms": 9620
+      },
+      {
+        "url": "https://tlvnet.com/city-hub/updates.json",
+        "error": "HTTP Error 403: Forbidden",
+        "ms": 9581
+      },
+      {
+        "url": "https://tlvnet.com/night/",
+        "error": "HTTP Error 403: Forbidden",
+        "ms": 9578
+      },
+      {
+        "url": "https://tlvnet.com/night/sections/tonight",
+        "error": "HTTP Error 403: Forbidden",
+        "ms": 9618
+      }
+    ]
   },
   "latest_editorial_gap": {
     "culture": {
@@ -2088,40 +2120,44 @@
     }
   },
   "latest_desk_health_observation": {
+    "project_id": "harfgejhstkqdxlurfma",
+    "environment": "staging",
     "health": [
       {
-        "handoff_failed": 3,
-        "last_backup_at": "2026-12-02T01:15:00.059068+00:00",
-        "last_migration": "20261130_100000_dev_tester_channel",
+        "last_backup_at": "2026-12-02 01:15:00.059068+00",
+        "hours_since_backup": "18.1289793588888889",
         "failed_backups_7d": 0,
-        "hours_since_backup": 17.054478803888887,
+        "handoff_stuck_over_2h": 0,
+        "handoff_failed": 3,
         "autopublish_enabled": false,
-        "handoff_stuck_over_2h": 0
+        "last_migration": "20261130_100000_dev_tester_channel"
       }
     ],
-    "backups": [
+    "external_backups": [
       {
-        "ok": true,
         "kind": "db",
-        "created_at": "2026-12-02T02:41:03.164537+00:00"
+        "ok": true,
+        "created_at": "2026-12-02 02:41:03.164537+00"
       },
       {
-        "ok": true,
         "kind": "media",
-        "created_at": "2026-12-02T03:10:08.831029+00:00"
+        "ok": true,
+        "created_at": "2026-12-02 03:10:08.831029+00"
       }
     ],
-    "reconciliation": {
-      "status": "succeeded",
-      "end_time": "2026-12-02T18:10:00.10594+00:00",
-      "start_time": "2026-12-02T18:10:00.099784+00:00"
-    },
+    "reconciliation": [
+      {
+        "status": "succeeded",
+        "start_time": "2026-12-02 19:20:00.08246+00",
+        "end_time": "2026-12-02 19:20:00.091108+00"
+      }
+    ],
     "herzliya_queued": 0,
     "oldest_herzliya_queued": null,
-    "run_id": "d4b91e1e-a190-8322-ac56-5ca32774be35",
-    "path": "ops/tlvnet-stability/observations/2026-12-02/d4b91e1e-a190-8322-ac56-5ca32774be35.json",
-    "observed_at": "2026-12-02T18:19:42Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-02/d4b91e1e-a190-8322-ac56-5ca32774be35.json"
+    "threshold_violations": [],
+    "production_access_not_inferred": true,
+    "checked_at": "2026-12-02T19:29:10Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json"
   },
   "latest_verified_culture": {
     "url": "https://tlvnet.com/news/taniguchi-beit-ariela-comics-20261206",
@@ -2245,66 +2281,68 @@
     "library_read_through_line": 81
   },
   "latest_public_section_readback": {
-    "observed_at": "2026-11-28T10:34:25.913Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-11-28/c3567e17-6084-8328-a70c-4f2ce5794963.json",
-    "sections": {
-      "culture-news": {
-        "id": "malka-baneshema-hatikva-novel-20261127",
-        "published_at": "2026-11-28T08:03:29.785975+00:00",
-        "updated_at": "2026-11-28T08:03:29.785975+00:00",
-        "owner_task_id": "Automation_53543605ce188191ba90f3f1979203dc",
-        "last_owner_run_id": "9f3c65d4-8d28-832f-bba6-da11cc1297a6"
-      },
-      "sports": {
-        "id": "kfar-shalem-eighth-win-jaffa-comeback-20261127",
-        "published_at": "2026-11-28T07:11:16.890576+00:00",
-        "updated_at": "2026-11-28T07:11:16.890576+00:00",
-        "owner_task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
-        "last_owner_run_id": "3af58a9e-51b0-8326-9206-c96dd093c137"
-      },
+    "source_metadata": {
       "news": {
-        "id": "superbus-night-detours-south-tel-aviv-20261129",
-        "published_at": "2026-11-28T06:15:24.061145+00:00",
-        "updated_at": "2026-11-28T06:15:24.061145+00:00",
-        "owner_task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
-        "last_owner_run_id": "d3e8e2d2-cc54-8324-9dfd-bacb5f11438f"
+        "article_id": "dizengoff-square-memorial-items-collection-20261202",
+        "last_new_published_at": "2026-12-02T14:39:39.708780+00:00",
+        "last_substantive_update_at": "2026-12-02T14:39:39.708780+00:00",
+        "last_owner_run_id": null,
+        "count": 170
       },
       "real-estate": {
-        "id": "shikun-l-objections-5500-20261126",
-        "published_at": "2026-11-27T14:12:15.591473+00:00",
-        "updated_at": "2026-11-27T14:12:15.591473+00:00",
-        "owner_task_id": "Automation_82add5edecd8819197814e83bac85a75",
-        "last_owner_run_id": "07c3600f-8390-8333-be53-2adb48828b29"
+        "article_id": "neve-avivim-5500-objections-20261201",
+        "last_new_published_at": "2026-12-02T15:44:00.111112+00:00",
+        "last_substantive_update_at": "2026-12-02T15:44:00.111112+00:00",
+        "last_owner_run_id": null,
+        "count": 51
       },
       "economy-tech": {
-        "id": "tlv-mall-q3-2026-financial-report-1001564354",
-        "published_at": "2026-11-27T10:35:54.872059+00:00",
-        "updated_at": "2026-11-27T10:35:54.872059+00:00",
-        "owner_task_id": "Automation_a32c48a7ae848191a5769078a5c74a09",
-        "last_owner_run_id": "2960a7d3-b23c-8329-a52a-5ca97b98cac9"
-      },
-      "bli-heshbon": {
-        "id": "tel-aviv-neighborhood-tool-libraries-20261127",
-        "published_at": "2026-11-27T08:55:56.632388+00:00",
-        "updated_at": "2026-11-27T08:55:56.632388+00:00",
-        "owner_task_id": "Automation_c1b175347cc481918eaba3cbaf3582d2",
-        "last_owner_run_id": "8a2e9278-9c4c-8324-a70a-364c5abd2f4f"
-      },
-      "consumer": {
-        "id": "next-israel-delivery-collection-20261126",
-        "published_at": "2026-11-26T12:13:56.324725+00:00",
-        "updated_at": null,
-        "owner_task_id": "Automation_e2f02000cdf4819190022b85f4391076",
-        "last_owner_run_id": "e1582c57-45d8-8324-9e26-5737c651787f"
+        "article_id": "rival-cyber-agents-seed-tlv-20261201",
+        "last_new_published_at": "2026-12-01T10:18:21.722233+00:00",
+        "last_substantive_update_at": "2026-12-02T10:46:06.752962+00:00",
+        "last_owner_run_id": null,
+        "count": 49
       },
       "community": {
-        "id": "liebling-public-space-policy-20261214",
-        "published_at": "2026-11-26T11:12:43.956253+00:00",
-        "updated_at": "2026-11-26T11:12:43.956253+00:00",
-        "owner_task_id": "Automation_e03d80ff914c8191a790fc66e7447826",
-        "last_owner_run_id": "e12f7cc8-db10-832a-8f9b-0104d08b04de"
+        "article_id": "frankfurt-repair-cafe-20261204",
+        "last_new_published_at": "2026-12-02T11:06:01.608530+00:00",
+        "last_substantive_update_at": "2026-12-02T11:06:01.608530+00:00",
+        "last_owner_run_id": null,
+        "count": 33
+      },
+      "consumer": {
+        "article_id": "petrol-december-2026-price-761",
+        "last_new_published_at": "2026-11-30T12:05:10.996588+00:00",
+        "last_substantive_update_at": "2026-11-30T12:05:10.996588+00:00",
+        "last_owner_run_id": null,
+        "count": 21
+      },
+      "sports": {
+        "article_id": "bnei-yehuda-afula-three-three-desilva-20261202",
+        "last_new_published_at": "2026-12-02T07:36:23.637Z",
+        "last_substantive_update_at": "2026-12-02T07:18:45.979725+00:00",
+        "last_owner_run_id": "1d55d814-89f4-8320-a6f9-c4b18f224a39",
+        "count": 69
+      },
+      "culture-news": {
+        "article_id": "taniguchi-beit-ariela-comics-20261206",
+        "last_new_published_at": "2026-12-02T07:14:00.700716+00:00",
+        "last_substantive_update_at": "2026-12-02T07:22:10.888282+00:00",
+        "last_owner_run_id": null,
+        "count": 64
+      },
+      "bli-heshbon": {
+        "article_id": "rabin-square-street-access-20261202",
+        "last_new_published_at": "2026-12-02T12:40:22.559896+00:00",
+        "last_substantive_update_at": "2026-12-02T17:19:31.449233+00:00",
+        "last_owner_run_id": null,
+        "count": 12
       }
-    }
+    },
+    "source_commit": "7c758a506b8538feb8742305da3b24d5506ebdd7",
+    "observed_at": "2026-12-02T19:29:10Z",
+    "public_readback": "not_verified_this_cycle",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json"
   },
   "latest_reader_feed_sample": {
     "observed_at": "2026-11-29T08:11:58.000Z",
@@ -2456,8 +2494,8 @@
       "/night/stories/clowns-of-philosophy-levontin-20261205",
       "/night/stories/avigail-rose-levontin-20261206"
     ],
-    "last_checked_at": "2026-12-02T18:19:42Z",
-    "check_evidence": "ops/tlvnet-stability/observations/2026-12-02/d4b91e1e-a190-8322-ac56-5ca32774be35.json",
+    "last_checked_at": "2026-12-02T19:29:10Z",
+    "check_evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json",
     "seven_day_count": 5,
     "routes": [
       {
@@ -2505,7 +2543,9 @@
     ],
     "mobile_visual_review": "pending",
     "run_id": "a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32",
-    "path": "ops/tlvnet-stability/observations/2026-12-02/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32.json"
+    "path": "ops/tlvnet-stability/observations/2026-12-02/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32.json",
+    "fresh_public_readback": "unavailable",
+    "source_unchanged": true
   },
   "latest_verified_future": {
     "id": "daily-2026-12-02",
@@ -2732,5 +2772,32 @@
     "herzliya_status": "known local media.fileId absent; no repeat failure introduced",
     "evidence": "ops/tlvnet-stability/observations/2026-12-02/530aa830-bf98-8326-8e19-c7dd7d2984ba.json",
     "observed_at": "2026-12-02T09:03:08.969Z"
+  },
+  "latest_scope_identity_mitigation": {
+    "incident_id": "controller-active-scope-inherited-writer-approval",
+    "sports_run_id": "59be68f0-9808-8330-ae8f-a5ff7aeb758e",
+    "controller_run_id": "5ee81d90-f554-8322-9586-51186577dcac",
+    "sports_recorded_started_at": "2026-12-02T19:02:38.343153Z",
+    "controller_recorded_started_at": "2026-12-02T19:20:48.706856Z",
+    "observed_fact": "Sports preparation followed by an explicit controller-only prompt/context before source save. Runtime routing mechanism unconfirmed.",
+    "drafts": 3,
+    "original_owner_approval": "pending_actual_owner_review",
+    "checkpoint": "ops/incident-response/inbox/20261202T1920Z-controller-sports-scope-handoff-5ee81d90.json",
+    "checkpoint_commit": "b8f72cff122de5071c88aee668baf1c94c00e5c0",
+    "checkpoint_readback": true,
+    "source_pushed": false,
+    "saved_version": false,
+    "deployment_started": false,
+    "local_build_status": "passed before scope restoration; not original-owner approval",
+    "lease_cleanup": {
+      "state": "free",
+      "token_exactly_matched": true,
+      "readback_verified": true,
+      "original_acquisition_owner": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
+      "release_commit": "9536ae0ae441a62018835359c62114a4f5465c12"
+    },
+    "next_action": "Existing sports owner reviews exact draft bodies and assets and rechecks current sources through its own authorized run. No trigger or substitute writer.",
+    "observed_at": "2026-12-02T19:29:10Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json"
   }
 }
