@@ -17,7 +17,7 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-02T19:29:10Z",
+  "last_observation_at": "2026-12-02T20:13:38.186Z",
   "last_daily_summary_at": "2026-12-02T13:34:23Z",
   "observations": [
     {
@@ -1437,6 +1437,12 @@
       "run_id": "5ee81d90-f554-8322-9586-51186577dcac",
       "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json",
       "status": "scope_transition_mitigated_owner_review_required"
+    },
+    {
+      "at": "2026-12-02T20:13:38.186Z",
+      "run_id": "51647cb3-712c-8332-9a52-be5516771956",
+      "status": "confirmed_repeated_task_result_attribution_mismatch",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-02/51647cb3-712c-8332-9a52-be5516771956.json"
     }
   ],
   "remaining": [
@@ -1455,16 +1461,20 @@
     "completed_at": "2026-12-02T17:25:57.798495+00:00",
     "observed_at": "2026-12-02T17:45:11Z",
     "write_by_controller": false,
-    "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json",
-    "checked_at": "2026-12-02T19:29:10Z"
+    "evidence": "ops/tlvnet-stability/observations/2026-12-02/51647cb3-712c-8332-9a52-be5516771956.json",
+    "checked_at": "2026-12-02T20:13:38.186Z"
   },
   "daily_summary_status": "recorded",
   "access_request": "BACKUP_ACCESS_REQUEST_20261115.md",
   "latest_controller_observation": {
-    "run_id": "5ee81d90-f554-8322-9586-51186577dcac",
-    "status": "scope_transition_mitigated_owner_review_required",
-    "observed_at": "2026-12-02T19:29:10Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json"
+    "task_id": "Automation_9776808c73848191a9d748dd09315960",
+    "run_id": "51647cb3-712c-8332-9a52-be5516771956",
+    "runKey": "ops-2026-12-02-51647cb3-712c-8332-9a52-be5516771956",
+    "status": "confirmed_repeated_task_result_attribution_mismatch",
+    "private_definition_revision": 5,
+    "policy_version": "2026-11-15/1.2",
+    "observed_at": "2026-12-02T20:13:38.186Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-02/51647cb3-712c-8332-9a52-be5516771956.json"
   },
   "latest_contact_repair": {
     "status": "fixed_verified",
@@ -1525,7 +1535,7 @@
     ]
   },
   "last_observation": "ops/tlvnet-stability/observations/2026-12-02/ce640af4-4280-8322-a0de-c2b0d37d9cbc.json",
-  "updated_at": "2026-12-02T19:29:10Z",
+  "updated_at": "2026-12-02T20:13:38.186Z",
   "latest_daily_summary": {
     "at": "2026-12-02T13:34:23Z",
     "date_local": "2026-12-02",
@@ -1984,37 +1994,31 @@
     "evidence": "ops/tlvnet-stability/observations/2026-12-02/b51d82e6-6158-8326-97e9-6b416625d43c.json"
   },
   "latest_public_health_sample": {
-    "observed_at": "2026-12-02T19:29:10Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json",
-    "status": "unavailable_403_reader_browser_focus_timeout",
-    "public_downtime_established": false,
-    "routes": [
-      {
-        "url": "https://tlvnet.com/",
-        "error": "HTTP Error 403: Forbidden",
-        "ms": 9583
+    "at": "2026-12-02T20:13:38.186Z",
+    "status": "readback_unavailable",
+    "routes": {
+      "home": {
+        "error": "HTTP Error 403: Forbidden"
       },
-      {
-        "url": "https://tlvnet.com/news/bli-heshbon",
-        "error": "HTTP Error 403: Forbidden",
-        "ms": 9620
+      "night": {
+        "error": "HTTP Error 403: Forbidden"
       },
-      {
-        "url": "https://tlvnet.com/city-hub/updates.json",
-        "error": "HTTP Error 403: Forbidden",
-        "ms": 9581
+      "tonight": {
+        "error": "HTTP Error 403: Forbidden"
       },
-      {
-        "url": "https://tlvnet.com/night/",
-        "error": "HTTP Error 403: Forbidden",
-        "ms": 9578
+      "bli_heshbon": "web reader did not return page",
+      "neighborhood_reconciliation": "unchanged source; retained previous verified observations",
+      "failure_qualification": "Collection limited; public downtime not established."
+    },
+    "provider_sample": {
+      "sample_count": 15,
+      "by_status_and_invocation": {
+        "404:ok": 15
       },
-      {
-        "url": "https://tlvnet.com/night/sections/tonight",
-        "error": "HTTP Error 403: Forbidden",
-        "ms": 9618
-      }
-    ]
+      "editorial_errors": [],
+      "scope": "provider errors-only sample capped at 15; no uptime/error-rate inference"
+    },
+    "evidence": "ops/tlvnet-stability/observations/2026-12-02/51647cb3-712c-8332-9a52-be5516771956.json"
   },
   "latest_editorial_gap": {
     "culture": {
@@ -2120,44 +2124,38 @@
     }
   },
   "latest_desk_health_observation": {
-    "project_id": "harfgejhstkqdxlurfma",
-    "environment": "staging",
-    "health": [
+    "checked_at": "2026-12-02 20:11:24.728942+00",
+    "health": {
+      "handoff_failed": 3,
+      "last_backup_at": "2026-12-02T01:15:00.059068+00:00",
+      "last_migration": "20261130_100000_dev_tester_channel",
+      "failed_backups_7d": 0,
+      "hours_since_backup": 18.94018607611111,
+      "autopublish_enabled": false,
+      "handoff_stuck_over_2h": 0
+    },
+    "backups": [
       {
-        "last_backup_at": "2026-12-02 01:15:00.059068+00",
-        "hours_since_backup": "18.1289793588888889",
-        "failed_backups_7d": 0,
-        "handoff_stuck_over_2h": 0,
-        "handoff_failed": 3,
-        "autopublish_enabled": false,
-        "last_migration": "20261130_100000_dev_tester_channel"
-      }
-    ],
-    "external_backups": [
-      {
-        "kind": "db",
         "ok": true,
-        "created_at": "2026-12-02 02:41:03.164537+00"
+        "kind": "db",
+        "created_at": "2026-12-02T02:41:03.164537+00:00"
       },
       {
-        "kind": "media",
         "ok": true,
-        "created_at": "2026-12-02 03:10:08.831029+00"
+        "kind": "media",
+        "created_at": "2026-12-02T03:10:08.831029+00:00"
       }
     ],
-    "reconciliation": [
-      {
-        "status": "succeeded",
-        "start_time": "2026-12-02 19:20:00.08246+00",
-        "end_time": "2026-12-02 19:20:00.091108+00"
-      }
-    ],
-    "herzliya_queued": 0,
-    "oldest_herzliya_queued": null,
-    "threshold_violations": [],
-    "production_access_not_inferred": true,
-    "checked_at": "2026-12-02T19:29:10Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json"
+    "reconcile": {
+      "status": "succeeded",
+      "end_time": "2026-12-02T20:10:00.116024+00:00",
+      "start_time": "2026-12-02T20:10:00.113418+00:00"
+    },
+    "queue": {
+      "queued": 0,
+      "oldest_created_at": null
+    },
+    "evidence": "ops/tlvnet-stability/observations/2026-12-02/51647cb3-712c-8332-9a52-be5516771956.json"
   },
   "latest_verified_culture": {
     "url": "https://tlvnet.com/news/taniguchi-beit-ariela-comics-20261206",
@@ -2401,33 +2399,23 @@
     "observed_at": "2026-11-29T09:15:53.000Z"
   },
   "latest_result_attribution_observation": {
-    "cases": [
-      {
-        "recorded_task": "supermarkets",
-        "run_id": "cdc90dbd-59a8-8323-b041-57d3749be908",
-        "same_text_as": "news",
-        "correct_scope_run_id": "76cbbbf3-f0c4-8326-bcf9-bccaba7c3723",
-        "private_policy_read": {
-          "agent_id": "Automation_fa808d30470c8191b3eb981f197bbb1d",
-          "revision": 5,
-          "last_read_at": "2026-12-01 05:57:34.49222+00"
-        },
-        "publication_or_refresh_status": "unverified",
-        "scope": "Public Dan article is confirmed independently under the news owner only."
-      },
-      {
-        "recorded_task": "controller_previous",
-        "run_id": "ed12afe1-34c4-832e-83ce-709c5364a480",
-        "same_text_as": "sports",
-        "correct_scope_run_id": "a7635b64-3fb0-8328-8171-07cc6cff75c8",
-        "distinct_chat_refs": true,
-        "publication_or_refresh_status": "not_attributed_to_controller",
-        "scope": "Sports release and retry verified with own receipt. No repeat publish."
-      }
-    ],
-    "root_cause": "Unconfirmed runtime/result association. Two distinct task pairs with identical terminal result texts.",
-    "independent_evidence_used": true,
-    "evidence": "ops/tlvnet-stability/observations/2026-12-01/4e26e121-c154-832e-9865-057604f7c2c2.json"
+    "incident_id": "controller-active-scope-inherited-writer-approval",
+    "sports_run_id": "59be68f0-9808-8330-ae8f-a5ff7aeb758e",
+    "sports_result_at": "2026-12-02T19:31:06.209410Z",
+    "controller_result_run_id": "5ee81d90-f554-8322-9586-51186577dcac",
+    "controller_result_at": "2026-12-02T19:31:01.770395Z",
+    "exact_text_equal": true,
+    "distinct_result_chat_refs": true,
+    "non_truncated": true,
+    "observed_result_scope": "Both terminal reports describe the controller, desk health, and a pending sports handoff. Not evidence of writer review or delivery.",
+    "root_cause": "Platform delivery or execution association unverified.",
+    "next_action": "Investigate matched task/run/result association in the platform. Existing sports owner retains full-text and image review. No replay or replacement task.",
+    "run_id": "51647cb3-712c-8332-9a52-be5516771956",
+    "observed_at": "2026-12-02T20:13:38.186Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-02/51647cb3-712c-8332-9a52-be5516771956.json",
+    "status": "verified_result_mismatch_unresolved",
+    "scope_handoff": "ops/incident-response/inbox/20261202T1920Z-controller-sports-scope-handoff-5ee81d90.json",
+    "editorial_publication_verified": false
   },
   "latest_community_checkpoint": {
     "owner": {
@@ -2494,8 +2482,8 @@
       "/night/stories/clowns-of-philosophy-levontin-20261205",
       "/night/stories/avigail-rose-levontin-20261206"
     ],
-    "last_checked_at": "2026-12-02T19:29:10Z",
-    "check_evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json",
+    "last_checked_at": "2026-12-02T20:13:38.186Z",
+    "check_evidence": "ops/tlvnet-stability/observations/2026-12-02/51647cb3-712c-8332-9a52-be5516771956.json",
     "seven_day_count": 5,
     "routes": [
       {
