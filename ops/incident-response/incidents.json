@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T15:53:03Z",
+  "updated_at": "2026-12-02T16:45:26Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -12893,7 +12893,13 @@
       "source_commit": "514d983c995aacaf591de92d005f3792c89bd121",
       "prevention": "Add a fail-closed release check for published entries without generated reader routes.",
       "observed_at": "2026-12-02T15:53:03Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-12-02/ce640af4-4280-8322-a0de-c2b0d37d9cbc.json"
+      "evidence": "ops/tlvnet-stability/observations/2026-12-02/ce640af4-4280-8322-a0de-c2b0d37d9cbc.json",
+      "preflight_followup": {
+        "path": "ops/incident-response/patches/tlvnet-release-preflight-20261202.py",
+        "commit": "4d9580ab4d744429bd6517a7e0f281e033934e7e",
+        "status": "tested_in_isolation_integration_pending",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-02/e4032987-e0c8-8322-b258-ca172173839c.json"
+      }
     },
     {
       "id": "tlvnet-site-archive-expanded-256mib",
@@ -12903,10 +12909,28 @@
       "source_report": "ops/incident-response/inbox/20261202-site-archive-expanded-limit-ded63f13.json",
       "next_action": "Add expanded tar headroom measurement and proven-safe build artifact controls. Prior site package recovered, preventive fix pending.",
       "observed_at": "2026-12-02T15:53:03Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-12-02/ce640af4-4280-8322-a0de-c2b0d37d9cbc.json"
+      "evidence": "ops/tlvnet-stability/observations/2026-12-02/ce640af4-4280-8322-a0de-c2b0d37d9cbc.json",
+      "latest_observation": {
+        "run_id": "e4032987-e0c8-8322-b258-ca172173839c",
+        "path": "ops/tlvnet-stability/observations/2026-12-02/e4032987-e0c8-8322-b258-ca172173839c.json",
+        "observed_at": "2026-12-02T16:45:26Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-02/e4032987-e0c8-8322-b258-ca172173839c.json",
+        "expanded_limit_bytes": 268435456,
+        "expanded_before_bytes": 268533760,
+        "expanded_after_bytes": 268431360,
+        "remaining_bytes": 4096,
+        "classification": "recurrence_mitigated_permanent_capacity_remedy_pending",
+        "preflight_path": "ops/incident-response/patches/tlvnet-release-preflight-20261202.py",
+        "preflight_commit": "4d9580ab4d744429bd6517a7e0f281e033934e7e",
+        "preflight_tests": "Four current source pages and missing page; raw/gzip exact byte boundary, oversized TAR, truncated gzip, and invalid slug.",
+        "preflight_in_live_release_path": false,
+        "owner_evidence": "ops/incident-response/inbox/20261202-tlvnet-archive-headroom-real-estate-3a055839.json",
+        "version": 842
+      },
+      "remaining": "Integrate preflight into the next authorized release; address persistent packaging capacity while preserving licensed and runtime assets."
     }
   ],
-  "last_review_runKey": "ops-2026-12-02-ce640af4-4280-8322-a0de-c2b0d37d9cbc",
+  "last_review_runKey": "ops-2026-12-02-e4032987-e0c8-8322-b258-ca172173839c",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
