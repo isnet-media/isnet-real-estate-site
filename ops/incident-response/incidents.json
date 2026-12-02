@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T16:45:26Z",
+  "updated_at": "2026-12-02T17:45:11Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -10828,30 +10828,30 @@
           "state": "recovery_verified"
         }
       ],
-      "status": "fixed_verified",
+      "status": "regression",
       "classification": "writer_lease",
       "root_cause": "Owner matched active Desk assignment for already live Raziel story to writer lease denial; owner reports expiry 2026-11-28T10:40:00+02:00.",
-      "next_action": "Monitor the next scheduled owner cycle, preserving the authorized Desk claim flow and exact public readback.",
-      "last_seen_at": "2026-11-28T09:16:49.678Z",
+      "next_action": "Existing authorized Desk assignment owner reconciles live article 124 and closes assignment 4, then verify the next normal writer acquisition.",
+      "last_seen_at": "2026-12-02T17:45:11Z",
       "evidence": "ops/tlvnet-stability/observations/2026-11-27/e1e7bd73-82e4-8330-8432-8811075361c4.json",
-      "updated_at": "2026-11-28T13:36:41Z",
+      "updated_at": "2026-12-02T17:45:11Z",
       "impact": "Owner reports gating of new independent stories. Existing Raziel article and handball score update independently available on public site.",
-      "last_evidence": "ops/tlvnet-stability/observations/2026-11-28/43c0a9cb-d9fc-8328-b2fc-66e26645d484.json",
+      "last_evidence": "ops/incident-response/inbox/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32-herzliya-desk-assignment-ads-txt.json",
       "last_observation": {
-        "observed_at": "2026-11-28T13:36:41Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-11-28/43c0a9cb-d9fc-8328-b2fc-66e26645d484.json",
-        "finding": "existing_authorized_owner_resumed_after_reported_expiry",
-        "owner_run": "575087ad-d3f8-832c-a50d-0731e30b63d8",
-        "reported_assignment_expiry": "2026-11-28T08:40:50.407Z",
-        "staging_claim_metadata": {
-          "measured_at": "2026-11-28 09:16:15.275876+00",
-          "nonexpired_claims": 0,
-          "claim_records": 2,
-          "raziel": []
-        },
-        "qualification": "Staging read only. No nonexpired Herzliya claim appeared in staging after the previously reported expiry. The previous Raziel identity was not present in the staging rows inspected. This does not confirm that the writer's live acquisition now works.",
-        "next_action": "Observe the next existing Herzliya owner result and require a successful acquisition and live new article to verify recovery.",
-        "previous_observation_at": "2026-11-28T09:16:49.678Z"
+        "owner_report_commit": "fd87f40",
+        "owner_confirmed_assignment_id": 4,
+        "owner_confirmed_published_article_id": 124,
+        "assignment_expires_at_reported": "2026-12-03T11:13:00Z",
+        "production_assignment_independent_read": false,
+        "ads_txt_url": "https://herzliyanet.co.il/ads.txt",
+        "ads_txt_http": 404,
+        "www_alias_also_404": true,
+        "homepage_http": 200,
+        "inbox": "ops/incident-response/inbox/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32-herzliya-desk-assignment-ads-txt.json",
+        "run_id": "a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32",
+        "path": "ops/tlvnet-stability/observations/2026-12-02/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32.json",
+        "observed_at": "2026-12-02T17:45:11Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-02/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32.json"
       },
       "verified_at": "2026-11-28T13:36:41Z",
       "recovery": {
@@ -12911,13 +12911,13 @@
       "observed_at": "2026-12-02T15:53:03Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-02/ce640af4-4280-8322-a0de-c2b0d37d9cbc.json",
       "latest_observation": {
-        "run_id": "e4032987-e0c8-8322-b258-ca172173839c",
-        "path": "ops/tlvnet-stability/observations/2026-12-02/e4032987-e0c8-8322-b258-ca172173839c.json",
-        "observed_at": "2026-12-02T16:45:26Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-02/e4032987-e0c8-8322-b258-ca172173839c.json",
+        "run_id": "a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32",
+        "path": "ops/tlvnet-stability/observations/2026-12-02/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32.json",
+        "observed_at": "2026-12-02T17:45:11Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-02/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32.json",
         "expanded_limit_bytes": 268435456,
-        "expanded_before_bytes": 268533760,
-        "expanded_after_bytes": 268431360,
+        "expanded_before_bytes": 268451840,
+        "expanded_after_bytes": 268339200,
         "remaining_bytes": 4096,
         "classification": "recurrence_mitigated_permanent_capacity_remedy_pending",
         "preflight_path": "ops/incident-response/patches/tlvnet-release-preflight-20261202.py",
@@ -12925,12 +12925,29 @@
         "preflight_tests": "Four current source pages and missing page; raw/gzip exact byte boundary, oversized TAR, truncated gzip, and invalid slug.",
         "preflight_in_live_release_path": false,
         "owner_evidence": "ops/incident-response/inbox/20261202-tlvnet-archive-headroom-real-estate-3a055839.json",
-        "version": 842
+        "version": 843,
+        "signature": "TLVNET-sites-expanded-archive-limit",
+        "owner_inbox": "ops/incident-response/inbox/20261202-tlvnet-dizengoff-media-packaging-91a421f1.json",
+        "limit_bytes": 268435456,
+        "workspace_enospc_recovered_by_relocated_staging": true,
+        "permanent_fix_verified": false
       },
       "remaining": "Integrate preflight into the next authorized release; address persistent packaging capacity while preserving licensed and runtime assets."
+    },
+    {
+      "id": "herzliya-production-ads-txt-404",
+      "status": "open",
+      "classification": "production_public_route",
+      "first_seen_at": "2026-12-02T17:45:11Z",
+      "last_seen_at": "2026-12-02T17:45:11Z",
+      "observed_url": "https://herzliyanet.co.il/ads.txt",
+      "http_status": 404,
+      "evidence": "ops/incident-response/inbox/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32-herzliya-desk-assignment-ads-txt.json",
+      "root_cause": "The current serving production deployment returns a Next.js 404 for both host aliases after redirect. Routing/configuration cause not established.",
+      "next_action": "Restore the approved production seller declarations at /ads.txt on the serving deployment; verify status and plain-text content."
     }
   ],
-  "last_review_runKey": "ops-2026-12-02-e4032987-e0c8-8322-b258-ca172173839c",
+  "last_review_runKey": "ops-2026-12-02-a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
