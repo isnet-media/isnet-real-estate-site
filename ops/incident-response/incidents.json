@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T13:34:23Z",
+  "updated_at": "2026-12-02T15:53:03Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -9959,7 +9959,7 @@
       "next_action": "Check capacity on the actual execution volume, reuse a matching source checkout or select an authorized volume with capacity for working tree, build and package, then let the existing magazine owner verify and release the exact prepared item.",
       "inbox": "ops/incident-response/inbox/sports-20261126-morning-6b4924bf-a2c4-8322-a976-b4718e716b78-1.json",
       "last_seen_at": "2026-11-29T12:00:14.000Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-11-26/cef26c64-f1e0-8324-856d-481608589c47.json",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-02/ce640af4-4280-8322-a0de-c2b0d37d9cbc.json",
       "occurrences": [
         {
           "controller_run": "74e0fc15-5084-8328-abdc-59ae24521acc",
@@ -10020,7 +10020,12 @@
         "owner_source_run_key": "community-20261129T110457Z-1f4cc76e-ff8a-46ab-991c-312136ac4c10",
         "stage": "fresh source clone",
         "qualification": "Original source checkout reopened after owner cleaned only its own release archive and fetched current source. Build capacity and standing workspace repair not verified."
-      }
+      },
+      "latest_controller_mitigation": {
+        "scratch_only": "{'bytes_before': 238333952, 'bytes_after': 896667648, 'own_saved_archive_bytes_removed': 658323415}",
+        "result": "Local scratch space improved; fresh clone/full build capacity unproven."
+      },
+      "observed_at": "2026-12-02T15:53:03Z"
     },
     {
       "id": "raanana-exact-binary-retrieval-and-adjacent-hash-gate",
@@ -10571,7 +10576,7 @@
       "last_seen_at": "2026-11-29T09:15:53.000Z",
       "next_action": "Add or connect an authorized Depositphotos import that stores the asset together with source, rights and creator metadata, then read back the bank record and file before reuse.",
       "inbox": "ops/incident-response/inbox/2026-11-26-tlvnet-depositphotos-private-bank-adaa98dc.json",
-      "evidence": "ops/tlvnet-stability/observations/2026-11-26/2bd2263e-970c-8324-8053-afe2cbaa6aff.json",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-02/ce640af4-4280-8322-a0de-c2b0d37d9cbc.json",
       "occurrences": [
         {
           "controller_run": "2bd2263e-970c-8324-8053-afe2cbaa6aff",
@@ -10597,7 +10602,12 @@
         "inbox": "ops/incident-response/inbox/20261129T0856Z-culture-CMS33-verified-TLV-build-blocked-7a093a68.json",
         "owner_run_id": "7a093a68-46dc-8320-980f-249edea3ff06",
         "qualification": "Fresh source validator requires Depositphotos asset label Publisher supplied Depositphotos stock, ingestion_method publisher_upload, homepage source URL and TLV-only publisher confirmation. Actual existing-purchase official agent redownload cannot truthfully satisfy that provenance. Publisher authorization permits network editorial use but does not make an agent download a publisher upload."
-      }
+      },
+      "latest_owner_evidence": {
+        "source_report": "ops/incident-response/inbox/20261202-depositphotos-bank-import-gap-ded63f13.json",
+        "result": "Owner reported successful official re-download of already-licensed media; existing importer does not represent that license provenance."
+      },
+      "observed_at": "2026-12-02T15:53:03Z"
     },
     {
       "id": "isnet-pages-holon-analytics-headless-fragment",
@@ -12870,9 +12880,33 @@
       "source_commit": "32b5f28199206d833af41725aae4121fcc57cb9f",
       "observed_at": "2026-12-02T13:34:23Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-02/c990f327-dee8-8322-9187-30fb002bfd0b.json"
+    },
+    {
+      "id": "tlvnet-news-generated-article-route-missing",
+      "status": "fixed_verified",
+      "root_cause": "Source publication record existed while the matching generated reader route was absent.",
+      "fixed_by": "Original publisher generated the page and redeployed.",
+      "observed_effect": "Page returned HTTP 404 on owner deployment 839; scheduled social preflight then rejected it before provider publication.",
+      "report": "ops/incident-response/inbox/20261202-dizengoff-missing-generated-route-ded63f13.json",
+      "public_url": "https://tlvnet.com/news/dizengoff-square-memorial-items-collection-20261202",
+      "deployment_id": "appgdep_6b103b83d9348191ae051724df7b8a85",
+      "source_commit": "514d983c995aacaf591de92d005f3792c89bd121",
+      "prevention": "Add a fail-closed release check for published entries without generated reader routes.",
+      "observed_at": "2026-12-02T15:53:03Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-02/ce640af4-4280-8322-a0de-c2b0d37d9cbc.json"
+    },
+    {
+      "id": "tlvnet-site-archive-expanded-256mib",
+      "status": "mitigated",
+      "root_cause": "The expanded upload archive, including TAR padding, exceeded the provider's 256 MiB limit.",
+      "current_evidence": "Original publisher recovered a single release by removing a build-only output; the real estate publisher holds the target. Permanent mitigation still pending.",
+      "source_report": "ops/incident-response/inbox/20261202-site-archive-expanded-limit-ded63f13.json",
+      "next_action": "Add expanded tar headroom measurement and proven-safe build artifact controls. Prior site package recovered, preventive fix pending.",
+      "observed_at": "2026-12-02T15:53:03Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-02/ce640af4-4280-8322-a0de-c2b0d37d9cbc.json"
     }
   ],
-  "last_review_runKey": "ops-2026-12-02-c990f327-dee8-8322-9187-30fb002bfd0b",
+  "last_review_runKey": "ops-2026-12-02-ce640af4-4280-8322-a0de-c2b0d37d9cbc",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
