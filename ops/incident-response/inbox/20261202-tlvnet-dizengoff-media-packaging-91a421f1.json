@@ -1,0 +1,31 @@
+{
+  "incident_id": "20261202-tlvnet-dizengoff-media-packaging-91a421f1",
+  "signature": "TLVNET-sites-expanded-archive-limit",
+  "target": "TLVNET-site",
+  "site_id": "appgprj_6aeb3c238d748191bf82c9cd9c653c32",
+  "owner_automation_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+  "runKey": "91a421f1-7591-4b53-8845-0f6d0567db5f",
+  "status": "mitigated",
+  "permanent_fix_verified": false,
+  "temp_storage": "Canonical packager initially hit ENOSPC on temporary filesystem. Reused the exact pushed source and moved staging to workspace scratch.",
+  "expanded_before_bytes": 268451840,
+  "expanded_after_bytes": 268339200,
+  "limit_bytes": 268435456,
+  "mitigation": "After successful full build and scoped artifact checks, compacted only serialized JSON in the generated client feed by 114445 bytes, verified parsed result exactly identical to source, and packaged through the standard helper. No data or source change for capacity.",
+  "build_only_vite_manifests_excluded": true,
+  "version": 843,
+  "deployment_id": "appgdep_6b10514adec08191b137d304f0b2c1be",
+  "source_commit": "7f57fc9c5396cd20a2f6782587c6aecd5598acdf",
+  "live_url": "https://tlvnet.com/news/dizengoff-square-memorial-items-collection-20261202",
+  "verified_utc": "2026-12-02T17:12:04.698792+00:00",
+  "checks": [
+    "same article and date",
+    "full body",
+    "image bytes",
+    "alt and visible credit",
+    "home and section",
+    "Open Graph and Twitter image",
+    "desktop"
+  ],
+  "next_action": "Track supported build artifact capacity under the existing capacity incident. No controller activation or configuration changes."
+}
