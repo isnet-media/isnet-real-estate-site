@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T10:32:43Z",
+  "updated_at": "2026-12-02T12:12:31Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -10032,7 +10032,7 @@
       "prevention": "Run byte and rights checks independently from CMS metadata and distinguish source bytes from served crops.",
       "next_action": "Provide tested public JPEG URLs and SHA-256 as comparison samples in the existing incident. Existing writer must obtain a relevant asset with reuse rights and verify its exact bytes through the supported route; verify new article takes the homepage lead. The sports desk should review repeated illustration IDs in this target, with distinct authorized media if its policy requires replacement.",
       "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
-      "last_seen_at": "2026-12-02T06:56:39.000Z",
+      "last_seen_at": "2026-12-02T12:12:31Z",
       "evidence": "ops/tlvnet-stability/observations/2026-11-27/e1e7bd73-82e4-8330-8432-8811075361c4.json",
       "occurrences": [
         {
@@ -10250,7 +10250,7 @@
         "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
         "evidence": "ops/tlvnet-stability/observations/2026-11-30/f524cbbe-e520-8322-9d33-9f51044365e0.json"
       },
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-02/58ba4bf8-f800-8326-a8ad-f55ba6947cda.json",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-02/8effb221-a9e8-8322-b9bc-1d2e8b462fcf.json",
       "latest_occurrence": {
         "controller_run": "367799f2-1704-8320-936d-ce02aec77d57",
         "observed_at": "2026-11-29T13:07:42.000Z",
@@ -10309,62 +10309,67 @@
       },
       "last_observed_at": "2026-11-30T20:04:49.588Z",
       "latest_owner_queue_observation": {
-        "status": "open_existing_owner_runtime_media_gate",
-        "owner_run_id": "fa920cd4-c5c8-8329-b42b-25d0f64c8658",
-        "owner_task_id": "Automation_845f7ef0033c8191b7490e0dc5748754",
-        "article_last_local_id": 812989,
-        "active_queue_count": 21,
-        "new_drafts": 2,
-        "published": 0,
-        "football_reuse_count": 7,
-        "basketball_reuse_count": 6,
-        "qualification": "Owner CMS metadata shows repeated image IDs, not a fresh byte or rights verification. Known owner binary and crop check limitations remain. No newly proven route to exact rights-verified candidate bytes. Existing controller comparison samples are previous evidence.",
-        "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
-        "source_report": "ops/agent-harmony/releases/raanana-news-2026-11-30-1400.json",
-        "observed_at": "2026-11-30T12:49:13Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-11-30/3c8cac13-3378-8332-8923-caba2ca8b91c.json"
+        "discovered_new": 4,
+        "verified_new": 0,
+        "verified_existing_upgraded": 0,
+        "drafted_new": 3,
+        "drafted_updated": 0,
+        "published_cms": 0,
+        "published_verified_new": 0,
+        "blocked": 30,
+        "expired_new": 0,
+        "expired_total": 3,
+        "superseded_new": 0,
+        "held_reported_cancelled": 1,
+        "duplicates_prevented": 1,
+        "google_alert_messages": 0,
+        "google_alert_unique_candidates": 0,
+        "scooper_unique_candidates": 0,
+        "attributed_new_reports_read": 4,
+        "observed_at": "2026-12-02T12:12:31Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-02/8effb221-a9e8-8322-b9bc-1d2e8b462fcf.json"
       },
       "latest_controller_readback": {
-        "status": "partially_mitigated_owner_runtime_unverified",
-        "evidence": "ops/tlvnet-stability/observations/2026-11-30/f947850e-73c8-8332-b883-96924075fe76.json",
-        "queue": 24,
-        "readback_path": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json"
+        "runtime": "Controller workspace",
+        "exact_public_jpegs": {
+          "https://raanananet.co.il/file/854249": {
+            "http": 200,
+            "url": "https://raanananet.co.il/File/854249.jpg",
+            "ms": 14163,
+            "mime": "image/jpeg",
+            "bytes": 41626,
+            "jpeg": true,
+            "sha256": "bd187c43cdc08196452ded5a50553348d87e5bc54f13562277f0c07f1199635c"
+          },
+          "https://raanananet.co.il/file/853403": {
+            "http": 200,
+            "url": "https://raanananet.co.il/File/853403.jpg",
+            "ms": 11751,
+            "mime": "image/jpeg",
+            "bytes": 105987,
+            "jpeg": true,
+            "sha256": "584f9bc683b39d0f027c9ef4a7e3461753f7a549d26bd4b95c74e21c3c7995d1"
+          },
+          "https://raanananet.co.il/file/852594": {
+            "http": 200,
+            "url": "https://raanananet.co.il/File/852594.jpg",
+            "ms": 11621,
+            "mime": "image/jpeg",
+            "bytes": 126688,
+            "jpeg": true,
+            "sha256": "87858ccc7cd973d81b263a1f1cef015f9236e70dd3fdf5826e1182a05662ab7d"
+          }
+        },
+        "conclusion": "854249 accessible with verified bytes in the controller runtime; previously documented adjacent reference hashes unchanged. Existing writer-runtime DNS remains unverified as healthy.",
+        "observed_at": "2026-12-02T12:12:31Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-02/8effb221-a9e8-8322-b9bc-1d2e8b462fcf.json"
       },
       "latest_owner_runtime_readback": {
-        "owner": {
-          "task_id": "Automation_845f7ef0033c8191b7490e0dc5748754",
-          "title": "כתב חדשות — רעננה",
-          "run_id": "7d193e19-0e98-8331-b566-4423b8f30a86",
-          "recorded_status": "completed",
-          "scheduled_for": "2026-12-02T06:00:00Z",
-          "started_at": "2026-12-02T05:55:38.286105Z",
-          "completed_at": "2026-12-02T05:58:53.676606Z",
-          "result_run_id": "7d193e19-0e98-8331-b566-4423b8f30a86",
-          "result_created_at": "2026-12-02T05:58:53.269893Z",
-          "result_matches_attempt": true
-        },
-        "source_inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
-        "owner_checkpoint": "ops/agent-harmony/releases/raanana-news-2026-12-02-0800.json",
-        "active_queue": 26,
-        "prior_active_queue": 24,
-        "new_drafts": 2,
-        "owner_reported_new_publications": 0,
-        "latest_published_local_id": 812989,
-        "latest_local_public_date": "2026-11-25",
-        "desktop_homepage_readback": {
-          "url": "https://raanananet.co.il/",
-          "lead_dates": [
-            "2026-11-19",
-            "2026-11-19",
-            "2026-11-19",
-            "2026-11-18"
-          ],
-          "november_25_local_story_in_news_module": true
-        },
-        "existing_blocker": "Required exact candidate/adjacent JPEG bytes and visual verification unavailable in writer environment. Current CMS connector exposes metadata; previous controller retrieval of comparison assets does not establish writer-side capability.",
-        "status": "open_existing_blocker",
-        "observed_at": "2026-12-02T06:56:39.000Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-02/58ba4bf8-f800-8326-a8ad-f55ba6947cda.json"
+        "status": "DNS failure before HTTP",
+        "run_id": "caa12e21-227c-832d-9fa6-5d86921d2ab8",
+        "owner_report": "ops/agent-harmony/releases/raanana-news-2026-12-02-1400.json",
+        "observed_at": "2026-12-02T12:12:31Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-02/8effb221-a9e8-8322-b9bc-1d2e8b462fcf.json"
       }
     },
     {
@@ -12841,7 +12846,7 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-02/0e9f4ed8-53fc-8326-9e21-bdd93d26eb96.json"
     }
   ],
-  "last_review_runKey": "ops-2026-12-02-0e9f4ed8-53fc-8326-9e21-bdd93d26eb96",
+  "last_review_runKey": "ops-2026-12-02-8effb221-a9e8-8322-b9bc-1d2e8b462fcf",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
