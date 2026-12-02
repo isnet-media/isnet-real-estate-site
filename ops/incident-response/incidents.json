@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T17:45:11Z",
+  "updated_at": "2026-12-02T19:29:10Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -5303,20 +5303,21 @@
         "controller_evidence": "ops/tlvnet-stability/observations/2026-11-29/46995374-4e50-8330-af90-ada3546d8159.json",
         "next_action": "Platform runtime owner must inspect the two exact task/run/chat bindings. Connector does not expose execution routing logs or an attribution repair."
       },
-      "last_seen_at": "2026-11-29T20:49:35Z",
+      "last_seen_at": "2026-12-02T19:29:10Z",
       "latest_occurrence": {
-        "controller_run": "46995374-4e50-8330-af90-ada3546d8159",
-        "observed_at": "2026-11-29T20:49:35Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-11-29/46995374-4e50-8330-af90-ada3546d8159.json",
-        "sports_run_id": "5327517c-6cbc-832e-8ad7-09224533e5f6",
-        "previous_controller_run_id": "6eab34f5-2d3c-8320-8293-d161fef0e0e9",
-        "distinct_chat_refs": true,
-        "results_exact_equal": true,
-        "inbox": "ops/incident-response/inbox/20261129-tlvnet-sports-controller-matching-result.json",
-        "qualification": "Exact same controller text returned in separate completed sports result. Runtime mechanism unverified, no owner-approved evening release verified."
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "run_id": "5ee81d90-f554-8322-9586-51186577dcac",
+        "sports_run_id": "59be68f0-9808-8330-ae8f-a5ff7aeb758e",
+        "observed_at": "2026-12-02T19:29:10Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json",
+        "status": "mitigated_before_source_push",
+        "impact": "Three prepared drafts returned for actual owner review; no pushed publication source, saved version or deployment.",
+        "cause_qualification": "Explicit controller scope restored during sports preparation; runtime routing not proven.",
+        "checkpoint": "ops/incident-response/inbox/20261202T1920Z-controller-sports-scope-handoff-5ee81d90.json",
+        "own_token_released": true
       },
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/46995374-4e50-8330-af90-ada3546d8159.json",
-      "next_action": "Platform runtime owner must inspect the two exact task/run/chat bindings. Connector does not expose execution routing logs or an attribution repair.",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json",
+      "next_action": "Existing sports owner reviews the preserved exact bodies/images in its own authorized run. Runtime context/result association needs platform-level diagnosis; no local fix is claimed and no competing task is triggered.",
       "latest_pending_run_observation": {
         "observed_at": "2026-11-19T20:50:22Z",
         "evidence": "ops/tlvnet-stability/observations/2026-11-19/eb664208-f2e0-832a-a49d-4e3bb644dd6a.json",
@@ -5469,19 +5470,48 @@
           ],
           "root": "unconfirmed",
           "effect": "Supermarket refresh outcome not attributable; sports independently published."
+        },
+        {
+          "task_id": "Automation_9776808c73848191a9d748dd09315960",
+          "run_id": "5ee81d90-f554-8322-9586-51186577dcac",
+          "sports_run_id": "59be68f0-9808-8330-ae8f-a5ff7aeb758e",
+          "observed_at": "2026-12-02T19:29:10Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json",
+          "status": "mitigated_before_source_push",
+          "impact": "Three prepared drafts returned for actual owner review; no pushed publication source, saved version or deployment.",
+          "cause_qualification": "Explicit controller scope restored during sports preparation; runtime routing not proven.",
+          "checkpoint": "ops/incident-response/inbox/20261202T1920Z-controller-sports-scope-handoff-5ee81d90.json",
+          "own_token_released": true
         }
       ],
       "impact": "29 November evening TLVNET sports result repeats the controller result. No owner-approved publication under revision 5 verified; three draft checkpoints retained, including an alternate draft of an already published match.",
       "last_review_evidence": "ops/tlvnet-stability/observations/2026-11-30/2ac85bdf-d99c-8322-8d01-95527df54677.json",
       "latest_mitigation": {
-        "observed_at": "2026-11-30T07:29:31.629Z",
-        "status": "scope_restored_before_source_publication",
-        "drafts_preserved": 3,
-        "checkpoint": "ops/sports-publication-20261130-morning.json",
-        "source_commit": "11d68fd30f1763d8d89cc378b2e31ddb42c8d558",
-        "publication_approved": false,
-        "code_deployed": false,
-        "lease_released": true
+        "incident_id": "controller-active-scope-inherited-writer-approval",
+        "sports_run_id": "59be68f0-9808-8330-ae8f-a5ff7aeb758e",
+        "controller_run_id": "5ee81d90-f554-8322-9586-51186577dcac",
+        "sports_recorded_started_at": "2026-12-02T19:02:38.343153Z",
+        "controller_recorded_started_at": "2026-12-02T19:20:48.706856Z",
+        "observed_fact": "Sports preparation followed by an explicit controller-only prompt/context before source save. Runtime routing mechanism unconfirmed.",
+        "drafts": 3,
+        "original_owner_approval": "pending_actual_owner_review",
+        "checkpoint": "ops/incident-response/inbox/20261202T1920Z-controller-sports-scope-handoff-5ee81d90.json",
+        "checkpoint_commit": "b8f72cff122de5071c88aee668baf1c94c00e5c0",
+        "checkpoint_readback": true,
+        "source_pushed": false,
+        "saved_version": false,
+        "deployment_started": false,
+        "local_build_status": "passed before scope restoration; not original-owner approval",
+        "lease_cleanup": {
+          "state": "free",
+          "token_exactly_matched": true,
+          "readback_verified": true,
+          "original_acquisition_owner": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
+          "release_commit": "9536ae0ae441a62018835359c62114a4f5465c12"
+        },
+        "next_action": "Existing sports owner reviews exact draft bodies and assets and rechecks current sources through its own authorized run. No trigger or substitute writer.",
+        "observed_at": "2026-12-02T19:29:10Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json"
       },
       "latest_result_attribution_verified": true,
       "latest_related_attribution_observation": {
@@ -5504,7 +5534,7 @@
         "evidence": "ops/tlvnet-stability/observations/2026-11-30/aa1ecc08-0664-8322-8829-d5b3e0e58f05.json",
         "observed_at": "2026-11-30T09:48:25Z"
       },
-      "updated_at": "2026-12-01T09:07:24Z",
+      "updated_at": "2026-12-02T19:29:10Z",
       "latest_result_attribution_observation": {
         "observed_at": "2026-12-01T09:07:24Z",
         "evidence": "ops/tlvnet-stability/observations/2026-12-01/4e26e121-c154-832e-9865-057604f7c2c2.json",
@@ -12947,7 +12977,7 @@
       "next_action": "Restore the approved production seller declarations at /ads.txt on the serving deployment; verify status and plain-text content."
     }
   ],
-  "last_review_runKey": "ops-2026-12-02-a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32",
+  "last_review_runKey": "ops-2026-12-02-5ee81d90-f554-8322-9586-51186577dcac",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
