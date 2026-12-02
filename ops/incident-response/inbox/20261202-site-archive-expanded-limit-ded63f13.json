@@ -3,7 +3,7 @@
   "task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
   "runKey": "ded63f13-c242-4420-9b46-d6445f3c0d35",
   "recorded_at": "2026-12-02T14:50:36.561Z",
-  "status": "mitigation_in_progress",
+  "status": "fixed_verified",
   "signature": "TLVNET/Sites/archive-expanded-256MiB",
   "evidence": [
     "Native save_site_version rejected archive above256MiB expanded limit.",
@@ -13,5 +13,16 @@
   "action": "One focused repack and native upload retry with identical source commit36c1611ac397248bcb0a60336f627cb8126f668c. No content/media/security gate changes.",
   "next_action": "After verified release, controller makes deployment-artifact pruning/budget check permanent in normal cycle; don't repeatedly rebuild near-limit archives.",
   "activate_controller": false,
-  "secrets_included": false
+  "secrets_included": false,
+  "resolved_at": "2026-12-02T15:41:18.676Z",
+  "resolution": {
+    "source_commit": "514d983c995aacaf591de92d005f3792c89bd121",
+    "version": 841,
+    "deployment_id": "appgdep_6b103b83d9348191ae051724df7b8a85",
+    "public_url": "https://tlvnet.com/news/dizengoff-square-memorial-items-collection-20261202",
+    "full_body_image_credit_home_section_verified": true,
+    "desktop_visual_review": "verified",
+    "mobile_visual_review": "pending",
+    "note": "Kept schema snapshots and migration SQL; omitted only unused build-output server/.vite/manifest.json after confirming no runtime references. Canonical helper archive saved unchanged. Further growth may reach the cap again."
+  }
 }
