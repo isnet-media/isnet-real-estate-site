@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "task_id": "Automation_82add5edecd8819197814e83bac85a75",
+  "runKey": "3a055839-834c-42f0-8bb6-4c8e70dd711f",
+  "recorded_at": "2026-12-02T14:28:49.024Z",
+  "status": "mitigated",
+  "signature": "TLVNET/real-estate/source-preparation-ENOSPC-and-dispatch403",
+  "known_capacity_incident": "ops/incident-response/inbox/20261126T0809Z-future-workspace-full-258c21da.json",
+  "evidence": [
+    "Own new source clone failed: No space left on device. Only own incomplete clone removed.",
+    "Clean existing checkout fetched/ff-updated to 32b5f28199206d833af41725aae4121fcc57cb9f; source helper open succeeded.",
+    "Authenticated real-estate dispatch returned403. Fresh source ledger and all incoming handoffs used instead.",
+    "Photo-bank API succeeded; enabled=true, selected assets unblocked."
+  ],
+  "impact": "No publication blocker after fallback.",
+  "next_action": "Controller checks capacity and authorized dispatch read access in normal cycle. Do not trigger a new run.",
+  "activate_controller": false,
+  "secrets_included": false
+}
