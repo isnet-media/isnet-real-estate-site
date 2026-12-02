@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T12:12:31Z",
+  "updated_at": "2026-12-02T13:34:23Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -12844,9 +12844,35 @@
       "public_url": "https://tlvnet.com/future/article-daily-2026-12-02",
       "preventive_change": "Retain tagged license disclosures through SEO sanitization.",
       "evidence": "ops/tlvnet-stability/observations/2026-12-02/0e9f4ed8-53fc-8326-9e21-bdd93d26eb96.json"
+    },
+    {
+      "id": "tlvnet-news-public-feed-legacy-provenance",
+      "status": "fixed_verified",
+      "classification": "public_feed_exposes_internal_editorial_metadata",
+      "root_cause": "The publisher's existing presentation allowlist applied only to newly flagged entries; legacy records were emitted from the source without projection.",
+      "repair": "Apply an explicit public field projection to all published records after database overlay handling. Keep internal source and reviews intact. Public feed excludes archived records.",
+      "tests": [
+        "tests/recent-news.mjs",
+        "Full foundation and Sites build",
+        "Live feed field-only audit and reader presentation regression"
+      ],
+      "first_seen_at": "2026-12-02T12:29:02.715Z",
+      "fixed_at": "2026-12-02T13:33:44.185006+00:00",
+      "source_url": "https://tlvnet.com/news/articles.json",
+      "reported_in": "ops/incident-response/inbox/2026-12-02-tlvnet-news-public-provenance.json",
+      "proof": {
+        "before_count": 465,
+        "after_count": 0,
+        "public_records": 465,
+        "rss_items": 40
+      },
+      "deployment_id": "appgdep_6b101e28afd08191abd8ace85351d17e",
+      "source_commit": "32b5f28199206d833af41725aae4121fcc57cb9f",
+      "observed_at": "2026-12-02T13:34:23Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-02/c990f327-dee8-8322-9187-30fb002bfd0b.json"
     }
   ],
-  "last_review_runKey": "ops-2026-12-02-8effb221-a9e8-8322-b9bc-1d2e8b462fcf",
+  "last_review_runKey": "ops-2026-12-02-c990f327-dee8-8322-9187-30fb002bfd0b",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
