@@ -17,7 +17,7 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-02T20:13:38.186Z",
+  "last_observation_at": "2026-12-02T21:42:47.029Z",
   "last_daily_summary_at": "2026-12-02T13:34:23Z",
   "observations": [
     {
@@ -1443,6 +1443,12 @@
       "run_id": "51647cb3-712c-8332-9a52-be5516771956",
       "status": "confirmed_repeated_task_result_attribution_mismatch",
       "evidence": "ops/tlvnet-stability/observations/2026-12-02/51647cb3-712c-8332-9a52-be5516771956.json"
+    },
+    {
+      "at": "2026-12-02T21:42:47.029Z",
+      "run_id": "17fc8ce7-d5ec-8332-aa2a-a2b98972b2c7",
+      "status": "no_new_material_operational_change",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-02/17fc8ce7-d5ec-8332-aa2a-a2b98972b2c7.json"
     }
   ],
   "remaining": [
@@ -1461,20 +1467,20 @@
     "completed_at": "2026-12-02T17:25:57.798495+00:00",
     "observed_at": "2026-12-02T17:45:11Z",
     "write_by_controller": false,
-    "evidence": "ops/tlvnet-stability/observations/2026-12-02/51647cb3-712c-8332-9a52-be5516771956.json",
-    "checked_at": "2026-12-02T20:13:38.186Z"
+    "evidence": "ops/tlvnet-stability/observations/2026-12-02/17fc8ce7-d5ec-8332-aa2a-a2b98972b2c7.json",
+    "checked_at": "2026-12-02T21:42:47.029Z"
   },
   "daily_summary_status": "recorded",
   "access_request": "BACKUP_ACCESS_REQUEST_20261115.md",
   "latest_controller_observation": {
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "run_id": "51647cb3-712c-8332-9a52-be5516771956",
-    "runKey": "ops-2026-12-02-51647cb3-712c-8332-9a52-be5516771956",
-    "status": "confirmed_repeated_task_result_attribution_mismatch",
+    "run_id": "17fc8ce7-d5ec-8332-aa2a-a2b98972b2c7",
+    "runKey": "ops-2026-12-02-17fc8ce7-d5ec-8332-aa2a-a2b98972b2c7",
+    "status": "no_new_material_operational_change",
     "private_definition_revision": 5,
     "policy_version": "2026-11-15/1.2",
-    "observed_at": "2026-12-02T20:13:38.186Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-02/51647cb3-712c-8332-9a52-be5516771956.json"
+    "observed_at": "2026-12-02T21:42:47.029Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-02/17fc8ce7-d5ec-8332-aa2a-a2b98972b2c7.json"
   },
   "latest_contact_repair": {
     "status": "fixed_verified",
@@ -1535,7 +1541,7 @@
     ]
   },
   "last_observation": "ops/tlvnet-stability/observations/2026-12-02/ce640af4-4280-8322-a0de-c2b0d37d9cbc.json",
-  "updated_at": "2026-12-02T20:13:38.186Z",
+  "updated_at": "2026-12-02T21:42:47.029Z",
   "latest_daily_summary": {
     "at": "2026-12-02T13:34:23Z",
     "date_local": "2026-12-02",
@@ -1994,31 +2000,24 @@
     "evidence": "ops/tlvnet-stability/observations/2026-12-02/b51d82e6-6158-8326-97e9-6b416625d43c.json"
   },
   "latest_public_health_sample": {
-    "at": "2026-12-02T20:13:38.186Z",
+    "at": "2026-12-02T21:42:47.029Z",
     "status": "readback_unavailable",
-    "routes": {
-      "home": {
-        "error": "HTTP Error 403: Forbidden"
-      },
-      "night": {
-        "error": "HTTP Error 403: Forbidden"
-      },
-      "tonight": {
-        "error": "HTTP Error 403: Forbidden"
-      },
-      "bli_heshbon": "web reader did not return page",
-      "neighborhood_reconciliation": "unchanged source; retained previous verified observations",
-      "failure_qualification": "Collection limited; public downtime not established."
-    },
+    "routes": [
+      "/",
+      "/night/",
+      "/night/sections/tonight",
+      "/news/bli-heshbon",
+      "/news/rabin-square-street-access-20261202",
+      "/city-hub/updates.json"
+    ],
     "provider_sample": {
-      "sample_count": 15,
-      "by_status_and_invocation": {
+      "counter": {
         "404:ok": 15
       },
-      "editorial_errors": [],
-      "scope": "provider errors-only sample capped at 15; no uptime/error-rate inference"
+      "publicErrors": [],
+      "limit": 15
     },
-    "evidence": "ops/tlvnet-stability/observations/2026-12-02/51647cb3-712c-8332-9a52-be5516771956.json"
+    "evidence": "ops/tlvnet-stability/observations/2026-12-02/17fc8ce7-d5ec-8332-aa2a-a2b98972b2c7.json"
   },
   "latest_editorial_gap": {
     "culture": {
@@ -2124,13 +2123,13 @@
     }
   },
   "latest_desk_health_observation": {
-    "checked_at": "2026-12-02 20:11:24.728942+00",
+    "checked_at": "2026-12-02 21:41:38.931635+00",
     "health": {
       "handoff_failed": 3,
       "last_backup_at": "2026-12-02T01:15:00.059068+00:00",
       "last_migration": "20261130_100000_dev_tester_channel",
       "failed_backups_7d": 0,
-      "hours_since_backup": 18.94018607611111,
+      "hours_since_backup": 20.444131268611113,
       "autopublish_enabled": false,
       "handoff_stuck_over_2h": 0
     },
@@ -2148,14 +2147,20 @@
     ],
     "reconcile": {
       "status": "succeeded",
-      "end_time": "2026-12-02T20:10:00.116024+00:00",
-      "start_time": "2026-12-02T20:10:00.113418+00:00"
+      "end_time": "2026-12-02T21:40:00.077426+00:00",
+      "start_time": "2026-12-02T21:40:00.073143+00:00"
     },
     "queue": {
       "queued": 0,
       "oldest_created_at": null
     },
-    "evidence": "ops/tlvnet-stability/observations/2026-12-02/51647cb3-712c-8332-9a52-be5516771956.json"
+    "checks": {
+      "reconciliation_ok": true,
+      "db_backup_ok": true,
+      "media_backup_ok": true,
+      "herzliya_queue_empty": true
+    },
+    "evidence": "ops/tlvnet-stability/observations/2026-12-02/17fc8ce7-d5ec-8332-aa2a-a2b98972b2c7.json"
   },
   "latest_verified_culture": {
     "url": "https://tlvnet.com/news/taniguchi-beit-ariela-comics-20261206",
@@ -2482,8 +2487,8 @@
       "/night/stories/clowns-of-philosophy-levontin-20261205",
       "/night/stories/avigail-rose-levontin-20261206"
     ],
-    "last_checked_at": "2026-12-02T20:13:38.186Z",
-    "check_evidence": "ops/tlvnet-stability/observations/2026-12-02/51647cb3-712c-8332-9a52-be5516771956.json",
+    "last_checked_at": "2026-12-02T21:42:47.029Z",
+    "check_evidence": "ops/tlvnet-stability/observations/2026-12-02/17fc8ce7-d5ec-8332-aa2a-a2b98972b2c7.json",
     "seven_day_count": 5,
     "routes": [
       {
