@@ -4,12 +4,15 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from urllib.parse import urljoin
 from xml.etree.ElementTree import Element,SubElement,tostring
-import json,html,re
+import json,html,re,hashlib
 from bs4 import BeautifulSoup
 ROOT=Path(__file__).resolve().parents[1];CITIES={'beer-sheva':'באר שבע','ashdod':'אשדוד','rishon-lezion':'ראשון לציון','yavne':'יבנה','kiryat-gat':'קריית גת'}
 BASE='https://isnet.co.il/events-preview/'
 def esc(v):return html.escape(str(v or ''),quote=True)
 def safe(v):return v if isinstance(v,str) and v.startswith('https://') else ''
+def current_editorial_script(content):
+ version=hashlib.sha256((ROOT/'events-preview/shared/cinema-editorial.js').read_bytes()).hexdigest()[:12]
+ return re.sub(r'(/events-preview/shared/cinema-editorial\.js)(?:\?[^"\s<>]*)?',lambda m:m[1]+'?v='+version,content)
 def editorial_html(record):
  def paragraphs(value):return ''.join('<p>'+esc(p.strip())+'</p>' for p in str(value or '').split('\n\n') if p.strip())
  def brief(item):
@@ -65,7 +68,7 @@ def build():
    groups.setdefault(key,[]).append(m)
    index[city][m['id']]=f'/events-preview/{city}/movies/{key}/'
    for alias in m.get('aliases',[]):index[city][alias]=index[city][m['id']]
-  template=(folder/'movie.html').read_text();links=[]
+  template_path=folder/'movie.html';template=current_editorial_script(template_path.read_text());template_path.write_text(template);links=[]
   for key,movies in groups.items():
    movie=merged(movies);record=records.get(key) or {'original_text':movie.get('synopsis',''),'synopsis_sources':[v.get('article_url') for v in movie['venues']]};text=record.get('original_text') or movie.get('synopsis') or 'פרטי הסרט יתעדכנו לאחר אימות המקור.'
    soup=BeautifulSoup(template,'html.parser');url=BASE+city+'/movies/'+key+'/'
@@ -125,7 +128,7 @@ def build():
   for name in ('cinema.html','index.html'):
    cinema=folder/name;content=cinema.read_text();content=re.sub(r'<!-- MOVIE_EDITORIAL_INDEX_START -->.*?<!-- MOVIE_EDITORIAL_INDEX_END -->','',content,flags=re.S)
    if city!='kiryat-gat' or name!='index.html':content=content.replace('</body>',nav+'</body>')
-   cinema.write_text(content)
+   cinema.write_text(current_editorial_script(content))
   report['cities'][city]={'feed_records':len(data['movies']),'pages':len(groups),'original_copy':sum(bool(records.get(k,{}).get('original_text')) for k in groups)}
  (ROOT/'events-preview/shared/data/movie-page-index.json').write_text(json.dumps(index,ensure_ascii=False,separators=(',',':'))+'\n')
  sitemap=Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
