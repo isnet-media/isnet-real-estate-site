@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
+  "run_id": "34d2925d-498c-8328-bb11-c14ec08aff97",
+  "runKey": "sports-20261203-evening-34d2925d-498c-8328-bb11-c14ec08aff97",
+  "last_attempt_started_at": "2026-12-03T19:36:52.301109Z",
+  "recorded_at": "2026-12-03T19:44:06.312Z",
+  "policy_revision": 9,
+  "policy_checksum": "3b8c06a157c69842fa8c34d04c0b6ea91f4a764bfa22afe0451ea97198bc55d3",
+  "status": "publication_blocked_prepared_source_preserved",
+  "target": "TLVNET-site",
+  "source_commit": "3f76550efe3d569408e1d2b7afb6de737c687f96",
+  "source_checkpoint": "ops/sports-publication-20261203-evening.json",
+  "prepared_articles": [
+    {
+      "id": "david-frisch-maccabi-former-captain-dies-20261203",
+      "title": "מכבי נפרדת מדוד פריש: הקפטן לשעבר הלך לעולמו בגיל 91",
+      "body_sha256": "e76b9ad81d382000727857c6736ace20dd1b52698a651d4e55d866266a395522",
+      "photo_bank_id": "maccabi-david-frisch-90-birthday-20261203",
+      "asset_sha256": "06fe9c7a5e3e61df572b345922886b700d8f3e87ff5e0051faf7eaecb067c7cf",
+      "status": "pending_ready",
+      "facts_and_image_approved": true
+    },
+    {
+      "id": "maccabi-tiberias-bloomfield-clean-sheet-preview-20261203",
+      "title": "שישה שערים בשני משחקים. מול טבריה מכבי רוצה גם שער נקי",
+      "body_sha256": "39a6abdfceaa99649955991c30b385822dd853ebf24af991d55008fd812b064f",
+      "photo_bank_id": "flash90-F260205YZ003",
+      "asset_sha256": "b80edf05cfa9990870b4869958621070e7ff6d9bf14c13f6a2df428d3f37d767",
+      "status": "pending_ready",
+      "facts_and_image_approved": true
+    }
+  ],
+  "discovered": 5,
+  "verified": 2,
+  "newly_published": 0,
+  "updated": 0,
+  "pending_ready": 2,
+  "pending_verification_new": 3,
+  "duplicate": 3,
+  "blocked_real": 2,
+  "rejected_new_publications": 0,
+  "existing_queue": "Retained in source ledger with per-item reasons; new final-match reports await actual completed official reports at next regular cycle.",
+  "blockers": [
+    {
+      "signature": "TLVNET/Sites/archive-expanded-256MiB",
+      "status": "open",
+      "initial_regular_payload_bytes": 269879350,
+      "compact_regular_payload_bytes": 268379257,
+      "compact_expanded_tar_bytes": 270213120,
+      "limit_bytes": 268435456,
+      "overage_bytes": 1777664,
+      "performed": "72 build-only JSON files whitespace-compacted with semantic equality checks; unused server/.vite/manifest.json omitted after no-runtime-reference check. Source, rights evidence and licensed image bytes untouched.",
+      "result": "Still over limit. Corrected package blocked in local preflight; not uploaded."
+    },
+    {
+      "signature": "Sites/native-remote-build/Cloudflare-Sandbox-no-response",
+      "status": "transient_provider_failure",
+      "version": 855,
+      "deployment_id": "appgdep_6b11c2dd0ce481918b3fb81e06213a8f",
+      "terminal_status": "failed",
+      "terminal_at": "2026-12-03T19:36:36.393985+00:00",
+      "message": "Cloudflare Sandbox Worker request failed before receiving a response"
+    }
+  ],
+  "checks": [
+    "build-news",
+    "foundation release checks",
+    "prepare-public, photo/publication/presentation/source tests",
+    "253-JPEG bank rights and checksum audit",
+    "framework build",
+    "existing482article record comparison: no pre-existing article record changed",
+    "new body/caption external links absent",
+    "cloud browser actual live sports index: existing morning previews present and two new articles absent"
+  ],
+  "live_verification": {
+    "url": "https://tlvnet.com/news/sports",
+    "section_accessible": true,
+    "new_prepared_articles_present": false,
+    "new_body_image_credit_homepage_verification": "not_performed_no_successful_deployment",
+    "desktop_mobile_preview": "unavailable; preview initialization failed after missing generated module repair with socket closure",
+    "post_publication_visual_review": "pending"
+  },
+  "temporary_controller_context": {
+    "task_id": "Automation_9776808c73848191a9d748dd09315960",
+    "run_id": "85cf9093-cbbc-832e-8173-64a6270c8506",
+    "editorial_writes": 0,
+    "deployments": 0,
+    "scope": "Read-only policy/state/staging health and existing-deployment inspection only; sports approval provenance preserved."
+  },
+  "next_action": "Existing controller/source release path must restore a valid artifact below expanded tar cap or confirm Sandbox recovery. Resume same two article IDs, preserve body/image approvals, recheck time-sensitive fixture then one normal release and live readback. Do not duplicate, trigger tasks, create agents or change schedules.",
+  "schedule_changed": false,
+  "agent_disabled": false,
+  "agent_state_reason": "Provider error transient and prepared owner work retained; recurring sports task is not complete.",
+  "billable_cost": null
+}
