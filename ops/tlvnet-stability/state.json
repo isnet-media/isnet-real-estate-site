@@ -17,7 +17,7 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-03T10:42:59Z",
+  "last_observation_at": "2026-12-03T11:40:55Z",
   "last_daily_summary_at": "2026-12-02T13:34:23Z",
   "observations": [
     {
@@ -1514,27 +1514,27 @@
   ],
   "scope": "TLVNET.COM only for this stabilization program; no DNS, other-city work, new paid services or security expansion",
   "latest_deployment": {
-    "version": 849,
-    "source_commit": "fdf382766321f83889e4962209b8e49f394e9ef4",
-    "deployment_id": "appgdep_6b1144b121e481919200ccec585e21e9",
+    "version": 850,
+    "source_commit": "85387eaac8d3d90a03706a3898d1750f91d53026",
+    "deployment_id": "appgdep_6b1153678f6c8191912b31bf88ac5516",
     "status": "succeeded",
     "completed_at": "2026-12-03T06:21:04.398144+00:00",
     "observed_at": "2026-12-03T07:03:06.456Z",
     "checked_at": "2026-12-03T07:03:06.456Z",
     "write_by_controller": false,
     "evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json",
-    "terminal_at": "2026-12-03T10:30:28.685419+00:00"
+    "terminal_at": "2026-12-03T11:33:40.524722+00:00"
   },
   "daily_summary_status": "recorded",
   "access_request": "BACKUP_ACCESS_REQUEST_20261115.md",
   "latest_controller_observation": {
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "run_id": "e37d5438-f218-832e-8b31-5053ede1e18e",
-    "attempt_started_at": "2026-12-03T10:40:19.399560Z",
-    "observed_at": "2026-12-03T10:42:59Z",
-    "status": "economy_publication_independently_verified_no_new_incident",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-03/e37d5438-f218-832e-8b31-5053ede1e18e.json",
-    "runKey": "e37d5438-f218-832e-8b31-5053ede1e18e",
+    "run_id": "b98d6198-45c4-832e-b876-b403a6f7e610",
+    "attempt_started_at": "2026-12-03T11:38:06.118456Z",
+    "observed_at": "2026-12-03T11:40:55Z",
+    "status": "community_article_public_verified_owner_result_pending",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-03/b98d6198-45c4-832e-b876-b403a6f7e610.json",
+    "runKey": "b98d6198-45c4-832e-b876-b403a6f7e610",
     "policy_version": "2026-11-15/1.2",
     "private_definition_revision": 5
   },
@@ -1597,7 +1597,7 @@
     ]
   },
   "last_observation": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json",
-  "updated_at": "2026-12-03T10:42:59Z",
+  "updated_at": "2026-12-03T11:40:55Z",
   "latest_daily_summary": {
     "at": "2026-12-02T13:34:23Z",
     "date_local": "2026-12-02",
@@ -2163,54 +2163,41 @@
     }
   },
   "latest_desk_health_observation": {
-    "observed_at": "2026-12-03T10:42:59Z",
+    "observed_at": "2026-12-03T11:40:55Z",
     "stage": "staging",
-    "checks": [
-      {
-        "check_name": "health",
-        "result": {
-          "handoff_failed": 3,
-          "last_backup_at": "2026-12-03T01:15:00.08363+00:00",
-          "last_migration": "20261202_080000_desk_direct",
-          "failed_backups_7d": 0,
-          "hours_since_backup": 9.437469430555556,
-          "autopublish_enabled": false,
-          "handoff_stuck_over_2h": 0
-        }
+    "checks": {
+      "health": {
+        "handoff_failed": 3,
+        "last_backup_at": "2026-12-03T01:15:00.08363+00:00",
+        "last_migration": "20261202_080000_desk_direct",
+        "failed_backups_7d": 0,
+        "hours_since_backup": 10.406416466388889,
+        "autopublish_enabled": false,
+        "handoff_stuck_over_2h": 0
       },
-      {
-        "check_name": "backup",
-        "result": {
+      "backups": [
+        {
           "ok": true,
           "kind": "db",
           "created_at": "2026-12-03T02:41:04.194531+00:00"
-        }
-      },
-      {
-        "check_name": "backup",
-        "result": {
+        },
+        {
           "ok": true,
           "kind": "media",
           "created_at": "2026-12-03T03:10:04.776349+00:00"
         }
+      ],
+      "reconcile": {
+        "status": "succeeded",
+        "end_time": "2026-12-03T11:30:00.07164+00:00",
+        "start_time": "2026-12-03T11:30:00.066201+00:00"
       },
-      {
-        "check_name": "reconcile",
-        "result": {
-          "status": "succeeded",
-          "end_time": "2026-12-03T10:40:00.106874+00:00",
-          "start_time": "2026-12-03T10:40:00.078634+00:00"
-        }
-      },
-      {
-        "check_name": "herzliya_queue",
-        "result": {
-          "count": 0,
-          "oldest_created_at": null
-        }
+      "herzliya_queue": {
+        "count": 0,
+        "oldest_created_at": null
       }
-    ],
-    "evidence": "ops/tlvnet-stability/observations/2026-12-03/e37d5438-f218-832e-8b31-5053ede1e18e.json"
+    },
+    "evidence": "ops/tlvnet-stability/observations/2026-12-03/b98d6198-45c4-832e-b876-b403a6f7e610.json"
   },
   "latest_verified_culture": {
     "url": "https://tlvnet.com/news/taniguchi-beit-ariela-comics-20261206",
@@ -2498,7 +2485,35 @@
     "later_success": 816,
     "transport_root_prevention_verified": false,
     "observed_at": "2026-12-01T12:53:35Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-01/1927caf2-031c-832a-be97-5f0e736b0730.json"
+    "evidence": "ops/tlvnet-stability/observations/2026-12-01/1927caf2-031c-832a-be97-5f0e736b0730.json",
+    "latest_check": {
+      "owner_task_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "owner_run_id": "fbc3f595-6018-8328-af89-f1435163e36f",
+      "owner_started_at": "2026-12-03T11:30:00.111698Z",
+      "owner_status": "in_progress",
+      "current_result_matches": false,
+      "last_result_id": "a5e48f97-71b0-8330-a380-7534775a119b",
+      "article": "https://tlvnet.com/news/northwest-fruit-trees-courtyards-20261203",
+      "article_id": "northwest-fruit-trees-courtyards-20261203",
+      "published_at": "2026-12-03T11:10:39.919454+00:00",
+      "valid_until": "2026-12-22T07:00:00.000Z",
+      "section": "https://tlvnet.com/news/community",
+      "area": "https://tlvnet.com/city-hub/areas/afeka/",
+      "home_and_section_link": true,
+      "feed_item": true,
+      "feed_total": 137,
+      "assigned_neighborhoods": 8,
+      "area_sample_link": true,
+      "body_paragraphs": 7,
+      "picture_loaded": true,
+      "picture_asset": "/photo-bank/assets/fruit-tree-courtyard-ai-20261203.jpg",
+      "picture_credit": "אילוסטרציה – AI",
+      "mobile_pending": true,
+      "pending_ready_count": null,
+      "version": 850,
+      "observed_at": "2026-12-03T11:40:55Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/b98d6198-45c4-832e-b876-b403a6f7e610.json"
+    }
   },
   "latest_tlvnet_night_observation": {
     "owner_task_id": "Automation_53543605ce188191ba90f3f1979203dc",
@@ -2845,13 +2860,13 @@
   },
   "latest_observation": {
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "run_id": "e37d5438-f218-832e-8b31-5053ede1e18e",
-    "attempt_started_at": "2026-12-03T10:40:19.399560Z",
-    "observed_at": "2026-12-03T10:42:59Z",
-    "status": "economy_publication_independently_verified_no_new_incident",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-03/e37d5438-f218-832e-8b31-5053ede1e18e.json",
-    "version": 849,
-    "source_commit": "fdf382766321f83889e4962209b8e49f394e9ef4"
+    "run_id": "b98d6198-45c4-832e-b876-b403a6f7e610",
+    "attempt_started_at": "2026-12-03T11:38:06.118456Z",
+    "observed_at": "2026-12-03T11:40:55Z",
+    "status": "community_article_public_verified_owner_result_pending",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-03/b98d6198-45c4-832e-b876-b403a6f7e610.json",
+    "version": 850,
+    "source_commit": "85387eaac8d3d90a03706a3898d1750f91d53026"
   },
   "latest_sports_recovery": {
     "status": "published_verified",
