@@ -17,7 +17,7 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-03T07:43:46Z",
+  "last_observation_at": "2026-12-03T08:36:49Z",
   "last_daily_summary_at": "2026-12-02T13:34:23Z",
   "observations": [
     {
@@ -1527,14 +1527,15 @@
   "daily_summary_status": "recorded",
   "access_request": "BACKUP_ACCESS_REQUEST_20261115.md",
   "latest_controller_observation": {
+    "status": "social_rabin_exclusion_verified_dizengoff_site_photo_confirmed",
+    "run_id": "7eda9ad7-7e90-8332-af07-d07dc880ba58",
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "run_id": "947813fa-93ec-8332-a735-a78d7619ff90",
-    "runKey": "ops-2026-12-03-947813fa-93ec-8332-a735-a78d7619ff90",
-    "status": "morning_news_verified_city_publication_blockers_persist",
-    "private_definition_revision": 5,
+    "observed_at": "2026-12-03T08:36:49Z",
+    "attempt_started_at": "2026-12-03T08:30:34.575504Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-03/7eda9ad7-7e90-8332-af07-d07dc880ba58.json",
+    "runKey": "7eda9ad7-7e90-8332-af07-d07dc880ba58",
     "policy_version": "2026-11-15/1.2",
-    "observed_at": "2026-12-03T07:03:06.456Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json"
+    "private_definition_revision": 5
   },
   "latest_contact_repair": {
     "status": "fixed_verified",
@@ -1595,7 +1596,7 @@
     ]
   },
   "last_observation": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json",
-  "updated_at": "2026-12-03T07:03:06.456Z",
+  "updated_at": "2026-12-03T08:36:49Z",
   "latest_daily_summary": {
     "at": "2026-12-02T13:34:23Z",
     "date_local": "2026-12-02",
@@ -2181,49 +2182,54 @@
     }
   },
   "latest_desk_health_observation": {
-    "checked_at": "2026-12-03 06:58:49.03379+00",
-    "health": {
-      "handoff_failed": 3,
-      "last_backup_at": "2026-12-03T01:15:00.08363+00:00",
-      "last_migration": "20261202_080000_desk_direct",
-      "failed_backups_7d": 0,
-      "hours_since_backup": 5.730263933333333,
-      "autopublish_enabled": false,
-      "handoff_stuck_over_2h": 0
-    },
-    "backups": [
+    "observed_at": "2026-12-03T08:36:49Z",
+    "stage": "staging",
+    "checks": [
       {
-        "ok": true,
-        "kind": "db",
-        "created_at": "2026-12-03T02:41:04.194531+00:00"
+        "check_name": "health",
+        "result": {
+          "handoff_failed": 3,
+          "last_backup_at": "2026-12-03T01:15:00.08363+00:00",
+          "last_migration": "20261202_080000_desk_direct",
+          "failed_backups_7d": 0,
+          "hours_since_backup": 7.272218049444445,
+          "autopublish_enabled": false,
+          "handoff_stuck_over_2h": 0
+        }
       },
       {
-        "ok": true,
-        "kind": "media",
-        "created_at": "2026-12-03T03:10:04.776349+00:00"
+        "check_name": "backup",
+        "result": {
+          "ok": true,
+          "kind": "db",
+          "created_at": "2026-12-03T02:41:04.194531+00:00"
+        }
+      },
+      {
+        "check_name": "backup",
+        "result": {
+          "ok": true,
+          "kind": "media",
+          "created_at": "2026-12-03T03:10:04.776349+00:00"
+        }
+      },
+      {
+        "check_name": "reconcile",
+        "result": {
+          "status": "succeeded",
+          "end_time": "2026-12-03T08:30:00.054035+00:00",
+          "start_time": "2026-12-03T08:30:00.04422+00:00"
+        }
+      },
+      {
+        "check_name": "herzliya_queue",
+        "result": {
+          "count": 0,
+          "oldest_created_at": null
+        }
       }
     ],
-    "reconcile": {
-      "status": "succeeded",
-      "end_time": "2026-12-03T06:50:00.023792+00:00",
-      "start_time": "2026-12-03T06:50:00.020225+00:00"
-    },
-    "queue": {
-      "queued": 0,
-      "oldest_created_at": null
-    },
-    "checks": {
-      "reconcile_healthy": true,
-      "herzliya_queue_empty": true,
-      "db_backup_healthy": true,
-      "media_backup_healthy": true
-    },
-    "backup_age_minutes": {
-      "db": 258,
-      "media": 229
-    },
-    "reconcile_age_minutes": 9,
-    "evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json"
+    "evidence": "ops/tlvnet-stability/observations/2026-12-03/7eda9ad7-7e90-8332-af07-d07dc880ba58.json"
   },
   "latest_verified_culture": {
     "url": "https://tlvnet.com/news/taniguchi-beit-ariela-comics-20261206",
@@ -2857,11 +2863,14 @@
     "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json"
   },
   "latest_observation": {
-    "status": "three_owner_approved_sports_publications_verified",
-    "observed_at": "2026-12-03T07:43:46Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json",
-    "version": 847,
-    "source_commit": "3e57f163536333984eff61cd1070214bf87bfed1"
+    "status": "social_rabin_exclusion_verified_dizengoff_site_photo_confirmed",
+    "run_id": "7eda9ad7-7e90-8332-af07-d07dc880ba58",
+    "task_id": "Automation_9776808c73848191a9d748dd09315960",
+    "observed_at": "2026-12-03T08:36:49Z",
+    "attempt_started_at": "2026-12-03T08:30:34.575504Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-03/7eda9ad7-7e90-8332-af07-d07dc880ba58.json",
+    "version": 848,
+    "source_commit": "2bc43d2e4abb2dc8adc61748fb4bdfd1ae6f8b4a"
   },
   "latest_sports_recovery": {
     "status": "published_verified",
@@ -2931,5 +2940,33 @@
     ],
     "evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json",
     "post_publication_mobile_review": "pending"
+  },
+  "latest_social_image_observation": {
+    "observed_at": "2026-12-03T08:36:49Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-03/7eda9ad7-7e90-8332-af07-d07dc880ba58.json",
+    "news": {
+      "owner_run_id": "a72de374-4a78-832e-8168-bd3642e5200e",
+      "matching_result": true,
+      "updated_existing": 1,
+      "newly_published": 0,
+      "article": "https://tlvnet.com/news/dizengoff-square-memorial-items-collection-20261202",
+      "html_alias": "https://tlvnet.com/news/dizengoff-square-memorial-items-collection-20261202.html",
+      "asset": "/photo-bank/assets/dizengoff-memorial-pikiwiki-138551-20251007.jpg",
+      "image_loaded": true,
+      "caption": "ליזי שאנן / PikiWiki Israel · CC BY 2.5",
+      "canonical_and_alias_og_match": true,
+      "homepage_image_match": true,
+      "desktop_verified": true,
+      "mobile": "pending"
+    },
+    "dizengoff": {
+      "post_permalink": "https://www.facebook.com/122103410883545268/posts/122117098251545268",
+      "post_id": "1520426491146188_122117098251545268",
+      "confirmed_public_title_and_message": true,
+      "published_at": "2026-12-02T19:00:15.147Z",
+      "actual_thumbnail_readback": "not_verified",
+      "website_image_updated_after_post": true,
+      "existing_post_changed": false
+    }
   }
 }
