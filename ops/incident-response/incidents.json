@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T12:44:20Z",
+  "updated_at": "2026-12-03T13:23:29Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -13266,7 +13266,18 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-03/d648ee19-0974-832e-8d1c-8a9f225711ba.json",
       "source_inbox": "ops/incident-response/inbox/20261203-d648ee19-herzliya-desk-local-image.json",
       "first_seen_at": "2026-12-03T12:44:20Z",
-      "last_seen_at": "2026-12-03T12:44:20Z"
+      "last_seen_at": "2026-12-03T12:44:20Z",
+      "latest_interface_check": {
+        "incident_id": "herzliya-desk-local-image-import-unavailable",
+        "repo": "isnet-media/isnet-desk",
+        "commit": "4c03ff8a92535f61ac4dde855e5c71151bdfe4c9",
+        "connector_file": "src/app/mcp/[token]/route.ts",
+        "intake_file": "src/lib/media-intake.ts",
+        "finding": "Current main connector and import implementation require public HTTPS. No native local-file support verified in the existing connector. Active infrastructure work untouched.",
+        "production_upload_verified": false,
+        "observed_at": "2026-12-03T13:23:29Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-03/0402bdb2-16f4-832e-a08c-37f75ab44fd0.json"
+      }
     }
   ],
   "last_review_runKey": "d648ee19-0974-832e-8d1c-8a9f225711ba",
