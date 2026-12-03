@@ -1,0 +1,912 @@
+{
+  "schema_version": 1,
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "run_id": "7c88d139-3c10-8332-b09e-5f32f7fd2245",
+  "runKey": "ops-2026-12-03-7c88d139-3c10-8332-b09e-5f32f7fd2245",
+  "status": "public_routes_rechecked_no_new_operational_failure",
+  "private_definition_revision": 5,
+  "policy_version": "2026-11-15/1.2",
+  "observed_at": "2026-12-03T04:53:30.042Z",
+  "evidence": "ops/tlvnet-stability/observations/2026-12-03/7c88d139-3c10-8332-b09e-5f32f7fd2245.json",
+  "scheduled_for": "2026-12-03T04:35:00Z",
+  "started_at": "2026-12-03T04:47:33.342312Z",
+  "private_policy_read": {
+    "revision": 5,
+    "checksum": "250c96a9d749d371f73db51e62fc231a5623ed70da0418c5f80df3b80f4a8b07",
+    "last_read_at": "2026-12-03 04:48:06.480746+00"
+  },
+  "desk_staging": {
+    "checked_at": "2026-12-03 04:48:26.43341+00",
+    "health": {
+      "handoff_failed": 3,
+      "last_backup_at": "2026-12-03T01:15:00.08363+00:00",
+      "last_migration": "20261130_100000_dev_tester_channel",
+      "failed_backups_7d": 0,
+      "hours_since_backup": 3.557319383333333,
+      "autopublish_enabled": false,
+      "handoff_stuck_over_2h": 0
+    },
+    "backups": [
+      {
+        "ok": true,
+        "kind": "db",
+        "created_at": "2026-12-03T02:41:04.194531+00:00"
+      },
+      {
+        "ok": true,
+        "kind": "media",
+        "created_at": "2026-12-03T03:10:04.776349+00:00"
+      }
+    ],
+    "reconcile": {
+      "status": "succeeded",
+      "end_time": "2026-12-03T04:40:00.150466+00:00",
+      "start_time": "2026-12-03T04:40:00.130434+00:00"
+    },
+    "queue": {
+      "queued": 0,
+      "oldest_created_at": null
+    },
+    "checks": {
+      "reconcile_healthy": true,
+      "herzliya_queue_empty": true,
+      "db_backup_healthy": true,
+      "media_backup_healthy": true
+    },
+    "backup_age_minutes": {
+      "db": 127,
+      "media": 98
+    },
+    "reconcile_age_minutes": 8,
+    "evidence": "ops/tlvnet-stability/observations/2026-12-03/7c88d139-3c10-8332-b09e-5f32f7fd2245.json"
+  },
+  "sites": {
+    "version": 844,
+    "source_commit": "7c758a506b8538feb8742305da3b24d5506ebdd7",
+    "deployment_id": "appgdep_6b105496d1748191a627d83c541fa4d1",
+    "status": "succeeded",
+    "lease_state": "free"
+  },
+  "release_queue": {
+    "sports_handoff": {
+      "path": "ops/incident-response/inbox/20261202T1920Z-controller-sports-scope-handoff-5ee81d90.json",
+      "status": "handoff_requires_original_owner_review",
+      "drafts": 3,
+      "original_owner_approved": 0
+    },
+    "pending_task_run_ids": [
+      "f177b9fd-b3e0-832f-8c0e-29cd750fa2ce",
+      "35627138-33b4-8327-b96f-b635eab805de",
+      "765a8048-7b6c-8330-802c-3618ffe4b0d2",
+      "076a1e45-12c4-8320-84a9-bc87f93f9b9f",
+      "cdc90dbd-59a8-8323-b041-57d3749be908",
+      "ed12afe1-34c4-832e-83ce-709c5364a480",
+      "d059e2e1-4ce4-832a-a196-e700a4987568",
+      "59be68f0-9808-8330-ae8f-a5ff7aeb758e"
+    ]
+  },
+  "owner_run_checks": {
+    "Automation_b3345c399b988191a1ba9848e3e3668b": {
+      "run_id": "1eee0057-6b44-832e-91d2-760305c0852a",
+      "status": "completed",
+      "started_at": "2026-12-02T16:58:44.513398Z",
+      "completed_at": "2026-12-02T17:14:20.724138Z",
+      "result_run_id": "1eee0057-6b44-832e-91d2-760305c0852a",
+      "result_created_at": "2026-12-02T17:14:20.455082Z",
+      "changed": false
+    },
+    "Automation_499e6c8b36648191a9f8f102b0d5d6fe": {
+      "run_id": "59be68f0-9808-8330-ae8f-a5ff7aeb758e",
+      "status": "completed",
+      "started_at": "2026-12-02T19:02:38.343153Z",
+      "completed_at": "2026-12-02T19:31:06.612251Z",
+      "result_run_id": "59be68f0-9808-8330-ae8f-a5ff7aeb758e",
+      "result_created_at": "2026-12-02T19:31:06.209410Z",
+      "changed": false
+    },
+    "Automation_82add5edecd8819197814e83bac85a75": {
+      "run_id": "a6fea6d8-30f0-8325-bc21-85e05d44c188",
+      "status": "failed",
+      "started_at": "2026-12-02T15:22:33.810354Z",
+      "completed_at": "2026-12-02T15:52:38.695716Z",
+      "result_run_id": "a6fea6d8-30f0-8325-bc21-85e05d44c188",
+      "result_created_at": "2026-12-02T15:52:34.977534Z",
+      "changed": false
+    },
+    "Automation_a32c48a7ae848191a5769078a5c74a09": {
+      "run_id": "571fcc7b-8ec8-832f-966d-edd2ead0c4bc",
+      "status": "completed",
+      "started_at": "2026-12-02T10:36:19.700907Z",
+      "completed_at": "2026-12-02T10:56:08.557580Z",
+      "result_run_id": "571fcc7b-8ec8-832f-966d-edd2ead0c4bc",
+      "result_created_at": "2026-12-02T10:56:08.080158Z",
+      "changed": false
+    },
+    "Automation_53543605ce188191ba90f3f1979203dc": {
+      "run_id": "3d1513e7-e774-8329-867a-7ef1965f6f0c",
+      "status": "completed",
+      "started_at": "2026-12-02T07:04:23.880503Z",
+      "completed_at": "2026-12-02T07:34:04.828582Z",
+      "result_run_id": "3d1513e7-e774-8329-867a-7ef1965f6f0c",
+      "result_created_at": "2026-12-02T07:34:04.455339Z",
+      "changed": false
+    },
+    "Automation_e03d80ff914c8191a790fc66e7447826": {
+      "run_id": "a5e48f97-71b0-8330-a380-7534775a119b",
+      "status": "completed",
+      "started_at": "2026-12-02T10:55:32.925005Z",
+      "completed_at": "2026-12-02T11:22:13.347282Z",
+      "result_run_id": "a5e48f97-71b0-8330-a380-7534775a119b",
+      "result_created_at": "2026-12-02T11:22:12.907593Z",
+      "changed": false
+    },
+    "Automation_e2f02000cdf4819190022b85f4391076": {
+      "run_id": "736cf04e-39fc-832a-a6ce-9b57f0c24e40",
+      "status": "completed",
+      "started_at": "2026-12-02T12:03:56.681207Z",
+      "completed_at": "2026-12-02T12:12:02.494993Z",
+      "result_run_id": "736cf04e-39fc-832a-a6ce-9b57f0c24e40",
+      "result_created_at": "2026-12-02T12:12:01.605683Z",
+      "changed": false
+    },
+    "Automation_46f4cacaaa288191aad7b49de5a04ae7": {
+      "run_id": "7dbaf0d2-e658-8322-b8f4-79f0a93a749c",
+      "status": "completed",
+      "started_at": "2026-12-02T09:07:44.753279Z",
+      "completed_at": "2026-12-02T09:15:31.777728Z",
+      "result_run_id": "7dbaf0d2-e658-8322-b8f4-79f0a93a749c",
+      "result_created_at": "2026-12-02T09:15:31.475098Z",
+      "changed": false
+    },
+    "Automation_09c630803fe481919ccd2f476f0d6916": {
+      "run_id": "cb00e89e-d764-8324-952a-ab3260bd015c",
+      "status": "completed",
+      "started_at": "2026-12-02T09:13:02.418717Z",
+      "completed_at": "2026-12-02T09:15:33.807793Z",
+      "result_run_id": "cb00e89e-d764-8324-952a-ab3260bd015c",
+      "result_created_at": "2026-12-02T09:15:33.041423Z",
+      "changed": false
+    },
+    "Automation_845f7ef0033c8191b7490e0dc5748754": {
+      "run_id": "e55e37ff-7bf8-832d-884b-b838f1248582",
+      "status": "completed",
+      "started_at": "2026-12-02T16:55:30.152380Z",
+      "completed_at": "2026-12-02T16:57:47.874044Z",
+      "result_run_id": "e55e37ff-7bf8-832d-884b-b838f1248582",
+      "result_created_at": "2026-12-02T16:57:47.456203Z",
+      "changed": false
+    },
+    "Automation_50ecabf864448191ac5bee0edaecca74": {
+      "run_id": "4b3d4d16-5824-8330-990e-67c306315c49",
+      "status": "completed",
+      "started_at": "2026-11-29T08:35:26.635455Z",
+      "completed_at": "2026-11-29T08:38:46.825533Z",
+      "result_run_id": "4b3d4d16-5824-8330-990e-67c306315c49",
+      "result_created_at": "2026-11-29T08:38:46.425838Z",
+      "changed": false
+    },
+    "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a": {
+      "run_id": "0ed52f75-bacc-8326-80f0-78f1fde2c83a",
+      "status": "completed",
+      "started_at": "2026-12-02T17:25:13.827229Z",
+      "completed_at": "2026-12-02T17:32:31.578986Z",
+      "result_run_id": "0ed52f75-bacc-8326-80f0-78f1fde2c83a",
+      "result_created_at": "2026-12-02T17:32:31.142966Z",
+      "changed": false
+    },
+    "Automation_c1b175347cc481918eaba3cbaf3582d2": {
+      "run_id": "184b499f-aa4c-8333-84aa-2240330243cf",
+      "status": "completed",
+      "started_at": "2026-12-02T17:15:54.921207Z",
+      "completed_at": "2026-12-02T17:27:12.293727Z",
+      "result_run_id": "184b499f-aa4c-8333-84aa-2240330243cf",
+      "result_created_at": "2026-12-02T17:27:11.818898Z",
+      "changed": false
+    },
+    "Automation_fa808d30470c8191b3eb981f197bbb1d": {
+      "run_id": "cdc90dbd-59a8-8323-b041-57d3749be908",
+      "status": "completed",
+      "started_at": "2026-12-01T05:56:49.274050Z",
+      "completed_at": "2026-12-01T06:24:11.630935Z",
+      "result_run_id": "cdc90dbd-59a8-8323-b041-57d3749be908",
+      "result_created_at": "2026-12-01T06:24:11.151687Z",
+      "changed": false
+    },
+    "Automation_29d3e70850b48191a6b03b0aa468fdc9": {
+      "run_id": "a828e096-c2a0-8320-9866-81791cf4b38b",
+      "status": "completed",
+      "started_at": "2026-12-02T18:55:21.663523Z",
+      "completed_at": "2026-12-02T19:12:57.192938Z",
+      "result_run_id": "a828e096-c2a0-8320-9866-81791cf4b38b",
+      "result_created_at": "2026-12-02T19:12:56.853919Z",
+      "changed": false
+    },
+    "Automation_bd5d9910af90819197d16e9f82f62bdf": {
+      "run_id": "e6238d56-31dc-8333-a28f-e1790d38f753",
+      "status": "completed",
+      "started_at": "2026-12-01T08:13:31.665134Z",
+      "completed_at": "2026-12-01T08:18:33.918671Z",
+      "result_run_id": "e6238d56-31dc-8333-a28f-e1790d38f753",
+      "result_created_at": "2026-12-01T08:18:33.383993Z",
+      "changed": false
+    },
+    "Automation_f54c7428b898819199ebd8595d71aa14": {
+      "run_id": "05668f56-8428-832c-92be-5a34badf3b8e",
+      "status": "completed",
+      "started_at": "2026-11-29T17:30:24.382588Z",
+      "completed_at": "2026-11-29T17:50:26.844539Z",
+      "result_run_id": "05668f56-8428-832c-92be-5a34badf3b8e",
+      "result_created_at": "2026-11-29T17:50:26.616282Z",
+      "changed": false
+    }
+  },
+  "actions": {
+    "count": 35,
+    "examined": 40,
+    "more": false,
+    "runs": [
+      {
+        "id": 47033590184,
+        "name": "Record operation failures",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T04:13:14Z",
+        "updated_at": "2026-12-03T04:13:15Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47033590184",
+        "source_commit": "d816202f6c1d0fc2f92b7435aa34cbe4f5dbb507",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/operation-failure-inbox.yml"
+      },
+      {
+        "id": 47033580386,
+        "name": "Record operation failures",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T04:13:10Z",
+        "updated_at": "2026-12-03T04:13:18Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47033580386",
+        "source_commit": "d816202f6c1d0fc2f92b7435aa34cbe4f5dbb507",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/operation-failure-inbox.yml"
+      },
+      {
+        "id": 47033498152,
+        "name": "Record operation failures",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T04:12:31Z",
+        "updated_at": "2026-12-03T04:12:32Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47033498152",
+        "source_commit": "d816202f6c1d0fc2f92b7435aa34cbe4f5dbb507",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/operation-failure-inbox.yml"
+      },
+      {
+        "id": 47033497995,
+        "name": "Public events health checks",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T04:12:31Z",
+        "updated_at": "2026-12-03T04:13:10Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47033497995",
+        "source_commit": "d816202f6c1d0fc2f92b7435aa34cbe4f5dbb507",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/events-public-health.yml",
+        "jobs": [
+          {
+            "id": 144003857266,
+            "name": "check",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 47033497987,
+        "name": "Verify public event feed read-back",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T04:12:31Z",
+        "updated_at": "2026-12-03T04:13:07Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47033497987",
+        "source_commit": "d816202f6c1d0fc2f92b7435aa34cbe4f5dbb507",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/public-events-readback-audit.yml",
+        "jobs": [
+          {
+            "id": 144003857814,
+            "name": "audit",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 47033241869,
+        "name": "Record operation failures",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T04:10:29Z",
+        "updated_at": "2026-12-03T04:10:30Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47033241869",
+        "source_commit": "d816202f6c1d0fc2f92b7435aa34cbe4f5dbb507",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/operation-failure-inbox.yml"
+      },
+      {
+        "id": 47033241931,
+        "name": "Publish priceboard",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T04:10:29Z",
+        "updated_at": "2026-12-03T04:12:27Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47033241931",
+        "source_commit": "d816202f6c1d0fc2f92b7435aa34cbe4f5dbb507",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/pages.yml",
+        "jobs": [
+          {
+            "id": 144002994700,
+            "name": "deploy",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 47033177556,
+        "name": "Audit existing Ashdod event subcategories",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T04:10:01Z",
+        "updated_at": "2026-12-03T04:10:26Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47033177556",
+        "source_commit": "d2e15a2b0fd1767cfe19ef1d6f3c6c15e1178f8e",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/ashdod-subcategory-audit.yml"
+      },
+      {
+        "id": 47032222912,
+        "name": "Record operation failures",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T04:02:25Z",
+        "updated_at": "2026-12-03T04:02:35Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47032222912",
+        "source_commit": "d2e15a2b0fd1767cfe19ef1d6f3c6c15e1178f8e",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/operation-failure-inbox.yml"
+      },
+      {
+        "id": 47032179536,
+        "name": "Record operation failures",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T04:02:04Z",
+        "updated_at": "2026-12-03T04:02:14Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47032179536",
+        "source_commit": "d2e15a2b0fd1767cfe19ef1d6f3c6c15e1178f8e",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/operation-failure-inbox.yml"
+      },
+      {
+        "id": 47032108397,
+        "name": "Verify public event feed read-back",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T04:01:30Z",
+        "updated_at": "2026-12-03T04:02:22Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47032108397",
+        "source_commit": "d2e15a2b0fd1767cfe19ef1d6f3c6c15e1178f8e",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/public-events-readback-audit.yml"
+      },
+      {
+        "id": 47032108503,
+        "name": "Public events health checks",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T04:01:30Z",
+        "updated_at": "2026-12-03T04:02:00Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47032108503",
+        "source_commit": "d2e15a2b0fd1767cfe19ef1d6f3c6c15e1178f8e",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/events-public-health.yml"
+      },
+      {
+        "id": 47032108441,
+        "name": "Record operation failures",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T04:01:30Z",
+        "updated_at": "2026-12-03T04:01:31Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47032108441",
+        "source_commit": "d2e15a2b0fd1767cfe19ef1d6f3c6c15e1178f8e",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/operation-failure-inbox.yml"
+      },
+      {
+        "id": 47032032974,
+        "name": "Public events health checks",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T04:00:56Z",
+        "updated_at": "2026-12-03T04:00:57Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47032032974",
+        "source_commit": "d2e15a2b0fd1767cfe19ef1d6f3c6c15e1178f8e",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/events-public-health.yml"
+      },
+      {
+        "id": 47032032946,
+        "name": "Verify public event feed read-back",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T04:00:56Z",
+        "updated_at": "2026-12-03T04:00:57Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47032032946",
+        "source_commit": "d2e15a2b0fd1767cfe19ef1d6f3c6c15e1178f8e",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/public-events-readback-audit.yml"
+      },
+      {
+        "id": 47032032962,
+        "name": "Record operation failures",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T04:00:56Z",
+        "updated_at": "2026-12-03T04:01:02Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47032032962",
+        "source_commit": "d2e15a2b0fd1767cfe19ef1d6f3c6c15e1178f8e",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/operation-failure-inbox.yml"
+      },
+      {
+        "id": 47032022151,
+        "name": "Publish priceboard",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T04:00:51Z",
+        "updated_at": "2026-12-03T04:03:40Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47032022151",
+        "source_commit": "d2e15a2b0fd1767cfe19ef1d6f3c6c15e1178f8e",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/pages.yml",
+        "jobs": [
+          {
+            "id": 143999178967,
+            "name": "deploy",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 47032022168,
+        "name": "Record operation failures",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T04:00:51Z",
+        "updated_at": "2026-12-03T04:00:52Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47032022168",
+        "source_commit": "d2e15a2b0fd1767cfe19ef1d6f3c6c15e1178f8e",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/operation-failure-inbox.yml"
+      },
+      {
+        "id": 47031910456,
+        "name": "Public events health checks",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T04:00:04Z",
+        "updated_at": "2026-12-03T04:00:05Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47031910456",
+        "source_commit": "76c951a127b7e6eca86064137fe831953fb43dbf",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/events-public-health.yml"
+      },
+      {
+        "id": 47031910440,
+        "name": "Verify public event feed read-back",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T04:00:04Z",
+        "updated_at": "2026-12-03T04:00:12Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47031910440",
+        "source_commit": "76c951a127b7e6eca86064137fe831953fb43dbf",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/public-events-readback-audit.yml"
+      },
+      {
+        "id": 47031910508,
+        "name": "Record operation failures",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T04:00:04Z",
+        "updated_at": "2026-12-03T04:00:15Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47031910508",
+        "source_commit": "76c951a127b7e6eca86064137fe831953fb43dbf",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/operation-failure-inbox.yml"
+      },
+      {
+        "id": 47031899535,
+        "name": "Record operation failures",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T04:00:00Z",
+        "updated_at": "2026-12-03T04:00:01Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47031899535",
+        "source_commit": "76c951a127b7e6eca86064137fe831953fb43dbf",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/operation-failure-inbox.yml"
+      },
+      {
+        "id": 47031899668,
+        "name": "Repair event quality automatically",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T04:00:00Z",
+        "updated_at": "2026-12-03T04:00:48Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47031899668",
+        "source_commit": "76c951a127b7e6eca86064137fe831953fb43dbf",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/automatic-event-repair.yml",
+        "jobs": [
+          {
+            "id": 143998545616,
+            "name": "repair",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 47031899581,
+        "name": "Publish priceboard",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-03T04:00:00Z",
+        "updated_at": "2026-12-03T04:00:53Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47031899581",
+        "source_commit": "76c951a127b7e6eca86064137fe831953fb43dbf",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/pages.yml",
+        "jobs": []
+      },
+      {
+        "id": 47031887013,
+        "name": "Record operation failures",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T03:59:53Z",
+        "updated_at": "2026-12-03T04:00:02Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47031887013",
+        "source_commit": "76c951a127b7e6eca86064137fe831953fb43dbf",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/operation-failure-inbox.yml"
+      },
+      {
+        "id": 47031887084,
+        "name": "Publish priceboard",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "created_at": "2026-12-03T03:59:53Z",
+        "updated_at": "2026-12-03T04:00:01Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47031887084",
+        "source_commit": "76c951a127b7e6eca86064137fe831953fb43dbf",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/pages.yml",
+        "jobs": []
+      },
+      {
+        "id": 47031836679,
+        "name": "Record operation failures",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T03:59:28Z",
+        "updated_at": "2026-12-03T03:59:37Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47031836679",
+        "source_commit": "773d60814d726136409535293dc68715e035f27f",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/operation-failure-inbox.yml"
+      },
+      {
+        "id": 47031824112,
+        "name": "Record operation failures",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T03:59:22Z",
+        "updated_at": "2026-12-03T03:59:29Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47031824112",
+        "source_commit": "773d60814d726136409535293dc68715e035f27f",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/operation-failure-inbox.yml"
+      },
+      {
+        "id": 47031772276,
+        "name": "Build central media bank",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T03:58:56Z",
+        "updated_at": "2026-12-03T03:59:51Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47031772276",
+        "source_commit": "773d60814d726136409535293dc68715e035f27f",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/build-media-bank.yml"
+      },
+      {
+        "id": 47031772257,
+        "name": "Refresh Ashdod event source images",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T03:58:56Z",
+        "updated_at": "2026-12-03T03:59:56Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47031772257",
+        "source_commit": "773d60814d726136409535293dc68715e035f27f",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/refresh-ashdod-event-images.yml"
+      },
+      {
+        "id": 47031772280,
+        "name": "Publish priceboard",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T03:58:56Z",
+        "updated_at": "2026-12-03T04:01:26Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47031772280",
+        "source_commit": "773d60814d726136409535293dc68715e035f27f",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/pages.yml"
+      },
+      {
+        "id": 47031772392,
+        "name": "Record operation failures",
+        "status": "completed",
+        "conclusion": "skipped",
+        "created_at": "2026-12-03T03:58:56Z",
+        "updated_at": "2026-12-03T03:59:07Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47031772392",
+        "source_commit": "773d60814d726136409535293dc68715e035f27f",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/operation-failure-inbox.yml"
+      },
+      {
+        "id": 47031772162,
+        "name": "Audit event illustration coverage",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T03:58:56Z",
+        "updated_at": "2026-12-03T03:59:18Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47031772162",
+        "source_commit": "773d60814d726136409535293dc68715e035f27f",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/audit-event-images.yml"
+      },
+      {
+        "id": 47031772378,
+        "name": "Auto-publish events after media QA",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T03:58:56Z",
+        "updated_at": "2026-12-03T03:59:25Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47031772378",
+        "source_commit": "773d60814d726136409535293dc68715e035f27f",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/auto-publish-events-after-media.yml"
+      },
+      {
+        "id": 47031636735,
+        "name": "Verify and cache Rishon event photos",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T03:57:49Z",
+        "updated_at": "2026-12-03T03:58:53Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47031636735",
+        "source_commit": "d0d00b3f4db962a21a25741ccccb628c6f22ed2f",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/enrich-rishon-images.yml"
+      }
+    ],
+    "from": "2026-12-03T03:38:35.229Z",
+    "pending": [],
+    "historical_remaining": 115,
+    "full_logs_read": 0,
+    "cancelled_shared_pages": [
+      {
+        "id": 47031899581,
+        "source_commit": "76c951a127b7e6eca86064137fe831953fb43dbf",
+        "job_count": 0,
+        "later_success_id": 47033241931
+      },
+      {
+        "id": 47031887084,
+        "source_commit": "76c951a127b7e6eca86064137fe831953fb43dbf",
+        "job_count": 0,
+        "later_success_id": 47033241931
+      }
+    ],
+    "public_release": {
+      "production_marker": {
+        "source_commit": "d816202f6c1d0fc2f92b7435aa34cbe4f5dbb507",
+        "run_id": "47033241931",
+        "run_attempt": "1"
+      },
+      "marker_url": "https://isnet.co.il/deployment-version.json",
+      "http": 200,
+      "pages": {
+        "id": 47033241931,
+        "name": "Publish priceboard",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T04:10:29Z",
+        "updated_at": "2026-12-03T04:12:27Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47033241931",
+        "source_commit": "d816202f6c1d0fc2f92b7435aa34cbe4f5dbb507",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/pages.yml",
+        "jobs": [
+          {
+            "id": 144002994700,
+            "name": "deploy",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "public_verified_scope": "Shared ISNET Pages release marker; event checks passed separately; not full editorial verification.",
+      "observed_at": "2026-12-03T04:53:30.042Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/7c88d139-3c10-8332-b09e-5f32f7fd2245.json"
+    },
+    "event_health_run": 47033497995,
+    "event_readback_run": 47033497987
+  },
+  "inbox": {
+    "new_commits": [],
+    "latest_observed_commit": "2323d939b12d7c195f54a25cdd2024f86e4fa1f8",
+    "complete": true
+  },
+  "social": {
+    "new_rows": 0,
+    "end_reached": true,
+    "offset": 180,
+    "max_finished_at": "2026-12-02T19:00:15.564Z"
+  },
+  "provider_error_sample": {
+    "count": 4,
+    "limit": 15,
+    "bins": {
+      "404_favicon": 1,
+      "404_telephone_like_path": 3
+    },
+    "worker_exceptions": 0,
+    "continuous_availability": null,
+    "phone_link_check": {
+      "pages": [
+        {
+          "url": "https://tlvnet.com/stay/day-use/tal-day-room/",
+          "status": 200,
+          "h1": [
+            "אחר צהריים עם חדר ועיסוי"
+          ],
+          "canonical": [
+            "https://tlvnet.com/stay/day-use/tal-day-room/"
+          ],
+          "images": 27,
+          "tel_scheme_links": 2,
+          "malformed_phone_hrefs": 0
+        },
+        {
+          "url": "https://tlvnet.com/stay/places/artist/",
+          "status": 200,
+          "h1": [
+            "ארטיסט"
+          ],
+          "canonical": [
+            "https://tlvnet.com/stay/places/artist/"
+          ],
+          "images": 27,
+          "tel_scheme_links": 1,
+          "malformed_phone_hrefs": 0
+        }
+      ],
+      "interpretation": "Malformed requests only; sampled published anchors use tel: and do not reproduce the malformed paths."
+    }
+  },
+  "public_readback": {
+    "status": "focused_public_html_readback",
+    "article": {
+      "url": "https://tlvnet.com/news/dizengoff-square-memorial-items-collection-20261202",
+      "http": 200,
+      "headline": "פריטי ההנצחה בכיכר דיזנגוף יפונו בחמישי בלילה; המשפחות מוזמנות לאסוף מזכרות",
+      "linked_from_home": true,
+      "linked_from_news": true,
+      "paragraph_candidates": 7,
+      "credit": [
+        "מלון סינמה בכיכר דיזנגוף, 4.11.2018. צילום ארכיון: מרים אלסטר / פלאש 90"
+      ],
+      "hero_image": "https://tlvnet.com/photo-bank/assets/flash90-F181104MA08.jpg",
+      "hero_image_readback": {
+        "error": "<urlopen error timed out>"
+      },
+      "share_card_image": "https://tlvnet.com/tlvnet-logo-approved.png"
+    },
+    "headline": {
+      "title": "בכיכר רבין יודעים מתי נגמרת היציקה. על איזה תאריך התושבים עוד יכולים לסמוך?",
+      "url": null
+    },
+    "routes": {
+      "home": 200,
+      "news": 200,
+      "bli_heshbon": 200,
+      "night": 200,
+      "tonight": 200,
+      "neighborhood_feed": 200,
+      "jaffa": 200
+    },
+    "jaffa_routing_sample": {
+      "excluded_article_link_present": false,
+      "updates_rows": 135
+    },
+    "desktop_visual": null,
+    "mobile_visual": null,
+    "qualification": "HTML and links independently sampled. The original article hero byte request timed out; the downloaded logo is the share card, not hero evidence.",
+    "shared_isnet_marker": {
+      "production_marker": {
+        "source_commit": "d816202f6c1d0fc2f92b7435aa34cbe4f5dbb507",
+        "run_id": "47033241931",
+        "run_attempt": "1"
+      },
+      "marker_url": "https://isnet.co.il/deployment-version.json",
+      "http": 200,
+      "pages": {
+        "id": 47033241931,
+        "name": "Publish priceboard",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T04:10:29Z",
+        "updated_at": "2026-12-03T04:12:27Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47033241931",
+        "source_commit": "d816202f6c1d0fc2f92b7435aa34cbe4f5dbb507",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/pages.yml",
+        "jobs": [
+          {
+            "id": 144002994700,
+            "name": "deploy",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "public_verified_scope": "Shared ISNET Pages release marker; event checks passed separately; not full editorial verification.",
+      "observed_at": "2026-12-03T04:53:30.042Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/7c88d139-3c10-8332-b09e-5f32f7fd2245.json"
+    }
+  },
+  "night": {
+    "last_owner_run_id": "3d1513e7-e774-8329-867a-7ef1965f6f0c",
+    "last_new_live_at": "2026-12-02T07:30:14.236472Z",
+    "last_new_magazine_at": "2026-11-07T18:00:12.650340+00:00",
+    "previous_verified_future_7d": 5,
+    "fresh_public_future_count": null,
+    "public_route_status": [
+      200,
+      200
+    ],
+    "after_today_url_date_sample": 2,
+    "today_url_date_sample": 1,
+    "exact_start_times_verified": false,
+    "dates": {
+      "/night/stories/clowns-of-philosophy-levontin-20261205": "2026-12-05",
+      "/night/stories/avigail-rose-levontin-20261206": "2026-12-06"
+    },
+    "same_owner_run": true
+  },
+  "stability": {
+    "phase": "baseline_and_repairs",
+    "qualification_started_at": null,
+    "last_daily_summary_at": "2026-12-02T13:34:23Z"
+  },
+  "evidence_report": {
+    "status": "unavailable_in_connected_source",
+    "reason": "Report absent in the GitHub ops repository; the deployed Sites ref is not in that repository.",
+    "previous_check": "ops/tlvnet-stability/observations/2026-12-03/e89027a3-dcf0-8332-a1b6-eb3d040822a6.json"
+  },
+  "editorial_publications": 0,
+  "configuration_changes": 0,
+  "cost_measured": null
+}
