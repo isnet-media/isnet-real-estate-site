@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T07:03:06.456Z",
+  "updated_at": "2026-12-03T07:43:46Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -5579,6 +5579,15 @@
         "status": "verified_result_mismatch_unresolved",
         "scope_handoff": "ops/incident-response/inbox/20261202T1920Z-controller-sports-scope-handoff-5ee81d90.json",
         "editorial_publication_verified": false
+      },
+      "latest_owner_recovery": {
+        "at": "2026-12-03T07:43:46Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json",
+        "owner_run_id": "0c8af7dd-c700-832c-ba6f-bfa95b07af57",
+        "result_matches_attempt": true,
+        "released_approved_count": 3,
+        "controller_release_identity_separate": true,
+        "platform_cause_unverified": true
       }
     },
     {
@@ -13018,25 +13027,13 @@
       "observed_at": "2026-12-02T15:53:03Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-02/ce640af4-4280-8322-a0de-c2b0d37d9cbc.json",
       "latest_observation": {
-        "run_id": "a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32",
-        "path": "ops/tlvnet-stability/observations/2026-12-02/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32.json",
-        "observed_at": "2026-12-02T17:45:11Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-02/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32.json",
+        "at": "2026-12-03T07:43:46Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json",
+        "original_expanded_bytes": 268943360,
+        "mitigated_expanded_bytes": 268175360,
         "expanded_limit_bytes": 268435456,
-        "expanded_before_bytes": 268451840,
-        "expanded_after_bytes": 268339200,
-        "remaining_bytes": 4096,
-        "classification": "recurrence_mitigated_permanent_capacity_remedy_pending",
-        "preflight_path": "ops/incident-response/patches/tlvnet-release-preflight-20261202.py",
-        "preflight_commit": "4d9580ab4d744429bd6517a7e0f281e033934e7e",
-        "preflight_tests": "Four current source pages and missing page; raw/gzip exact byte boundary, oversized TAR, truncated gzip, and invalid slug.",
-        "preflight_in_live_release_path": false,
-        "owner_evidence": "ops/incident-response/inbox/20261202-tlvnet-archive-headroom-real-estate-3a055839.json",
-        "version": 843,
-        "signature": "TLVNET-sites-expanded-archive-limit",
-        "owner_inbox": "ops/incident-response/inbox/20261202-tlvnet-dizengoff-media-packaging-91a421f1.json",
-        "limit_bytes": 268435456,
-        "workspace_enospc_recovered_by_relocated_staging": true,
+        "result": "successful release; JSON whitespace-only artifact compaction with full content and rights preserved",
+        "version": 847,
         "permanent_fix_verified": false
       },
       "remaining": "Integrate preflight into the next authorized release; address persistent packaging capacity while preserving licensed and runtime assets."
