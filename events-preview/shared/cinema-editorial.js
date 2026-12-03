@@ -1,5 +1,5 @@
 /* Original movie copy and attributed rating snapshots; source schedules stay city-owned. */
-(()=>{'use strict';let registry={aliases:{},movies:{}},pages={};const city=(location.pathname.match(/\/events-preview\/(ashdod|rishon-lezion|yavne|kiryat-gat|holon|herzliya)\//)||[])[1];
+(()=>{'use strict';let registry={aliases:{},movies:{}},pages={};const city=(location.pathname.match(/\/events-preview\/(beer-sheva|ashdod|rishon-lezion|yavne|kiryat-gat|holon|herzliya)\//)||[])[1];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const safe=u=>/^https:\/\//.test(u||'')?u:'';const key=id=>registry.aliases[id]||id;
 const ready=Promise.all([fetch('/events-preview/shared/data/movie-editorial.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()}),fetch('/events-preview/shared/data/movie-page-index.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()})]).then(([r,p])=>{registry=r;pages=p}).catch(()=>{});
 function url(id,edition=city){return pages[edition]?.[id]||'movie.html?id='+encodeURIComponent(id)}
@@ -8,13 +8,13 @@ function unique(all){const used=new Set();return all.filter(m=>{const k=key(m.id
 function mount(movie){const record=registry.movies[key(movie.id)]||movie.editorial;if(!record)return;const text=document.getElementById('fullSynopsis');if(text&&record.original_text)text.textContent=record.original_text;
 let box=document.getElementById('movieEditorial');if(!box){box=document.createElement('section');box.id='movieEditorial';box.className='contentCard movieEditorial';document.querySelector('.mainColumn')?.prepend(box)}
 const para=value=>String(value||'').split(/\n\s*\n/).map(t=>t.trim()).filter(Boolean).map(t=>'<p>'+esc(t)+'</p>').join('');
-const brief=item=>item?.summary&&item?.source&&safe(item?.url)?'<div>'+para(item.summary)+'<p class="movieEditorialSource"><a target="_blank" rel="noopener" href="'+esc(item.url)+'">'+esc(item.source)+'</a>'+(item.checked_at?' · נבדק '+esc(item.checked_at):'')+'</p></div>':'';
+const brief=item=>item?.summary&&item?.source&&safe(item?.url)?'<div>'+para(item.summary)+'<p class="movieEditorialSource"><span>'+esc(item.source)+'</span>'+(item.checked_at?' · נבדק '+esc(item.checked_at):'')+'</p></div>':'';
 const section=(title,body)=>body?'<section><h3>'+esc(title)+'</h3>'+body+'</section>':'';
 const r=record.audience_rating;const valid=r&&Number.isFinite(r.value)&&[5,10,100].includes(r.scale)&&r.value>=0&&r.value<=r.scale&&safe(r.url)&&r.source&&r.checked_at;
-const score=valid?'<p class="movieAudienceScore"><bdi>'+esc(r.value)+(r.metric==='positive_audience_percentage'&&r.scale===100?'%':'/'+r.scale)+'</bdi><span>'+esc(r.label)+'</span></p><p>'+esc(r.count_label||'')+'</p><p class="movieEditorialSource"><a target="_blank" rel="noopener" href="'+esc(r.url)+'">'+esc(r.source)+'</a> · נבדק '+esc(r.checked_at)+'</p>':'';
+const score=valid?'<p class="movieAudienceScore"><bdi>'+esc(r.value)+(r.metric==='positive_audience_percentage'&&r.scale===100?'%':'/'+r.scale)+'</bdi><span>'+esc(r.label)+'</span></p><p>'+esc(r.count_label||'')+'</p><p class="movieEditorialSource"><span>'+esc(r.source)+'</span> · נבדק '+esc(r.checked_at)+'</p>':'';
 const blocks=section('מה אומרים המבקרים?',brief(record.critics))+section('מה חושב הקהל?',brief(record.audience_reception)+score)+section('איך הסרט התקבל בעולם',(record.world_reception||[]).map(brief).join(''))+section('למי הסרט מתאים',para(record.viewing_guide))+section('עוד פרטים לפני שבוחרים',(record.watch_details||[]).map(brief).join(''));box.hidden=!blocks;box.innerHTML=blocks?'<h2>לפני שבוחרים סרט</h2><div class="movieEditorialGrid">'+blocks+'</div>'+(valid?'<p class="movieEditorialMethod">הציונים הם תמונת מצב ממקור חיצוני, ולא הצבעות באתר שלנו. אחוז אהדה הוא שיעור דירוגים חיוביים, ולא ציון ממוצע.</p>':''):'';
 }
-document.addEventListener('click',event=>{const a=event.target.closest?.('a[href]');if(!a)return;const target=new URL(a.href,document.baseURI),edition=(target.pathname.match(/\/events-preview\/(ashdod|rishon-lezion|yavne|kiryat-gat|holon|herzliya)\/movie\.html$/)||[])[1],id=target.searchParams.get('id');if(edition&&id&&pages[edition]?.[id])a.href=new URL(pages[edition][id]+target.hash,location.origin).href},true);
+document.addEventListener('click',event=>{const a=event.target.closest?.('a[href]');if(!a)return;const target=new URL(a.href,document.baseURI),edition=(target.pathname.match(/\/events-preview\/(beer-sheva|ashdod|rishon-lezion|yavne|kiryat-gat|holon|herzliya)\/movie\.html$/)||[])[1],id=target.searchParams.get('id');if(edition&&id&&pages[edition]?.[id])a.href=new URL(pages[edition][id]+target.hash,location.origin).href},true);
 window.CinemaEditorial={ready,key,url,merge,unique,mount};
 })();
 

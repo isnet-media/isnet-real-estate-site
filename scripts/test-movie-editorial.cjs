@@ -21,7 +21,7 @@ for(const city of Object.keys(pages)){
  }
 }
 api.mount({id:'our-loves'});assert.equal(document.getElementById('fullSynopsis').textContent,registry.movies['our-loves'].original_text);assert(document.getElementById('movieEditorial').textContent.includes(registry.movies['our-loves'].audience_rating.value+'/10'));
-assert(document.querySelector('#movieEditorial a[href="https://www.seret.co.il/movies/s_movies.asp?MID=8593"]'));
+assert(!document.querySelector('#movieEditorial a[href^="https://"]'));assert(document.getElementById('movieEditorial').textContent.includes('Seret'));
 assert.equal(api.merge([],'missing'),null);console.log('PASS: city aliases, merged showtimes, canonical destinations, original text and attributed audience grade');
 })().catch(e=>{console.error(e);process.exitCode=1});
 

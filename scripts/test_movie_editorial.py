@@ -67,7 +67,7 @@ for city in CITIES:
         assert any(e['@type'] in ('Movie','CreativeWork') and e['description']==expected_synopsis for e in ld),url
         assert 'AggregateRating' not in json.dumps(ld) and not any('aggregateRating' in e for e in ld)
         if record.get('audience_rating'):
-            r=record['audience_rating'];assert soup.find('a',href=r['url'])
+            r=record['audience_rating'];assert r['source'] in soup.find(id='movieEditorial').get_text();assert not soup.select('#movieEditorial a[href]')
             expected=str(r['value'])+('%' if r['scale']==100 else '/10')
             assert expected in soup.find(id='movieEditorial').get_text(),url
         else:

@@ -14,12 +14,12 @@ def editorial_html(record):
  def paragraphs(value):return ''.join('<p>'+esc(p.strip())+'</p>' for p in str(value or '').split('\n\n') if p.strip())
  def brief(item):
   if not isinstance(item,dict) or not item.get('summary') or not item.get('source') or not safe(item.get('url')):return ''
-  return '<div>'+paragraphs(item['summary'])+'<p class="movieEditorialSource"><a href="'+esc(item['url'])+'" target="_blank" rel="noopener">'+esc(item['source'])+'</a>'+(' · נבדק '+esc(item['checked_at']) if item.get('checked_at') else '')+'</p></div>'
+  return '<div>'+paragraphs(item['summary'])+'<p class="movieEditorialSource"><span>'+esc(item['source'])+'</span>'+(' · נבדק '+esc(item['checked_at']) if item.get('checked_at') else '')+'</p></div>'
  def section(title,body):return '<section><h3>'+esc(title)+'</h3>'+body+'</section>' if body else ''
  r=record.get('audience_rating');rating=''
  if r and isinstance(r.get('value'),(int,float)) and r.get('scale') in (5,10,100) and 0<=r['value']<=r['scale'] and safe(r.get('url')) and r.get('source') and r.get('checked_at'):
   score=str(r['value'])+('%' if r.get('metric')=='positive_audience_percentage' and r['scale']==100 else '/'+str(r['scale']))
-  rating='<p class="movieAudienceScore"><bdi>'+esc(score)+'</bdi><span>'+esc(r.get('label'))+'</span></p><p>'+esc(r.get('count_label',''))+'</p><p class="movieEditorialSource"><a href="'+esc(r['url'])+'" target="_blank" rel="noopener">'+esc(r['source'])+'</a> · נבדק '+esc(r['checked_at'])+'</p>'
+  rating='<p class="movieAudienceScore"><bdi>'+esc(score)+'</bdi><span>'+esc(r.get('label'))+'</span></p><p>'+esc(r.get('count_label',''))+'</p><p class="movieEditorialSource"><span>'+esc(r['source'])+'</span> · נבדק '+esc(r['checked_at'])+'</p>'
  parts=section('מה אומרים המבקרים?',brief(record.get('critics')))+section('מה חושב הקהל?',brief(record.get('audience_reception'))+rating)
  parts+=section('איך הסרט התקבל בעולם',''.join(brief(x) for x in record.get('world_reception',[]) if isinstance(x,dict)))
  parts+=section('למי הסרט מתאים',paragraphs(record.get('viewing_guide')))+section('עוד פרטים לפני שבוחרים',''.join(brief(x) for x in record.get('watch_details',[]) if isinstance(x,dict)))
