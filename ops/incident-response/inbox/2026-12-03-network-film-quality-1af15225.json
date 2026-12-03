@@ -1,0 +1,96 @@
+{
+  "task_id": "Automation_f54c7428b898819199ebd8595d71aa14",
+  "runKey": "cinema-20261203-1af15225-1368-4d02-8380-4a1052f45d41",
+  "created_at": "2026-12-03T16:41:38.173938+00:00",
+  "status": "open",
+  "no_agent_invocation": true,
+  "issues": [
+    {
+      "owner": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
+      "city": "herzliya",
+      "url": "https://herzliyanet.co.il/events-preview/herzliya/movie?id=herzliya-film-34bee727882c",
+      "symptom": "Film and gateway redirect to /guide/events. No cinema/movie links in rendered page. Shared enrichment cannot reach reader.",
+      "reproduction": "Open old gateway, then exact film URL; both reach general events. Resolve routing in existing local owner workflow, read shared catalog only. Do not reimport schedule or trigger another task."
+    },
+    {
+      "owner": "existing Holon guide owner",
+      "city": "holon",
+      "url": "https://isnet.co.il/events-preview/holon/movie.html?id=holon-film-ad3abfff3d9c",
+      "symptom": "Full synopsis says פרטי הסרט יתעדכנו כאן; shared record cinema-city-6425 exists but primary Smarticket page exposed no original-title/year proof for alias.",
+      "reproduction": "From /events-preview/holon/#cinema open הכריסטופרים. Preserve local board; obtain stable original identity then connect shared record through existing renderer. No fuzzy title join."
+    },
+    {
+      "owner": "Automation_f54c7428b898819199ebd8595d71aa14",
+      "city": "network",
+      "symptom": "Remaining thin texts, image rights/credits and actual playback/mobile verification not complete.",
+      "reproduction": "Use itemized pending rows and 64 prior-queue dispositions in checkpoint. An image byte check or trailer ID does not close full-media quality."
+    },
+    {
+      "owner": "Automation_f54c7428b898819199ebd8595d71aa14",
+      "city": "beer-sheva",
+      "url": "https://isnet.co.il/events-preview/beer-sheva/movies/cinema-city-6425/",
+      "symptom": "Rich text and poster verified; short visible image credit not seen. License evidence not inferred from loaded image.",
+      "reproduction": "Open full card from cinema gateway; inspect image credit. Use existing approved image provenance or clean no-image state under authorized shared path. Do not infer rights from HTTP200."
+    }
+  ],
+  "image_exceptions": [
+    {
+      "url": "https://cdn.presglobal.pro/nlc-prod/feature/dc9e74eb-1062-46bd-9fb3-88bce10cc1b0",
+      "checked_at": "2026-12-03T16:12:03.944766+00:00",
+      "license_status": "not_inferred_from_http",
+      "status": 403,
+      "content_type": "application/xml",
+      "valid_image": false,
+      "error": "HTTPError: 403 Client Error: Forbidden for url: https://cdn.presglobal.pro/nlc-prod/feature/dc9e74eb-1062-46bd-9fb3-88bce10cc1b0"
+    },
+    {
+      "url": "https://isnet.co.il/events-preview/holon/assets/events/65d12c67a4d01d3a2218.jpg",
+      "checked_at": "2026-12-03T16:13:01.173317+00:00",
+      "license_status": "not_inferred_from_http",
+      "valid_image": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='isnet.co.il', port=443): Read timed out. (read timeout=15)"
+    },
+    {
+      "url": "https://isnet.co.il/events-preview/holon/assets/events/6fcf73d4a3d4ccb669a8.jpg",
+      "checked_at": "2026-12-03T16:13:01.175148+00:00",
+      "license_status": "not_inferred_from_http",
+      "valid_image": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='isnet.co.il', port=443): Read timed out. (read timeout=15)"
+    },
+    {
+      "url": "https://isnet.co.il/events-preview/holon/assets/events/eb83330e805bb6303ad4.jpg",
+      "checked_at": "2026-12-03T16:13:01.185872+00:00",
+      "license_status": "not_inferred_from_http",
+      "valid_image": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='isnet.co.il', port=443): Read timed out. (read timeout=15)"
+    },
+    {
+      "url": "https://isnet.co.il/events-preview/holon/assets/events/6c2e1b206a61a2c127e0.jpg",
+      "checked_at": "2026-12-03T16:13:01.204326+00:00",
+      "license_status": "not_inferred_from_http",
+      "valid_image": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='isnet.co.il', port=443): Read timed out. (read timeout=15)"
+    },
+    {
+      "url": "https://isnet.co.il/events-preview/holon/assets/events/015f63e906c9edbb929c.jpg",
+      "checked_at": "2026-12-03T16:13:01.206607+00:00",
+      "license_status": "not_inferred_from_http",
+      "valid_image": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='isnet.co.il', port=443): Read timed out. (read timeout=15)"
+    },
+    {
+      "url": "https://isnet.co.il/events-preview/holon/assets/events/573fc0354b4e8e74b974.jpg",
+      "checked_at": "2026-12-03T16:13:01.208566+00:00",
+      "license_status": "not_inferred_from_http",
+      "valid_image": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='isnet.co.il', port=443): Read timed out. (read timeout=15)"
+    },
+    {
+      "url": "https://isnet.co.il/events-preview/holon/assets/events/185bc10666a5c1ddba07.jpg",
+      "checked_at": "2026-12-03T16:13:01.210532+00:00",
+      "license_status": "not_inferred_from_http",
+      "valid_image": false,
+      "error": "ReadTimeout: HTTPSConnectionPool(host='isnet.co.il', port=443): Read timed out. (read timeout=15)"
+    }
+  ]
+}
