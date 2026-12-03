@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T10:42:59Z",
+  "updated_at": "2026-12-03T12:44:20Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -13068,10 +13068,10 @@
     },
     {
       "id": "herzliya-production-ads-txt-404",
-      "status": "open",
+      "status": "mitigated",
       "classification": "production_public_route",
       "first_seen_at": "2026-12-02T17:45:11Z",
-      "last_seen_at": "2026-12-03T07:03:06.456Z",
+      "last_seen_at": "2026-12-03T12:44:20Z",
       "observed_url": "https://herzliyanet.co.il/ads.txt",
       "http_status": 404,
       "evidence": "ops/incident-response/inbox/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32-herzliya-desk-assignment-ads-txt.json",
@@ -13083,7 +13083,19 @@
         "at": "2026-12-03T07:03:06.456Z",
         "evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json"
       },
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json"
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json",
+      "latest_public_recovery": {
+        "url": "https://herzliyanet.co.il/ads.txt",
+        "http": 200,
+        "content_type": "text/plain; charset=utf-8",
+        "verified_seller_entries": 1997,
+        "google_present": true,
+        "public_recovery_independent": true,
+        "serving_commit_not_independently_bound": true,
+        "observed_at": "2026-12-03T12:44:20Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-03/d648ee19-0974-832e-8d1c-8a9f225711ba.json"
+      },
+      "next": "The endpoint is restored and independently verified. Bind the production source change/test evidence when available; retain authorized seller-file coverage."
     },
     {
       "id": "isnet-pages-event-cms-build-read-timeout",
@@ -13237,9 +13249,27 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-03/42b93b33-23d8-8332-baca-500e35f6b38c.json",
       "source_inbox": "ops/incident-response/inbox/20261203-42b93b33-tlvnet-investigation-private-media.json",
       "last_seen_at": "2026-12-03T10:02:53Z"
+    },
+    {
+      "schema_version": 1,
+      "id": "herzliya-desk-local-image-import-unavailable",
+      "status": "awaiting_external_action",
+      "classification": "desk_local_media_ingest_capability",
+      "target": "herzliya",
+      "owner_task_id": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
+      "owner_run_id": "37015a56-c670-8332-b87e-eed2eeab144c",
+      "signature": "herzliya/desk/import_image/local-file/https-url-only",
+      "root_cause": "The connected Desk's import_image requires an HTTPS URL. The original owner verified the new image had only a workspace path; browser upload required login. The alternate Desk media entry returned rights pending.",
+      "effect": "Prepared beach bulletin was not published. No current publishing failure inferred for items carrying approved accessible images.",
+      "next_action": "Use an existing Herzliya-authorized local-media upload or existing approved HTTPS media intake, then verify returned media ID and rights in the same Desk before the owner submits. Do not assume the restored ads.txt endpoint grants upload capability.",
+      "observed_at": "2026-12-03T12:44:20Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/d648ee19-0974-832e-8d1c-8a9f225711ba.json",
+      "source_inbox": "ops/incident-response/inbox/20261203-d648ee19-herzliya-desk-local-image.json",
+      "first_seen_at": "2026-12-03T12:44:20Z",
+      "last_seen_at": "2026-12-03T12:44:20Z"
     }
   ],
-  "last_review_runKey": "42b93b33-23d8-8332-baca-500e35f6b38c",
+  "last_review_runKey": "d648ee19-0974-832e-8d1c-8a9f225711ba",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
