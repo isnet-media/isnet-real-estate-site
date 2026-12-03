@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "incident_id": "herzliya-production-missing-article-soft-404",
+  "classification": "production_route_returns_category_for_unknown_path",
+  "status": "open",
+  "target": "herzliya",
+  "controller_task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "run_id": "a672fe96-5828-832e-ad64-4adec36cd48c",
+  "observed_at": "2026-12-03T17:58:49Z",
+  "owner_task_id": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
+  "owner_run_id": "ac42d1a4-f098-8332-bf6c-fbff76a6c1df",
+  "source_report_commit": "5c961937",
+  "public_probe": {
+    "requested": "https://herzliyanet.co.il/qa-not-found-evening-20261203",
+    "http": 200,
+    "url": "https://herzliyanet.co.il/section/8",
+    "mime": "text/html; charset=utf-8"
+  },
+  "evidence": "ops/tlvnet-stability/observations/2026-12-03/a672fe96-5828-832e-ad64-4adec36cd48c.json",
+  "next_action": "The existing production routing owner should correct the fallback for missing article paths so they return HTTP 404, while retaining any intended redirects and valid article/category routing. Verify both a missing route and existing article and section after the authorized change."
+}
