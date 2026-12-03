@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
+  "run_id": "34d2925d-498c-8328-bb11-c14ec08aff97",
+  "run_key": "sports-20261203-evening-34d2925d-498c-8328-bb11-c14ec08aff97",
+  "target": "TLVNET-site",
+  "recorded_at": "2026-12-03T19:29:53.959Z",
+  "subsystem": "Sites local archive publication",
+  "signature": "tlvnet-sites-expanded-archive-over-256MiB",
+  "status": "mitigation_in_progress",
+  "observed_error": "Sites archive exceeds the 256 MiB expanded archive limit.",
+  "expanded_bytes": 269879350,
+  "expanded_limit_bytes": 268435456,
+  "archive_bytes": 221834918,
+  "diagnosis": "Source and local build passed. Packaging fits compressed transport but exceeds expanded archive cap. No unused asset established by full tracked-source reference scan; no live asset removed.",
+  "source_commit": "3f76550efe3d569408e1d2b7afb6de737c687f96",
+  "prepared_checkpoint": "ops/sports-publication-20261203-evening.json",
+  "source_path": "public/news/articles.json",
+  "policy_revision": 9,
+  "policy_checksum": "3b8c06a157c69842fa8c34d04c0b6ea91f4a764bfa22afe0451ea97198bc55d3",
+  "article_ids": [
+    "david-frisch-maccabi-former-captain-dies-20261203",
+    "maccabi-tiberias-bloomfield-clean-sheet-preview-20261203"
+  ],
+  "body_sha256": [
+    "e76b9ad81d382000727857c6736ace20dd1b52698a651d4e55d866266a395522",
+    "39a6abdfceaa99649955991c30b385822dd853ebf24af991d55008fd812b064f"
+  ],
+  "asset_sha256": [
+    "06fe9c7a5e3e61df572b345922886b700d8f3e87ff5e0051faf7eaecb067c7cf",
+    "b80edf05cfa9990870b4869958621070e7ff6d9bf14c13f6a2df428d3f37d767"
+  ],
+  "original_owner_approvals": "Sports owner full body and images personally reviewed; current source retains exact hashes and authorization evidence.",
+  "mitigation": "Supported native source-only version saved and deployed for remote build; not yet claimed published.",
+  "version": 855,
+  "version_id": "appgprj_6aeb3c238d748191bf82c9cd9c653c32~appgver_e5a28162603481918d8029991da48b47",
+  "deployment_id": "appgdep_6b11c2dd0ce481918b3fb81e06213a8f",
+  "last_observed_deployment_status": "building",
+  "next_action": "Observe existing deployment terminal result, then live body/image/hash/credit/section/home checks; do not start another deployment or trigger another task.",
+  "schedule_changed": false,
+  "new_agent_created": false
+}
