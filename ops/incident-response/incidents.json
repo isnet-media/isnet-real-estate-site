@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T08:36:49Z",
+  "updated_at": "2026-12-03T10:02:53Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -13189,9 +13189,49 @@
         "followup": "ops/incident-response/inbox/20261203-7eda9ad7-rabin-social-exclusion.json"
       },
       "evidence": "ops/tlvnet-stability/observations/2026-12-03/7eda9ad7-7e90-8332-af07-d07dc880ba58.json"
+    },
+    {
+      "id": "tlvnet-culture-source-fetch-timeout-20261203",
+      "first_seen_at": "2026-12-03T10:02:53Z",
+      "owner_task_id": "Automation_46f4cacaaa288191aad7b49de5a04ae7",
+      "owner_run_id": "60971209-f584-832e-8953-f9223244de82",
+      "classification": "sites_source_fetch_stalled",
+      "status": "awaiting_external_action",
+      "root_cause": "Owner source open stalled; one fresh focused fetch reached its 90-second timeout. Provider-side cause remains unverified.",
+      "reported_cms_targets": 11,
+      "tlvnet_release_pending": true,
+      "herzliya_direct_handoff_pending": true,
+      "public_tlvnet_affected": false,
+      "source_inbox": "ops/incident-response/inbox/20261203-culture-wrapped-prepared-7a9b7cca.json",
+      "owner_receipt": "ops/incident-response/inbox/20261203-culture-wrapped-public-verified-7a9b7cca.json",
+      "controller_reference_probe": "Existing checkout permitted read-only evidence scan; current remote head not validated by the controller. No repetition of owner fetch.",
+      "next_action": "Restore and verify the existing TLVNET source lane with a lightweight same-project reference read before the owner resumes the saved delivery. Preserve the existing article and queue. Keep Herzliya's direct handoff and local media ID on its separate path.",
+      "observed_at": "2026-12-03T10:02:53Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/42b93b33-23d8-8332-baca-500e35f6b38c.json",
+      "last_seen_at": "2026-12-03T10:02:53Z"
+    },
+    {
+      "id": "tlvnet-investigations-private-jpeg-import-path",
+      "first_seen_at": "2026-12-03T10:02:53Z",
+      "owner_task_id": "Automation_c1b175347cc481918eaba3cbaf3582d2",
+      "owner_run_id": "3b9bd4a0-10b4-832a-9f37-cd9a0b1628d8",
+      "classification": "private_media_ingest_path",
+      "status": "awaiting_external_action",
+      "root_cause": "Desk connector lacked TLVNET upload access in the owner attempt. The existing TLVNET editorial JPEG route intentionally removes APP metadata, so byte equality with the archival original is not a valid test for that copy.",
+      "proof": "Retained and deployed helper code match. APP1 marker fixture removed and JPEG scan bytes retained; no private upload or resulting media ID verified. Full suite could not start without local TypeScript dependency.",
+      "next_action": "Existing TLVNET editorial owner can use the existing authorized Commons collection/private media workflow with verified license and credit, retain the original hash separately from the stored JPEG hash, and verify the resulting media ID. If exact original bytes are required, use only an approved source-bank path retaining provenance. No EXIF removal bypass or permission expansion.",
+      "source_paths": [
+        "docs/team-chat.md",
+        "docs/editorial-foundation.md",
+        "lib/editorial-media.mjs"
+      ],
+      "observed_at": "2026-12-03T10:02:53Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/42b93b33-23d8-8332-baca-500e35f6b38c.json",
+      "source_inbox": "ops/incident-response/inbox/20261203-42b93b33-tlvnet-investigation-private-media.json",
+      "last_seen_at": "2026-12-03T10:02:53Z"
     }
   ],
-  "last_review_runKey": "7eda9ad7-7e90-8332-af07-d07dc880ba58",
+  "last_review_runKey": "42b93b33-23d8-8332-baca-500e35f6b38c",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
