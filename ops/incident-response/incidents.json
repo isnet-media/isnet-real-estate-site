@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T04:53:30.042Z",
+  "updated_at": "2026-12-03T07:03:06.456Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -10117,7 +10117,7 @@
       "prevention": "Run byte and rights checks independently from CMS metadata and distinguish source bytes from served crops.",
       "next_action": "Provide tested public JPEG URLs and SHA-256 as comparison samples in the existing incident. Existing writer must obtain a relevant asset with reuse rights and verify its exact bytes through the supported route; verify new article takes the homepage lead. The sports desk should review repeated illustration IDs in this target, with distinct authorized media if its policy requires replacement.",
       "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
-      "last_seen_at": "2026-12-02T12:12:31Z",
+      "last_seen_at": "2026-12-03T07:03:06.456Z",
       "evidence": "ops/tlvnet-stability/observations/2026-11-27/e1e7bd73-82e4-8330-8432-8811075361c4.json",
       "occurrences": [
         {
@@ -10335,62 +10335,44 @@
         "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
         "evidence": "ops/tlvnet-stability/observations/2026-11-30/f524cbbe-e520-8322-9d33-9f51044365e0.json"
       },
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-02/8effb221-a9e8-8322-b9bc-1d2e8b462fcf.json",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json",
       "latest_occurrence": {
-        "controller_run": "367799f2-1704-8320-936d-ce02aec77d57",
-        "observed_at": "2026-11-29T13:07:42.000Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-11-29/367799f2-1704-8320-936d-ce02aec77d57.json",
+        "status": "blocked_writer_media_runtime_impact_increased",
+        "owner": {
+          "run_id": "b85c93d2-b96c-8329-8e0b-d0eecf8fda95",
+          "status": "completed",
+          "started_at": "2026-12-03T06:04:28.772714Z",
+          "completed_at": "2026-12-03T06:07:31.514082Z",
+          "scheduled_for": "2026-12-03T06:00:00Z",
+          "result_run_id": "b85c93d2-b96c-8329-8e0b-d0eecf8fda95",
+          "result_created_at": "2026-12-03T06:07:31.104143Z",
+          "result_matches_attempt": true,
+          "result_truncated": false,
+          "changed": true
+        },
+        "published_new": 0,
+        "pending": 29,
+        "newly_expired": 2,
+        "expired_total": 5,
+        "last_local_report": {
+          "id": 812989,
+          "created": "2026-11-25T11:40:34.683",
+          "public_url": "https://raanananet.co.il/חדשות/היום-ומחר-ברעננה-חסימות-ברחובות-מכבי-ואלפסי-בשעות-היום-812989"
+        },
+        "live_homepage_sample": {
+          "http": 200,
+          "url": "https://raanananet.co.il/",
+          "type": "text/html; charset=utf-8",
+          "heading": [],
+          "sample_ids": [
+            812989
+          ]
+        },
+        "source_report": "ops/agent-harmony/releases/raanana-news-2026-12-03-0800.json",
         "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
-        "run_id": "b91639f9-c9c0-832b-82a8-5b15e2d01ef0",
-        "queued": 21,
-        "independent_homepage_sample": {
-          "http": "200",
-          "seconds": 7.106144,
-          "title": "רעננה נט – חדשות רעננה, קהילה ותרבות",
-          "cards": {
-            "813363": "https://raanananet.co.il/dyncontent/tmp/132/2026_11_27_06cbcaa8-d6e1-45a2-883d-2056f345b6f3_113_90_Crop_.jpg",
-            "813364": "https://raanananet.co.il/dyncontent/tmp/132/2026_11_27_06cbcaa8-d6e1-45a2-883d-2056f345b6f3_113_90_Crop_.jpg",
-            "813393": "https://raanananet.co.il/dyncontent/tmp/132/2026_11_27_06cbcaa8-d6e1-45a2-883d-2056f345b6f3_113_90_Crop_.jpg",
-            "813397": "https://raanananet.co.il/dyncontent/tmp/251/2026_11_23_a7fa02eb-9292-4a7d-a3b4-e754a379ae3d_113_90_Crop_.jpg"
-          },
-          "assets": {
-            "https://raanananet.co.il/dyncontent/tmp/132/2026_11_27_06cbcaa8-d6e1-45a2-883d-2056f345b6f3_113_90_Crop_.jpg": {
-              "http": "200",
-              "bytes": 3137,
-              "jpeg": true,
-              "sha": "4efd989c2be7f7a7d9d326d35f25d244437fa58f22d2f34f3a2c5ffa00b942f2"
-            },
-            "https://raanananet.co.il/dyncontent/tmp/251/2026_11_23_a7fa02eb-9292-4a7d-a3b4-e754a379ae3d_113_90_Crop_.jpg": {
-              "http": "200",
-              "bytes": 3391,
-              "jpeg": true,
-              "sha": "39c7af95c59fc2f4ba03983a0ae56ceaa80965da7277625445fca1976993aef9"
-            }
-          }
-        },
-        "owner_reported_reuse": {
-          "soccer": {
-            "image_id": 853403,
-            "articles": [
-              813252,
-              813336,
-              813361,
-              813363,
-              813364,
-              813393
-            ]
-          },
-          "basketball": {
-            "image_id": 852594,
-            "articles": [
-              812793,
-              813302,
-              813304,
-              813397
-            ]
-          }
-        },
-        "qualification": "Three football homepage cards independently share one canonical 113x90 JPEG and one SHA-256. Existing public crop retrieval works in controller environment, while approved candidate exact media and owner-side fetch remain pending. No post or file changed."
+        "runtime_scope": "Owner report confirms no restored binary verification route. Controller independently confirmed older local-news link; prior controller JPEG access does not establish owner workspace access or candidate rights.",
+        "observed_at": "2026-12-03T07:03:06.456Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json"
       },
       "last_observed_at": "2026-11-30T20:04:49.588Z",
       "latest_owner_queue_observation": {
@@ -10912,7 +10894,7 @@
       "classification": "writer_lease",
       "root_cause": "Owner matched active Desk assignment for already live Raziel story to writer lease denial; owner reports expiry 2026-11-28T10:40:00+02:00.",
       "next_action": "Existing authorized Desk assignment owner reconciles live article 124 and closes assignment 4, then verify the next normal writer acquisition.",
-      "last_seen_at": "2026-12-02T17:45:11Z",
+      "last_seen_at": "2026-12-03T07:03:06.456Z",
       "evidence": "ops/tlvnet-stability/observations/2026-11-27/e1e7bd73-82e4-8330-8432-8811075361c4.json",
       "updated_at": "2026-12-02T17:45:11Z",
       "impact": "Owner reports gating of new independent stories. Existing Raziel article and handball score update independently available on public site.",
@@ -10943,7 +10925,52 @@
         "homepage_and_section_links": true,
         "image_present": false
       },
-      "prevention": "Continue reconciling already-published identities against active Desk claims through the authorized owner flow. Verify acquisition and public readback in existing cycles."
+      "prevention": "Continue reconciling already-published identities against active Desk claims through the authorized owner flow. Verify acquisition and public readback in existing cycles.",
+      "latest_occurrence": {
+        "status": "known_production_blockers_reconfirmed",
+        "owner": {
+          "run_id": "66e392d3-62a0-8322-8c66-35131a578951",
+          "status": "completed",
+          "started_at": "2026-12-03T06:34:41.641853Z",
+          "completed_at": "2026-12-03T06:51:35.488076Z",
+          "scheduled_for": "2026-12-03T06:30:00Z",
+          "result_run_id": "66e392d3-62a0-8322-8c66-35131a578951",
+          "result_created_at": "2026-12-03T06:51:34.888800Z",
+          "result_matches_attempt": true,
+          "result_truncated": false,
+          "changed": true
+        },
+        "production_article_id_reported": 124,
+        "production_assignment_id_verified": false,
+        "assignment_reported_active": true,
+        "reported_writer_lock_result": "NULL",
+        "owner_report_commit": "cbe4110",
+        "public_home": {
+          "http": 200,
+          "url": "https://herzliyanet.co.il/",
+          "type": "text/html; charset=utf-8",
+          "heading": [
+            "מה קורה היום"
+          ]
+        },
+        "ads_txt": {
+          "http": 404,
+          "location": null
+        },
+        "missing_news_alias_sample": {
+          "http": 308,
+          "location": "/%D7%97%D7%93%D7%A9%D7%95%D7%AA"
+        },
+        "desk_site_info": {
+          "metadata_access_verified": true,
+          "title_only_check": "auto_review_rejected_possible_story_or_claim_write",
+          "production_write_path_verified": false
+        },
+        "staging_queue": 0,
+        "observed_at": "2026-12-03T07:03:06.456Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json"
+      },
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json"
     },
     {
       "id": "tlvnet-real-estate-unresolved-sde-dov-neighborhood-slug",
@@ -13019,12 +13046,19 @@
       "status": "open",
       "classification": "production_public_route",
       "first_seen_at": "2026-12-02T17:45:11Z",
-      "last_seen_at": "2026-12-02T17:45:11Z",
+      "last_seen_at": "2026-12-03T07:03:06.456Z",
       "observed_url": "https://herzliyanet.co.il/ads.txt",
       "http_status": 404,
       "evidence": "ops/incident-response/inbox/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32-herzliya-desk-assignment-ads-txt.json",
       "root_cause": "The current serving production deployment returns a Next.js 404 for both host aliases after redirect. Routing/configuration cause not established.",
-      "next_action": "Restore the approved production seller declarations at /ads.txt on the serving deployment; verify status and plain-text content."
+      "next_action": "Restore the approved production seller declarations at /ads.txt on the serving deployment; verify status and plain-text content.",
+      "latest_occurrence": {
+        "http": 404,
+        "url": "https://herzliyanet.co.il/ads.txt",
+        "at": "2026-12-03T07:03:06.456Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json"
+      },
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json"
     },
     {
       "id": "isnet-pages-event-cms-build-read-timeout",
@@ -13105,7 +13139,7 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-03/e89027a3-dcf0-8332-a1b6-eb3d040822a6.json"
     }
   ],
-  "last_review_runKey": "ops-2026-12-03-7c88d139-3c10-8332-b09e-5f32f7fd2245",
+  "last_review_runKey": "ops-2026-12-03-947813fa-93ec-8332-a735-a78d7619ff90",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
