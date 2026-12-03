@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T18:55:40Z",
+  "updated_at": "2026-12-03T20:25:28Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -13202,14 +13202,34 @@
     },
     {
       "id": "tlvnet-site-archive-expanded-256mib",
-      "status": "mitigated",
+      "status": "fixed_verified",
       "root_cause": "The expanded upload archive, including TAR padding, exceeded the provider's 256 MiB limit.",
-      "current_evidence": "Original publisher recovered a single release by removing a build-only output; the real estate publisher holds the target. Permanent mitigation still pending.",
+      "current_evidence": "Archive accepted and deployed; live custom-domain content, card placement and dispatch endpoint verified.",
       "source_report": "ops/incident-response/inbox/20261202-site-archive-expanded-limit-ded63f13.json",
       "next_action": "Add expanded tar headroom measurement and proven-safe build artifact controls. Prior site package recovered, preventive fix pending.",
-      "observed_at": "2026-12-02T15:53:03Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-12-02/ce640af4-4280-8322-a0de-c2b0d37d9cbc.json",
+      "observed_at": "2026-12-03T20:25:28Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/8e25992a-0834-832a-a209-1f71b9d0eb57.json",
       "latest_observation": {
+        "version": 856,
+        "source_commit": "e54abe4882080be535d54c551f29c251f5a52ae4",
+        "deployment_id": "appgdep_6b11cff56b3c8191971015a4616e772b",
+        "status": "succeeded",
+        "terminal_at": "2026-12-03T20:24:43.980013+00:00",
+        "observed_at": "2026-12-03T20:25:28Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-03/8e25992a-0834-832a-a209-1f71b9d0eb57.json",
+        "previous_compact_expanded_bytes": 270213120,
+        "expanded_tar_bytes": 263106560,
+        "expanded_limit": 268435456,
+        "headroom": 5328896,
+        "stored_expanded_bytes": 263014400,
+        "stored_hash": "sha256:eecbb64c07c8a2e560a95bf813e0fe988e18634f07e8128265f154ff9e39636c",
+        "previous_remote_failure": "Cloudflare Sandbox Worker request failed before receiving a response",
+        "previous_native_id": "appgdep_6b11c2dd0ce481918b3fb81e06213a8f",
+        "verified_publications": 2,
+        "live_writer_dispatch": true
+      },
+      "remaining": "Continue to measure the expanded archive before upload as media grows.",
+      "previous_mitigation_observation": {
         "at": "2026-12-03T07:43:46Z",
         "evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json",
         "original_expanded_bytes": 268943360,
@@ -13219,7 +13239,7 @@
         "version": 847,
         "permanent_fix_verified": false
       },
-      "remaining": "Integrate preflight into the next authorized release; address persistent packaging capacity while preserving licensed and runtime assets."
+      "change": "Compress copied specialist-ledger bytes in the Worker module at build time; lazy unpacking preserves all source records and agent dispatch inputs; no change to media or editorial data."
     },
     {
       "id": "herzliya-production-ads-txt-404",
@@ -13534,9 +13554,19 @@
       "occurrences": 1,
       "observed_at": "2026-12-03T17:58:49Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-03/a672fe96-5828-832e-ad64-4adec36cd48c.json"
+    },
+    {
+      "id": "tlvnet-sites-native-build-cloudflare-sandbox-no-response",
+      "status": "mitigated",
+      "root_cause": "Remote Sandbox Worker returned no response; underlying provider cause unconfirmed.",
+      "affected_version": 855,
+      "affected_deployment": "appgdep_6b11c2dd0ce481918b3fb81e06213a8f",
+      "workaround": "Validated local source-matched archive deployed successfully. Remote build path not retested.",
+      "observed_at": "2026-12-03T20:25:28Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/8e25992a-0834-832a-a209-1f71b9d0eb57.json"
     }
   ],
-  "last_review_runKey": "56ac05b9-15c0-832e-b75c-59375105ec45",
+  "last_review_runKey": "8e25992a-0834-832a-a209-1f71b9d0eb57",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
