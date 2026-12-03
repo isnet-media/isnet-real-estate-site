@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T20:13:38.186Z",
+  "updated_at": "2026-12-03T03:48:35.229Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -9370,9 +9370,19 @@
             46574195875,
             46574282401
           ]
+        },
+        {
+          "observed_at": "2026-12-03T03:48:35.229Z",
+          "workflow_run": 47029120996,
+          "job_id": 143989325516,
+          "source_commit": "e4df48270a52cdf4065b2e8774e119e2889f085d",
+          "status": "known_qa_failure_recurred",
+          "assertion": "Ofek verified future snapshot is empty; refresh the source evidence",
+          "deployment_not_blocked": true,
+          "evidence": "ops/tlvnet-stability/observations/2026-12-03/e89027a3-dcf0-8332-a1b6-eb3d040822a6.json"
         }
       ],
-      "last_seen_at": "2026-12-01T04:39:28.523Z",
+      "last_seen_at": "2026-12-03T03:38:30.0659560Z",
       "last_occurrence_evidence": "ops/tlvnet-stability/observations/2026-11-26/12e4fc1e-4994-8328-b563-ea4eb1f1ac1b.json",
       "snapshot_path_corrected": {
         "path": "events-preview/admin/data/ashdod-local-snapshot.json",
@@ -13014,9 +13024,87 @@
       "evidence": "ops/incident-response/inbox/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32-herzliya-desk-assignment-ads-txt.json",
       "root_cause": "The current serving production deployment returns a Next.js 404 for both host aliases after redirect. Routing/configuration cause not established.",
       "next_action": "Restore the approved production seller declarations at /ads.txt on the serving deployment; verify status and plain-text content."
+    },
+    {
+      "id": "isnet-pages-event-cms-build-read-timeout",
+      "status": "mitigated",
+      "classification": "upstream_timeout_at_predeploy_step",
+      "signature": "ISNET Pages / build_event_public_assets.py / CMS event record response read timeout",
+      "root_cause": "The build stopped on TimeoutError during JSON response-body read from the CMS event endpoint. The underlying network/provider cause is unconfirmed.",
+      "first_seen_at": "2026-12-03T02:49:31.1093816Z",
+      "last_seen_at": "2026-12-03T02:49:31.1093816Z",
+      "observed_at": "2026-12-03T03:48:35.229Z",
+      "source_commit": "913b6e9d89e652cd8ef00006ddddc7e7da810104",
+      "source_inbox": "ops/incident-response/inbox/47022470495-1.json",
+      "workflow_run_id": 47022470495,
+      "job_id": 143967332393,
+      "failed_step": "Build compact event listings and canonical sitemap",
+      "workflow_url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47022470495",
+      "failed_run_deployed": false,
+      "recovery": {
+        "run_id": 47029120996,
+        "job_id": 143989325516,
+        "source_commit": "e4df48270a52cdf4065b2e8774e119e2889f085d",
+        "workflow_url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47029120996",
+        "deployed_at": "2026-12-03T03:39:56Z",
+        "deploy_step": "success",
+        "marker_url": "https://isnet.co.il/deployment-version.json",
+        "marker_http": 200,
+        "run_attempt": 1,
+        "verified_at": "2026-12-03T03:48:35.229Z",
+        "public_scope": "Shared ISNET Pages release marker, not TLVNET or dataset completeness",
+        "event_public_health_run_id": 47029381599,
+        "event_feed_readback_run_id": 47029381579,
+        "previously_failed_step": "passed",
+        "script": "scripts/build_event_public_assets.py",
+        "failed_and_successful_script_blob": "df5168c69cfb1189978f47c4a2c3bdb71c12d420",
+        "controller_retries": 0,
+        "controller_code_changes": 0
+      },
+      "next_action": "Retain the prior deployment and existing guards on recurrence. Reconcile the next terminal release and its public marker, and investigate repeated timeouts without treating this recovery as a code fix.",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/e89027a3-dcf0-8332-a1b6-eb3d040822a6.json"
+    },
+    {
+      "id": "isnet-pages-bat-yam-source-status-connect-timeout",
+      "status": "mitigated",
+      "classification": "upstream_timeout_at_predeploy_step",
+      "signature": "ISNET Pages / verify_super_delivery.py / Bat Yam source-status connection timeout",
+      "root_cause": "The Bat Yam supermarket delivery source-status check stopped on curl exit 28 after a 45-second connection timeout. The underlying network/provider cause is unconfirmed.",
+      "first_seen_at": "2026-12-03T03:10:49.9220187Z",
+      "last_seen_at": "2026-12-03T03:10:49.9220187Z",
+      "observed_at": "2026-12-03T03:48:35.229Z",
+      "source_commit": "2b3f122cc45a4d32bd9b30fd10c0f8813628654c",
+      "source_inbox": "ops/incident-response/inbox/47025326616-1.json",
+      "workflow_run_id": 47025326616,
+      "job_id": 143976685395,
+      "failed_step": "Stage public assets without collector source and evidence",
+      "workflow_url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47025326616",
+      "failed_run_deployed": false,
+      "recovery": {
+        "run_id": 47029120996,
+        "job_id": 143989325516,
+        "source_commit": "e4df48270a52cdf4065b2e8774e119e2889f085d",
+        "workflow_url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47029120996",
+        "deployed_at": "2026-12-03T03:39:56Z",
+        "deploy_step": "success",
+        "marker_url": "https://isnet.co.il/deployment-version.json",
+        "marker_http": 200,
+        "run_attempt": 1,
+        "verified_at": "2026-12-03T03:48:35.229Z",
+        "public_scope": "Shared ISNET Pages release marker, not TLVNET or dataset completeness",
+        "event_public_health_run_id": 47029381599,
+        "event_feed_readback_run_id": 47029381579,
+        "previously_failed_step": "passed",
+        "script": "scripts/verify_super_delivery.py",
+        "failed_and_successful_script_blob": "911515113a8c9a50468d4a9f205e87513820848c",
+        "controller_retries": 0,
+        "controller_code_changes": 0
+      },
+      "next_action": "Retain the prior deployment and existing guards on recurrence. Reconcile the next terminal release and its public marker, and investigate repeated timeouts without treating this recovery as a code fix.",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/e89027a3-dcf0-8332-a1b6-eb3d040822a6.json"
     }
   ],
-  "last_review_runKey": "ops-2026-12-02-51647cb3-712c-8332-9a52-be5516771956",
+  "last_review_runKey": "ops-2026-12-03-e89027a3-dcf0-8332-a1b6-eb3d040822a6",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
