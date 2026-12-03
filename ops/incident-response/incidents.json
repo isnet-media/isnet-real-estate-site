@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T20:25:28Z",
+  "updated_at": "2026-12-03T21:23:01Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -13564,9 +13564,28 @@
       "workaround": "Validated local source-matched archive deployed successfully. Remote build path not retested.",
       "observed_at": "2026-12-03T20:25:28Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-03/8e25992a-0834-832a-a209-1f71b9d0eb57.json"
+    },
+    {
+      "id": "tlvnet-consumer-recovery-bank-review-projection",
+      "status": "fixed_verified",
+      "root_cause": "Restored AI image's bank row lacked its required visual_review projection, although the owner's signed provenance contained the actual visual review.",
+      "change": "Copied the review text verbatim from the checksum-verified provenance to the bank row. No image or body changed.",
+      "validation": "254 JPEG rights/evidence/bytes audit, exact original review and content, worker build and actual public image and credit verified.",
+      "remaining": "Two other original consumer items require separate owner refresh. Mobile presentation of this release remains pending.",
+      "release": {
+        "version": 857,
+        "source_commit": "15c003b3dd6853f77a77b3967dbcfe7cb6625f4f",
+        "deployment_id": "appgdep_6b11dd5cbe448191beb9266e31cd3b07",
+        "status": "succeeded",
+        "terminal_at": "2026-12-03T21:22:22.912604+00:00",
+        "observed_at": "2026-12-03T21:23:01Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-03/0ff0e5fb-d28c-832a-8185-965cbd995601.json"
+      },
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/0ff0e5fb-d28c-832a-8185-965cbd995601.json",
+      "observed_at": "2026-12-03T21:23:01Z"
     }
   ],
-  "last_review_runKey": "8e25992a-0834-832a-a209-1f71b9d0eb57",
+  "last_review_runKey": "0ff0e5fb-d28c-832a-8185-965cbd995601",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
