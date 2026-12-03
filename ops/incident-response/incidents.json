@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T16:48:56Z",
+  "updated_at": "2026-12-03T17:58:49Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -10149,12 +10149,12 @@
       "status": "open",
       "classification": "media/binary_access_and_rights",
       "root_cause": "Owner runtime reported DNS failures and could not fetch exact candidate or adjacent-image bytes. That environment capability remains unresolved.",
-      "impact": "26 active owner items, up from 24. No new local news in the current report. The November 25 article remains in the live news module while the four homepage leads are dated November 18–19.",
+      "impact": "32 active records are waiting in the owner queue. The controller retrieved the exact already-public JPEG cited by the owner and five neighboring homepage card JPEGs. Owner-runtime repeatability and candidate media remain open.",
       "mitigation": "Resolve non-private get_file URL against the matching public website, follow its canonical redirect, verify status, MIME and image signature, then hash served bytes. Keep same file variant for comparisons and separately check candidate authorization.",
       "prevention": "Run byte and rights checks independently from CMS metadata and distinguish source bytes from served crops.",
       "next_action": "Provide tested public JPEG URLs and SHA-256 as comparison samples in the existing incident. Existing writer must obtain a relevant asset with reuse rights and verify its exact bytes through the supported route; verify new article takes the homepage lead. The sports desk should review repeated illustration IDs in this target, with distinct authorized media if its policy requires replacement.",
       "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
-      "last_seen_at": "2026-12-03T07:03:06.456Z",
+      "last_seen_at": "2026-12-03T17:58:49Z",
       "evidence": "ops/tlvnet-stability/observations/2026-11-27/e1e7bd73-82e4-8330-8432-8811075361c4.json",
       "occurrences": [
         {
@@ -10310,6 +10310,14 @@
           "queued": 26,
           "observed_at": "2026-12-02T06:56:39.000Z",
           "evidence": "ops/tlvnet-stability/observations/2026-12-02/58ba4bf8-f800-8326-a8ad-f55ba6947cda.json"
+        },
+        {
+          "controller_run": "a672fe96-5828-832e-ad64-4adec36cd48c",
+          "owner_run_id": "2c2cfba9-28b4-8325-a760-9b74fafaba3c",
+          "kind": "controller_verified_exact_public_jpeg_and_current_adjacent_crops_owner_gate_open",
+          "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
+          "observed_at": "2026-12-03T17:58:49Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-03/a672fe96-5828-832e-ad64-4adec36cd48c.json"
         }
       ],
       "first_reported_date": "2026-11-24",
@@ -10474,6 +10482,82 @@
         "owner_report": "ops/agent-harmony/releases/raanana-news-2026-12-02-1400.json",
         "observed_at": "2026-12-02T12:12:31Z",
         "evidence": "ops/tlvnet-stability/observations/2026-12-02/8effb221-a9e8-8322-b9bc-1d2e8b462fcf.json"
+      },
+      "latest_tested_media": {
+        "owner": {
+          "task_id": "Automation_845f7ef0033c8191b7490e0dc5748754",
+          "title": "כתב חדשות — רעננה",
+          "run_id": "2c2cfba9-28b4-8325-a760-9b74fafaba3c",
+          "recorded_status": "completed",
+          "started_at": "2026-12-03T16:59:58.319283Z",
+          "completed_at": "2026-12-03T17:02:40.854734Z",
+          "result_run_id": "2c2cfba9-28b4-8325-a760-9b74fafaba3c",
+          "result_created_at": "2026-12-03T17:02:39.822227Z",
+          "result_matches_attempt": true,
+          "result_truncated": false,
+          "enabled": true
+        },
+        "active_queue": 32,
+        "expired": 6,
+        "new_drafts": 2,
+        "new_owner_publications": 0,
+        "owner_report": "ops/agent-harmony/releases/raanana-news-2026-12-03-1900.json",
+        "source_inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
+        "owner_download_still_blocked": true,
+        "writer_repeatability_verified": false,
+        "status": "controller_verified_exact_public_jpeg_and_current_adjacent_crops_owner_gate_open",
+        "existing_media": {
+          "file_id": 854423,
+          "authorized_public_route": "https://raanananet.co.il/file/854423",
+          "http": 200,
+          "url": "https://raanananet.co.il/File/854423.jpg",
+          "mime": "image/jpeg",
+          "bytes": 93773,
+          "jpeg": true,
+          "sha256": "299fbdf4537df4d59c9bede2d779cd9865fb63605b408f586ed0821c151b854d",
+          "provenance_scope": "Published culture asset used as a download control only."
+        },
+        "adjacent_media": [
+          {
+            "link": "https://raanananet.co.il/%d7%97%d7%93%d7%a9%d7%95%d7%aa/raanana-35-million-six-infrastructure-projects-20261119",
+            "image": "https://raanananet.co.il/dyncontent/tmp/43/2026_11_15_a1813441-2b76-41a9-9196-920f69766862_385_276_Crop_.jpg",
+            "http": 200,
+            "bytes": 35716,
+            "sha256": "4498e1143e00a917bf7f748a48a745b9f5e03956cacde39c4d5d199d9712a21d"
+          },
+          {
+            "link": "https://raanananet.co.il/%d7%a7%d7%94%d7%99%d7%9c%d7%94/%d7%9e%d7%97%d7%a0%d7%94-%d7%94%d7%9e%d7%97%d7%a0%d7%95%d7%aa-%d7%94%d7%a2%d7%95%d7%9c%d7%99%d7%9d-%d7%91%d7%a8%d7%a2%d7%a0%d7%a0%d7%94-%d7%a2%d7%95%d7%91%d7%a8-%d7%a9%d7%99%d7%a4%d7%95%d7%a5-%d7%91%d7%9b-1-5-%d7%9e%d7%99%d7%9c%d7%99%d7%95%d7%9f-%d7%a9%d7%a7%d7%9c-812181",
+            "image": "https://raanananet.co.il/dyncontent/tmp/127/2026_11_18_ef0304c7-647b-4444-9cbe-dcbbaf19ed7d_113_90_Crop_.jpg",
+            "http": 200,
+            "bytes": 4060,
+            "sha256": "b9a05e78f484a1e965ec8957b242142ad113da3c9e2aa7e8d13b0af642d7c639"
+          },
+          {
+            "link": "https://raanananet.co.il/%d7%97%d7%93%d7%a9%d7%95%d7%aa/%d7%94%d7%99%d7%95%d7%9d-%d7%95%d7%9e%d7%97%d7%a8-%d7%91%d7%a8%d7%a2%d7%a0%d7%a0%d7%94-%d7%97%d7%a1%d7%99%d7%9e%d7%95%d7%aa-%d7%91%d7%a8%d7%97%d7%95%d7%91%d7%95%d7%aa-%d7%9e%d7%9b%d7%91%d7%99-%d7%95%d7%90%d7%9c%d7%a4%d7%a1%d7%99-%d7%91%d7%a9%d7%a2%d7%95%d7%aa-%d7%94%d7%99%d7%95%d7%9d-812989",
+            "image": "https://raanananet.co.il/dyncontent/tmp/194/2026_11_25_bb786d2d-adc6-46c7-9c2e-e14f4b8d40e2_113_90_Crop_.jpg",
+            "http": 200,
+            "bytes": 5626,
+            "sha256": "2791333c0d34c9f95c6c2fdb91d3257d7ff7727b07cb3affb329e46c357ceb18"
+          },
+          {
+            "link": "https://raanananet.co.il/%d7%97%d7%93%d7%a9%d7%95%d7%aa/raanana-daycare-release-parent-support-20261124",
+            "image": "https://raanananet.co.il/dyncontent/tmp/82/2026_11_24_cd8fd380-e567-4d77-908d-ffcf8ee1ddf8_113_90_Crop_.jpg",
+            "http": 200,
+            "bytes": 2870,
+            "sha256": "a62e177a3ee1bb0ee8742ea2b82c81c48e1002eb5fa8d22ec123d977b176627b"
+          },
+          {
+            "link": "https://raanananet.co.il/%d7%a7%d7%94%d7%99%d7%9c%d7%94/raanana-community-mediation-20261124",
+            "image": "https://raanananet.co.il/dyncontent/tmp/74/2026_11_24_7aec4813-e57f-45de-b3f5-6c279e5c5cc2_113_90_Crop_.jpg",
+            "http": 200,
+            "bytes": 3662,
+            "sha256": "9a7ad0f4ec41ff3b647ab0c73435590da4a08ff9dec99fc443ab57e56e0dfa69"
+          }
+        ],
+        "candidate_approved": false,
+        "next_action": "Existing Raanana owner should use the established byte-capable workspace for the same website, verify candidate image rights and exact bytes, and compare against fresh neighboring card crops in the matching variant. Then verify new owner publication and desktop/mobile display. Existing culture asset is a public retrieval control only.",
+        "observed_at": "2026-12-03T17:58:49Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-03/a672fe96-5828-832e-ad64-4adec36cd48c.json"
       }
     },
     {
@@ -13379,9 +13463,31 @@
       "next_action": "Keep the existing validation guard and last good public data. Group repeat 503s by dependency and stage; change retry behavior only if repeated failures justify a bounded regression-tested fix.",
       "observed_at": "2026-12-03T16:48:56Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-03/92a5110e-fab8-832e-a165-d3808be0d57c.json"
+    },
+    {
+      "id": "herzliya-production-missing-article-soft-404",
+      "status": "open",
+      "classification": "production_route_returns_category_for_unknown_path",
+      "root_cause": "The production fallback redirects the missing sample path to /section/8 (HTTP 200). The implementation cause is unverified.",
+      "impact": "A request for a missing path appears successful and lands on a category page.",
+      "next_action": "The existing production routing owner should correct the fallback for missing article paths so they return HTTP 404, while retaining any intended redirects and valid article/category routing. Verify both a missing route and existing article and section after the authorized change.",
+      "owner_task_id": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
+      "owner_run_id": "ac42d1a4-f098-8332-bf6c-fbff76a6c1df",
+      "public_probe": {
+        "requested": "https://herzliyanet.co.il/qa-not-found-evening-20261203",
+        "http": 200,
+        "url": "https://herzliyanet.co.il/section/8",
+        "mime": "text/html; charset=utf-8"
+      },
+      "inbox": "ops/incident-response/inbox/20261203-herzliya-unknown-url-soft404-a672fe96.json",
+      "first_seen_at": "2026-12-03T17:58:49Z",
+      "last_seen_at": "2026-12-03T17:58:49Z",
+      "occurrences": 1,
+      "observed_at": "2026-12-03T17:58:49Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/a672fe96-5828-832e-ad64-4adec36cd48c.json"
     }
   ],
-  "last_review_runKey": "92a5110e-fab8-832e-a165-d3808be0d57c",
+  "last_review_runKey": "a672fe96-5828-832e-ad64-4adec36cd48c",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
