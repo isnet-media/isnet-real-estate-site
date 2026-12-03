@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T14:16:48Z",
+  "updated_at": "2026-12-03T16:48:56Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -12345,7 +12345,16 @@
       "next_action": "Existing film owner should source and verify a rights-cleared matching poster, record the credit and hash, and verify the published card.",
       "first_seen_at": "2026-11-29T18:54:14.000Z",
       "last_seen_at": "2026-11-29T18:54:14.000Z",
-      "reported_runKey": "ops-2026-11-29-da4eb19e-4af0-8320-b5f5-8b6b1f73e28f"
+      "reported_runKey": "ops-2026-11-29-da4eb19e-4af0-8320-b5f5-8b6b1f73e28f",
+      "latest_related_card_sample": {
+        "card_title": "הכריסטופרים",
+        "url": "https://tlvnet.com/guide/movie.html?id=lev-tlv-ad3abfff3d9c",
+        "poster_present": false,
+        "owner_release_version": 853,
+        "retained_with_current_film_owner": true,
+        "observed_at": "2026-12-03T16:48:56Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-03/92a5110e-fab8-832e-a165-d3808be0d57c.json"
+      }
     },
     {
       "id": "isnet-pages-yavne-listing-regression-uses-live-clock",
@@ -13186,7 +13195,16 @@
         "controller_code_changes": 0
       },
       "next_action": "Retain the prior deployment and existing guards on recurrence. Reconcile the next terminal release and its public marker, and investigate repeated timeouts without treating this recovery as a code fix.",
-      "evidence": "ops/tlvnet-stability/observations/2026-12-03/e89027a3-dcf0-8332-a1b6-eb3d040822a6.json"
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/e89027a3-dcf0-8332-a1b6-eb3d040822a6.json",
+      "latest_related_recurrence": {
+        "incident_id": "isnet-pages-bat-yam-source-status-http-503",
+        "http": 503,
+        "status": "mitigated",
+        "same_stage": true,
+        "workflow_run_id": 47152147128,
+        "observed_at": "2026-12-03T16:48:56Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-03/92a5110e-fab8-832e-a165-d3808be0d57c.json"
+      }
     },
     {
       "id": "tlvnet-rabin-facebook-article-excluded",
@@ -13318,9 +13336,52 @@
       "inbox": "ops/incident-response/inbox/20261203-herzliya-126-caption-stale-20c78780.json",
       "evidence": "ops/tlvnet-stability/observations/2026-12-03/20c78780-7c14-832e-baa9-f335bfb74ecb.json",
       "public_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-winter-beaches-closed-20261203-20261203"
+    },
+    {
+      "id": "isnet-pages-bat-yam-source-status-http-503",
+      "status": "mitigated",
+      "classification": "upstream_http_503_predeploy_stage",
+      "signature": "shared-pages / Bat Yam supermarket snapshot / HTTP 503 in predeploy stage",
+      "root_cause": "The published runner's check saw HTTP 503 from the Bat Yam supermarket snapshot in the pre-deploy asset stage. Upstream reason was not established.",
+      "first_seen_at": "2026-12-03T16:35:49Z",
+      "last_seen_at": "2026-12-03T16:35:49Z",
+      "first_attempt": {
+        "run_id": 47152147128,
+        "attempt": 1,
+        "job_id": 144416222266,
+        "source_commit": "1e6a68f83c1523d84fbc3bdc28355fab1004f7ed",
+        "captured_at": "2026-12-03T16:36:02.798Z",
+        "completed_at": "2026-12-03T16:35:49Z",
+        "failed_step": "Stage public assets without collector source and evidence",
+        "http": 503,
+        "workflow_url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47152147128"
+      },
+      "recovery": {
+        "attempt": 2,
+        "run_id": 47152147128,
+        "status": "success",
+        "same_source": true,
+        "failed_stage_now": "success",
+        "updated_at": "2026-12-03T16:41:59Z"
+      },
+      "public_marker": {
+        "http": 200,
+        "url": "https://isnet.co.il/deployment-version.json",
+        "public_marker": {
+          "source_commit": "339dc2f75d7e044eb4b00896b7cc2d7d3417aff4",
+          "run_id": "47153729377"
+        },
+        "matching_newer_run": true
+      },
+      "occurrences": 1,
+      "related_incident": "isnet-pages-bat-yam-source-status-connect-timeout",
+      "inbox": "ops/incident-response/inbox/47152147128-1.json",
+      "next_action": "Keep the existing validation guard and last good public data. Group repeat 503s by dependency and stage; change retry behavior only if repeated failures justify a bounded regression-tested fix.",
+      "observed_at": "2026-12-03T16:48:56Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/92a5110e-fab8-832e-a165-d3808be0d57c.json"
     }
   ],
-  "last_review_runKey": "20c78780-7c14-832e-baa9-f335bfb74ecb",
+  "last_review_runKey": "92a5110e-fab8-832e-a165-d3808be0d57c",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
