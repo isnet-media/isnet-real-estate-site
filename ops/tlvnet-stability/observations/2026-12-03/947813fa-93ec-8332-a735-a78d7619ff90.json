@@ -1,0 +1,578 @@
+{
+  "schema_version": 1,
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "run_id": "947813fa-93ec-8332-a735-a78d7619ff90",
+  "runKey": "ops-2026-12-03-947813fa-93ec-8332-a735-a78d7619ff90",
+  "status": "morning_news_verified_city_publication_blockers_persist",
+  "private_definition_revision": 5,
+  "policy_version": "2026-11-15/1.2",
+  "observed_at": "2026-12-03T07:03:06.456Z",
+  "evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json",
+  "scheduled_for": "2026-12-03T06:35:00Z",
+  "started_at": "2026-12-03T06:51:44.793845Z",
+  "private_policy_read": {
+    "revision": 5,
+    "checksum": "250c96a9d749d371f73db51e62fc231a5623ed70da0418c5f80df3b80f4a8b07",
+    "last_read_at": "2026-12-03 06:58:30.969328+00"
+  },
+  "desk_staging": {
+    "checked_at": "2026-12-03 06:58:49.03379+00",
+    "health": {
+      "handoff_failed": 3,
+      "last_backup_at": "2026-12-03T01:15:00.08363+00:00",
+      "last_migration": "20261202_080000_desk_direct",
+      "failed_backups_7d": 0,
+      "hours_since_backup": 5.730263933333333,
+      "autopublish_enabled": false,
+      "handoff_stuck_over_2h": 0
+    },
+    "backups": [
+      {
+        "ok": true,
+        "kind": "db",
+        "created_at": "2026-12-03T02:41:04.194531+00:00"
+      },
+      {
+        "ok": true,
+        "kind": "media",
+        "created_at": "2026-12-03T03:10:04.776349+00:00"
+      }
+    ],
+    "reconcile": {
+      "status": "succeeded",
+      "end_time": "2026-12-03T06:50:00.023792+00:00",
+      "start_time": "2026-12-03T06:50:00.020225+00:00"
+    },
+    "queue": {
+      "queued": 0,
+      "oldest_created_at": null
+    },
+    "checks": {
+      "reconcile_healthy": true,
+      "herzliya_queue_empty": true,
+      "db_backup_healthy": true,
+      "media_backup_healthy": true
+    },
+    "backup_age_minutes": {
+      "db": 258,
+      "media": 229
+    },
+    "reconcile_age_minutes": 9,
+    "evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json"
+  },
+  "sites": {
+    "version": 845,
+    "source_commit": "02b32e2764a96fe50975c3b51a26dcbe4f3badbc",
+    "deployment_id": "appgdep_6b110a3f817c81919480d72500859f7c",
+    "status": "succeeded",
+    "lease_state": "free"
+  },
+  "release_queue": {
+    "sports_handoff": {
+      "path": "ops/incident-response/inbox/20261202T1920Z-controller-sports-scope-handoff-5ee81d90.json",
+      "status": "handoff_requires_original_owner_review",
+      "drafts": 3,
+      "original_owner_approved": 0
+    },
+    "pending_task_run_ids": [
+      "f177b9fd-b3e0-832f-8c0e-29cd750fa2ce",
+      "35627138-33b4-8327-b96f-b635eab805de",
+      "765a8048-7b6c-8330-802c-3618ffe4b0d2",
+      "076a1e45-12c4-8320-84a9-bc87f93f9b9f",
+      "cdc90dbd-59a8-8323-b041-57d3749be908",
+      "ed12afe1-34c4-832e-83ce-709c5364a480",
+      "d059e2e1-4ce4-832a-a196-e700a4987568",
+      "59be68f0-9808-8330-ae8f-a5ff7aeb758e",
+      "6c1cdf34-f030-8330-942b-23fecda6f3ba"
+    ],
+    "current_network_sports_run": {
+      "run_id": "6c1cdf34-f030-8330-942b-23fecda6f3ba",
+      "status": "in_progress",
+      "started_at": "2026-12-03T06:57:31.843527Z",
+      "completed_at": null,
+      "scheduled_for": "2026-12-03T07:00:00Z",
+      "result_run_id": "a828e096-c2a0-8320-9866-81791cf4b38b",
+      "result_created_at": "2026-12-02T19:12:56.853919Z",
+      "result_matches_attempt": false,
+      "result_truncated": false,
+      "changed": true
+    }
+  },
+  "owner_run_checks": {
+    "Automation_b3345c399b988191a1ba9848e3e3668b": {
+      "run_id": "4b1ccf6f-a0ec-832a-a180-53062fa88b26",
+      "status": "completed",
+      "started_at": "2026-12-03T05:55:46.247945Z",
+      "completed_at": "2026-12-03T06:25:10.698875Z",
+      "scheduled_for": "2026-12-03T06:00:00Z",
+      "result_run_id": "4b1ccf6f-a0ec-832a-a180-53062fa88b26",
+      "result_created_at": "2026-12-03T06:25:10.149846Z",
+      "result_matches_attempt": true,
+      "result_truncated": false,
+      "changed": true
+    },
+    "Automation_499e6c8b36648191a9f8f102b0d5d6fe": {
+      "run_id": "59be68f0-9808-8330-ae8f-a5ff7aeb758e",
+      "status": "completed",
+      "started_at": "2026-12-02T19:02:38.343153Z",
+      "completed_at": "2026-12-02T19:31:06.612251Z",
+      "scheduled_for": "2026-12-02T19:00:00Z",
+      "result_run_id": "59be68f0-9808-8330-ae8f-a5ff7aeb758e",
+      "result_created_at": "2026-12-02T19:31:06.209410Z",
+      "result_matches_attempt": true,
+      "result_truncated": false,
+      "changed": false
+    },
+    "Automation_82add5edecd8819197814e83bac85a75": {
+      "run_id": "a6fea6d8-30f0-8325-bc21-85e05d44c188",
+      "status": "failed",
+      "started_at": "2026-12-02T15:22:33.810354Z",
+      "completed_at": "2026-12-02T15:52:38.695716Z",
+      "scheduled_for": "2026-12-02T14:00:00Z",
+      "result_run_id": "a6fea6d8-30f0-8325-bc21-85e05d44c188",
+      "result_created_at": "2026-12-02T15:52:34.977534Z",
+      "result_matches_attempt": true,
+      "result_truncated": false,
+      "changed": false
+    },
+    "Automation_a32c48a7ae848191a5769078a5c74a09": {
+      "run_id": "571fcc7b-8ec8-832f-966d-edd2ead0c4bc",
+      "status": "completed",
+      "started_at": "2026-12-02T10:36:19.700907Z",
+      "completed_at": "2026-12-02T10:56:08.557580Z",
+      "scheduled_for": "2026-12-02T10:00:00Z",
+      "result_run_id": "571fcc7b-8ec8-832f-966d-edd2ead0c4bc",
+      "result_created_at": "2026-12-02T10:56:08.080158Z",
+      "result_matches_attempt": true,
+      "result_truncated": false,
+      "changed": false
+    },
+    "Automation_53543605ce188191ba90f3f1979203dc": {
+      "run_id": "3d1513e7-e774-8329-867a-7ef1965f6f0c",
+      "status": "completed",
+      "started_at": "2026-12-02T07:04:23.880503Z",
+      "completed_at": "2026-12-02T07:34:04.828582Z",
+      "scheduled_for": "2026-12-02T07:00:00Z",
+      "result_run_id": "3d1513e7-e774-8329-867a-7ef1965f6f0c",
+      "result_created_at": "2026-12-02T07:34:04.455339Z",
+      "result_matches_attempt": true,
+      "result_truncated": false,
+      "changed": false
+    },
+    "Automation_e03d80ff914c8191a790fc66e7447826": {
+      "run_id": "a5e48f97-71b0-8330-a380-7534775a119b",
+      "status": "completed",
+      "started_at": "2026-12-02T10:55:32.925005Z",
+      "completed_at": "2026-12-02T11:22:13.347282Z",
+      "scheduled_for": "2026-12-02T11:00:00Z",
+      "result_run_id": "a5e48f97-71b0-8330-a380-7534775a119b",
+      "result_created_at": "2026-12-02T11:22:12.907593Z",
+      "result_matches_attempt": true,
+      "result_truncated": false,
+      "changed": false
+    },
+    "Automation_e2f02000cdf4819190022b85f4391076": {
+      "run_id": "736cf04e-39fc-832a-a6ce-9b57f0c24e40",
+      "status": "completed",
+      "started_at": "2026-12-02T12:03:56.681207Z",
+      "completed_at": "2026-12-02T12:12:02.494993Z",
+      "scheduled_for": "2026-12-02T12:00:00Z",
+      "result_run_id": "736cf04e-39fc-832a-a6ce-9b57f0c24e40",
+      "result_created_at": "2026-12-02T12:12:01.605683Z",
+      "result_matches_attempt": true,
+      "result_truncated": false,
+      "changed": false
+    },
+    "Automation_46f4cacaaa288191aad7b49de5a04ae7": {
+      "run_id": "7dbaf0d2-e658-8322-b8f4-79f0a93a749c",
+      "status": "completed",
+      "started_at": "2026-12-02T09:07:44.753279Z",
+      "completed_at": "2026-12-02T09:15:31.777728Z",
+      "scheduled_for": "2026-12-02T08:00:00Z",
+      "result_run_id": "7dbaf0d2-e658-8322-b8f4-79f0a93a749c",
+      "result_created_at": "2026-12-02T09:15:31.475098Z",
+      "result_matches_attempt": true,
+      "result_truncated": false,
+      "changed": false
+    },
+    "Automation_09c630803fe481919ccd2f476f0d6916": {
+      "run_id": "cb00e89e-d764-8324-952a-ab3260bd015c",
+      "status": "completed",
+      "started_at": "2026-12-02T09:13:02.418717Z",
+      "completed_at": "2026-12-02T09:15:33.807793Z",
+      "scheduled_for": "2026-12-02T08:00:00Z",
+      "result_run_id": "cb00e89e-d764-8324-952a-ab3260bd015c",
+      "result_created_at": "2026-12-02T09:15:33.041423Z",
+      "result_matches_attempt": true,
+      "result_truncated": false,
+      "changed": false
+    },
+    "Automation_845f7ef0033c8191b7490e0dc5748754": {
+      "run_id": "b85c93d2-b96c-8329-8e0b-d0eecf8fda95",
+      "status": "completed",
+      "started_at": "2026-12-03T06:04:28.772714Z",
+      "completed_at": "2026-12-03T06:07:31.514082Z",
+      "scheduled_for": "2026-12-03T06:00:00Z",
+      "result_run_id": "b85c93d2-b96c-8329-8e0b-d0eecf8fda95",
+      "result_created_at": "2026-12-03T06:07:31.104143Z",
+      "result_matches_attempt": true,
+      "result_truncated": false,
+      "changed": true
+    },
+    "Automation_50ecabf864448191ac5bee0edaecca74": {
+      "run_id": "4b3d4d16-5824-8330-990e-67c306315c49",
+      "status": "completed",
+      "started_at": "2026-11-29T08:35:26.635455Z",
+      "completed_at": "2026-11-29T08:38:46.825533Z",
+      "scheduled_for": "2026-11-29T08:00:00Z",
+      "result_run_id": "4b3d4d16-5824-8330-990e-67c306315c49",
+      "result_created_at": "2026-11-29T08:38:46.425838Z",
+      "result_matches_attempt": true,
+      "result_truncated": false,
+      "changed": false
+    },
+    "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a": {
+      "run_id": "66e392d3-62a0-8322-8c66-35131a578951",
+      "status": "completed",
+      "started_at": "2026-12-03T06:34:41.641853Z",
+      "completed_at": "2026-12-03T06:51:35.488076Z",
+      "scheduled_for": "2026-12-03T06:30:00Z",
+      "result_run_id": "66e392d3-62a0-8322-8c66-35131a578951",
+      "result_created_at": "2026-12-03T06:51:34.888800Z",
+      "result_matches_attempt": true,
+      "result_truncated": false,
+      "changed": true
+    },
+    "Automation_c1b175347cc481918eaba3cbaf3582d2": {
+      "run_id": "184b499f-aa4c-8333-84aa-2240330243cf",
+      "status": "completed",
+      "started_at": "2026-12-02T17:15:54.921207Z",
+      "completed_at": "2026-12-02T17:27:12.293727Z",
+      "scheduled_for": "2026-12-02T17:15:53.909167Z",
+      "result_run_id": "184b499f-aa4c-8333-84aa-2240330243cf",
+      "result_created_at": "2026-12-02T17:27:11.818898Z",
+      "result_matches_attempt": true,
+      "result_truncated": false,
+      "changed": false
+    },
+    "Automation_fa808d30470c8191b3eb981f197bbb1d": {
+      "run_id": "cdc90dbd-59a8-8323-b041-57d3749be908",
+      "status": "completed",
+      "started_at": "2026-12-01T05:56:49.274050Z",
+      "completed_at": "2026-12-01T06:24:11.630935Z",
+      "scheduled_for": "2026-12-01T06:00:00Z",
+      "result_run_id": "cdc90dbd-59a8-8323-b041-57d3749be908",
+      "result_created_at": "2026-12-01T06:24:11.151687Z",
+      "result_matches_attempt": true,
+      "result_truncated": false,
+      "changed": false
+    },
+    "Automation_29d3e70850b48191a6b03b0aa468fdc9": {
+      "run_id": "6c1cdf34-f030-8330-942b-23fecda6f3ba",
+      "status": "in_progress",
+      "started_at": "2026-12-03T06:57:31.843527Z",
+      "completed_at": null,
+      "scheduled_for": "2026-12-03T07:00:00Z",
+      "result_run_id": "a828e096-c2a0-8320-9866-81791cf4b38b",
+      "result_created_at": "2026-12-02T19:12:56.853919Z",
+      "result_matches_attempt": false,
+      "result_truncated": false,
+      "changed": true
+    },
+    "Automation_bd5d9910af90819197d16e9f82f62bdf": {
+      "run_id": "e6238d56-31dc-8333-a28f-e1790d38f753",
+      "status": "completed",
+      "started_at": "2026-12-01T08:13:31.665134Z",
+      "completed_at": "2026-12-01T08:18:33.918671Z",
+      "scheduled_for": "2026-12-01T08:00:00Z",
+      "result_run_id": "e6238d56-31dc-8333-a28f-e1790d38f753",
+      "result_created_at": "2026-12-01T08:18:33.383993Z",
+      "result_matches_attempt": true,
+      "result_truncated": false,
+      "changed": false
+    },
+    "Automation_f54c7428b898819199ebd8595d71aa14": {
+      "run_id": "05668f56-8428-832c-92be-5a34badf3b8e",
+      "status": "completed",
+      "started_at": "2026-11-29T17:30:24.382588Z",
+      "completed_at": "2026-11-29T17:50:26.844539Z",
+      "scheduled_for": "2026-11-29T17:29:54.082522Z",
+      "result_run_id": "05668f56-8428-832c-92be-5a34badf3b8e",
+      "result_created_at": "2026-11-29T17:50:26.616282Z",
+      "result_matches_attempt": true,
+      "result_truncated": false,
+      "changed": false
+    }
+  },
+  "actions": {
+    "count": 0,
+    "examined": 2,
+    "more": false,
+    "runs": [],
+    "from": "2026-12-03T05:24:07.806Z",
+    "pending": [],
+    "historical_remaining": 115,
+    "full_logs_read": 0
+  },
+  "inbox": {
+    "new_commits": [
+      {
+        "sha": "0b192ad6784bd6e4ddc558277f47db7d98e05b2d",
+        "at": "2026-12-03T06:07:14Z"
+      }
+    ],
+    "paths": [
+      "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json"
+    ],
+    "complete": true
+  },
+  "social": {
+    "new_rows": 0,
+    "end_reached": true,
+    "offset": 180,
+    "max_finished_at": "2026-12-02T19:00:15.564Z"
+  },
+  "provider_error_sample": {
+    "count": 15,
+    "limit": 15,
+    "bins": {
+      "404_meta": 8,
+      "404_favicon": 4,
+      "404_other": 2,
+      "404_news": 1
+    },
+    "worker_exceptions_in_sample": 0,
+    "continuous_availability": null
+  },
+  "public_readback": {
+    "status": "morning_news_release_independently_verified",
+    "tlvnet": {
+      "status": "published_verified",
+      "owner_task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+      "owner_run_id": "4b1ccf6f-a0ec-832a-a180-53062fa88b26",
+      "release_receipt_run_key": "2bf78012-0060-4c12-8e7b-fe02d0480b00",
+      "article": {
+        "http": 200,
+        "url": "https://tlvnet.com/news/tel-aviv-beaches-swimming-ban-rain-20261203",
+        "type": "text/html; charset=utf-8",
+        "heading": [
+          "איסור רחצה בחופי תל אביב–יפו אחרי הגשמים: אל תיכנסו לים"
+        ],
+        "paragraphs": 9,
+        "hero": [
+          "/photo-bank/assets/flash90-F261128RA213.jpg"
+        ],
+        "credits": [
+          "חוף תל אביב, 28.11.2026. צילום ארכיון: רחל אלרואי / פלאש 90"
+        ],
+        "metadata": {}
+      },
+      "photo": {
+        "http": 200,
+        "url": "https://tlvnet.com/photo-bank/assets/flash90-F261128RA213.jpg",
+        "type": "image/jpeg",
+        "bytes": 51598,
+        "jpeg": true,
+        "sha256": "74db2f575c2eff20b8817f4966fd46a908b3849efc875ef91366ac7109d5ad44"
+      },
+      "homepage": {
+        "http": 200,
+        "url": "https://tlvnet.com/",
+        "type": "text/html; charset=utf-8",
+        "heading": [
+          "בכיכר רבין יודעים מתי נגמרת היציקה. על איזה תאריך התושבים עוד יכולים לסמוך?"
+        ],
+        "article_link": true,
+        "placement": "linked, not main editorial lead"
+      },
+      "section": {
+        "http": 200,
+        "url": "https://tlvnet.com/news/",
+        "type": "text/html; charset=utf-8",
+        "heading": [
+          "חדשות תל אביב"
+        ],
+        "article_link": true
+      },
+      "source": {
+        "version": 845,
+        "source_commit": "02b32e2764a96fe50975c3b51a26dcbe4f3badbc",
+        "deployment_id": "appgdep_6b110a3f817c81919480d72500859f7c",
+        "status": "succeeded"
+      },
+      "terminal_at": "2026-12-03T06:21:04.398144+00:00",
+      "queue": {
+        "pending_ready": 0,
+        "pending_verification": 37,
+        "active_publication_blockers": 0,
+        "basis": "matched owner result"
+      },
+      "resident_updates": {
+        "owner_reported": 3,
+        "homepage_text_marker_matches": {
+          "water": true,
+          "hagana": true,
+          "ben_yehuda": false
+        },
+        "neighborhood_feed_count": 135,
+        "neighborhood_scope_note": "Neighborhood feed and resident-update panel are different projections; the 418 route text marker was not independently matched."
+      },
+      "dizengoff_corrected_photo_readback": {
+        "http": 200,
+        "jpeg": true,
+        "bytes": 75720,
+        "sha256": "9fd22b833c2cdab9e04feafb5f4860247e82d1a87cab88ec5bcb099deef871e4"
+      },
+      "desktop_visual_review": "owner reported",
+      "mobile_visual_review": "pending",
+      "observed_at": "2026-12-03T07:03:06.456Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json"
+    },
+    "raanana": {
+      "status": "blocked_writer_media_runtime_impact_increased",
+      "owner": {
+        "run_id": "b85c93d2-b96c-8329-8e0b-d0eecf8fda95",
+        "status": "completed",
+        "started_at": "2026-12-03T06:04:28.772714Z",
+        "completed_at": "2026-12-03T06:07:31.514082Z",
+        "scheduled_for": "2026-12-03T06:00:00Z",
+        "result_run_id": "b85c93d2-b96c-8329-8e0b-d0eecf8fda95",
+        "result_created_at": "2026-12-03T06:07:31.104143Z",
+        "result_matches_attempt": true,
+        "result_truncated": false,
+        "changed": true
+      },
+      "published_new": 0,
+      "pending": 29,
+      "newly_expired": 2,
+      "expired_total": 5,
+      "last_local_report": {
+        "id": 812989,
+        "created": "2026-11-25T11:40:34.683",
+        "public_url": "https://raanananet.co.il/חדשות/היום-ומחר-ברעננה-חסימות-ברחובות-מכבי-ואלפסי-בשעות-היום-812989"
+      },
+      "live_homepage_sample": {
+        "http": 200,
+        "url": "https://raanananet.co.il/",
+        "type": "text/html; charset=utf-8",
+        "heading": [],
+        "sample_ids": [
+          812989
+        ]
+      },
+      "source_report": "ops/agent-harmony/releases/raanana-news-2026-12-03-0800.json",
+      "inbox": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
+      "runtime_scope": "Owner report confirms no restored binary verification route. Controller independently confirmed older local-news link; prior controller JPEG access does not establish owner workspace access or candidate rights.",
+      "observed_at": "2026-12-03T07:03:06.456Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json"
+    },
+    "herzliya": {
+      "status": "known_production_blockers_reconfirmed",
+      "owner": {
+        "run_id": "66e392d3-62a0-8322-8c66-35131a578951",
+        "status": "completed",
+        "started_at": "2026-12-03T06:34:41.641853Z",
+        "completed_at": "2026-12-03T06:51:35.488076Z",
+        "scheduled_for": "2026-12-03T06:30:00Z",
+        "result_run_id": "66e392d3-62a0-8322-8c66-35131a578951",
+        "result_created_at": "2026-12-03T06:51:34.888800Z",
+        "result_matches_attempt": true,
+        "result_truncated": false,
+        "changed": true
+      },
+      "production_article_id_reported": 124,
+      "production_assignment_id_verified": false,
+      "assignment_reported_active": true,
+      "reported_writer_lock_result": "NULL",
+      "owner_report_commit": "cbe4110",
+      "public_home": {
+        "http": 200,
+        "url": "https://herzliyanet.co.il/",
+        "type": "text/html; charset=utf-8",
+        "heading": [
+          "מה קורה היום"
+        ]
+      },
+      "ads_txt": {
+        "http": 404,
+        "location": null
+      },
+      "missing_news_alias_sample": {
+        "http": 308,
+        "location": "/%D7%97%D7%93%D7%A9%D7%95%D7%AA"
+      },
+      "desk_site_info": {
+        "metadata_access_verified": true,
+        "title_only_check": "auto_review_rejected_possible_story_or_claim_write",
+        "production_write_path_verified": false
+      },
+      "staging_queue": 0,
+      "observed_at": "2026-12-03T07:03:06.456Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json"
+    },
+    "shared_isnet_marker": {
+      "production_marker": {
+        "source_commit": "d816202f6c1d0fc2f92b7435aa34cbe4f5dbb507",
+        "run_id": "47033241931",
+        "run_attempt": "1"
+      },
+      "marker_url": "https://isnet.co.il/deployment-version.json",
+      "http": 200,
+      "pages": {
+        "id": 47033241931,
+        "name": "Publish priceboard",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-03T04:10:29Z",
+        "updated_at": "2026-12-03T04:12:27Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47033241931",
+        "source_commit": "d816202f6c1d0fc2f92b7435aa34cbe4f5dbb507",
+        "run_attempt": 1,
+        "workflow_path": ".github/workflows/pages.yml",
+        "jobs": [
+          {
+            "id": 144002994700,
+            "name": "deploy",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "public_verified_scope": "Shared ISNET Pages release marker; event checks passed separately; not full editorial verification.",
+      "observed_at": "2026-12-03T04:53:30.042Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/7c88d139-3c10-8332-b09e-5f32f7fd2245.json"
+    }
+  },
+  "night": {
+    "last_owner_run_id": "3d1513e7-e774-8329-867a-7ef1965f6f0c",
+    "last_new_live_at": "2026-12-02T07:30:14.236472Z",
+    "last_new_magazine_at": "2026-11-07T18:00:12.650340+00:00",
+    "previous_verified_future_7d": 5,
+    "fresh_public_future_count": null,
+    "public_route_status": [
+      200,
+      200
+    ],
+    "after_today_url_date_sample": 2,
+    "today_url_date_sample": 1,
+    "exact_start_times_verified": false,
+    "dates": {
+      "/night/stories/clowns-of-philosophy-levontin-20261205": "2026-12-05",
+      "/night/stories/avigail-rose-levontin-20261206": "2026-12-06"
+    },
+    "same_owner_run": true,
+    "readback_basis": "ops/tlvnet-stability/observations/2026-12-03/7c88d139-3c10-8332-b09e-5f32f7fd2245.json"
+  },
+  "stability": {
+    "phase": "baseline_and_repairs",
+    "qualification_started_at": null,
+    "last_daily_summary_at": "2026-12-02T13:34:23Z"
+  },
+  "evidence_report": {
+    "status": "unavailable_in_connected_source",
+    "reason": "Report absent in the GitHub ops repository; the deployed Sites ref is not in that repository.",
+    "previous_check": "ops/tlvnet-stability/observations/2026-12-03/693e1f80-6a40-8332-80ed-249324b74cce.json"
+  },
+  "editorial_publications": 0,
+  "configuration_changes": 0,
+  "cost_measured": null
+}
