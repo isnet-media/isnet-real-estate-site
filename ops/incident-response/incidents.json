@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T13:23:29Z",
+  "updated_at": "2026-12-03T14:16:48Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -12687,12 +12687,12 @@
       "status": "awaiting_external_action",
       "classification": "access_and_server_configuration",
       "root_cause": "The owner reports the scoped account exists; the production environment's secure connection and server-side publish grant are missing. All three migration switches are off, and the writer lease returned NULL. No publication was attempted. Staging reconciliation independently succeeded and does not authorize production.",
-      "impact": "Herzliya production migration remains pending and the existing writer did not produce a new original in the checked owner run.",
+      "impact": "One owner publication through the existing scoped connector completed with both claims closed. Broader migration and new media intake remain open.",
       "next_action": "The authorized Desk infrastructure owner confirms the existing production secure connection and Herzliya-only server publication grant through the supported configuration, then validates the next normal writer lease before enabling the migration.",
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/1927caf2-031c-832a-be97-5f0e736b0730.json",
       "inbox": "ops/incident-response/inbox/1927caf2-031c-832a-be97-5f0e736b0730-herzliya-desk-production-gates.json",
       "observed_at": "2026-12-01T12:53:35Z",
-      "last_seen_at": "2026-12-01T12:53:35Z",
+      "last_seen_at": "2026-12-03T14:16:48Z",
       "occurrences": [
         {
           "owner_run_id": "5030ccd3-fd08-832e-ae29-93e829501c17",
@@ -12726,6 +12726,19 @@
         "owner_writer_lease": "NULL",
         "observed_at": "2026-12-01T17:57:30Z",
         "evidence": "ops/tlvnet-stability/observations/2026-12-01/578af1c9-b358-832a-90b9-680f7351b5e7.json"
+      },
+      "latest_owner_publication_recovery": {
+        "observed_at": "2026-12-03T14:16:48Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-03/20c78780-7c14-832e-baa9-f335bfb74ecb.json",
+        "owner_result_run_id": "7d939309-4c00-832d-92a3-c617320bc205",
+        "article_id": 126,
+        "live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-winter-beaches-closed-20261203-20261203",
+        "closed_claim_ids": [
+          7,
+          8
+        ],
+        "existing_bank_media_id": 25,
+        "local_new_upload_verified": false
       }
     },
     {
@@ -13266,7 +13279,7 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-03/d648ee19-0974-832e-8d1c-8a9f225711ba.json",
       "source_inbox": "ops/incident-response/inbox/20261203-d648ee19-herzliya-desk-local-image.json",
       "first_seen_at": "2026-12-03T12:44:20Z",
-      "last_seen_at": "2026-12-03T12:44:20Z",
+      "last_seen_at": "2026-12-03T14:16:48Z",
       "latest_interface_check": {
         "incident_id": "herzliya-desk-local-image-import-unavailable",
         "repo": "isnet-media/isnet-desk",
@@ -13277,10 +13290,37 @@
         "production_upload_verified": false,
         "observed_at": "2026-12-03T13:23:29Z",
         "evidence": "ops/tlvnet-stability/observations/2026-12-03/0402bdb2-16f4-832e-a08c-37f75ab44fd0.json"
+      },
+      "latest_owner_publication_recovery": {
+        "observed_at": "2026-12-03T14:16:48Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-03/20c78780-7c14-832e-baa9-f335bfb74ecb.json",
+        "owner_result_run_id": "7d939309-4c00-832d-92a3-c617320bc205",
+        "article_id": 126,
+        "live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-winter-beaches-closed-20261203-20261203",
+        "closed_claim_ids": [
+          7,
+          8
+        ],
+        "existing_bank_media_id": 25,
+        "local_new_upload_verified": false
       }
+    },
+    {
+      "id": "herzliya-desk-bank-illustration-caption-stale-context",
+      "status": "open",
+      "classification": "live_media_caption",
+      "root_cause": "The public caption includes bank credit wording tied to an unrelated prior story. The source-to-template mapping remains unverified.",
+      "impact": "Herzliya article 126 mentions the Apollonia collapse under an AI coastline illustration for beach closures.",
+      "next_action": "The current Herzliya owner can correct the caption with the existing assignment and verify the live image credit. Existing image rights and AI disclosure should remain preserved.",
+      "observed_at": "2026-12-03T14:16:48Z",
+      "last_seen_at": "2026-12-03T14:16:48Z",
+      "occurrences": 1,
+      "inbox": "ops/incident-response/inbox/20261203-herzliya-126-caption-stale-20c78780.json",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-03/20c78780-7c14-832e-baa9-f335bfb74ecb.json",
+      "public_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-winter-beaches-closed-20261203-20261203"
     }
   ],
-  "last_review_runKey": "d648ee19-0974-832e-8d1c-8a9f225711ba",
+  "last_review_runKey": "20c78780-7c14-832e-baa9-f335bfb74ecb",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
