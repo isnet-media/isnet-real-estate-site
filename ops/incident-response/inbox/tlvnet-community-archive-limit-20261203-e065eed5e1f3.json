@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "kind": "sites_publication_failure",
+  "reported_at": "2026-12-03T11:39:30.876Z",
+  "task_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+  "runKey": "community-20261203T105754Z-e065eed5e1f3",
+  "site_id": "appgprj_6aeb3c238d748191bf82c9cd9c653c32",
+  "target": "TLVNET-site",
+  "root_signature": "sites-expanded-archive-256MiB",
+  "status": "mitigated",
+  "failure": {
+    "stage": "save_site_version",
+    "source_commit": "09a5ca893e42ee549c3add91bc2e8be3206bf0d9",
+    "message": "Sites archive exceeds the 256 MiB expanded archive limit",
+    "expanded_file_bytes": 269214236,
+    "limit_bytes": 268435456
+  },
+  "recovery": {
+    "same_run": true,
+    "save_attempts": 2,
+    "deployments_started": 1,
+    "source_commit": "85387eaac8d3d90a03706a3898d1750f91d53026",
+    "version": 850,
+    "deployment_id": "appgdep_6b1153678f6c8191912b31bf88ac5516",
+    "deployment_status": "succeeded",
+    "public_url": "https://tlvnet.com/news/northwest-fruit-trees-courtyards-20261203",
+    "full_body_verified": true,
+    "served_asset_sha256": "d90d8fda9bed05689b1b67ffbdb0e0a3f7ea83d68807750f9509ac3172a72e6a",
+    "desktop_visual_review": "verified",
+    "mobile_visual_review": "pending",
+    "changes": [
+      "Lossless whitespace compaction of172 build-output JSON files saved1216944 bytes; parsed values checked identical.",
+      "One unreferenced2,665,298-byte oldguide image omitted only from package after authored-source/runtime inventory audit. Original Git image retained; no content/rights/DB/settings changes.",
+      "Final rawtar267161600 bytes passed conservative preflight; accepted platformarchive267059200 bytes."
+    ],
+    "regression_checks": [
+      "full current story/asset approvalhashes unchanged",
+      "liveGET200 fullbody,title,JPEGhash,AIcredit",
+      "home/section/afeka regional article references; exact8localities in livefeed",
+      "production deployment terminal succeeded"
+    ]
+  },
+  "remaining_work": "Add shared prepackage size preflight/headroom planning; this bounded packaging recovery is not proof of permanent prevention. Next full build may reinclude retained orphan unless shared pipeline addresses size. Preserve all published assets and owner changes.",
+  "controller_triggered": false,
+  "schedules_changed": false
+}
