@@ -124,7 +124,11 @@ with tempfile.TemporaryDirectory() as tmp:
     stage(root, output, cities=set())
     for name, html in fixtures.items():
         rendered = (output / name).read_text()
-        if name in placements:
+        if name.startswith('events-preview/ashdod/') and name in placements:
+            assert rendered.count('data-isnet-slot="events-inline"') == 1, name
+            assert rendered.count('https://desk.israelnet.co.il/ads/isnet-ads.js') == 1, name
+            assert 'adsbygoogle' not in rendered, name
+        elif name in placements:
             assert rendered.count('data-isnet-adsense') == 1, name
             assert 'async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3043177344534285"' in rendered
             assert f'<aside hidden data-placement="{placements[name]}" aria-hidden="true"></aside>' in rendered
@@ -139,10 +143,12 @@ with tempfile.TemporaryDirectory() as tmp:
     config.parent.mkdir()
     config.write_text('{"events-landing":"12345","astrology-forecast":"67890"}')
     stage(root, base / 'configured', cities=set())
-    for name, slot in {'events-preview/ashdod/index.html': '12345', 'astrology/aries/index.html': '67890'}.items():
+    for name, slot in {'astrology/aries/index.html': '67890'}.items():
         rendered = (base / 'configured' / name).read_text()
         assert rendered.count(f'data-ad-slot="{slot}"') == 1
         assert 'data-isnet-ad-style' in rendered
         assert 'data-ad-status="unfilled"' in rendered
     assert 'data-ad-slot' not in (base / 'configured' / 'astrology/index.html').read_text()
+    assert 'data-ad-slot' not in (base / 'configured' / 'events-preview/ashdod/index.html').read_text()
+    assert 'data-isnet-slot' in (base / 'configured' / 'events-preview/ashdod/index.html').read_text()
     print('PASS: only explicitly configured display units render and their responsive styles remain scoped')

@@ -26,6 +26,8 @@ function apply(root) {
       if (item.isDirectory()) {walk(file); continue;}
       if (!/\.html?$/i.test(item.name)) continue;
       const original = fs.readFileSync(file,'utf8'), rel = path.relative(root,file).replaceAll('\\','/');
+      // The Desk exclusively owns Ashdod pilot pages; privacy notices are not ad inventory.
+      if (/^events-preview\/ashdod\//.test(rel) || rel === 'privacy/index.html') continue;
       const html = preparePlacement(original,rel);
       const head = html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i);
       if (!head) {report.fragments.push(rel); continue;}

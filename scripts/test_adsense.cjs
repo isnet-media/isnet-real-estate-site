@@ -14,6 +14,13 @@ try {
   apply(root);const prepared=fs.readFileSync(path.join(root,'astrology/index.html'),'utf8');
   assert(prepared.includes('<section hidden data-isnet-ad-placement="astrology"'));assert(prepared.includes('8903576192'));assert(!prepared.includes('.push('));
   apply(root);assert.equal(fs.readFileSync(path.join(root,'astrology/index.html'),'utf8'),prepared);
+  fs.mkdirSync(path.join(root,'events-preview/ashdod'),{recursive:true});fs.mkdirSync(path.join(root,'privacy'));
+  const desk='<html><head></head><body><main><div data-isnet-slot="events-inline"></div></main><script async src="https://desk.israelnet.co.il/ads/isnet-ads.js"></script></body></html>';
+  fs.writeFileSync(path.join(root,'events-preview/ashdod/index.html'),desk);
+  fs.writeFileSync(path.join(root,'privacy/index.html'),'<html><head></head><body>Privacy</body></html>');
+  apply(root);
+  assert.equal(fs.readFileSync(path.join(root,'events-preview/ashdod/index.html'),'utf8'),desk);
+  assert(!fs.readFileSync(path.join(root,'privacy/index.html'),'utf8').includes('adsbygoogle'));
   const foreign='<head><script src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-123"></script></head>';
   fs.writeFileSync(path.join(root,'foreign.html'),foreign);assert.throws(()=>apply(root),/manual ownership/);assert.equal(fs.readFileSync(path.join(root,'foreign.html'),'utf8'),foreign);
   console.log('PASS: head placement, idempotency, publisher preservation, existing ads.txt, Outbrain and fragments');
