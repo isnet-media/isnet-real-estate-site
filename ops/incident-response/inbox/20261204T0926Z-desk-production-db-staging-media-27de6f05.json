@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "runKey": "27de6f05-aa98-832a-b088-80e17253f12d",
+  "observed_at": "2026-12-04T09:29:24Z",
+  "status": "new",
+  "signature": "desk-backup-distinct-production-db-and-staging-media",
+  "evidence": "ops/tlvnet-stability/observations/2026-12-04/27de6f05-aa98-832a-b088-80e17253f12d.json",
+  "incidents": [
+    {
+      "id": "desk-production-external-db-backup-missing-key",
+      "status": "awaiting_external_action",
+      "stage": "production",
+      "latest_attempt": "2026-12-04 02:40:35.420114+00",
+      "known_successes": 0,
+      "failed_7d": 5,
+      "cause": "Latest retained database backup record reports a missing backup key.",
+      "next_action": "Existing authorized Desk infrastructure owner configures the approved production backup key, verifies an encrypted offsite export and isolated restore, and checks production alert coverage."
+    },
+    {
+      "id": "desk-staging-external-media-backup-stale",
+      "status": "open",
+      "stage": "staging",
+      "latest_attempt": {
+        "ok": false,
+        "kind": "media",
+        "created_at": "2026-12-04T09:11:18.160372+00:00"
+      },
+      "cause": "Latest media backup reports failure. The underlying cause was not established by the staging read-only projection.",
+      "next_action": "Desk owner checks the failed media backup job and verifies the next successful offsite receipt."
+    }
+  ],
+  "checks": {
+    "staging": {
+      "queue": {
+        "count": 0,
+        "oldest_created_at": null
+      },
+      "health": {
+        "handoff_failed": 3,
+        "last_backup_at": "2026-12-04T01:15:00.045551+00:00",
+        "last_migration": "20261202_080000_desk_direct",
+        "failed_backups_7d": 0,
+        "hours_since_backup": 8.181921684722223,
+        "autopublish_enabled": false,
+        "handoff_stuck_over_2h": 0
+      },
+      "backups": [
+        {
+          "ok": true,
+          "kind": "db",
+          "created_at": "2026-12-04T02:41:04.345306+00:00"
+        },
+        {
+          "ok": false,
+          "kind": "media",
+          "created_at": "2026-12-04T09:11:18.160372+00:00"
+        }
+      ],
+      "reconcile": {
+        "status": "succeeded",
+        "end_time": "2026-12-04T09:20:00.146421+00:00",
+        "start_time": "2026-12-04T09:20:00.13638+00:00"
+      },
+      "observed_at": "2026-12-04T09:25:54.963616+00:00"
+    },
+    "production": {
+      "observed_at": "2026-12-04 09:26:23.371017+00",
+      "db": {
+        "observed_at": "2026-12-04 09:26:23.371017+00",
+        "kind": "db",
+        "successes_retained": 0,
+        "last_ok_at": null,
+        "last_run_at": "2026-12-04 02:40:35.420114+00",
+        "failed_7d": 5,
+        "latest_ok": false
+      },
+      "media": {
+        "observed_at": "2026-12-04 09:26:23.371017+00",
+        "kind": "media",
+        "successes_retained": 5,
+        "last_ok_at": "2026-12-04 03:10:31.090797+00",
+        "last_run_at": "2026-12-04 03:10:31.090797+00",
+        "failed_7d": 0,
+        "latest_ok": true
+      },
+      "missing_backup_key": true,
+      "receipt_scope": "No successful database export in retained production records."
+    }
+  }
+}
