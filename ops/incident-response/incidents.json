@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T09:29:24Z",
+  "updated_at": "2026-12-04T10:28:51Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -10968,28 +10968,61 @@
             "created_at": "2026-12-04T09:11:18.160372+00:00"
           },
           "prior_success": "2026-12-04T03:10:06.993786+00:00"
+        },
+        {
+          "at": "2026-12-04T10:28:51Z",
+          "run_id": "3d1b807f-c9b0-8326-a09b-8d110d504c96",
+          "status": "desk_staging_media_backup_recovery_verified",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-04/3d1b807f-c9b0-8326-a09b-8d110d504c96.json",
+          "recovery": {
+            "id": "desk-staging-external-media-backup-stale",
+            "status": "mitigated",
+            "environment": "staging",
+            "failed_receipt": {
+              "ok": false,
+              "kind": "media",
+              "created_at": "2026-12-04T09:11:18.160372+00:00"
+            },
+            "success_receipt": {
+              "ok": true,
+              "kind": "media",
+              "created_at": "2026-12-04T10:05:51.410806+00:00"
+            },
+            "observed_at": "2026-12-04T10:28:51Z",
+            "evidence": "ops/tlvnet-stability/observations/2026-12-04/3d1b807f-c9b0-8326-a09b-8d110d504c96.json",
+            "operator_context": "Separate operator report describes a deliberate missing-media test and cleanup. The controller verified the independent failure and recovery receipts; the drill actions and a full restore were not reproduced.",
+            "isolated_restore_verified": false
+          }
         }
       ],
-      "status": "regression",
+      "status": "mitigated",
       "classification": "backup_freshness",
       "root_cause": "Latest external media backup success crossed 26 hours. Cause of missing newer success is unconfirmed.",
-      "next_action": "Desk owner checks the failed media backup job and verifies the next successful offsite receipt.",
+      "next_action": "Monitor the next expected backup; independent full restore verification remains pending.",
       "inbox": "ops/incident-response/inbox/20261127-desk-staging-external-media-backup-age.json",
-      "last_seen_at": "2026-12-04T09:29:24Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-12-04/27de6f05-aa98-832a-b088-80e17253f12d.json",
-      "updated_at": "2026-12-04T09:29:24Z",
+      "last_seen_at": "2026-12-04T10:28:51Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-04/3d1b807f-c9b0-8326-a09b-8d110d504c96.json",
+      "updated_at": "2026-12-04T10:28:51Z",
       "freshness_alert_active": false,
-      "mitigation": "Supabase staging has a new successful external backup receipt within the 26-hour freshness threshold.",
+      "mitigation": "A newer successful offsite media receipt followed the failed staging attempt.",
       "recovery": {
-        "observed_at": "2026-11-28T03:22:48Z",
-        "receipt": {
+        "id": "desk-staging-external-media-backup-stale",
+        "status": "mitigated",
+        "environment": "staging",
+        "failed_receipt": {
+          "ok": false,
           "kind": "media",
-          "ok": true,
-          "created_at": "2026-11-28T03:10:08.426668+00:00"
+          "created_at": "2026-12-04T09:11:18.160372+00:00"
         },
-        "evidence": "ops/tlvnet-stability/observations/2026-11-28/baa864b9-bbc8-832c-a601-39d28cf490e1.json",
-        "restore_verified": false,
-        "permanent_fix_verified": false
+        "success_receipt": {
+          "ok": true,
+          "kind": "media",
+          "created_at": "2026-12-04T10:05:51.410806+00:00"
+        },
+        "observed_at": "2026-12-04T10:28:51Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-04/3d1b807f-c9b0-8326-a09b-8d110d504c96.json",
+        "operator_context": "Separate operator report describes a deliberate missing-media test and cleanup. The controller verified the independent failure and recovery receipts; the drill actions and a full restore were not reproduced.",
+        "isolated_restore_verified": false
       },
       "latest_inbox": "ops/incident-response/inbox/20261204T0926Z-desk-production-db-staging-media-27de6f05.json",
       "latest_failure": {
@@ -11005,8 +11038,8 @@
         "next_action": "Desk owner checks the failed media backup job and verifies the next successful offsite receipt.",
         "observed_at": "2026-12-04T09:29:24Z"
       },
-      "failure_alert_active": true,
-      "last_observed_at": "2026-12-04T09:29:24Z"
+      "failure_alert_active": false,
+      "last_observed_at": "2026-12-04T10:28:51Z"
     },
     {
       "id": "TLVNET/consumer/media-ingest/Commons-original-HTTP403",
@@ -13828,7 +13861,14 @@
             "inbox": "ops/incident-response/inbox/20261204T0926Z-desk-production-db-staging-media-27de6f05.json"
           }
         }
-      ]
+      ],
+      "latest_verification": {
+        "observed_at": "2026-12-04T10:28:51Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-04/3d1b807f-c9b0-8326-a09b-8d110d504c96.json",
+        "successes_retained": 0,
+        "last_run_at": "2026-12-04 02:40:35.420114+00",
+        "failed_7d": 5
+      }
     },
     {
       "id": "holon-event-refresh-generated-pages-rebase-conflict",
@@ -13880,7 +13920,7 @@
       ]
     }
   ],
-  "last_review_runKey": "27de6f05-aa98-832a-b088-80e17253f12d",
+  "last_review_runKey": "3d1b807f-c9b0-8326-a09b-8d110d504c96",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
