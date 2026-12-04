@@ -25,7 +25,7 @@ const cinemaFeed=JSON.parse(fs.readFileSync(path.join(root,city,'data/cinema.jso
 const russianScreening=cinemaFeed.movies.find(m=>m.id==='holon-film-fea489bf57ba');
 if(russianScreening&&russianScreening.venues.some(v=>v.sessions.some(s=>s.date>=data.events[0].start_date))){
  await page.locator('#cinemaSearch').fill('הקרב על הבית');
- const card=page.locator('#cinemaGrid .cinemaCard').filter({hasText:'בדיבוב לרוסית'});
+ const card=page.locator('#cinemaGrid .cinemaCard').filter({has:page.locator('h3 a[href="movie.html?id=holon-film-fea489bf57ba"]')});
  await card.waitFor();
  const label=await card.locator('.cinemaVenueBadges').innerText();
  assert(label.includes('סינמטק הילדים — מדיטק'));
