@@ -13,7 +13,10 @@ def decorate(content,name,suffix):
   content=content.replace("fetch('../ashdod/data/cinema.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()})","Promise.resolve({movies:[]})")
  if name=='category-landing.js':
   content=content.replace('ids.has(e.category)','window.HOLON_EVENTS.matches(e,ids)')
+ if Path(name).name=='movie.js':
+  content=content.replace('v.id==="cinema-city"?"סינמטק חולון":"HOT CINEMA DREAM STAGE"', 'v.name||""')
  if name.endswith('.js') and Path(name).name=='app.js':
+  content=content.replace('v.id==="cinema-city"?"סינמטק חולון":"HOT CINEMA DREAM STAGE"', 'v.name||""')
   content=content.replace("'<div class=\"cinemaCard__body\">'+","'<div class=\"cinemaCard__body\"><small class=\"imageCredit\">'+escapeHtml(movie.poster_credit||'')+'</small>'+")
   content=content.replace('fetch("category-fallbacks.json?v=20261005-21").then(r=>r.json()).catch(()=>({}))','Promise.resolve({})')
   content=content.replace('state.cinema=cinema.movies||[];', '''state.cinema=cinema.movies||[];const venueNames=new Map();state.cinema.forEach(m=>(m.venues||[]).forEach(v=>venueNames.set(v.id,v.name)));if($("cinemaFilters"))$("cinemaFilters").innerHTML='<button data-cinema="all" class="is-active">כל בתי הקולנוע</button>'+[...venueNames].map(([id,name])=>'<button data-cinema="'+escapeHtml(id)+'">'+escapeHtml(name)+'</button>').join('');''')

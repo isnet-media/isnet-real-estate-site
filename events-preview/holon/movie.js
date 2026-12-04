@@ -105,7 +105,7 @@ function renderRelated(movie,all){
     const img=m.poster_url||(m.trailer_youtube_id?"https://i.ytimg.com/vi/"+encodeURIComponent(m.trailer_youtube_id)+"/hqdefault.jpg":"");
     return '<a class="relatedCard" href="'+movieUrl(m.id)+'">'+
       '<div class="relatedCard__media">'+(img?'<img src="'+escapeHtml(img)+'" alt="" onerror="this.remove()">':'<div class="relatedFallback">🎬</div>')+'</div>'+
-      '<div class="relatedCard__body">'+(m.is_family?'<span class="miniBadge">ילדים ומשפחה</span>':'')+'<h3>'+escapeHtml(m.title)+'</h3><span>'+escapeHtml(m.venues.map(v=>v.id==="cinema-city"?"סינמטק חולון":"HOT CINEMA DREAM STAGE").join(" · "))+'</span></div>'+
+      '<div class="relatedCard__body">'+(m.is_family?'<span class="miniBadge">ילדים ומשפחה</span>':'')+'<h3>'+escapeHtml(m.title)+'</h3><span>'+escapeHtml(m.venues.map(v=>v.name||"").join(" · "))+'</span></div>'+
     '</a>';
   }).join("");
 }
