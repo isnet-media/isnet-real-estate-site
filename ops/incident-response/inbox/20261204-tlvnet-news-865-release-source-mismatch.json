@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "new_incident",
+  "incident_id": "tlvnet-news-865-release-source-mismatch",
+  "status": "open",
+  "signature": "TLVNET/news-release-evidence/lease-source-sha-does-not-match-saved-Sites-version",
+  "target": "TLVNET-site",
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "runKey": "eb60cb27-4fdc-8326-b517-9bf60a2a7da1",
+  "observed_at": "2026-12-04T17:39:12Z",
+  "evidence": "ops/tlvnet-stability/observations/2026-12-04/eb60cb27-4fdc-8326-b517-9bf60a2a7da1.json",
+  "owner": {
+    "task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+    "run_id": "b86015a9-505c-8332-b925-8d24e1250e94",
+    "recorded_status": "completed",
+    "scheduled_for": "2026-12-04T17:00:00Z",
+    "started_at": "2026-12-04T16:56:46.862260Z",
+    "completed_at": "2026-12-04T17:14:53.909806Z",
+    "result_run_id": "b86015a9-505c-8332-b925-8d24e1250e94",
+    "result_at": "2026-12-04T17:14:53.516600Z",
+    "result_matches_attempt": true
+  },
+  "owner_release_run_key": "news-20261204-evening-f546d099-044b-4718-972a-1c2c26be41d7",
+  "saved_version": {
+    "id": "appgdep_6b12f46920ac8191a10db6892c876988",
+    "version": 865,
+    "version_id": "appgprj_6aeb3c238d748191bf82c9cd9c653c32~appgver_06779d5ebd1881918c76dd575b650fb2",
+    "source_commit": "36f4f8f2f8c3c71406789e711e15110952c5e7b5",
+    "archive_hash": "sha256:5519726a2887c60477e5178647c60e6485544a859f08686656780d38bae494bd",
+    "status": "succeeded",
+    "terminal_at": "2026-12-04T17:12:57.662396+00:00"
+  },
+  "owner_lease_source_commit": "ae7631fb21b5753991db46575d0aa7fab7f9dca7",
+  "live_publications": [
+    "https://tlvnet.com/news/zohara-levitov-bike-path-sde-dov-20261204",
+    "https://tlvnet.com/news/festigal-university-rail-service-20261129"
+  ],
+  "root_cause": null,
+  "observed_failure": "Same terminal deployment and version ID are associated with two different source commits. The Sites saved version identifies the deployed archive; exact relation to the owner's lease source is unknown.",
+  "impact": "Public content is available and verified. Release provenance and exact reproducibility remain unverified.",
+  "next_action": "Existing news release owner checks the exact archive build commit against the editorial source commit. Keep both explicitly labeled if they represent different stages; if the lease receipt mislabeled the deployed commit, correct the receipt under existing ownership. No repeat deployment for a bookkeeping mismatch."
+}
