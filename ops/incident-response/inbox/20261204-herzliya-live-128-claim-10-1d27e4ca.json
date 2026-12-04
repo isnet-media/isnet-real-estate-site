@@ -1,0 +1,49 @@
+{
+  "kind": "incident_recurrence",
+  "incident_id": "herzliya-shared-writer-lease-null-20261127",
+  "status": "regression",
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "runKey": "1d27e4ca-7d90-8326-8721-8fbbe43f8e2d",
+  "observed_at": "2026-12-04T12:53:42Z",
+  "evidence": "ops/tlvnet-stability/observations/2026-12-04/1d27e4ca-7d90-8326-8721-8fbbe43f8e2d.json",
+  "desk_production": {
+    "article_id": 128,
+    "site_slug": "herzliya",
+    "claim_id": 10,
+    "claim_owner": "isnet-desk",
+    "status": "active",
+    "via_this_connector": false,
+    "article_status": "published",
+    "claim_closed": false,
+    "claim_lease_until": "2026-12-05 11:10:17.959+00",
+    "claim_updated_at": "2026-12-04 11:18:47.155+00",
+    "live_url_on_claim": null,
+    "connector_article_status_live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-desk-128-20261204/",
+    "db_observed_at": "2026-12-04 12:50:49.763314+00"
+  },
+  "comparison": {
+    "article_id": 127,
+    "claim_id": 9,
+    "status": "completed",
+    "claim_closed": true,
+    "via_this_connector": true
+  },
+  "live": {
+    "url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-desk-128-20261204",
+    "heading": "תושבי הרצליה משלמים את המחיר: שוב אלימות ברחובות, ושוב הרשויות ללא פתרון",
+    "body_paragraphs": 13,
+    "principal_image_loaded": true,
+    "principal_image_width": 1448,
+    "caption": "· צילום: אילוסטרציה מתוך תמונת מקור",
+    "home_link": true,
+    "mobile_review": "pending"
+  },
+  "owner_result": {
+    "run_id": "68f96c2d-f318-832a-a06a-d3dbaf6a7193",
+    "writer_lease_request": "NULL, reported by owner",
+    "report_commit": "fcbf8e9"
+  },
+  "root_cause": "A Desk-owned claim is still active with no live URL after its article is publicly served. Exact path that omitted close/reconcile has not been established. Earlier automation fix explicitly covers agent submissions, and article 127 on that path is confirmed closed.",
+  "previous_fix_reference": "54965490192aac11adac3ae485f88d79ee18b4a2",
+  "next_action": "The existing authorized ISNET Desk owner reconciles claim 10 to article 128's verified live URL, confirms closure, and tests that the next regular Herzliya writer acquisition succeeds. Compare the Desk-owned publication path against the agent path in staging before changing production code."
+}
