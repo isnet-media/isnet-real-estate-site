@@ -1,0 +1,26 @@
+{
+  "subsystem": "TLVNET Sites local build",
+  "owner_automation_id": "Automation_a32c48a7ae848191a5769078a5c74a09",
+  "runKey": "fcb1502c-43d7-4318-b1cb-3b8b83393bbd",
+  "recorded_at": "2026-12-04T10:50:20.541Z",
+  "status": "mitigated",
+  "normalized_cause": "ENOSPC workspace filesystem during framework build",
+  "evidence": {
+    "workspace_capacity": "20GB",
+    "initial_available": "268KB",
+    "build_error": "Out of diskspace; framework build and git index write failed before deployment"
+  },
+  "action": "Moved two previous economy release archives to temporary scratch storage; removed only own regenerable package-policy cache and incomplete build output. Source, licenses and live site preserved.",
+  "correction_attempts": 1,
+  "validation": {
+    "local_build": "passed",
+    "deployment": "succeeded",
+    "version": 862,
+    "deployment_id": "appgdep_6b129aac03ec819189a8918ba72c8254",
+    "url": "https://tlvnet.com/news/anduril-tel-aviv-office-20261203",
+    "full_body_image_credit_section_home": "verified",
+    "remaining_workspace": "802MB",
+    "desktop_mobile_visual_review": "pending"
+  },
+  "next_action": "Apply a retention limit to reproducible release artifacts and package caches in the shared executor; inspect footprint before the next large build. No schedule or permission changes made."
+}
