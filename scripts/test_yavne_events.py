@@ -11,3 +11,37 @@ from sync_yavne_events import structured_rows
 s=BeautifulSoup('<script type="application/ld+json">{"@type":"Event","name":"מופע ביבנה","startDate":"2026-10-22T17:30:00Z","location":{"name":"היכל התרבות יבנה"}}</script>','html.parser')
 a=structured_rows(s,next(s for s in SOURCES if s['name']=='makore_yavne'));assert a[0]['start_time']=='20:30',a
 print('Yavne UTC-to-Israel event time conversion passed')
+
+from sync_yavne_events import build_cinema
+from yavne_event_quality import refine
+
+def cinema_event(event_id, booking, title, day, time, host='www.htyavne.co.il'):
+ return dict(event_id=event_id, title=title, start_date=day, start_time=time,
+             venue='סינמטק יבנה, הדוגית 6', ticket_url=f'https://{host}/event/{booking}',
+             category='other', description='תיאור קיים')
+
+events=[
+ cinema_event('correct',3674,'האי הנעלם -בדיבוב עברית','2026-12-07','17:00'),
+ cinema_event('wrong',3674,'האי הנעלם -בדיבוב עברית','2026-12-14','17:00'),
+ cinema_event('other-seller',3674,'הרצאה אחרת','2026-12-14','17:00','yavne-matnasim.smarticket.co.il'),
+ cinema_event('apples',3688,'תפוחים מן המדבר','2026-12-14','10:00'),
+ cinema_event('spies',3678,'מרגלים מהאגדות','2026-12-21','17:00'),
+ cinema_event('standup',3690,'נגה דאנג׳לי סטנד אפ','2026-12-26','21:30'),
+]
+kept, held = refine(events)
+assert [e['event_id'] for e in held] == ['wrong']
+assert 'other-seller' in {e['event_id'] for e in kept}
+movies = build_cinema(kept, {'movies':[
+ {'id':'forgotten-island-hebrew','synopsis':'תוכן שהועשר','poster_url':'verified.webp',
+  'venues':[{'id':'cinematheque','schedule':{'2026-12-14':['17:00']},'sessions':[{'date':'2026-12-14'}]}]},
+]})['movies']
+by_id = {m['id']:m for m in movies}
+assert set(by_id) == {'forgotten-island-hebrew','apples-from-the-desert','spinned'}
+movie = by_id['forgotten-island-hebrew']
+assert movie['synopsis']=='תוכן שהועשר' and movie['poster_url']=='verified.webp'
+assert movie['aliases']==['htyavne-3674']
+assert movie['venues'][0]['schedule']=={'2026-12-07':['17:00']}
+assert movie['venues'][0]['sessions'][0]['dubbed_language']=='he'
+assert 'dubbed_language' not in by_id['spinned']['venues'][0]['sessions'][0]
+assert by_id['apples-from-the-desert']['venues'][0]['schedule'] == {'2026-12-14':['10:00']}
+print('Yavne cinema: correct local showtimes, stable editorial IDs, no stale duplicate or false language claim')
