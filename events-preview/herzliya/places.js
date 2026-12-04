@@ -24,7 +24,7 @@ function renderHero(cat){
   $("placesEyebrow").textContent=cat.eyebrow||"";
   $("placesIntro").textContent=cat.intro||"";
   $("heroBackdrop").style.backgroundImage='url("'+String(cat.hero_image||"").replace(/"/g,"%22")+'")';
-  const credit=$("heroCredit");credit.textContent=cat.hero_credit||"";if(cat.hero_image_license_url){const license=document.createElement("a");license.href=cat.hero_image_license_url;license.textContent=credit.textContent;license.target="_blank";license.rel="noopener";credit.replaceChildren(license);}
+  $("heroCredit").textContent=cat.hero_credit||"";
   $("placesStats").innerHTML=(cat.stats||[]).map(x=>
     '<div class="stat"><b>'+esc(x.value)+'</b><span>'+esc(x.label)+'</span></div>'
   ).join("");
@@ -40,7 +40,7 @@ function placeCard(item){
     '<div class="placeMedia">'+
       (item.image?'<img src="'+esc(item.image)+'" alt="'+esc(item.name)+'" loading="lazy" onerror="this.closest(\'.placeMedia\').classList.add(\'imageFailed\');this.remove()">':'<span class="placeMediaIcon" aria-hidden="true">'+esc(item.icon||'✧')+'</span>')+
       '<div class="placeBadges">'+tags+'</div>'+
-      (item.image_credit?'<small class="imageCredit">'+(item.image_license_url?'<a href="'+esc(item.image_license_url)+'" target="_blank" rel="noopener">'+esc(item.image_credit)+'</a>':esc(item.image_credit))+'</small>':'')+
+      (item.image_credit?'<small class="imageCredit">'+esc(item.image_credit)+'</small>':'')+
     '</div>'+
     '<div class="placeBody">'+
       '<span class="placeType">'+esc(state.cat?.item_label||(state.category==="beaches"?"חוף בהרצליה":"מקום בהרצליה"))+'</span>'+
