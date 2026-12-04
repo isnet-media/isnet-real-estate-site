@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T12:53:42Z",
+  "updated_at": "2026-12-04T17:39:12Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -14024,6 +14024,31 @@
           "owner_run_id": "4dbc05de-ce5c-8320-9d8d-9f63fa197b3c"
         }
       ]
+    },
+    {
+      "id": "tlvnet-news-865-release-source-mismatch",
+      "status": "open",
+      "signature": "TLVNET/news-release-evidence/lease-source-sha-does-not-match-saved-Sites-version",
+      "root_cause": null,
+      "impact": "Public content is available and verified. Release provenance and exact reproducibility remain unverified.",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-04/eb60cb27-4fdc-8326-b517-9bf60a2a7da1.json",
+      "inbox": "ops/incident-response/inbox/20261204-tlvnet-news-865-release-source-mismatch.json",
+      "observed_at": "2026-12-04T17:39:12Z",
+      "latest_occurrence": {
+        "run_id": "eb60cb27-4fdc-8326-b517-9bf60a2a7da1",
+        "release_run_key": "news-20261204-evening-f546d099-044b-4718-972a-1c2c26be41d7",
+        "terminal_deployment": {
+          "id": "appgdep_6b12f46920ac8191a10db6892c876988",
+          "version": 865,
+          "version_id": "appgprj_6aeb3c238d748191bf82c9cd9c653c32~appgver_06779d5ebd1881918c76dd575b650fb2",
+          "source_commit": "36f4f8f2f8c3c71406789e711e15110952c5e7b5",
+          "archive_hash": "sha256:5519726a2887c60477e5178647c60e6485544a859f08686656780d38bae494bd",
+          "status": "succeeded",
+          "terminal_at": "2026-12-04T17:12:57.662396+00:00"
+        },
+        "owner_lease_source_commit": "ae7631fb21b5753991db46575d0aa7fab7f9dca7"
+      },
+      "next_action": "Existing news release owner checks the exact archive build commit against the editorial source commit. Keep both explicitly labeled if they represent different stages; if the lease receipt mislabeled the deployed commit, correct the receipt under existing ownership. No repeat deployment for a bookkeeping mismatch."
     }
   ],
   "last_review_runKey": "1d27e4ca-7d90-8326-8721-8fbbe43f8e2d",
