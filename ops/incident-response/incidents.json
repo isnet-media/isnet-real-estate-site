@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T08:16:07Z",
+  "updated_at": "2026-12-04T09:29:24Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -10956,16 +10956,28 @@
           "controller_run": "e1e7bd73-82e4-8330-8432-8811075361c4",
           "observed_at": "2026-11-27T12:56:52Z",
           "evidence": "ops/tlvnet-stability/observations/2026-11-27/e1e7bd73-82e4-8330-8432-8811075361c4.json"
+        },
+        {
+          "at": "2026-12-04T09:29:24Z",
+          "run_id": "27de6f05-aa98-832a-b088-80e17253f12d",
+          "status": "desk_backup_incidents_and_holon_refresh_conflict_verified",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-04/27de6f05-aa98-832a-b088-80e17253f12d.json",
+          "receipt": {
+            "ok": false,
+            "kind": "media",
+            "created_at": "2026-12-04T09:11:18.160372+00:00"
+          },
+          "prior_success": "2026-12-04T03:10:06.993786+00:00"
         }
       ],
-      "status": "mitigated",
+      "status": "regression",
       "classification": "backup_freshness",
       "root_cause": "Latest external media backup success crossed 26 hours. Cause of missing newer success is unconfirmed.",
-      "next_action": "Monitor the next expected external backup and preserve the new successful receipt. Root cause and isolated restore remain unverified.",
+      "next_action": "Desk owner checks the failed media backup job and verifies the next successful offsite receipt.",
       "inbox": "ops/incident-response/inbox/20261127-desk-staging-external-media-backup-age.json",
-      "last_seen_at": "2026-11-27T12:56:52Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-11-27/e1e7bd73-82e4-8330-8432-8811075361c4.json",
-      "updated_at": "2026-11-28T03:22:48Z",
+      "last_seen_at": "2026-12-04T09:29:24Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-04/27de6f05-aa98-832a-b088-80e17253f12d.json",
+      "updated_at": "2026-12-04T09:29:24Z",
       "freshness_alert_active": false,
       "mitigation": "Supabase staging has a new successful external backup receipt within the 26-hour freshness threshold.",
       "recovery": {
@@ -10978,7 +10990,23 @@
         "evidence": "ops/tlvnet-stability/observations/2026-11-28/baa864b9-bbc8-832c-a601-39d28cf490e1.json",
         "restore_verified": false,
         "permanent_fix_verified": false
-      }
+      },
+      "latest_inbox": "ops/incident-response/inbox/20261204T0926Z-desk-production-db-staging-media-27de6f05.json",
+      "latest_failure": {
+        "id": "desk-staging-external-media-backup-stale",
+        "status": "open",
+        "stage": "staging",
+        "latest_attempt": {
+          "ok": false,
+          "kind": "media",
+          "created_at": "2026-12-04T09:11:18.160372+00:00"
+        },
+        "cause": "Latest media backup reports failure. The underlying cause was not established by the staging read-only projection.",
+        "next_action": "Desk owner checks the failed media backup job and verifies the next successful offsite receipt.",
+        "observed_at": "2026-12-04T09:29:24Z"
+      },
+      "failure_alert_active": true,
+      "last_observed_at": "2026-12-04T09:29:24Z"
     },
     {
       "id": "TLVNET/consumer/media-ingest/Commons-original-HTTP403",
@@ -13548,7 +13576,7 @@
       "next_action": "Restore and verify the existing TLVNET source lane with a lightweight same-project reference read before the owner resumes the saved delivery. Preserve the existing article and queue. Keep Herzliya's direct handoff and local media ID on its separate path.",
       "observed_at": "2026-12-03T10:02:53Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-03/42b93b33-23d8-8332-baca-500e35f6b38c.json",
-      "last_seen_at": "2026-12-03T10:02:53Z",
+      "last_seen_at": "2026-12-04T09:29:24Z",
       "latest_scope_check": {
         "observed_at": "2026-12-03T10:42:59Z",
         "evidence": "ops/tlvnet-stability/observations/2026-12-03/e37d5438-f218-832e-8b31-5053ede1e18e.json",
@@ -13556,7 +13584,16 @@
         "version": 849,
         "live_readback": "https://tlvnet.com/news/mint-ai-agent-security-funding-tlv-20261203",
         "article_specific_recovery_verified": false
-      }
+      },
+      "latest_owner_receipt": "ops/incident-response/inbox/20261204-culture-sunset-results-a8792b4c.json",
+      "latest_affected_delivery": "daily-2026-12-04",
+      "latest_observation": {
+        "at": "2026-12-04T09:29:24Z",
+        "run_id": "27de6f05-aa98-832a-b088-80e17253f12d",
+        "status": "desk_backup_incidents_and_holon_refresh_conflict_verified",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-04/27de6f05-aa98-832a-b088-80e17253f12d.json"
+      },
+      "last_observed_at": "2026-12-04T09:29:24Z"
     },
     {
       "id": "tlvnet-investigations-private-jpeg-import-path",
@@ -13727,9 +13764,123 @@
       },
       "evidence": "ops/tlvnet-stability/observations/2026-12-03/0ff0e5fb-d28c-832a-8185-965cbd995601.json",
       "observed_at": "2026-12-03T21:23:01Z"
+    },
+    {
+      "id": "desk-production-external-db-backup-missing-key",
+      "status": "awaiting_external_action",
+      "stage": "production",
+      "latest_attempt": "2026-12-04 02:40:35.420114+00",
+      "known_successes": 0,
+      "failed_7d": 5,
+      "cause": "Latest retained database backup record reports a missing backup key.",
+      "next_action": "Existing authorized Desk infrastructure owner configures the approved production backup key, verifies an encrypted offsite export and isolated restore, and checks production alert coverage.",
+      "classification": "production_backup_configuration_missing",
+      "root_cause": "Latest retained database backup record reports a missing backup key.",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-04/27de6f05-aa98-832a-b088-80e17253f12d.json",
+      "inbox": "ops/incident-response/inbox/20261204T0926Z-desk-production-db-staging-media-27de6f05.json",
+      "public_proof": null,
+      "tests": {
+        "database_export_success_receipts": 0,
+        "latest_production_media_success": true
+      },
+      "remaining": [
+        "Authorized production backup key configuration",
+        "Successful encrypted offsite export",
+        "Isolated restore and production alert coverage"
+      ],
+      "first_seen_at": "2026-12-04T09:29:24Z",
+      "last_seen_at": "2026-12-04T09:29:24Z",
+      "last_observed_at": "2026-12-04T09:29:24Z",
+      "updated_at": "2026-12-04T09:29:24Z",
+      "occurrences": [
+        {
+          "at": "2026-12-04T09:29:24Z",
+          "run_id": "27de6f05-aa98-832a-b088-80e17253f12d",
+          "status": "desk_backup_incidents_and_holon_refresh_conflict_verified",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-04/27de6f05-aa98-832a-b088-80e17253f12d.json",
+          "production": {
+            "stage": "production",
+            "checks": {
+              "observed_at": "2026-12-04 09:26:23.371017+00",
+              "db": {
+                "observed_at": "2026-12-04 09:26:23.371017+00",
+                "kind": "db",
+                "successes_retained": 0,
+                "last_ok_at": null,
+                "last_run_at": "2026-12-04 02:40:35.420114+00",
+                "failed_7d": 5,
+                "latest_ok": false
+              },
+              "media": {
+                "observed_at": "2026-12-04 09:26:23.371017+00",
+                "kind": "media",
+                "successes_retained": 5,
+                "last_ok_at": "2026-12-04 03:10:31.090797+00",
+                "last_run_at": "2026-12-04 03:10:31.090797+00",
+                "failed_7d": 0,
+                "latest_ok": true
+              },
+              "missing_backup_key": true,
+              "receipt_scope": "No successful database export in retained production records."
+            },
+            "observed_at": "2026-12-04T09:29:24Z",
+            "evidence": "ops/tlvnet-stability/observations/2026-12-04/27de6f05-aa98-832a-b088-80e17253f12d.json",
+            "inbox": "ops/incident-response/inbox/20261204T0926Z-desk-production-db-staging-media-27de6f05.json"
+          }
+        }
+      ]
+    },
+    {
+      "id": "holon-event-refresh-generated-pages-rebase-conflict",
+      "status": "open",
+      "classification": "refresh_publication_concurrent_source_edits",
+      "root_cause": "Publishing tried to rebase a generated commit onto an advancing main and conflicted in two generated pages.",
+      "change": "The existing owner merged the UI code. Browser and integrity checks passed on main, but the refresh output did not push.",
+      "tests": {
+        "main_browser": {
+          "run_id": 47297148053,
+          "source_commit": "798408a9b8e82be5df59734e6cd797687ad24b4c",
+          "status": "success"
+        },
+        "public_readback": {
+          "guide_url": "https://isnet.co.il/events-preview/holon/",
+          "guide_loaded": true,
+          "cinema_url": "https://isnet.co.il/events-preview/holon/data/cinema.json",
+          "catalog_updated_at": "2026-12-01T06:19:24.353446+02:00",
+          "deployment_readback_url": "https://isnet.co.il/deployment-version.json",
+          "run_id": 47303682418,
+          "source_commit": "66a2acf897faa557971ac9c0c134e7bb0f74c2b5"
+        }
+      },
+      "public_proof": {
+        "guide_url": "https://isnet.co.il/events-preview/holon/",
+        "guide_loaded": true,
+        "cinema_url": "https://isnet.co.il/events-preview/holon/data/cinema.json",
+        "catalog_updated_at": "2026-12-01T06:19:24.353446+02:00",
+        "deployment_readback_url": "https://isnet.co.il/deployment-version.json",
+        "run_id": 47303682418,
+        "source_commit": "66a2acf897faa557971ac9c0c134e7bb0f74c2b5"
+      },
+      "evidence": "ops/tlvnet-stability/observations/2026-12-04/27de6f05-aa98-832a-b088-80e17253f12d.json",
+      "inbox": "ops/incident-response/inbox/47297148029-1.json",
+      "next_action": "Existing guide owner regenerates from fresh main under the shared event writer lane and verifies the feed after the publish. Code test success alone is insufficient.",
+      "prevention": "Rebuild generated pages from current main after a concurrent write and verify their source-backed dates before pushing; retain unrelated edits.",
+      "first_seen_at": "2026-12-04T09:29:24Z",
+      "last_seen_at": "2026-12-04T09:29:24Z",
+      "last_observed_at": "2026-12-04T09:29:24Z",
+      "updated_at": "2026-12-04T09:29:24Z",
+      "occurrences": [
+        {
+          "at": "2026-12-04T09:29:24Z",
+          "run_id": 47297148029,
+          "status": "desk_backup_incidents_and_holon_refresh_conflict_verified",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-04/27de6f05-aa98-832a-b088-80e17253f12d.json",
+          "job_id": 144919381452
+        }
+      ]
     }
   ],
-  "last_review_runKey": "859776d2-a284-832a-b92a-9fe87c29ab6d",
+  "last_review_runKey": "27de6f05-aa98-832a-b088-80e17253f12d",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
