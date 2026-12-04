@@ -93,6 +93,25 @@ def ad_units(root):
     return config
 
 
+def desk_pilot(path):
+    parts = path.parts
+    return len(parts) >= 3 and parts[:2] == ('events-preview', 'ashdod') and path.suffix.lower() == '.html' and not NO_AD_SECTIONS.intersection(parts[2:])
+
+
+def render_desk_pilot(html, path):
+    if not re.search(r'</body\s*>', html, re.I) or not re.search(r'</main\s*>', html, re.I) or re.search(r'<meta\b[^>]*(?:noindex|http-equiv=["\']?refresh)', html, re.I):
+        return html
+    if 'adsbygoogle.js' in html or 'data-ad-slot=' in html or 'data-isnet-slot=' in html:
+        return html  # Existing ownership must not be overwritten.
+    slot = 'events-inline'
+    block = '<div data-isnet-slot="' + slot + '"></div>'
+    # Use the existing end-of-reading-area placement, without reserving empty space.
+    ends = list(re.finditer(r'</main\s*>', html, re.I))
+    pos = ends[-1].start()
+    html = html[:pos] + block + html[pos:]
+    return re.sub(r'</body\s*>', lambda m: '<script async src="https://desk.israelnet.co.il/ads/isnet-ads.js"></script>' + m.group(0), html, count=1, flags=re.I)
+
+
 def ad_placement(path):
     parts = path.parts
     if len(parts) < 2 or path.suffix.lower() != '.html' or NO_AD_SECTIONS.intersection(parts[1:]):
@@ -185,7 +204,9 @@ def stage(root, output, *, cities=None, source_commit=None, preserve_news_releas
         relative = path.relative_to(root)
         city = relative.parts[0]
         placement = None if preserve_news_release else ad_placement(relative)
-        if placement:
+        if not preserve_news_release and desk_pilot(relative):
+            dest.write_text(render_desk_pilot(path.read_text(encoding='utf-8'), relative), encoding='utf-8')
+        elif placement:
             html = path.read_text(encoding='utf-8')
             rendered = render_adsense(html, placement, units)
             if rendered == html:
