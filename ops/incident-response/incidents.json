@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T21:23:01Z",
+  "updated_at": "2026-12-04T06:50:05Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -11824,22 +11824,26 @@
           "rishon": 8,
           "ashdod": 7
         },
-        "remote_readback": true
+        "remote_readback": true,
+        "main_commit": "3547e81824674858477ca50a3d1234dc64a51a56",
+        "main_blob": "faaaba7d718e469d574891ffd006537efa183a81",
+        "main_readback": true,
+        "test_dependencies_byte_identical": true
       },
       "evidence": "ops/tlvnet-stability/observations/2026-11-29/b095554f-99f4-8320-823c-fb52af806a25.json",
       "production": "Existing public cinema page still available. Patch isolated due to active shared release; no main merge, workflow trigger or publication.",
       "inbox": "ops/incident-response/inbox/20261129-rishon-cinema-branch-test-isolated-fix.json",
-      "stage": "verified_isolated_patch",
-      "next_action": "During the next authorized source window, merge the tested change and verify the existing Rishon workflow and its public cinema feed. No workflow replay or shared release change from this controller run.",
-      "last_seen_at": "2026-11-29T15:55:05.000Z",
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json",
+      "stage": "patch_verified_on_main_live_refresh_pending",
+      "next_action": "Verify the next normal Rishon workflow and its public cinema data. A cached public cinema page confirms availability only.",
+      "last_seen_at": "2026-12-04T06:50:05Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-04/351c214d-12e4-832a-a70f-b513991345ac.json",
       "latest_recurrence": {
-        "run_id": 46273144037,
-        "job_id": 141378361411,
+        "run_id": 47280085178,
+        "job_id": 144863271871,
         "signature_unchanged": true,
-        "at": "2026-11-29T14:30:02Z",
-        "verified_in_main": false,
-        "evidence": "ops/tlvnet-stability/observations/2026-11-29/374a009f-3108-8320-a2cb-ae9406fb33c6.json"
+        "at": "2026-12-04T06:17:44Z",
+        "verified_in_main": true,
+        "evidence": "ops/tlvnet-stability/observations/2026-12-04/351c214d-12e4-832a-a70f-b513991345ac.json"
       }
     },
     {
@@ -13585,7 +13589,7 @@
       "observed_at": "2026-12-03T21:23:01Z"
     }
   ],
-  "last_review_runKey": "0ff0e5fb-d28c-832a-8185-965cbd995601",
+  "last_review_runKey": "351c214d-12e4-832a-a70f-b513991345ac",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
