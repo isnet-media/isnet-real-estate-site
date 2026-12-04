@@ -85,6 +85,14 @@ class FilmMetadataRegression(unittest.TestCase):
   self.film={'title':'סרט בדיקה','synopsis_status':'pending_review','synopsis':'','editorial_text':None}
  def test_schedule_may_ship_without_unreviewed_text_or_trailer(self):
   validate_film_text_and_trailer(self.film)
+ def test_dub_specific_review_does_not_copy_the_other_version(self):
+  sys.path.insert(0,str(R/'scripts'))
+  from holon_cinema_metadata import reviewed_copy
+  title='הקרב על הבית בדיבוב לרוסית (גילי 6)'
+  hebrew={'הקרב על הבית - בדיבוב לעברית (גילי 6+)':'הקרנה בדיבוב לעברית'}
+  self.assertEqual(reviewed_copy(title,hebrew),'')
+  self.assertEqual(reviewed_copy(title,{title:'טקסט שגוי בדיבוב לעברית'}),'')
+  self.assertEqual(reviewed_copy(title,{**hebrew,title:'הקרנה בדיבוב לרוסית'}),'הקרנה בדיבוב לרוסית')
  def test_pending_synopsis_cannot_display_generic_filler(self):
   self.film['synopsis']='פרטי התוכנית מפורסמים אצל המארגן'
   with self.assertRaisesRegex(ValueError,'Pending synopsis'):validate_film_text_and_trailer(self.film)

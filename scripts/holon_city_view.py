@@ -13,7 +13,10 @@ def decorate(content,name,suffix):
   content=content.replace("fetch('../ashdod/data/cinema.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()})","Promise.resolve({movies:[]})")
  if name=='category-landing.js':
   content=content.replace('ids.has(e.category)','window.HOLON_EVENTS.matches(e,ids)')
+ if Path(name).name=='movie.js':
+  content=content.replace('v.id==="cinema-city"?"סינמטק חולון":"HOT CINEMA DREAM STAGE"', 'v.name||""')
  if name.endswith('.js') and Path(name).name=='app.js':
+  content=content.replace('v.id==="cinema-city"?"סינמטק חולון":"HOT CINEMA DREAM STAGE"', 'v.name||""')
   content=content.replace("'<div class=\"cinemaCard__body\">'+","'<div class=\"cinemaCard__body\"><small class=\"imageCredit\">'+escapeHtml(movie.poster_credit||'')+'</small>'+")
   content=content.replace('fetch("category-fallbacks.json?v=20261005-21").then(r=>r.json()).catch(()=>({}))','Promise.resolve({})')
   content=content.replace('state.cinema=cinema.movies||[];', '''state.cinema=cinema.movies||[];const venueNames=new Map();state.cinema.forEach(m=>(m.venues||[]).forEach(v=>venueNames.set(v.id,v.name)));if($("cinemaFilters"))$("cinemaFilters").innerHTML='<button data-cinema="all" class="is-active">כל בתי הקולנוע</button>'+[...venueNames].map(([id,name])=>'<button data-cinema="'+escapeHtml(id)+'">'+escapeHtml(name)+'</button>').join('');''')
@@ -32,7 +35,12 @@ def decorate(content,name,suffix):
   content=content.replace('function picture(e){','function picture(e){if(e.image_role==="illustration")return {url:"",original:false};')
   content=content.replace("esc(topics[topic(e)])+'</span>'","esc(title(e))+'</span>'")
   content=content.replace('פארקים, ים, תרבות ורעיונות לבילוי משפחתי','פארקים, תרבות ורעיונות לבילוי משפחתי').replace("['חופים וטיילת','חול, אוויר ים וזמן ביחד','places.html?category=beaches','≈']","['פעילויות בקהילה','מפגשים ופעילויות למשפחה','category.html?category=community','◎']").replace("['חופים','ים, אוויר ורגע לעצמכם','places.html?category=beaches','≈']","['מוסדות תרבות','מוזיאונים ומקומות להכיר','places.html?category=culture','◇']")
- if name=='site-search-chat.js':content=content.replace('/meusharim/ashdod/data/classes.json','data/classes.json')
+ if name=='site-search-engine.js':
+  content=content.replace('/(?:חיפוש חדש|התחל מחדש|נקה)/','/^(?:חיפוש חדש|התחל מחדש|נקה)(?: בבקשה)?$/')
+ if name=='site-search-chat.js':
+  content=content.replace('/meusharim/ashdod/data/classes.json','data/classes.json').replace('site-search-engine.js?v=20261019-titlelookup1','site-search-engine.js?v=holon-reset-command-20261204')
+ if name=='index.html':
+  content=content.replace('site-search-chat.js?v=20261019-titlelookup1','site-search-chat.js?v=holon-reset-command-20261204')
  if name=='index.html':
   # Restore the canonical culinary entry using the existing city's own catalog.
   src=(ROOT/'ashdod/index.html').read_text()

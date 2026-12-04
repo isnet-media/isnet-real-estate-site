@@ -3,6 +3,9 @@ const root=path.resolve(__dirname,'..'),city='/events-preview/holon/',data=JSON.
 // Search a production present in this owned snapshot; expired productions are not fixtures.
 const searchFixture=data.events.find(e=>e.category==='theatre'&&e.title&&e.event_id&&e.purchase_url?.startsWith('https://'));
 assert(searchFixture,'Owned Holon feed must contain a bookable theatre event for search QA');
+const holonSearch=require('../events-preview/holon/site-search-engine.js');
+assert.notEqual(holonSearch.parse('מסע אל סרי לנקה',null).reset,true);
+assert.equal(holonSearch.parse('נקה בבקשה',null).reset,true);
 const server=http.createServer((req,res)=>{let p=path.join(root,decodeURIComponent(new URL(req.url,'http://localhost').pathname));if(!p.startsWith(root+path.sep)){res.writeHead(403).end();return}if(fs.existsSync(p)&&fs.statSync(p).isDirectory())p=path.join(p,'index.html');fs.readFile(p,(err,b)=>{res.writeHead(err?404:200,{'Content-Type':mime[path.extname(p)]||'application/octet-stream'});res.end(err?'missing':b)})});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,base=origin+city,browser=await chromium.launch({headless:true});fs.mkdirSync('/tmp/holon-events-qa',{recursive:true});try{for(const width of [320,390,1365]){const context=await browser.newContext({viewport:{width,height:900},locale:'he-IL',timezoneId:'Asia/Jerusalem'}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));await page.clock.setFixedTime(new Date(data.events[0].start_date+'T10:00:00+02:00'));
 await page.goto(base);assert.equal(await page.evaluate(()=>document.characterSet),'UTF-8');await page.locator('#eventsGrid .eventCard').first().waitFor();assert(await page.locator('.isnetCategorySection').count()>=3);assert.equal(await page.locator('.isnetNavFeature').count(),6);assert(await page.locator('.culinaryHomepageFeature').isVisible());assert(await page.locator('.hero img').count()>=8);assert(await page.locator('#isnetOpenCalendar').count());assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await page.screenshot({path:'/tmp/holon-events-qa/canonical-home-'+width+'.png'});
@@ -17,5 +20,24 @@ const href=await page.locator('.siteSearchChat__card a[href^="event.html?id="]')
 await page.goto(base+'category.html?category=kids');await page.locator('.kdCard').first().waitFor();assert(await page.locator('.kdCard').count()>20);assert((await page.locator('main h1').innerText()).includes('חולון'));assert(!(await page.locator('main').innerText()).includes('חופים וטיילת'));await page.screenshot({path:'/tmp/holon-events-qa/canonical-kids-'+width+'.png'});
 await page.goto(base+'category.html?category=seniors');await page.locator('.snCard').first().waitFor();assert(await page.locator('.snCard').count()>3);assert((await page.locator('main h1').innerText()).includes('חולון'));
 await page.goto(base+'cinema.html');await page.locator('#cinemaGrid .cinemaCard').first().waitFor();assert(await page.locator('#cinemaGrid .cinemaCard').count()>20);assert((await page.locator('#cinemaSection').innerText()).includes('סינמטק חולון'));const poster=page.locator('#cinemaGrid .cinemaCard img').first();await poster.scrollIntoViewIfNeeded();await poster.evaluate(i=>i.decode());assert(await poster.evaluate(i=>i.naturalWidth>100));
+// A known, still-current dubbed screening must stay distinct in discovery and movie detail.
+const cinemaFeed=JSON.parse(fs.readFileSync(path.join(root,city,'data/cinema.json')));
+const russianScreening=cinemaFeed.movies.find(m=>m.id==='holon-film-fea489bf57ba');
+if(russianScreening&&russianScreening.venues.some(v=>v.sessions.some(s=>s.date>=data.events[0].start_date))){
+ await page.locator('#cinemaSearch').fill('הקרב על הבית');
+ const card=page.locator('#cinemaGrid .cinemaCard[data-movie="holon-film-fea489bf57ba"]');
+ await card.waitFor();
+ // The other badge group in the same card contains runtime and genres.
+ const label=await card.locator('.cinemaVenueBadges').filter({has:page.locator('.family')}).innerText();
+ assert(label.includes('סינמטק הילדים — מדיטק'));
+ assert(!label.includes('HOT CINEMA'));
+ assert(!(await card.innerText()).includes('בדיבוב לעברית'));
+ const movieLink=await card.locator('a[href*="holon-film-fea489bf57ba"]').first().getAttribute('href');
+ await page.goto(base+movieLink);
+ await page.locator('#fullSynopsis').waitFor({state:'visible'});
+ assert((await page.locator('#fullSynopsis').innerText()).includes('בדיבוב לרוסית'));
+ assert(!(await page.locator('#fullSynopsis').innerText()).includes('בדיבוב לעברית'));
+ assert.equal(await page.locator('#heroMediaTrailer').count(),0);
+}
 await page.goto(base+'restaurants.html');await page.locator('.food-card').first().waitFor();const dining=JSON.parse(fs.readFileSync(path.join(root,city,'data/restaurants.json'))).items.filter(p=>p.homepage_featured===true);assert.equal(await page.locator('.food-card').count(),dining.length);assert(dining.length>=19);const titles=await page.locator('.food-title').allTextContents();for(const name of ['ריבר חולון','בובו איטליאן','רמבלה','פק־היי','סעידה באגם','ג׳פניקה חולון'])assert(titles.includes(name));assert(!titles.some(t=>/טוסט|קייטרינג|בורקס|גליד|פיצה/.test(t)));await page.locator('#foodSearch').fill('סילו');assert.equal(await page.locator('.food-card').count(),1);await page.locator('[data-place="silo"]').first().click();await page.locator('#foodDetail[open]').waitFor();assert((await page.locator('#detailTitle').innerText()).includes('סילו'));assert((await page.locator('#detailContent').innerText()).includes('שדרות ירושלים'));await page.locator('.close-dialog').click();await page.screenshot({path:'/tmp/holon-events-qa/canonical-food-'+width+'.png'});
 await page.goto(base+'places.html?category=parks');await page.getByText('פארק פרס',{exact:true}).first().waitFor();assert(!(await page.locator('main').innerText()).includes('פארק אשדוד'));await page.goto(base+'attractions.html');await page.getByText('מוזיאון הילדים — בדקו מצב פתיחה',{exact:true}).first().waitFor();assert((await page.locator('body').innerText()).includes('סגור'));await page.goto(base+'health.html');await page.getByRole('heading',{name:'בריאות וחירום',exact:true}).waitFor();assert.equal(await page.locator('[data-health-kind=pharmacy]').count(),4);assert.equal(await page.locator('a[href="tel:101"]').count(),1);assert(await page.locator('a[href="tel:*3555"]').count());assert((await page.locator('.health-note').innerText()).includes('אין כאן חיווי פתיחה בזמן אמת'));assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await page.screenshot({path:'/tmp/holon-events-qa/health-'+width+'.png'});assert.deepEqual(errors,[]);console.log('HOLON_CANONICAL_BROWSER_VERIFIED width='+width);await context.close()}}finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exit(1)});
