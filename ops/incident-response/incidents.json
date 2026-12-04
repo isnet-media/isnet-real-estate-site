@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T10:28:51Z",
+  "updated_at": "2026-12-04T11:33:49Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -10106,7 +10106,7 @@
       "prevention": "Check destination free space before a full fetch and reuse a verified current local object cache for large site histories.",
       "next_action": "Check capacity on the actual execution volume, reuse a matching source checkout or select an authorized volume with capacity for working tree, build and package, then let the existing magazine owner verify and release the exact prepared item.",
       "inbox": "ops/incident-response/inbox/sports-20261126-morning-6b4924bf-a2c4-8322-a976-b4718e716b78-1.json",
-      "last_seen_at": "2026-11-29T12:00:14.000Z",
+      "last_seen_at": "2026-12-04T11:33:49Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-02/ce640af4-4280-8322-a0de-c2b0d37d9cbc.json",
       "occurrences": [
         {
@@ -10148,9 +10148,24 @@
           "owner_source_run_key": "community-20261129T110457Z-1f4cc76e-ff8a-46ab-991c-312136ac4c10",
           "stage": "fresh source clone",
           "qualification": "Original source checkout reopened after owner cleaned only its own release archive and fetched current source. Build capacity and standing workspace repair not verified."
+        },
+        {
+          "at": "2026-12-04T11:33:49Z",
+          "run_id": "3d65723c-3640-8326-b7ca-7ea44067e464",
+          "status": "economy_release_verified_community_build_blocked",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-04/3d65723c-3640-8326-b7ca-7ea44067e464.json",
+          "workspace_available_bytes": 0,
+          "observed_for": [
+            "economy release build and git indexing (owner receipt)",
+            "community initial dependency installation (owner receipt)",
+            "controller workspace sample"
+          ],
+          "economy_owner_recovery": "ops/incident-response/inbox/2026-12-04-economy-workspace-enospc-fcb1502c.json",
+          "economy_live_product_verified": true,
+          "community_checkpoint": "ops/incident-response/inbox/tlvnet-community-build-20261204-275dea3411f5.json"
         }
       ],
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-11-29/790977b3-d524-8320-bb75-347ebfdd5940.json",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-04/3d65723c-3640-8326-b7ca-7ea44067e464.json",
       "latest_workaround": "Publisher succeeded in a fresh isolated /tmp checkout after ENOSPC in /workspace; permanent capacity not verified.",
       "latest_recheck": {
         "observed_at": "2026-11-28T08:31:39.870Z",
@@ -10160,20 +10175,27 @@
         "build_headroom": "unverified"
       },
       "latest_occurrence": {
-        "controller_run": "790977b3-d524-8320-bb75-347ebfdd5940",
-        "observed_at": "2026-11-29T12:00:14.000Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-11-29/790977b3-d524-8320-bb75-347ebfdd5940.json",
-        "inbox": "ops/incident-response/inbox/20261129-community-1f4cc76e.json",
-        "owner_run_id": "72d31500-3730-832e-b750-7c7b9aaaf7ca",
-        "owner_source_run_key": "community-20261129T110457Z-1f4cc76e-ff8a-46ab-991c-312136ac4c10",
-        "stage": "fresh source clone",
-        "qualification": "Original source checkout reopened after owner cleaned only its own release archive and fetched current source. Build capacity and standing workspace repair not verified."
+        "at": "2026-12-04T11:33:49Z",
+        "run_id": "3d65723c-3640-8326-b7ca-7ea44067e464",
+        "status": "economy_release_verified_community_build_blocked",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-04/3d65723c-3640-8326-b7ca-7ea44067e464.json",
+        "workspace_available_bytes": 0,
+        "observed_for": [
+          "economy release build and git indexing (owner receipt)",
+          "community initial dependency installation (owner receipt)",
+          "controller workspace sample"
+        ],
+        "economy_owner_recovery": "ops/incident-response/inbox/2026-12-04-economy-workspace-enospc-fcb1502c.json",
+        "economy_live_product_verified": true,
+        "community_checkpoint": "ops/incident-response/inbox/tlvnet-community-build-20261204-275dea3411f5.json"
       },
       "latest_controller_mitigation": {
         "scratch_only": "{'bytes_before': 238333952, 'bytes_after': 896667648, 'own_saved_archive_bytes_removed': 658323415}",
         "result": "Local scratch space improved; fresh clone/full build capacity unproven."
       },
-      "observed_at": "2026-12-02T15:53:03Z"
+      "observed_at": "2026-12-02T15:53:03Z",
+      "last_observed_at": "2026-12-04T11:33:49Z",
+      "updated_at": "2026-12-04T11:33:49Z"
     },
     {
       "id": "raanana-exact-binary-retrieval-and-adjacent-hash-gate",
@@ -13918,9 +13940,47 @@
           "job_id": 144919381452
         }
       ]
+    },
+    {
+      "id": "tlvnet-community-rsc-transform-exit1-no-worker-20261204",
+      "status": "open",
+      "classification": "build_worker_termination_root_unconfirmed",
+      "root_cause": "Isolated RSC transform exited without worker output after client and server module phases; identical focused retry also failed. Initial workspace storage shortage separately confirmed. OOM remains unverified.",
+      "inbox": "ops/incident-response/inbox/tlvnet-community-build-20261204-275dea3411f5.json",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-04/3d65723c-3640-8326-b7ca-7ea44067e464.json",
+      "last_seen_at": "2026-12-04T11:33:49Z",
+      "last_observed_at": "2026-12-04T11:33:49Z",
+      "updated_at": "2026-12-04T11:33:49Z",
+      "next_action": "Restore headroom using owner-controlled regenerable files only, recover exact prepared source in an authorized checkout and obtain diagnostic output for RSC termination. Rebuild only after a demonstrated input or executor change.",
+      "tests": {
+        "workspace_available_bytes": 0,
+        "workspace_inodes_used_percent": 27,
+        "home_mount_available": "3.1 GiB",
+        "exact_saved_release_and_prepared_source_absent_from_two_local_checkouts": true,
+        "community_public_section": "https://tlvnet.com/news/community",
+        "previous_item_visible": true,
+        "prepared_story_link_present": false,
+        "retry_started": false,
+        "qualification": "Independent resource sample confirms the current workspace is full; no signal proves memory was the cause of the isolated RSC exit."
+      },
+      "public_proof": {
+        "url": "https://tlvnet.com/news/community",
+        "prepared_story_link_present": false,
+        "previous_item_visible": true
+      },
+      "first_seen_at": "2026-12-04T11:33:49Z",
+      "occurrences": [
+        {
+          "at": "2026-12-04T11:33:49Z",
+          "run_id": "3d65723c-3640-8326-b7ca-7ea44067e464",
+          "status": "economy_release_verified_community_build_blocked",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-04/3d65723c-3640-8326-b7ca-7ea44067e464.json",
+          "owner_run_id": "4dbc05de-ce5c-8320-9d8d-9f63fa197b3c"
+        }
+      ]
     }
   ],
-  "last_review_runKey": "3d1b807f-c9b0-8326-a09b-8d110d504c96",
+  "last_review_runKey": "3d65723c-3640-8326-b7ca-7ea44067e464",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
