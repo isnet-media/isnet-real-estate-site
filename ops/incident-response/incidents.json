@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T11:33:49Z",
+  "updated_at": "2026-12-04T12:53:42Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -11123,15 +11123,27 @@
           "observed_at": "2026-11-28T13:36:41Z",
           "evidence": "ops/tlvnet-stability/observations/2026-11-28/43c0a9cb-d9fc-8328-b2fc-66e26645d484.json",
           "state": "recovery_verified"
+        },
+        {
+          "at": "2026-12-04T12:53:42Z",
+          "run_id": "1d27e4ca-7d90-8326-8721-8fbbe43f8e2d",
+          "status": "verified_herzliya_live_article_with_open_desk_claim",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-04/1d27e4ca-7d90-8326-8721-8fbbe43f8e2d.json",
+          "article_id": 128,
+          "claim_id": 10,
+          "inbox": "ops/incident-response/inbox/20261204-herzliya-live-128-claim-10-1d27e4ca.json",
+          "claim_active": true,
+          "connector_claim_closed": false,
+          "public_live": true
         }
       ],
       "status": "regression",
       "classification": "writer_lease",
       "root_cause": "Owner matched active Desk assignment for already live Raziel story to writer lease denial; owner reports expiry 2026-11-28T10:40:00+02:00.",
-      "next_action": "Existing authorized Desk assignment owner reconciles live article 124 and closes assignment 4, then verify the next normal writer acquisition.",
-      "last_seen_at": "2026-12-03T07:03:06.456Z",
+      "next_action": "The existing authorized ISNET Desk owner reconciles claim 10 to article 128's verified live URL, confirms closure, and tests that the next regular Herzliya writer acquisition succeeds. Compare the Desk-owned publication path against the agent path in staging before changing production code.",
+      "last_seen_at": "2026-12-04T12:53:42Z",
       "evidence": "ops/tlvnet-stability/observations/2026-11-27/e1e7bd73-82e4-8330-8432-8811075361c4.json",
-      "updated_at": "2026-12-02T17:45:11Z",
+      "updated_at": "2026-12-04T12:53:42Z",
       "impact": "Owner reports gating of new independent stories. Existing Raziel article and handball score update independently available on public site.",
       "last_evidence": "ops/incident-response/inbox/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32-herzliya-desk-assignment-ads-txt.json",
       "last_observation": {
@@ -11162,50 +11174,84 @@
       },
       "prevention": "Continue reconciling already-published identities against active Desk claims through the authorized owner flow. Verify acquisition and public readback in existing cycles.",
       "latest_occurrence": {
-        "status": "known_production_blockers_reconfirmed",
-        "owner": {
-          "run_id": "66e392d3-62a0-8322-8c66-35131a578951",
+        "kind": "incident_recurrence",
+        "incident_id": "herzliya-shared-writer-lease-null-20261127",
+        "status": "regression",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "runKey": "1d27e4ca-7d90-8326-8721-8fbbe43f8e2d",
+        "observed_at": "2026-12-04T12:53:42Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-04/1d27e4ca-7d90-8326-8721-8fbbe43f8e2d.json",
+        "desk_production": {
+          "article_id": 128,
+          "site_slug": "herzliya",
+          "claim_id": 10,
+          "claim_owner": "isnet-desk",
+          "status": "active",
+          "via_this_connector": false,
+          "article_status": "published",
+          "claim_closed": false,
+          "claim_lease_until": "2026-12-05 11:10:17.959+00",
+          "claim_updated_at": "2026-12-04 11:18:47.155+00",
+          "live_url_on_claim": null,
+          "connector_article_status_live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-desk-128-20261204/",
+          "db_observed_at": "2026-12-04 12:50:49.763314+00"
+        },
+        "comparison": {
+          "article_id": 127,
+          "claim_id": 9,
           "status": "completed",
-          "started_at": "2026-12-03T06:34:41.641853Z",
-          "completed_at": "2026-12-03T06:51:35.488076Z",
-          "scheduled_for": "2026-12-03T06:30:00Z",
-          "result_run_id": "66e392d3-62a0-8322-8c66-35131a578951",
-          "result_created_at": "2026-12-03T06:51:34.888800Z",
-          "result_matches_attempt": true,
-          "result_truncated": false,
-          "changed": true
+          "claim_closed": true,
+          "via_this_connector": true
         },
-        "production_article_id_reported": 124,
-        "production_assignment_id_verified": false,
-        "assignment_reported_active": true,
-        "reported_writer_lock_result": "NULL",
-        "owner_report_commit": "cbe4110",
-        "public_home": {
-          "http": 200,
-          "url": "https://herzliyanet.co.il/",
-          "type": "text/html; charset=utf-8",
-          "heading": [
-            "מה קורה היום"
-          ]
+        "live": {
+          "url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-desk-128-20261204",
+          "heading": "תושבי הרצליה משלמים את המחיר: שוב אלימות ברחובות, ושוב הרשויות ללא פתרון",
+          "body_paragraphs": 13,
+          "principal_image_loaded": true,
+          "principal_image_width": 1448,
+          "caption": "· צילום: אילוסטרציה מתוך תמונת מקור",
+          "home_link": true,
+          "mobile_review": "pending"
         },
-        "ads_txt": {
-          "http": 404,
-          "location": null
+        "owner_result": {
+          "run_id": "68f96c2d-f318-832a-a06a-d3dbaf6a7193",
+          "writer_lease_request": "NULL, reported by owner",
+          "report_commit": "fcbf8e9"
         },
-        "missing_news_alias_sample": {
-          "http": 308,
-          "location": "/%D7%97%D7%93%D7%A9%D7%95%D7%AA"
+        "root_cause": "A Desk-owned claim is still active with no live URL after its article is publicly served. Exact path that omitted close/reconcile has not been established. Earlier automation fix explicitly covers agent submissions, and article 127 on that path is confirmed closed.",
+        "previous_fix_reference": "54965490192aac11adac3ae485f88d79ee18b4a2",
+        "next_action": "The existing authorized ISNET Desk owner reconciles claim 10 to article 128's verified live URL, confirms closure, and tests that the next regular Herzliya writer acquisition succeeds. Compare the Desk-owned publication path against the agent path in staging before changing production code.",
+        "owner": {
+          "task_id": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
+          "run_id": "68f96c2d-f318-832a-a06a-d3dbaf6a7193",
+          "recorded_status": "completed",
+          "scheduled_for": "2026-12-04T12:30:00Z",
+          "started_at": "2026-12-04T12:27:53.940800Z",
+          "completed_at": "2026-12-04T12:33:29.384177Z",
+          "result_run_id": "68f96c2d-f318-832a-a06a-d3dbaf6a7193",
+          "result_at": "2026-12-04T12:33:29.173149Z",
+          "result_matches_attempt": true
         },
-        "desk_site_info": {
-          "metadata_access_verified": true,
-          "title_only_check": "auto_review_rejected_possible_story_or_claim_write",
-          "production_write_path_verified": false
-        },
-        "staging_queue": 0,
-        "observed_at": "2026-12-03T07:03:06.456Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json"
+        "inbox": "ops/incident-response/inbox/20261204-herzliya-live-128-claim-10-1d27e4ca.json",
+        "public_article_count_verified": 1
       },
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-03/947813fa-93ec-8332-a735-a78d7619ff90.json"
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-04/1d27e4ca-7d90-8326-8721-8fbbe43f8e2d.json",
+      "last_observed_at": "2026-12-04T12:53:42Z",
+      "latest_assignment_readback": {
+        "article_id": 128,
+        "site_slug": "herzliya",
+        "claim_id": 10,
+        "claim_owner": "isnet-desk",
+        "status": "active",
+        "via_this_connector": false,
+        "article_status": "published",
+        "claim_closed": false,
+        "claim_lease_until": "2026-12-05 11:10:17.959+00",
+        "claim_updated_at": "2026-12-04 11:18:47.155+00",
+        "live_url_on_claim": null,
+        "connector_article_status_live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-desk-128-20261204/",
+        "db_observed_at": "2026-12-04 12:50:49.763314+00"
+      }
     },
     {
       "id": "tlvnet-real-estate-unresolved-sde-dov-neighborhood-slug",
@@ -13980,7 +14026,7 @@
       ]
     }
   ],
-  "last_review_runKey": "3d65723c-3640-8326-b7ca-7ea44067e464",
+  "last_review_runKey": "1d27e4ca-7d90-8326-8721-8fbbe43f8e2d",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
