@@ -3,10 +3,36 @@ import re
 from collections import defaultdict
 import sync_events_from_sources as core
 EXCLUDE=re.compile(r'הדרכת הורים|הדרכה בשימושי|מיומנויות|לימודי חשיבה|פעילות בתנועה|קבוצה [אב][\'׳]? שעה|מועדון יולדות|קבוצת הורים|סקוושי|פיינט דייט')
+# Reviewed identities from the operator's cinema calendar, not from venue name alone.
+CINEMA_TITLES = {
+ '3674': ('forgotten-island-hebrew', 'האי הנעלם', True, 'he'),
+ '3688': ('apples-from-the-desert', 'תפוחים מן המדבר', False, None),
+ '3678': ('spinned', 'מרגלים מהאגדות', True, None),
+}
+
+def htyavne_booking(event):
+ from urllib.parse import parse_qs
+ for key in ('detail_source_url', 'ticket_url', 'purchase_url'):
+  url = core.urlsplit(event.get(key) or '')
+  if url.hostname not in {'www.htyavne.co.il', 'htyavne.co.il'}:
+   continue
+  values = parse_qs(url.query).get('id', [])
+  if len(values) == 1 and values[0].isdigit():
+   return values[0]
+  match = re.search(r'/event/(\d+)/?$', url.path)
+  if match:
+   return match.group(1)
+ return None
+
 def refine(events):
  kept=[];held=[]
  for e in events:
   title=e['title'];text=(e.get('source_detail_text') or '').split('רוצים עוד אירועים')[0];head=text.split('פרטים נוספים')[0]
+  booking = htyavne_booking(e)
+  if booking == '3674' and e.get('start_date') == '2026-12-14' and e.get('start_time') == '17:00':
+   # Operator 3674 confirms 7 December only; older municipal feed copied the wrong date.
+   held.append(dict(e, review_reason='conflicts_with_operator_showtime'))
+   continue
   if EXCLUDE.search(title) or 'גן יבנה' in title+' '+(e.get('venue') or ''):held.append(e);continue
   e['venue']=re.sub(r'\s+ל$','',e.get('venue') or '')
   e['venue']=re.sub(r',?\s*יבנה$','',e['venue']).strip() if 'היכל התרבות' not in e['venue'] and 'סינמטק' not in e['venue'] else e['venue']
@@ -16,7 +42,15 @@ def refine(events):
   elif 'היכל התרבות יבנה' in head:e['venue']='היכל התרבות יבנה'
   host=core.urlsplit(e.get('detail_source_url') or e.get('ticket_url') or '').hostname or ''
   meta=head.split('דף הבית',1)[-1] if host in {'www.htyavne.co.il','htyavne.co.il','yavne-matnasim.smarticket.co.il'} else ''
-  if 'תקציר הסרט' in text or ('במאי/ת' in text and 'סינמטק' in head):e['category']='cinema'
+  if booking in CINEMA_TITLES and 'סינמטק יבנה' in e['venue']:
+   e['category']='cinema'
+   if CINEMA_TITLES[booking][2]:
+    e['audiences']=sorted(set(e.get('audiences') or []) | {'kids','families'})
+  elif ('סינמטק יבנה' in head and host in {'www.htyavne.co.il','htyavne.co.il'}
+        and re.search(r'אורך\s*:\s*\d+\s*דקות', text)
+        and re.search(r'בימוי|סיווג|תאריך בכורה', text)):
+   e['category']='cinema'
+  elif 'תקציר הסרט' in text or ('במאי/ת' in text and 'סינמטק' in head):e['category']='cinema'
   elif re.search(r'סטנד\s?אפ|סטנד אפ',meta) or any(x in title for x in ['נוסבאום','גיורא זינגר','אסף יצחקי','אלי פיניש','דניאל חן','אורי ברויר','נגה ד','בן בן ברוך','שלום אסייג','עידן אלתרמן','אלי יצפאן']):e['category']='standup'
   elif 'ילדים' in meta or any(x in title for x in ['פליימוביל','חיות וחיוכים','אבן האושר','פינוקיו','רחוב חנוכה','מאחורי כל שיר','סיפור הנס']):e['category']='kids'
   elif 'תאטרון' in meta or 'תיאטרון' in meta or title=='דרושה עוזרת':e['category']='theatre'

@@ -85,6 +85,50 @@ def source_rows(soup,source):
    row.update(core.image_candidate_from_node(node,source));rows.append(row)
   return rows
  return [r for r in original_rows(soup,source) if 'גן יבנה' not in (r.get('venue','')+' '+r.get('title','')) and ('יבנה' in r.get('venue','') or source['name']=='htyavne')]
+def build_cinema(events, previous):
+ from yavne_event_quality import CINEMA_TITLES, htyavne_booking
+ old = {m['id']: m for m in previous.get('movies', [])}
+ films = {}
+ for e in events:
+  if e.get('category') != 'cinema':
+   continue
+  booking = htyavne_booking(e)
+  city_id = 'yavne-film-'+core.hashlib.sha256(e['title'].encode()).hexdigest()[:12]
+  matched = CINEMA_TITLES.get(booking)
+  ident, title, family, dub = matched or (
+      city_id, e['title'], 'kids' in (e.get('audiences') or []) or e['title']=='מפרץ ההרפתקאות', None)
+  url = e.get('purchase_url') or e.get('ticket_url')
+  if not url or not e.get('start_date') or not e.get('start_time'):
+   continue
+  current = old.get(ident) or old.get(city_id) or {}
+  if ident not in films:
+   old_venue = next((v for v in current.get('venues', []) if v.get('id') == 'cinematheque'), {})
+   summaries = {
+    'apples-from-the-desert': 'עיבוד לסיפור הקצר של סביון ליברכט, בבימוי אריק לובצקי ומתי הררי. בסיום ההקרנה ביבנה יתקיים שיח עם לובצקי.',
+    'spinned': 'צוות סוכנים בממלכת האגדות יוצא להציל את היפהפייה הנרדמת. כשהמבצע משתבש, הסיפור הופך למרוץ נגד השעון.',
+   }
+   movie = dict(current, id=ident, title=title, is_family=family,
+       synopsis=current.get('synopsis') or summaries.get(ident) or e.get('description'),
+       venues=[dict(old_venue, id='cinematheque', name='סינמטק יבנה',
+                    article_url=url, schedule={}, sessions=[])])
+   if not movie.get('poster_url') and e.get('image_publishable'):
+    movie.update(poster_url=e.get('image_url'), poster_credit=e.get('image_credit'))
+   if booking and matched:
+    movie['aliases'] = list(dict.fromkeys([*(movie.get('aliases') or []), 'htyavne-'+booking]))
+   films[ident] = movie
+  venue = films[ident]['venues'][0]
+  dates = venue['schedule'].setdefault(e['start_date'], [])
+  if e['start_time'] in dates:
+   continue
+  dates.append(e['start_time'])
+  session = {'date':e['start_date'], 'time':e['start_time'], 'booking_url':url}
+  if booking:
+   session['source_event_id'] = booking
+  if dub == 'he':
+   session.update(language='עברית', version='מדובב לעברית', dubbed_language='he')
+  venue['sessions'].append(session)
+ return {'city':'יבנה', 'source_name':'סינמטק יבנה — מועדים מהיכל התרבות', 'movies':list(films.values())}
+
 def main():
  core.CITY_LABELS['yavne']='יבנה';core.source_rows=source_rows;core.fetch_once=cached_fetch;core.generic_jsonld_rows=structured_rows
  # Repair the first import's UTC display times before the shared occurrence merge.
@@ -127,15 +171,11 @@ def main():
   if e['category']=='cinema' and any(x in e['title'] for x in ['סטנד','זינגר','נוסבאום','אלתרמן','פיניש']):e['category']='standup'
  from yavne_event_quality import refine
  data['events'],held=refine(data['events'])
- (core.BASE/'admin/data/yavne-non-event-review.json').write_text(json.dumps({'reason':'Classes, skills groups and individual guidance excluded from events board','events':held},ensure_ascii=False,indent=2))
+ (core.BASE/'admin/data/yavne-non-event-review.json').write_text(json.dumps({'reason':'Events excluded after city quality and date verification','events':held},ensure_ascii=False,indent=2))
  report['public_after_quality']=len(data['events']);report['excluded_non_events']=len(held)
- films={}
- summaries={'מפרץ ההרפתקאות':'יחידת החילוץ יוצאת להרפתקה באי דינוזאורים, שם היא נדרשת להתמודד עם סכנת התפרצות הר געש. הקרנה בסינמטק יבנה.','בלב הפרא':'קצין כוחות מיוחדים וכלבו שורדים התרסקות מטוס באלסקה ונאבקים לחזור הביתה. בראד פיט מככב בסרטו של דיוויד אייר.'}
- for e in data['events']:
-  if e['category']!='cinema':continue
-  movie=films.setdefault(e['title'],{'id':'yavne-film-'+core.hashlib.sha256(e['title'].encode()).hexdigest()[:12],'title':e['title'],'synopsis':summaries.get(e['title'],e['description']),'poster_url':e.get('image_url') if e.get('image_publishable') else None,'is_family':e['title']=='מפרץ ההרפתקאות','venues':[{'id':'cinematheque','name':'סינמטק יבנה','article_url':e.get('purchase_url') or e['ticket_url'],'schedule':{},'sessions':[]}]})
-  venue=movie['venues'][0];venue['schedule'].setdefault(e['start_date'],[]).append(e['start_time']);venue['sessions'].append({'date':e['start_date'],'time':e['start_time'],'booking_url':e.get('purchase_url') or e['ticket_url']})
- (core.BASE/'yavne/data/cinema.json').write_text(json.dumps({'city':'יבנה','source_name':'סינמטק יבנה — מועדים מהיכל התרבות','movies':list(films.values())},ensure_ascii=False,indent=2))
+ cinema_path=core.BASE/'yavne/data/cinema.json'
+ previous=json.loads(cinema_path.read_text()) if cinema_path.is_file() else {}
+ cinema_path.write_text(json.dumps(build_cinema(data['events'],previous),ensure_ascii=False,indent=2)+'\n')
  data['stats']={'events':len(data['events'])};path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
  (core.BASE/'admin/data/yavne-source-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
  print(json.dumps(report,ensure_ascii=False))
