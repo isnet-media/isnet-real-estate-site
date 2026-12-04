@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T17:39:12Z",
+  "updated_at": "2026-12-04T20:20:24Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -5279,7 +5279,7 @@
       "checkpoint": "ops/incident-response/inbox/66f4eaea-b874-8326-9b23-1510b4bf3d77-sports-research-identity-checkpoint.json",
       "prevention": "Keep actual executor identity separate from intended owner; explicit active-role reconciliation before approval/CAS. Procedural mitigation only; no runtime fixed_verified claim.",
       "remaining": "Inspect scheduler/context isolation and result attribution for these exact two runs/conversations through the platform runtime; this connector exposes task prompt/result metadata but not execution routing logs or an isolation-repair operation. Do not replay/trigger tasks or change schedules to simulate repair.",
-      "last_observed_at": "2026-12-04T08:16:07Z",
+      "last_observed_at": "2026-12-04T20:20:24Z",
       "new_runtime_evidence": {
         "schema_version": 1,
         "kind": "automation_result_attribution_mismatch",
@@ -5617,27 +5617,12 @@
       },
       "updated_at": "2026-12-04T08:16:07Z",
       "latest_result_attribution_observation": {
-        "incident_id": "controller-active-scope-inherited-writer-approval",
-        "task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
-        "run_id": "5e858002-e5f8-8324-9003-6a19f8b8e6e4",
-        "recorded_status": "completed",
-        "scheduled_for": "2026-12-04T07:00:00Z",
-        "started_at": "2026-12-04T07:03:25.657433Z",
-        "completed_at": "2026-12-04T07:11:53.078080Z",
-        "result_id": "5e858002-e5f8-8324-9003-6a19f8b8e6e4",
-        "result_at": "2026-12-04T07:11:52.880622Z",
-        "result_matches": true,
-        "sports_run_id": "5e858002-e5f8-8324-9003-6a19f8b8e6e4",
-        "controller_result_run_id": "091b644f-9d1c-832a-aa10-40ad03f7abaf",
-        "controller_result_at": "2026-12-04T07:11:52.501122Z",
-        "exact_text_equal": true,
-        "distinct_result_chat_refs": true,
-        "non_truncated": true,
-        "result_scope_matches_owner": false,
-        "editorial_publication_verified": false,
-        "status": "verified_result_mismatch_unresolved",
-        "observed_at": "2026-12-04T08:16:07Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-04/859776d2-a284-832a-b92a-9fe87c29ab6d.json"
+        "controller_previous_run_id": "5969a93e-27d8-8326-977e-9d2d9dc875bd",
+        "sports_run_id": "1103f1e0-a248-8320-a95f-479998e53842",
+        "identical_result_text": true,
+        "release_source_matches_sports_receipt": true,
+        "scope_recurrence": "same previous result delivered in two runs; owner release evidence kept separate; runtime cause unverified",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-04/bfaeef9b-2290-8322-9d21-f50697d912ce.json"
       },
       "latest_owner_recovery": {
         "at": "2026-12-03T07:43:46Z",
@@ -11236,7 +11221,7 @@
         "public_article_count_verified": 1
       },
       "latest_evidence": "ops/tlvnet-stability/observations/2026-12-04/1d27e4ca-7d90-8326-8721-8fbbe43f8e2d.json",
-      "last_observed_at": "2026-12-04T12:53:42Z",
+      "last_observed_at": "2026-12-04T20:20:24Z",
       "latest_assignment_readback": {
         "article_id": 128,
         "site_slug": "herzliya",
@@ -11251,6 +11236,21 @@
         "live_url_on_claim": null,
         "connector_article_status_live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-desk-128-20261204/",
         "db_observed_at": "2026-12-04 12:50:49.763314+00"
+      },
+      "latest_observation": {
+        "article_id": 128,
+        "article_status": "published",
+        "article_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-desk-128-20261204/",
+        "claim_id": 10,
+        "claim_owner": "isnet-desk",
+        "claim_status": "active",
+        "claim_url": null,
+        "claim_closed": false,
+        "claim_updated_at": "2026-12-04 11:18:47.155+00",
+        "via_this_connector": false,
+        "owner_run_id": "ceafc6d1-d8ec-832a-b8ce-4ac8ba67eecc",
+        "observed_at": "2026-12-04T20:20:24Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-04/bfaeef9b-2290-8322-9d21-f50697d912ce.json"
       }
     },
     {
@@ -11362,51 +11362,38 @@
       "latest_owner_handoff": "ops/incident-response/inbox/20261129-evening-sports-pending.json",
       "latest_controller_evidence": "ops/tlvnet-stability/observations/2026-11-29/46995374-4e50-8330-af90-ada3546d8159.json",
       "latest_observation": {
-        "observed_at": "2026-11-29T20:49:35Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-11-29/46995374-4e50-8330-af90-ada3546d8159.json",
-        "task": {
-          "task_id": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
-          "title": "מערכת הרצליה נט",
-          "enabled": true,
-          "run_id": "d27d37d7-6f2c-8324-9b3c-46f2ee418d09",
-          "status": "completed",
-          "scheduled_for": "2026-11-29T17:30:00Z",
-          "started_at": "2026-11-29T17:32:29.748538Z",
-          "completed_at": "2026-11-29T17:41:26.097080Z",
-          "result_run_id": "d27d37d7-6f2c-8324-9b3c-46f2ee418d09",
-          "result_created_at": "2026-11-29T17:41:25.846356Z",
-          "result_matches_attempt": true
+        "owner_task_id": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
+        "status": "Local owner independently reports same result and remains blocked by existing claim. Direct automated sports inbox receiver is unverified.",
+        "candidate": {
+          "team": "בני הרצליה כדוריד",
+          "opponent": "א.כ. נס ציונה",
+          "result": "36:27 להרצליה",
+          "league": "ליגת ווינר מחזור 12",
+          "event_date": "2026-12-04",
+          "time": "15:00",
+          "venue": "צימרמן, נס ציונה",
+          "source": "https://sports.walla.co.il/item/3878543",
+          "half": "הרצליה בפיגור 17:15",
+          "scorer": "אלון אוברמן 10",
+          "checked_at": "2026-12-04T21:12:03+02:00"
         },
-        "inbox": "ops/incident-response/inbox/20261129-evening-sports-pending.json",
-        "blob": "1ed833d6a77d19133f4728189740c07a9c82d8cf",
-        "local_owner_task": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
-        "public_sports": "https://herzliyanet.co.il/news/sports/",
-        "rendered": true,
-        "new_matches_linked_in_sample": false,
-        "reported_published_source": "f0be6292dfd29efcb8acd13a823081c20e58e71b",
-        "source_sample": {
-          "commit": "f0be6292dfd29efcb8acd13a823081c20e58e71b",
-          "receiver": "scripts/ingest-editorial-inbox.py",
-          "accepts": [
-            "culture",
-            "future"
-          ]
+        "owner_run_id": "ceafc6d1-d8ec-832a-b8ce-4ac8ba67eecc",
+        "desk_claim": {
+          "article_id": 128,
+          "article_status": "published",
+          "article_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-desk-128-20261204/",
+          "claim_id": 10,
+          "claim_owner": "isnet-desk",
+          "claim_status": "active",
+          "claim_url": null,
+          "claim_closed": false,
+          "claim_updated_at": "2026-12-04 11:18:47.155+00",
+          "via_this_connector": false
         },
-        "reported_verified_results": [
-          {
-            "source": "https://www.football.org.il/leagues/games/game/?game_id=1125448",
-            "date": "2026-11-28T11:00:00+02:00"
-          },
-          {
-            "source": "https://www.football.org.il/leagues/games/game/?game_id=1126036",
-            "date": "2026-11-29T19:00:00+02:00"
-          }
-        ],
-        "statistics_page_pending": 809731,
-        "staging_queued": 0,
-        "approved_sports_intake": "unconfirmed",
-        "retained_for_original_owner": true
-      }
+        "observed_at": "2026-12-04T20:20:24Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-04/bfaeef9b-2290-8322-9d21-f50697d912ce.json"
+      },
+      "last_observed_at": "2026-12-04T20:20:24Z"
     },
     {
       "id": "tlvnet-culture-final-body-after-generator",
@@ -13989,15 +13976,15 @@
     },
     {
       "id": "tlvnet-community-rsc-transform-exit1-no-worker-20261204",
-      "status": "open",
+      "status": "fixed_verified",
       "classification": "build_worker_termination_root_unconfirmed",
       "root_cause": "Isolated RSC transform exited without worker output after client and server module phases; identical focused retry also failed. Initial workspace storage shortage separately confirmed. OOM remains unverified.",
       "inbox": "ops/incident-response/inbox/tlvnet-community-build-20261204-275dea3411f5.json",
       "evidence": "ops/tlvnet-stability/observations/2026-12-04/3d65723c-3640-8326-b7ca-7ea44067e464.json",
       "last_seen_at": "2026-12-04T11:33:49Z",
-      "last_observed_at": "2026-12-04T11:33:49Z",
-      "updated_at": "2026-12-04T11:33:49Z",
-      "next_action": "Restore headroom using owner-controlled regenerable files only, recover exact prepared source in an authorized checkout and obtain diagnostic output for RSC termination. Rebuild only after a demonstrated input or executor change.",
+      "last_observed_at": "2026-12-04T20:20:24Z",
+      "updated_at": "2026-12-04T20:20:24Z",
+      "next_action": "Keep publisher preflight capacity checks and capture process termination details if the server transform recurs.",
       "tests": {
         "workspace_available_bytes": 0,
         "workspace_inodes_used_percent": 27,
@@ -14007,12 +13994,62 @@
         "previous_item_visible": true,
         "prepared_story_link_present": false,
         "retry_started": false,
-        "qualification": "Independent resource sample confirms the current workspace is full; no signal proves memory was the cause of the isolated RSC exit."
+        "qualification": "Independent resource sample confirms the current workspace is full; no signal proves memory was the cause of the isolated RSC exit.",
+        "recovery_build_passed": true,
+        "public_checks": {
+          "verified": true,
+          "url": "https://tlvnet.com/news/headspace-teen-social-skills-dec2026",
+          "section_url": "https://tlvnet.com/news/community",
+          "home_url": "https://tlvnet.com/",
+          "checked_at": "2026-12-04T20:19:16.190Z",
+          "headline_verified": true,
+          "complete_body_verified": true,
+          "public_body_note": "Renderer changes one dash to a comma; source and original owner approval hash are identical.",
+          "body_paragraphs": 5,
+          "body_h2": 2,
+          "jpg_loaded": true,
+          "jpg_natural_size": [
+            800,
+            450
+          ],
+          "image_fit": "contain",
+          "credit": "אילוסטרציה – AI",
+          "caption_count": 1,
+          "external_body_caption_links": false,
+          "home_link": true,
+          "section_link": true,
+          "images_loaded_at_home_and_section": true,
+          "article_desktop_screenshot_reviewed": true,
+          "mobile_visual_review": "pending",
+          "asset_sha256_public": null
+        }
       },
       "public_proof": {
-        "url": "https://tlvnet.com/news/community",
-        "prepared_story_link_present": false,
-        "previous_item_visible": true
+        "verified": true,
+        "url": "https://tlvnet.com/news/headspace-teen-social-skills-dec2026",
+        "section_url": "https://tlvnet.com/news/community",
+        "home_url": "https://tlvnet.com/",
+        "checked_at": "2026-12-04T20:19:16.190Z",
+        "headline_verified": true,
+        "complete_body_verified": true,
+        "public_body_note": "Renderer changes one dash to a comma; source and original owner approval hash are identical.",
+        "body_paragraphs": 5,
+        "body_h2": 2,
+        "jpg_loaded": true,
+        "jpg_natural_size": [
+          800,
+          450
+        ],
+        "image_fit": "contain",
+        "credit": "אילוסטרציה – AI",
+        "caption_count": 1,
+        "external_body_caption_links": false,
+        "home_link": true,
+        "section_link": true,
+        "images_loaded_at_home_and_section": true,
+        "article_desktop_screenshot_reviewed": true,
+        "mobile_visual_review": "pending",
+        "asset_sha256_public": null
       },
       "first_seen_at": "2026-12-04T11:33:49Z",
       "occurrences": [
@@ -14023,7 +14060,74 @@
           "evidence": "ops/tlvnet-stability/observations/2026-12-04/3d65723c-3640-8326-b7ca-7ea44067e464.json",
           "owner_run_id": "4dbc05de-ce5c-8320-9d8d-9f63fa197b3c"
         }
-      ]
+      ],
+      "latest_recovery": {
+        "incident_id": "tlvnet-community-rsc-transform-exit1-no-worker-20261204",
+        "status": "fixed_verified",
+        "owner_run_id": "4dbc05de-ce5c-8320-9d8d-9f63fa197b3c",
+        "owner_run_key": "community-20261204T110643Z-275dea3411f5",
+        "owner_task_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+        "original_checkpoint": "ops/incident-response/inbox/tlvnet-community-build-20261204-275dea3411f5.json",
+        "article_id": "headspace-teen-social-skills-dec2026",
+        "body_sha256": "0915d5f95136733ec6ce22130f326067f2e5a8edec8a5fc585d98d3963c70b97",
+        "asset_sha256": "ad64f0ad05e24fb9f77541fdfb4e0372c6c9fd631fd4ab579651ab2fbb0a1b28",
+        "approvals_unchanged": true,
+        "source_facts_rechecked": true,
+        "duplicate_check": "fresh source and live section; target 404 before recovery",
+        "source_data_unchanged_other_articles": true,
+        "workspace_available": "14 GiB",
+        "original_exit1_root_cause_confirmed": false,
+        "build_and_regression_passed": true,
+        "publication": {
+          "version": 867,
+          "version_id": "appgprj_6aeb3c238d748191bf82c9cd9c653c32~appgver_57278e028a7c8191ac4dae184562f39c",
+          "source_commit": "fbc54834afbb599bec374f0407ccc6ef220c902a",
+          "archive_hash": "sha256:bf4418062c6ed2bffb0e9de800dac69f5acf3c8cd4831c162b12e9055c0f40d6",
+          "deployment_id": "appgdep_6b132022eb9c8191b4f9b5512398c8bf",
+          "status": "succeeded",
+          "terminal_at": "2026-12-04T20:18:56.282686+00:00"
+        },
+        "live": {
+          "verified": true,
+          "url": "https://tlvnet.com/news/headspace-teen-social-skills-dec2026",
+          "section_url": "https://tlvnet.com/news/community",
+          "home_url": "https://tlvnet.com/",
+          "checked_at": "2026-12-04T20:19:16.190Z",
+          "headline_verified": true,
+          "complete_body_verified": true,
+          "public_body_note": "Renderer changes one dash to a comma; source and original owner approval hash are identical.",
+          "body_paragraphs": 5,
+          "body_h2": 2,
+          "jpg_loaded": true,
+          "jpg_natural_size": [
+            800,
+            450
+          ],
+          "image_fit": "contain",
+          "credit": "אילוסטרציה – AI",
+          "caption_count": 1,
+          "external_body_caption_links": false,
+          "home_link": true,
+          "section_link": true,
+          "images_loaded_at_home_and_section": true,
+          "article_desktop_screenshot_reviewed": true,
+          "mobile_visual_review": "pending",
+          "asset_sha256_public": null
+        },
+        "lease": {
+          "released_verified": true,
+          "owner": "Automation_9776808c73848191a9d748dd09315960",
+          "window_opened": "2026-12-04T20:10:28Z",
+          "window_until": "2026-12-04T20:40:28.000Z",
+          "released_at": "2026-12-04T20:20:04Z",
+          "write_commit": "8904d2f723f013365bcd7b510ab811d0cf909892"
+        },
+        "observed_at": "2026-12-04T20:20:24Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-04/bfaeef9b-2290-8322-9d21-f50697d912ce.json",
+        "pending_verification": 23,
+        "pending_image": 1
+      },
+      "change": "Exact original prepared article released on fresh source, improved executor disk headroom, owner approvals preserved. Original server exit cause not proven."
     },
     {
       "id": "tlvnet-news-865-release-source-mismatch",
@@ -14051,7 +14155,7 @@
       "next_action": "Existing news release owner checks the exact archive build commit against the editorial source commit. Keep both explicitly labeled if they represent different stages; if the lease receipt mislabeled the deployed commit, correct the receipt under existing ownership. No repeat deployment for a bookkeeping mismatch."
     }
   ],
-  "last_review_runKey": "1d27e4ca-7d90-8326-8721-8fbbe43f8e2d",
+  "last_review_runKey": "bfaeef9b-2290-8322-9d21-f50697d912ce",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
