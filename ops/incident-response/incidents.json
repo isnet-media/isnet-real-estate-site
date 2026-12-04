@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T06:50:05Z",
+  "updated_at": "2026-12-04T08:16:07Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -5279,7 +5279,7 @@
       "checkpoint": "ops/incident-response/inbox/66f4eaea-b874-8326-9b23-1510b4bf3d77-sports-research-identity-checkpoint.json",
       "prevention": "Keep actual executor identity separate from intended owner; explicit active-role reconciliation before approval/CAS. Procedural mitigation only; no runtime fixed_verified claim.",
       "remaining": "Inspect scheduler/context isolation and result attribution for these exact two runs/conversations through the platform runtime; this connector exposes task prompt/result metadata but not execution routing logs or an isolation-repair operation. Do not replay/trigger tasks or change schedules to simulate repair.",
-      "last_observed_at": "2026-12-01T09:07:24Z",
+      "last_observed_at": "2026-12-04T08:16:07Z",
       "new_runtime_evidence": {
         "schema_version": 1,
         "kind": "automation_result_attribution_mismatch",
@@ -5331,27 +5331,31 @@
         "controller_evidence": "ops/tlvnet-stability/observations/2026-11-29/46995374-4e50-8330-af90-ada3546d8159.json",
         "next_action": "Platform runtime owner must inspect the two exact task/run/chat bindings. Connector does not expose execution routing logs or an attribution repair."
       },
-      "last_seen_at": "2026-12-02T20:13:38.186Z",
+      "last_seen_at": "2026-12-04T08:16:07Z",
       "latest_occurrence": {
         "incident_id": "controller-active-scope-inherited-writer-approval",
-        "sports_run_id": "59be68f0-9808-8330-ae8f-a5ff7aeb758e",
-        "sports_result_at": "2026-12-02T19:31:06.209410Z",
-        "controller_result_run_id": "5ee81d90-f554-8322-9586-51186577dcac",
-        "controller_result_at": "2026-12-02T19:31:01.770395Z",
+        "task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
+        "run_id": "5e858002-e5f8-8324-9003-6a19f8b8e6e4",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-04T07:00:00Z",
+        "started_at": "2026-12-04T07:03:25.657433Z",
+        "completed_at": "2026-12-04T07:11:53.078080Z",
+        "result_id": "5e858002-e5f8-8324-9003-6a19f8b8e6e4",
+        "result_at": "2026-12-04T07:11:52.880622Z",
+        "result_matches": true,
+        "sports_run_id": "5e858002-e5f8-8324-9003-6a19f8b8e6e4",
+        "controller_result_run_id": "091b644f-9d1c-832a-aa10-40ad03f7abaf",
+        "controller_result_at": "2026-12-04T07:11:52.501122Z",
         "exact_text_equal": true,
         "distinct_result_chat_refs": true,
         "non_truncated": true,
-        "observed_result_scope": "Both terminal reports describe the controller, desk health, and a pending sports handoff. Not evidence of writer review or delivery.",
-        "root_cause": "Platform delivery or execution association unverified.",
-        "next_action": "Investigate matched task/run/result association in the platform. Existing sports owner retains full-text and image review. No replay or replacement task.",
-        "run_id": "51647cb3-712c-8332-9a52-be5516771956",
-        "observed_at": "2026-12-02T20:13:38.186Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-02/51647cb3-712c-8332-9a52-be5516771956.json",
+        "result_scope_matches_owner": false,
+        "editorial_publication_verified": false,
         "status": "verified_result_mismatch_unresolved",
-        "scope_handoff": "ops/incident-response/inbox/20261202T1920Z-controller-sports-scope-handoff-5ee81d90.json",
-        "editorial_publication_verified": false
+        "observed_at": "2026-12-04T08:16:07Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-04/859776d2-a284-832a-b92a-9fe87c29ab6d.json"
       },
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-02/51647cb3-712c-8332-9a52-be5516771956.json",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-04/859776d2-a284-832a-b92a-9fe87c29ab6d.json",
       "next_action": "Investigate matched task/run/result association in the platform. Existing sports owner retains full-text and image review. No replay or replacement task.",
       "latest_pending_run_observation": {
         "observed_at": "2026-11-19T20:50:22Z",
@@ -5536,6 +5540,29 @@
           "status": "verified_result_mismatch_unresolved",
           "scope_handoff": "ops/incident-response/inbox/20261202T1920Z-controller-sports-scope-handoff-5ee81d90.json",
           "editorial_publication_verified": false
+        },
+        {
+          "incident_id": "controller-active-scope-inherited-writer-approval",
+          "task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
+          "run_id": "5e858002-e5f8-8324-9003-6a19f8b8e6e4",
+          "recorded_status": "completed",
+          "scheduled_for": "2026-12-04T07:00:00Z",
+          "started_at": "2026-12-04T07:03:25.657433Z",
+          "completed_at": "2026-12-04T07:11:53.078080Z",
+          "result_id": "5e858002-e5f8-8324-9003-6a19f8b8e6e4",
+          "result_at": "2026-12-04T07:11:52.880622Z",
+          "result_matches": true,
+          "sports_run_id": "5e858002-e5f8-8324-9003-6a19f8b8e6e4",
+          "controller_result_run_id": "091b644f-9d1c-832a-aa10-40ad03f7abaf",
+          "controller_result_at": "2026-12-04T07:11:52.501122Z",
+          "exact_text_equal": true,
+          "distinct_result_chat_refs": true,
+          "non_truncated": true,
+          "result_scope_matches_owner": false,
+          "editorial_publication_verified": false,
+          "status": "verified_result_mismatch_unresolved",
+          "observed_at": "2026-12-04T08:16:07Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-04/859776d2-a284-832a-b92a-9fe87c29ab6d.json"
         }
       ],
       "impact": "29 November evening TLVNET sports result repeats the controller result. No owner-approved publication under revision 5 verified; three draft checkpoints retained, including an alternate draft of an already published match.",
@@ -5588,25 +5615,29 @@
         "evidence": "ops/tlvnet-stability/observations/2026-11-30/aa1ecc08-0664-8322-8829-d5b3e0e58f05.json",
         "observed_at": "2026-11-30T09:48:25Z"
       },
-      "updated_at": "2026-12-02T20:13:38.186Z",
+      "updated_at": "2026-12-04T08:16:07Z",
       "latest_result_attribution_observation": {
         "incident_id": "controller-active-scope-inherited-writer-approval",
-        "sports_run_id": "59be68f0-9808-8330-ae8f-a5ff7aeb758e",
-        "sports_result_at": "2026-12-02T19:31:06.209410Z",
-        "controller_result_run_id": "5ee81d90-f554-8322-9586-51186577dcac",
-        "controller_result_at": "2026-12-02T19:31:01.770395Z",
+        "task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
+        "run_id": "5e858002-e5f8-8324-9003-6a19f8b8e6e4",
+        "recorded_status": "completed",
+        "scheduled_for": "2026-12-04T07:00:00Z",
+        "started_at": "2026-12-04T07:03:25.657433Z",
+        "completed_at": "2026-12-04T07:11:53.078080Z",
+        "result_id": "5e858002-e5f8-8324-9003-6a19f8b8e6e4",
+        "result_at": "2026-12-04T07:11:52.880622Z",
+        "result_matches": true,
+        "sports_run_id": "5e858002-e5f8-8324-9003-6a19f8b8e6e4",
+        "controller_result_run_id": "091b644f-9d1c-832a-aa10-40ad03f7abaf",
+        "controller_result_at": "2026-12-04T07:11:52.501122Z",
         "exact_text_equal": true,
         "distinct_result_chat_refs": true,
         "non_truncated": true,
-        "observed_result_scope": "Both terminal reports describe the controller, desk health, and a pending sports handoff. Not evidence of writer review or delivery.",
-        "root_cause": "Platform delivery or execution association unverified.",
-        "next_action": "Investigate matched task/run/result association in the platform. Existing sports owner retains full-text and image review. No replay or replacement task.",
-        "run_id": "51647cb3-712c-8332-9a52-be5516771956",
-        "observed_at": "2026-12-02T20:13:38.186Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-02/51647cb3-712c-8332-9a52-be5516771956.json",
+        "result_scope_matches_owner": false,
+        "editorial_publication_verified": false,
         "status": "verified_result_mismatch_unresolved",
-        "scope_handoff": "ops/incident-response/inbox/20261202T1920Z-controller-sports-scope-handoff-5ee81d90.json",
-        "editorial_publication_verified": false
+        "observed_at": "2026-12-04T08:16:07Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-04/859776d2-a284-832a-b92a-9fe87c29ab6d.json"
       },
       "latest_owner_recovery": {
         "at": "2026-12-03T07:43:46Z",
@@ -12505,22 +12536,48 @@
       "id": "tlvnet-night-continuity-no-future-after-today-wrong-scope-receipt",
       "status": "mitigated",
       "signature": "TLVNET/night/week-window/only-today-plus-guide-result-on-night-owner",
-      "last_owner_run_id": "3d1513e7-e774-8329-867a-7ef1965f6f0c",
+      "last_owner_run_id": "a583224b-ade0-832d-a00f-05ea98585850",
       "owner_task_id": "Automation_53543605ce188191ba90f3f1979203dc",
-      "last_new_live_at": "2026-12-02T07:30:14.236472Z",
+      "last_new_live_at": "2026-12-04T07:37:17.785534+00:00",
       "last_new_magazine_at": "2026-11-07T18:00:12.650340+00:00",
       "night_data_checkpoint": "9350684ab0fb46f8c9c376765f37928b7b4b3f4c",
       "night_data_updated_at": "2026-11-28T08:03:29.785975+00:00",
       "future_7d": 5,
-      "after_today": 3,
+      "after_today": 4,
       "public_routes": [
         "https://tlvnet.com/night/",
         "https://tlvnet.com/night/sections/tonight"
       ],
       "visible_occurrences": [
         {
-          "url": "https://tlvnet.com/night/stories/jazz-annette-koby-shemtov-20261130",
-          "event_start": "2026-11-30T20:00:00+02:00"
+          "url": "https://tlvnet.com/night/stories/dim-aura-levontin-20261204",
+          "displayed_time": "2026-12-04T20:00:00+02:00",
+          "time_kind": "doors",
+          "new_detail_verified": true
+        },
+        {
+          "url": "https://tlvnet.com/night/stories/clowns-of-philosophy-levontin-20261205",
+          "displayed_time": "2026-12-05T20:00:00+02:00",
+          "time_kind": "scheduled_show",
+          "new_detail_verified": false
+        },
+        {
+          "url": "https://tlvnet.com/night/stories/go-dexter-gordon-shablul-20261205",
+          "displayed_time": "2026-12-05T20:30:00+02:00",
+          "time_kind": "scheduled_show",
+          "new_detail_verified": true
+        },
+        {
+          "url": "https://tlvnet.com/night/stories/avigail-rose-levontin-20261206",
+          "displayed_time": "2026-12-06T20:00:00+02:00",
+          "time_kind": "doors",
+          "new_detail_verified": false
+        },
+        {
+          "url": "https://tlvnet.com/night/stories/korin-last-album-waldman-shablul-20261207",
+          "displayed_time": "2026-12-07T20:30:00+02:00",
+          "time_kind": "scheduled_show",
+          "new_detail_verified": true
         }
       ],
       "owner_result_scope": "/guide/",
@@ -12536,7 +12593,7 @@
       "evidence": "ops/tlvnet-stability/observations/2026-11-30/f524cbbe-e520-8322-9d33-9f51044365e0.json",
       "first_seen_at": "2026-11-30T06:59:37Z",
       "last_seen_at": "2026-11-30T06:59:37Z",
-      "updated_at": "2026-12-02T07:45:46.100Z",
+      "updated_at": "2026-12-04T08:16:07Z",
       "occurrences": [
         {
           "controller_run": "5f4617d6-9918-8322-b32d-abd977ef56db",
@@ -12562,89 +12619,172 @@
             "https://tlvnet.com/night/sections/tonight"
           ],
           "status": "live_upcoming_inventory_recovered"
+        },
+        {
+          "at": "2026-12-04T08:16:07Z",
+          "run_id": "859776d2-a284-832a-b92a-9fe87c29ab6d",
+          "status": "night_coverage_recovered_verified",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-04/859776d2-a284-832a-b92a-9fe87c29ab6d.json",
+          "owner_run_id": "a583224b-ade0-832d-a00f-05ea98585850",
+          "future_7d": 5,
+          "after_today": 4,
+          "version": 860
         }
       ],
-      "last_observed_at": "2026-12-02T07:45:46.100Z",
+      "last_observed_at": "2026-12-04T08:16:07Z",
       "latest_cycle_readback": {
-        "owner_task_id": "Automation_53543605ce188191ba90f3f1979203dc",
-        "last_owner_run_id": "3d1513e7-e774-8329-867a-7ef1965f6f0c",
+        "status": "live_coverage_recovered",
+        "owner": {
+          "task_id": "Automation_53543605ce188191ba90f3f1979203dc",
+          "run_id": "a583224b-ade0-832d-a00f-05ea98585850",
+          "recorded_status": "completed",
+          "scheduled_for": "2026-12-04T07:00:00Z",
+          "started_at": "2026-12-04T07:16:11.250673Z",
+          "completed_at": "2026-12-04T07:40:59.554426Z",
+          "result_id": "a583224b-ade0-832d-a00f-05ea98585850",
+          "result_at": "2026-12-04T07:40:59.208371Z",
+          "result_matches": true
+        },
+        "owner_run_id": "a583224b-ade0-832d-a00f-05ea98585850",
+        "last_owner_run_id": "a583224b-ade0-832d-a00f-05ea98585850",
         "matched_completed_result": true,
-        "last_new_live_at": "2026-12-02T07:30:14.236472Z",
-        "last_new_magazine_at": "2026-11-07T18:00:12.650340+00:00",
-        "future_7d": 5,
-        "after_today": 3,
+        "publication_run_key": "693c2076-0b95-4c67-8ba2-b54407be99f6",
+        "receipt_commit": "1f348b90f4d9019d85b183afcb9a1224e96b3a7a",
         "public_routes": [
           "https://tlvnet.com/night/",
           "https://tlvnet.com/night/sections/tonight"
         ],
-        "verified_list_links": [
-          "https://tlvnet.com/night/stories/tyto-alba-levontin-20261202",
-          "https://tlvnet.com/night/stories/nicarus-michal-elisha-20261202",
-          "https://tlvnet.com/night/stories/tzuf-zohar-inbal-levontin-20261203",
-          "https://tlvnet.com/night/stories/clowns-of-philosophy-levontin-20261205",
-          "https://tlvnet.com/night/stories/avigail-rose-levontin-20261206"
-        ],
-        "new_entry_urls": [
-          "https://tlvnet.com/night/stories/tyto-alba-levontin-20261202",
-          "https://tlvnet.com/night/stories/tzuf-zohar-inbal-levontin-20261203",
-          "https://tlvnet.com/night/stories/clowns-of-philosophy-levontin-20261205"
-        ],
-        "new_article_body_http": 200,
-        "image": "illustration declared; authorized CDN GET returned JPEG",
-        "version": 822,
-        "visual_mobile_pending": true,
-        "observed_at": "2026-12-02T07:45:46.100Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-02/b51d82e6-6158-8326-97e9-6b416625d43c.json",
-        "conclusion": "Live coverage restored and the completed owner result matches its own scope. Historical result attribution root remains unconfirmed."
-      },
-      "latest_evening_inventory_watch": {
-        "owner": {
-          "task_id": "Automation_53543605ce188191ba90f3f1979203dc",
-          "run_id": "47f6471f-8c14-8321-8e83-916e51ffaa0a",
-          "status": "completed",
-          "started_at": "2026-12-03T07:04:42.364189Z",
-          "completed_at": "2026-12-03T07:22:29.066470Z",
-          "result_id": "47f6471f-8c14-8321-8e83-916e51ffaa0a",
-          "result_at": "2026-12-03T07:22:28.726638Z",
-          "matched": true
-        },
-        "public_home": "https://tlvnet.com/night/",
-        "public_list": "https://tlvnet.com/night/sections/tonight",
-        "both_routes_up": true,
-        "list_inventory": [
+        "visible_occurrences": [
           {
-            "public_url": "https://tlvnet.com/night/stories/tzuf-zohar-inbal-levontin-20261203",
-            "displayed_time": "2026-12-03T20:00:00+02:00",
+            "url": "https://tlvnet.com/night/stories/dim-aura-levontin-20261204",
+            "displayed_time": "2026-12-04T20:00:00+02:00",
             "time_kind": "doors",
-            "detail_http": 200,
-            "upcoming_by_listed_time": false
+            "new_detail_verified": true
           },
           {
-            "public_url": "https://tlvnet.com/night/stories/clowns-of-philosophy-levontin-20261205",
+            "url": "https://tlvnet.com/night/stories/clowns-of-philosophy-levontin-20261205",
             "displayed_time": "2026-12-05T20:00:00+02:00",
             "time_kind": "scheduled_show",
-            "detail_http": 200,
-            "upcoming_by_listed_time": true
+            "new_detail_verified": false
           },
           {
-            "public_url": "https://tlvnet.com/night/stories/avigail-rose-levontin-20261206",
+            "url": "https://tlvnet.com/night/stories/go-dexter-gordon-shablul-20261205",
+            "displayed_time": "2026-12-05T20:30:00+02:00",
+            "time_kind": "scheduled_show",
+            "new_detail_verified": true
+          },
+          {
+            "url": "https://tlvnet.com/night/stories/avigail-rose-levontin-20261206",
             "displayed_time": "2026-12-06T20:00:00+02:00",
             "time_kind": "doors",
-            "detail_http": 200,
-            "upcoming_by_listed_time": true
+            "new_detail_verified": false
+          },
+          {
+            "url": "https://tlvnet.com/night/stories/korin-last-album-waldman-shablul-20261207",
+            "displayed_time": "2026-12-07T20:30:00+02:00",
+            "time_kind": "scheduled_show",
+            "new_detail_verified": true
           }
         ],
-        "future_7d": 2,
-        "after_today": 2,
+        "verified_list_links": [
+          "https://tlvnet.com/night/stories/dim-aura-levontin-20261204",
+          "https://tlvnet.com/night/stories/clowns-of-philosophy-levontin-20261205",
+          "https://tlvnet.com/night/stories/go-dexter-gordon-shablul-20261205",
+          "https://tlvnet.com/night/stories/avigail-rose-levontin-20261206",
+          "https://tlvnet.com/night/stories/korin-last-album-waldman-shablul-20261207"
+        ],
+        "new_entry_urls": [
+          "https://tlvnet.com/night/stories/dim-aura-levontin-20261204",
+          "https://tlvnet.com/night/stories/go-dexter-gordon-shablul-20261205",
+          "https://tlvnet.com/night/stories/korin-last-album-waldman-shablul-20261207"
+        ],
+        "future_7d": 5,
+        "after_today": 4,
         "minimum_future_7d": 3,
-        "previous_owner_count": 3,
-        "temporal_change": "The 3 December public doors time has passed. The exact show start was not published; the listing is excluded from future inventory.",
-        "owner_result_scope": "Local culture article published and night separately checked with no new release.",
-        "gap_signature": "tlvnet-night-fewer-than-three-after-shown-time-elapsed",
-        "status": "coverage_below_threshold_after_advertised_time_elapsed",
-        "next_action": "Check the next regular night owner result and its actual future inventory. No new release failure or second mismatched daily result established.",
-        "observed_at": "2026-12-03T18:55:40Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-03/56ac05b9-15c0-832e-b75c-59375105ec45.json"
+        "previous_future_7d": 2,
+        "last_new_live_at": "2026-12-04T07:37:17.785534+00:00",
+        "last_new_magazine_at": "2026-11-07T18:00:12.650340+00:00",
+        "version": 860,
+        "mobile_visual_review": "pending",
+        "observed_at": "2026-12-04T08:16:07Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-04/859776d2-a284-832a-b92a-9fe87c29ab6d.json"
+      },
+      "latest_evening_inventory_watch": {
+        "status": "live_coverage_recovered",
+        "owner": {
+          "task_id": "Automation_53543605ce188191ba90f3f1979203dc",
+          "run_id": "a583224b-ade0-832d-a00f-05ea98585850",
+          "recorded_status": "completed",
+          "scheduled_for": "2026-12-04T07:00:00Z",
+          "started_at": "2026-12-04T07:16:11.250673Z",
+          "completed_at": "2026-12-04T07:40:59.554426Z",
+          "result_id": "a583224b-ade0-832d-a00f-05ea98585850",
+          "result_at": "2026-12-04T07:40:59.208371Z",
+          "result_matches": true
+        },
+        "owner_run_id": "a583224b-ade0-832d-a00f-05ea98585850",
+        "last_owner_run_id": "a583224b-ade0-832d-a00f-05ea98585850",
+        "matched_completed_result": true,
+        "publication_run_key": "693c2076-0b95-4c67-8ba2-b54407be99f6",
+        "receipt_commit": "1f348b90f4d9019d85b183afcb9a1224e96b3a7a",
+        "public_routes": [
+          "https://tlvnet.com/night/",
+          "https://tlvnet.com/night/sections/tonight"
+        ],
+        "visible_occurrences": [
+          {
+            "url": "https://tlvnet.com/night/stories/dim-aura-levontin-20261204",
+            "displayed_time": "2026-12-04T20:00:00+02:00",
+            "time_kind": "doors",
+            "new_detail_verified": true
+          },
+          {
+            "url": "https://tlvnet.com/night/stories/clowns-of-philosophy-levontin-20261205",
+            "displayed_time": "2026-12-05T20:00:00+02:00",
+            "time_kind": "scheduled_show",
+            "new_detail_verified": false
+          },
+          {
+            "url": "https://tlvnet.com/night/stories/go-dexter-gordon-shablul-20261205",
+            "displayed_time": "2026-12-05T20:30:00+02:00",
+            "time_kind": "scheduled_show",
+            "new_detail_verified": true
+          },
+          {
+            "url": "https://tlvnet.com/night/stories/avigail-rose-levontin-20261206",
+            "displayed_time": "2026-12-06T20:00:00+02:00",
+            "time_kind": "doors",
+            "new_detail_verified": false
+          },
+          {
+            "url": "https://tlvnet.com/night/stories/korin-last-album-waldman-shablul-20261207",
+            "displayed_time": "2026-12-07T20:30:00+02:00",
+            "time_kind": "scheduled_show",
+            "new_detail_verified": true
+          }
+        ],
+        "verified_list_links": [
+          "https://tlvnet.com/night/stories/dim-aura-levontin-20261204",
+          "https://tlvnet.com/night/stories/clowns-of-philosophy-levontin-20261205",
+          "https://tlvnet.com/night/stories/go-dexter-gordon-shablul-20261205",
+          "https://tlvnet.com/night/stories/avigail-rose-levontin-20261206",
+          "https://tlvnet.com/night/stories/korin-last-album-waldman-shablul-20261207"
+        ],
+        "new_entry_urls": [
+          "https://tlvnet.com/night/stories/dim-aura-levontin-20261204",
+          "https://tlvnet.com/night/stories/go-dexter-gordon-shablul-20261205",
+          "https://tlvnet.com/night/stories/korin-last-album-waldman-shablul-20261207"
+        ],
+        "future_7d": 5,
+        "after_today": 4,
+        "minimum_future_7d": 3,
+        "previous_future_7d": 2,
+        "last_new_live_at": "2026-12-04T07:37:17.785534+00:00",
+        "last_new_magazine_at": "2026-11-07T18:00:12.650340+00:00",
+        "version": 860,
+        "mobile_visual_review": "pending",
+        "observed_at": "2026-12-04T08:16:07Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-04/859776d2-a284-832a-b92a-9fe87c29ab6d.json"
       }
     },
     {
@@ -13589,7 +13729,7 @@
       "observed_at": "2026-12-03T21:23:01Z"
     }
   ],
-  "last_review_runKey": "351c214d-12e4-832a-a70f-b513991345ac",
+  "last_review_runKey": "859776d2-a284-832a-b92a-9fe87c29ab6d",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
