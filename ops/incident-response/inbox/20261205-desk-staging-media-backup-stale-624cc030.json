@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "id": "desk-staging-external-media-backup-stale",
+  "status": "regression",
+  "observed_at": "2026-12-05T13:59:16Z",
+  "evidence": "ops/tlvnet-stability/observations/2026-12-05/624cc030-b978-8332-b5ba-352c5f3ad6cd.json",
+  "stage_only": true,
+  "backup_age_hours": 27.83,
+  "last_verified_success": "2026-12-04T10:05:51.410806+00:00",
+  "threshold_hours": 26,
+  "cron_result": "succeeded",
+  "cron_start_time": "2026-12-05 03:10:00.108342+00",
+  "root_cause": "No fresh successful media backup receipt. Scheduler success is not receipt confirmation.",
+  "next_action": "Desk backup owner verifies execution/storage output for the 05:10 local run and validates that a new media backup receipt and object exist."
+}
