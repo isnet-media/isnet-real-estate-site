@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T13:59:16Z",
+  "updated_at": "2026-12-05T15:14:54Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -11338,7 +11338,7 @@
       "impact": "The article is live in its own page, the homepage and real-estate section. The neighborhood feed omits it.",
       "next_action": "The real-estate owner should confirm the project's actual geography, map it to a supported neighborhood or area where appropriate, and add a publication check that flags unresolved explicit neighborhood slugs. Verify the exact feed and area on the next normal owner release.",
       "evidence": "ops/tlvnet-stability/observations/2026-11-27/642d4d88-0144-8330-a422-a4a5a18af92f.json",
-      "updated_at": "2026-11-27T14:38:58Z",
+      "updated_at": "2026-12-05T15:14:54Z",
       "first_seen_at": "2026-11-27T14:38:58Z",
       "occurrences": [
         {
@@ -11349,6 +11349,23 @@
           "observed_at": "2026-11-27T14:38:58Z",
           "inbox": "ops/incident-response/inbox/642d4d88-0144-8330-a422-a4a5a18af92f-real-estate-rainbow-neighborhood.json",
           "evidence": "ops/tlvnet-stability/observations/2026-11-27/642d4d88-0144-8330-a422-a4a5a18af92f.json"
+        },
+        {
+          "at": "2026-12-05T15:14:54Z",
+          "run_id": "6b5b4013-62bc-8332-9cba-dd7ecea227e3",
+          "root_signature": "tlvnet-real-estate-unresolved-sde-dov-neighborhood-slug",
+          "article_id": "ashira-sde-dov-sales-financing-milestone-20261205",
+          "version": 875,
+          "source_commit": "e49903aa548d01a67e6b38334c4a9c610a2fd6e9",
+          "public_article": "https://tlvnet.com/news/ashira-sde-dov-sales-financing-milestone-20261205",
+          "feed": "https://tlvnet.com/city-hub/updates.json",
+          "feed_contains_article": false,
+          "area_checked": "https://tlvnet.com/city-hub/areas/northwest-coast/",
+          "area_contains_article": false,
+          "registry_or_source_mapping_of_new_article_confirmed": false,
+          "disposition": "additional_public_observation_on_existing_open_signature",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-05/6b5b4013-62bc-8332-9cba-dd7ecea227e3.json",
+          "inbox": "ops/incident-response/inbox/20261205-sde-dov-ashira-neighborhood-6b5b4013.json"
         }
       ],
       "prevention": "Validate explicit neighborhood identifiers against the production registry before a release, while preserving independently valid article publication.",
@@ -11356,7 +11373,27 @@
         "Article, homepage and real-estate section show the article.",
         "Live updates snapshot omits the article and exact neighborhood route API returns 400.",
         "Registry lacks sde-dov, while the other article's lamed slug resolves and appears in its area."
-      ]
+      ],
+      "last_seen_at": "2026-12-05T15:14:54Z",
+      "latest_occurrence": {
+        "at": "2026-12-05T15:14:54Z",
+        "run_id": "6b5b4013-62bc-8332-9cba-dd7ecea227e3",
+        "root_signature": "tlvnet-real-estate-unresolved-sde-dov-neighborhood-slug",
+        "article_id": "ashira-sde-dov-sales-financing-milestone-20261205",
+        "version": 875,
+        "source_commit": "e49903aa548d01a67e6b38334c4a9c610a2fd6e9",
+        "public_article": "https://tlvnet.com/news/ashira-sde-dov-sales-financing-milestone-20261205",
+        "feed": "https://tlvnet.com/city-hub/updates.json",
+        "feed_contains_article": false,
+        "area_checked": "https://tlvnet.com/city-hub/areas/northwest-coast/",
+        "area_contains_article": false,
+        "registry_or_source_mapping_of_new_article_confirmed": false,
+        "disposition": "additional_public_observation_on_existing_open_signature",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-05/6b5b4013-62bc-8332-9cba-dd7ecea227e3.json",
+        "inbox": "ops/incident-response/inbox/20261205-sde-dov-ashira-neighborhood-6b5b4013.json"
+      },
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-05/6b5b4013-62bc-8332-9cba-dd7ecea227e3.json",
+      "last_observed_at": "2026-12-05T15:14:54Z"
     },
     {
       "id": "desk-staging-external-db-backup-stale",
@@ -14344,7 +14381,7 @@
       "next_action": "Leave the current public release in place. Verify the next regular Pages deployment and public marker. If repeated, review provider deployment history and escalate to the release owner."
     }
   ],
-  "last_review_runKey": "624cc030-b978-8332-b5ba-352c5f3ad6cd",
+  "last_review_runKey": "6b5b4013-62bc-8332-9cba-dd7ecea227e3",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
