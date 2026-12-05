@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T09:41:02Z",
+  "updated_at": "2026-12-05T13:59:16Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -11029,17 +11029,37 @@
             "operator_context": "Separate operator report describes a deliberate missing-media test and cleanup. The controller verified the independent failure and recovery receipts; the drill actions and a full restore were not reproduced.",
             "isolated_restore_verified": false
           }
+        },
+        {
+          "at": "2026-12-05T13:59:16Z",
+          "run_id": "624cc030-b978-8332-b5ba-352c5f3ad6cd",
+          "status": "staging_media_backup_success_receipt_over_26h",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-05/624cc030-b978-8332-b5ba-352c5f3ad6cd.json",
+          "inbox": "ops/incident-response/inbox/20261205-desk-staging-media-backup-stale-624cc030.json",
+          "environment": "staging",
+          "age_hours": 27.83,
+          "threshold_hours": 26,
+          "media_scheduler": {
+            "jobname": "desk-backup-media",
+            "schedule": "10 3 * * *",
+            "active": true,
+            "status": "succeeded",
+            "start_time": "2026-12-05 03:10:00.108342+00",
+            "end_time": "2026-12-05 03:10:00.113807+00",
+            "result": "succeeded"
+          },
+          "has_new_media_success_receipt": false
         }
       ],
-      "status": "mitigated",
+      "status": "regression",
       "classification": "backup_freshness",
-      "root_cause": "Latest external media backup success crossed 26 hours. Cause of missing newer success is unconfirmed.",
-      "next_action": "Monitor the next expected backup; independent full restore verification remains pending.",
+      "root_cause": "No successful staging external media backup receipt within 26 hours despite scheduled execution reporting success. Output/object presence and the underlying cause have not been confirmed.",
+      "next_action": "Backup owner checks the scheduled job output and external destination object and records a verified successful receipt. No manual controller trigger.",
       "inbox": "ops/incident-response/inbox/20261127-desk-staging-external-media-backup-age.json",
-      "last_seen_at": "2026-12-04T10:28:51Z",
+      "last_seen_at": "2026-12-05T13:59:16Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-04/3d1b807f-c9b0-8326-a09b-8d110d504c96.json",
-      "updated_at": "2026-12-04T10:28:51Z",
-      "freshness_alert_active": false,
+      "updated_at": "2026-12-05T13:59:16Z",
+      "freshness_alert_active": true,
       "mitigation": "A newer successful offsite media receipt followed the failed staging attempt.",
       "recovery": {
         "id": "desk-staging-external-media-backup-stale",
@@ -11060,7 +11080,7 @@
         "operator_context": "Separate operator report describes a deliberate missing-media test and cleanup. The controller verified the independent failure and recovery receipts; the drill actions and a full restore were not reproduced.",
         "isolated_restore_verified": false
       },
-      "latest_inbox": "ops/incident-response/inbox/20261204T0926Z-desk-production-db-staging-media-27de6f05.json",
+      "latest_inbox": "ops/incident-response/inbox/20261205-desk-staging-media-backup-stale-624cc030.json",
       "latest_failure": {
         "id": "desk-staging-external-media-backup-stale",
         "status": "open",
@@ -11075,7 +11095,28 @@
         "observed_at": "2026-12-04T09:29:24Z"
       },
       "failure_alert_active": false,
-      "last_observed_at": "2026-12-04T10:28:51Z"
+      "last_observed_at": "2026-12-05T13:59:16Z",
+      "latest_occurrence": {
+        "at": "2026-12-05T13:59:16Z",
+        "run_id": "624cc030-b978-8332-b5ba-352c5f3ad6cd",
+        "status": "staging_media_backup_success_receipt_over_26h",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-05/624cc030-b978-8332-b5ba-352c5f3ad6cd.json",
+        "inbox": "ops/incident-response/inbox/20261205-desk-staging-media-backup-stale-624cc030.json",
+        "environment": "staging",
+        "age_hours": 27.83,
+        "threshold_hours": 26,
+        "media_scheduler": {
+          "jobname": "desk-backup-media",
+          "schedule": "10 3 * * *",
+          "active": true,
+          "status": "succeeded",
+          "start_time": "2026-12-05 03:10:00.108342+00",
+          "end_time": "2026-12-05 03:10:00.113807+00",
+          "result": "succeeded"
+        },
+        "has_new_media_success_receipt": false
+      },
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-05/624cc030-b978-8332-b5ba-352c5f3ad6cd.json"
     },
     {
       "id": "TLVNET/consumer/media-ingest/Commons-original-HTTP403",
@@ -11149,16 +11190,30 @@
           "claim_active": true,
           "connector_claim_closed": false,
           "public_live": true
+        },
+        {
+          "at": "2026-12-05T13:59:16Z",
+          "run_id": "624cc030-b978-8332-b5ba-352c5f3ad6cd",
+          "status": "verified_herzliya_live_article_with_open_unexpired_desk_claim",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-05/624cc030-b978-8332-b5ba-352c5f3ad6cd.json",
+          "article_id": 129,
+          "claim_id": 11,
+          "inbox": "ops/incident-response/inbox/20261205-herzliya-live-129-claim-11-624cc030.json",
+          "claim_active": true,
+          "connector_claim_closed": false,
+          "public_live": true,
+          "writer_run_id": "c22bf01e-ca40-8322-a67e-30fb9a30db59",
+          "writer_null_lease_reported": true
         }
       ],
       "status": "regression",
       "classification": "writer_lease",
-      "root_cause": "Owner matched active Desk assignment for already live Raziel story to writer lease denial; owner reports expiry 2026-11-28T10:40:00+02:00.",
-      "next_action": "The existing authorized ISNET Desk owner reconciles claim 10 to article 128's verified live URL, confirms closure, and tests that the next regular Herzliya writer acquisition succeeds. Compare the Desk-owned publication path against the agent path in staging before changing production code.",
-      "last_seen_at": "2026-12-04T12:53:42Z",
+      "root_cause": "Production read-only evidence shows an unexpired active Desk claim 11 with no live URL linked to published and acknowledged culture article 129. In its latest exact result the local writer reported a null lease. The underlying claim-finalization defect was not reproduced.",
+      "next_action": "Authorized Desk owner reconciles and closes claim 11 against the live article, verifies the next local-news acquisition, and adds a close-on-ack regression check.",
+      "last_seen_at": "2026-12-05T13:59:16Z",
       "evidence": "ops/tlvnet-stability/observations/2026-11-27/e1e7bd73-82e4-8330-8432-8811075361c4.json",
-      "updated_at": "2026-12-04T12:53:42Z",
-      "impact": "Owner reports gating of new independent stories. Existing Raziel article and handball score update independently available on public site.",
+      "updated_at": "2026-12-05T13:59:16Z",
+      "impact": "The local writer reported about 25 hours without a local-news update. Culture article 129, its video and its homepage link are live.",
       "last_evidence": "ops/incident-response/inbox/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32-herzliya-desk-assignment-ads-txt.json",
       "last_observation": {
         "owner_report_commit": "fd87f40",
@@ -11188,83 +11243,73 @@
       },
       "prevention": "Continue reconciling already-published identities against active Desk claims through the authorized owner flow. Verify acquisition and public readback in existing cycles.",
       "latest_occurrence": {
-        "kind": "incident_recurrence",
-        "incident_id": "herzliya-shared-writer-lease-null-20261127",
-        "status": "regression",
-        "task_id": "Automation_9776808c73848191a9d748dd09315960",
-        "runKey": "1d27e4ca-7d90-8326-8721-8fbbe43f8e2d",
-        "observed_at": "2026-12-04T12:53:42Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-04/1d27e4ca-7d90-8326-8721-8fbbe43f8e2d.json",
-        "desk_production": {
-          "article_id": 128,
-          "site_slug": "herzliya",
-          "claim_id": 10,
-          "claim_owner": "isnet-desk",
-          "status": "active",
-          "via_this_connector": false,
-          "article_status": "published",
-          "claim_closed": false,
-          "claim_lease_until": "2026-12-05 11:10:17.959+00",
-          "claim_updated_at": "2026-12-04 11:18:47.155+00",
-          "live_url_on_claim": null,
-          "connector_article_status_live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-desk-128-20261204/",
-          "db_observed_at": "2026-12-04 12:50:49.763314+00"
-        },
-        "comparison": {
-          "article_id": 127,
-          "claim_id": 9,
-          "status": "completed",
-          "claim_closed": true,
-          "via_this_connector": true
-        },
-        "live": {
-          "url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-desk-128-20261204",
-          "heading": "תושבי הרצליה משלמים את המחיר: שוב אלימות ברחובות, ושוב הרשויות ללא פתרון",
-          "body_paragraphs": 13,
-          "principal_image_loaded": true,
-          "principal_image_width": 1448,
-          "caption": "· צילום: אילוסטרציה מתוך תמונת מקור",
-          "home_link": true,
-          "mobile_review": "pending"
-        },
-        "owner_result": {
-          "run_id": "68f96c2d-f318-832a-a06a-d3dbaf6a7193",
-          "writer_lease_request": "NULL, reported by owner",
-          "report_commit": "fcbf8e9"
-        },
-        "root_cause": "A Desk-owned claim is still active with no live URL after its article is publicly served. Exact path that omitted close/reconcile has not been established. Earlier automation fix explicitly covers agent submissions, and article 127 on that path is confirmed closed.",
-        "previous_fix_reference": "54965490192aac11adac3ae485f88d79ee18b4a2",
-        "next_action": "The existing authorized ISNET Desk owner reconciles claim 10 to article 128's verified live URL, confirms closure, and tests that the next regular Herzliya writer acquisition succeeds. Compare the Desk-owned publication path against the agent path in staging before changing production code.",
-        "owner": {
-          "task_id": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
-          "run_id": "68f96c2d-f318-832a-a06a-d3dbaf6a7193",
-          "recorded_status": "completed",
-          "scheduled_for": "2026-12-04T12:30:00Z",
-          "started_at": "2026-12-04T12:27:53.940800Z",
-          "completed_at": "2026-12-04T12:33:29.384177Z",
-          "result_run_id": "68f96c2d-f318-832a-a06a-d3dbaf6a7193",
-          "result_at": "2026-12-04T12:33:29.173149Z",
-          "result_matches_attempt": true
-        },
-        "inbox": "ops/incident-response/inbox/20261204-herzliya-live-128-claim-10-1d27e4ca.json",
-        "public_article_count_verified": 1
+        "at": "2026-12-05T13:59:16Z",
+        "run_id": "624cc030-b978-8332-b5ba-352c5f3ad6cd",
+        "status": "verified_herzliya_live_article_with_open_unexpired_desk_claim",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-05/624cc030-b978-8332-b5ba-352c5f3ad6cd.json",
+        "article_id": 129,
+        "claim_id": 11,
+        "inbox": "ops/incident-response/inbox/20261205-herzliya-live-129-claim-11-624cc030.json",
+        "claim_active": true,
+        "connector_claim_closed": false,
+        "public_live": true,
+        "writer_run_id": "c22bf01e-ca40-8322-a67e-30fb9a30db59",
+        "writer_null_lease_reported": true
       },
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-04/1d27e4ca-7d90-8326-8721-8fbbe43f8e2d.json",
-      "last_observed_at": "2026-12-04T20:20:24Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-05/624cc030-b978-8332-b5ba-352c5f3ad6cd.json",
+      "last_observed_at": "2026-12-05T13:59:16Z",
       "latest_assignment_readback": {
-        "article_id": 128,
-        "site_slug": "herzliya",
-        "claim_id": 10,
-        "claim_owner": "isnet-desk",
-        "status": "active",
-        "via_this_connector": false,
-        "article_status": "published",
-        "claim_closed": false,
-        "claim_lease_until": "2026-12-05 11:10:17.959+00",
-        "claim_updated_at": "2026-12-04 11:18:47.155+00",
-        "live_url_on_claim": null,
-        "connector_article_status_live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-desk-128-20261204/",
-        "db_observed_at": "2026-12-04 12:50:49.763314+00"
+        "checked_at": "2026-12-05 13:56:45.324914+00",
+        "claims": [
+          {
+            "id": 10,
+            "owner": "isnet-desk",
+            "status": "active",
+            "article_id": 128,
+            "live_u_r_l": null,
+            "updated_at": "2026-12-04T11:18:47.155+00:00",
+            "lease_until": "2026-12-05T11:10:17.959+00:00",
+            "article_status": "published",
+            "article_live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-desk-128-20261204/",
+            "first_published_at": "2026-12-04T11:10:17.498+00:00",
+            "article_handoff_status": "acknowledged"
+          },
+          {
+            "id": 11,
+            "owner": "isnet-desk",
+            "status": "active",
+            "article_id": 129,
+            "live_u_r_l": null,
+            "updated_at": "2026-12-05T11:06:57.19+00:00",
+            "lease_until": "2026-12-06T11:06:57.19+00:00",
+            "article_status": "published",
+            "article_live_url": "https://herzliyanet.co.il/%D7%AA%D7%A8%D7%91%D7%95%D7%AA-%D7%95%D7%91%D7%99%D7%93%D7%95%D7%A8/herzliya-desk-129-20261205/",
+            "first_published_at": "2026-12-05T11:06:56.694+00:00",
+            "article_handoff_status": "acknowledged"
+          }
+        ],
+        "owner_run_id": "c22bf01e-ca40-8322-a67e-30fb9a30db59",
+        "claim_10_expired_by_time": true,
+        "claim_11_active_and_unexpired": true,
+        "claim_11_live_url_null": true,
+        "writer_null_lease_reported_by_owner": true,
+        "public_article_129": {
+          "url": "https://herzliyanet.co.il/%D7%AA%D7%A8%D7%91%D7%95%D7%AA-%D7%95%D7%91%D7%99%D7%93%D7%95%D7%A8/herzliya-desk-129-20261205",
+          "body_paragraphs": 10,
+          "caption_visible": true,
+          "homepage_link_now_visible": true,
+          "lead_media": {
+            "type": "video",
+            "intrinsic": [
+              1280,
+              720
+            ],
+            "has_poster": true,
+            "ready_state": 4,
+            "error": null
+          }
+        },
+        "no_desk_mutation": true
       },
       "latest_observation": {
         "article_id": 128,
@@ -11280,7 +11325,8 @@
         "owner_run_id": "ceafc6d1-d8ec-832a-b8ce-4ac8ba67eecc",
         "observed_at": "2026-12-04T20:20:24Z",
         "evidence": "ops/tlvnet-stability/observations/2026-12-04/bfaeef9b-2290-8322-9d21-f50697d912ce.json"
-      }
+      },
+      "latest_inbox": "ops/incident-response/inbox/20261205-herzliya-live-129-claim-11-624cc030.json"
     },
     {
       "id": "tlvnet-real-estate-unresolved-sde-dov-neighborhood-slug",
@@ -14227,9 +14273,78 @@
         "no_flash90_download": true,
         "bank_native_route_verified_separately": true
       }
+    },
+    {
+      "id": "pages-provider-deploy-failed-after-artifact-20261205",
+      "first_seen_at": "2026-12-05T13:59:16Z",
+      "occurrences": [
+        {
+          "at": "2026-12-05T13:59:16Z",
+          "run_id": 47526169500,
+          "status": "pages_provider_deploy_failed_after_artifact_found",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-05/624cc030-b978-8332-b5ba-352c5f3ad6cd.json",
+          "inbox": "ops/incident-response/inbox/47526169500-1.json",
+          "run_attempt": 1,
+          "job_id": 145693091700,
+          "source_commit": "9cb618a5d35148288688d38d4354059a27c9b563",
+          "failed_step": "Deploy",
+          "artifact_visible": true,
+          "artifact_id": 15934034837,
+          "provider_deployment_created": true,
+          "provider_result": "Deployment failed, try again later.",
+          "underlying_provider_cause": null,
+          "older_version_still_public": true,
+          "nonblocking_ofek_assertion_separate": true,
+          "retry_attempted": false,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47526169500",
+          "live_marker": {
+            "run_id": 47525413966,
+            "run_attempt": 1,
+            "source_commit": "b97dae582abd4f08cfc532307e991b0ead62d4f5",
+            "url": "https://isnet.co.il/deployment-version.json"
+          }
+        }
+      ],
+      "inbox": "ops/incident-response/inbox/47526169500-1.json",
+      "updated_at": "2026-12-05T13:59:16Z",
+      "last_seen_at": "2026-12-05T13:59:16Z",
+      "last_observed_at": "2026-12-05T13:59:16Z",
+      "latest_occurrence": {
+        "at": "2026-12-05T13:59:16Z",
+        "run_id": 47526169500,
+        "status": "pages_provider_deploy_failed_after_artifact_found",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-05/624cc030-b978-8332-b5ba-352c5f3ad6cd.json",
+        "inbox": "ops/incident-response/inbox/47526169500-1.json",
+        "run_attempt": 1,
+        "job_id": 145693091700,
+        "source_commit": "9cb618a5d35148288688d38d4354059a27c9b563",
+        "failed_step": "Deploy",
+        "artifact_visible": true,
+        "artifact_id": 15934034837,
+        "provider_deployment_created": true,
+        "provider_result": "Deployment failed, try again later.",
+        "underlying_provider_cause": null,
+        "older_version_still_public": true,
+        "nonblocking_ofek_assertion_separate": true,
+        "retry_attempted": false,
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47526169500",
+        "live_marker": {
+          "run_id": 47525413966,
+          "run_attempt": 1,
+          "source_commit": "b97dae582abd4f08cfc532307e991b0ead62d4f5",
+          "url": "https://isnet.co.il/deployment-version.json"
+        }
+      },
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-05/624cc030-b978-8332-b5ba-352c5f3ad6cd.json",
+      "latest_inbox": "ops/incident-response/inbox/47526169500-1.json",
+      "status": "open",
+      "classification": "deployment_provider_failure",
+      "root_cause": "GitHub Pages accepted the visible artifact and created a deployment, then returned a terminal provider error. Underlying provider cause unknown. Distinct from artifact metadata missing.",
+      "impact": "The attempted publish did not go live. The public release marker still points to the prior successful deployment.",
+      "next_action": "Leave the current public release in place. Verify the next regular Pages deployment and public marker. If repeated, review provider deployment history and escalate to the release owner."
     }
   ],
-  "last_review_runKey": "a7984139-f1b8-8322-80e6-379377ba6ea4",
+  "last_review_runKey": "624cc030-b978-8332-b5ba-352c5f3ad6cd",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
