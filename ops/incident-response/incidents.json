@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T20:20:24Z",
+  "updated_at": "2026-12-05T06:12:23Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -10459,25 +10459,45 @@
       },
       "last_observed_at": "2026-11-30T20:04:49.588Z",
       "latest_owner_queue_observation": {
-        "discovered_new": 4,
-        "verified_new": 0,
-        "verified_existing_upgraded": 0,
-        "drafted_new": 3,
-        "drafted_updated": 0,
-        "published_cms": 0,
-        "published_verified_new": 0,
-        "blocked": 30,
-        "expired_new": 0,
-        "expired_total": 3,
-        "superseded_new": 0,
-        "held_reported_cancelled": 1,
-        "duplicates_prevented": 1,
-        "google_alert_messages": 0,
-        "google_alert_unique_candidates": 0,
-        "scooper_unique_candidates": 0,
-        "attributed_new_reports_read": 4,
-        "observed_at": "2026-12-02T12:12:31Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-02/8effb221-a9e8-8322-b9bc-1d2e8b462fcf.json"
+        "task_id": "Automation_845f7ef0033c8191b7490e0dc5748754",
+        "run_id": "65b4c830-1a0c-832d-9047-662958250e99",
+        "result_run_id": "65b4c830-1a0c-832d-9047-662958250e99",
+        "completed_at": "2026-12-05T06:07:30.839319Z",
+        "recorded_status": "completed",
+        "changed": true,
+        "observed_at": "2026-12-05T06:12:23Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json",
+        "receipt": "ops/agent-harmony/releases/raanana-news-2026-12-05-0800.json",
+        "receipt_sha": "d73a5c9d7ee1da5ab7f7e6ef529cdcd911588c4e",
+        "open_incident": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
+        "queue_active": 32,
+        "published_new": 0,
+        "report_results": {
+          "discovered_new": 0,
+          "verified_new": 0,
+          "drafted_new": 0,
+          "drafted_updated": 0,
+          "existing_priority_rechecked": 2,
+          "existing_weather_hold_updated": 0,
+          "published_cms": 0,
+          "published_verified_new": 0,
+          "blocked": 32,
+          "expired_new": 0,
+          "expired_total": 6,
+          "superseded_new": 0,
+          "held_reported_cancelled": 1,
+          "held_stale_weather": 1,
+          "duplicates_prevented": 3,
+          "google_alert_messages": 0,
+          "google_alert_unique_candidates": 0,
+          "scooper_unique_candidates": 0
+        },
+        "instruction_path_recheck": {
+          "path": "ops/agent-harmony/instructions/agents/02_raanana_editor.md",
+          "sha": "3ef45ec5a8e2cd813df9eb48eb9f5ca7befd8e9d",
+          "readable": true
+        },
+        "media_gate": "Existing authorized asset-byte and adjacent-image checksum route still unavailable per matched owner report. Prior incident remains open."
       },
       "latest_controller_readback": {
         "runtime": "Controller workspace",
@@ -14153,9 +14173,35 @@
         "owner_lease_source_commit": "ae7631fb21b5753991db46575d0aa7fab7f9dca7"
       },
       "next_action": "Existing news release owner checks the exact archive build commit against the editorial source commit. Keep both explicitly labeled if they represent different stages; if the lease receipt mislabeled the deployed commit, correct the receipt under existing ownership. No repeat deployment for a bookkeeping mismatch."
+    },
+    {
+      "id": "tlvnet-desk-connector-site-scope-denied",
+      "status": "awaiting_external_action",
+      "classification": "permission",
+      "signature": "isnet_desk/site_info/tel-aviv/INVALID_ARGUMENT/no-site-permission",
+      "root_cause": "The tested Desk connector returned an explicit site-scope denial. The precise account assignment must be checked by the Desk administrator.",
+      "impact": "Desk media workflow unavailable for this site in the tested connector. Existing native TLVNET alert publication independently verified.",
+      "next_action": "Existing Desk administrator verifies the authorized service account site scope and grants only the approved access if needed. Recheck with site_info and a read-only media search after authorization changes.",
+      "inbox": "ops/incident-response/inbox/20261205-tlvnet-desk-connector-site-scope-denied.json",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json",
+      "last_seen_at": "2026-12-05T06:12:23Z",
+      "latest_observation": {
+        "id": "tlvnet-desk-connector-site-scope-denied",
+        "classification": "permission",
+        "status": "awaiting_external_action",
+        "target": "tel-aviv",
+        "observed_at": "2026-12-05T06:12:23Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json",
+        "signature": "isnet_desk/site_info/tel-aviv/INVALID_ARGUMENT/no-site-permission",
+        "error": "אין הרשאה לאתר זה",
+        "error_code": "INVALID_ARGUMENT",
+        "owner_run_id": "e523ed39-7ce4-832e-b81c-895d1826f891",
+        "impact": "Desk media workflow unavailable for this site in the tested connector. Existing native TLVNET alert publication independently verified.",
+        "next_action": "Existing Desk administrator verifies the authorized service account site scope and grants only the approved access if needed. Recheck with site_info and a read-only media search after authorization changes."
+      }
     }
   ],
-  "last_review_runKey": "bfaeef9b-2290-8322-9d21-f50697d912ce",
+  "last_review_runKey": "a048e2dc-5cfc-8322-aa94-212081a65eec",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
