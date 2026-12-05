@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T15:14:54Z",
+  "updated_at": "2026-12-05T16:32:39Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -5865,6 +5865,42 @@
           "new_signature": false,
           "evidence": "ops/tlvnet-stability/observations/2026-12-02/dcfb5b59-5314-8326-8697-34bcfadda5fc.json",
           "observed_at": "2026-12-02T02:55:26Z"
+        },
+        {
+          "incident_id": "ims-sea-no-currently-valid-period",
+          "run_id": 47536920913,
+          "job_id": 145726310665,
+          "inbox": "ops/incident-response/inbox/47536920913-1.json",
+          "observed_at": "2026-12-05T16:32:39Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-05/de572728-b764-8332-937c-b6f200276bf9.json",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47536920913",
+          "error": "No currently valid forecast; retaining last good file",
+          "source": "https://ims.gov.il/sites/default/files/ims_data/xml_files/isr_sea.xml",
+          "source_issued_local": "2026-12-05T15:57",
+          "regions": [
+            213,
+            210
+          ],
+          "fresh_periods_local": [
+            [
+              "2026-12-05T20:00",
+              "2026-12-06T08:00"
+            ],
+            [
+              "2026-12-06T08:00",
+              "2026-12-06T20:00"
+            ]
+          ],
+          "public_files": [
+            "https://isnet.co.il/weather/ashdod/sea.json",
+            "https://isnet.co.il/weather/ashdod/central.json"
+          ],
+          "public_issued_local": "2026-12-04T15:59",
+          "public_valid_until_local": "2026-12-05T20:00",
+          "public_valid_at_check": true,
+          "validator_behavior_expected": true,
+          "new_signature": false,
+          "retry_attempted": false
         }
       ],
       "status": "awaiting_external_action",
@@ -5872,8 +5908,8 @@
       "root_cause": "Live IMS response issued16Nov16:23Israel contains only20:00onward periods for213/210. Current local time not covered. Validation correctly rejects; no current replacement exists in the observed source.",
       "impact": "The current official source passed the exact parser, while the live and repository datasets remain expired. Successful forecast workflow completion is not wired directly to Pages.",
       "first_seen_at": "2026-11-09T22:24:11Z",
-      "last_seen_at": "2026-12-02T02:55:26Z",
-      "updated_at": "2026-12-02T02:55:26Z",
+      "last_seen_at": "2026-12-05T16:32:39Z",
+      "updated_at": "2026-12-05T16:32:39Z",
       "evidence": "ops/incident-response/evidence/ops-2026-11-16-b28a8a3c-a510-8332-b4c5-feedac37ad04.json",
       "change": "No code change, data overwrite, manual rerun or deployment. Existing guard passed regression.",
       "tests": {
@@ -5882,7 +5918,7 @@
         "future_only_20_at_17_40_rejection": "passed_synthetic_reproduction",
         "production_data_written": false
       },
-      "next_action": "The existing authorized forecast owner should save both validated datasets while the issued periods remain current, coordinate the existing Pages publication flow, then verify both live files against the current source. For recurring prevention, the shared Pages owner should review wiring a successful validated forecast refresh into the existing deployment, without changing editorial scope or relaxing date safeguards.",
+      "next_action": "Existing forecast owner can refresh and verify both public feeds after the new valid window begins at 20:00 Israel; retain old coverage until then and do not display expired data as fresh.",
       "prevention": "Keep sourceIssue/from/to provenance and current-period exclusion. Group recurrence by this signature; source HTTP200 alone does not verify current data.",
       "public_verification": "Source parser passed for both current periods; public files still expire on 2026-11-24.",
       "latest_source_recheck": {
@@ -5987,39 +6023,43 @@
         "inbox": "ops/incident-response/inbox/baab460c-63b8-8330-96c6-76ab5414c568-ashdod-sea-current-source-handoff.json"
       },
       "canonical_incident_id": "ims-no-valid-current-period",
-      "last_controller_observed_at": "2026-12-02T02:55:26Z",
-      "last_evidence": "ops/tlvnet-stability/observations/2026-12-02/dcfb5b59-5314-8326-8697-34bcfadda5fc.json",
+      "last_controller_observed_at": "2026-12-05T16:32:39Z",
+      "last_evidence": "ops/tlvnet-stability/observations/2026-12-05/de572728-b764-8332-937c-b6f200276bf9.json",
       "current_recurrence": {
         "incident_id": "ims-sea-no-currently-valid-period",
-        "run_id": 46793939216,
-        "job_id": 143163179121,
-        "created_at": "2026-12-02T02:17:46Z",
-        "completed_at": "2026-12-02T02:18:36Z",
-        "source_commit": "c40e27758f4fbe10f18835fdb37a846c9415b51a",
-        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/46793939216",
-        "inbox": "ops/incident-response/inbox/46793939216-1.json",
+        "run_id": 47536920913,
+        "job_id": 145726310665,
+        "inbox": "ops/incident-response/inbox/47536920913-1.json",
+        "observed_at": "2026-12-05T16:32:39Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-05/de572728-b764-8332-937c-b6f200276bf9.json",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47536920913",
         "error": "No currently valid forecast; retaining last good file",
-        "parser_tests": "passed",
-        "save_step": "skipped",
-        "retained_repository_periods": [
-          {
-            "region": 213,
-            "issued": "2026-11-30T16:06",
-            "local_to": "2026-12-01T20:00"
-          },
-          {
-            "region": 210,
-            "issued": "2026-11-30T16:06",
-            "local_to": "2026-12-01T20:00"
-          }
+        "source": "https://ims.gov.il/sites/default/files/ims_data/xml_files/isr_sea.xml",
+        "source_issued_local": "2026-12-05T15:57",
+        "regions": [
+          213,
+          210
         ],
-        "xml_source": "https://ims.gov.il/sites/default/files/ims_data/xml_files/isr_sea.xml",
-        "xml_readback": "Independent reader does not support text/xml. Current periods for 210 and 213 not established.",
-        "official_coastal_page": "https://ims.gov.il/he/coasts",
-        "public_json_readback": "Both exact public JSON URLs could not be accessed via the independent reader.",
-        "public_widget_verified": false,
+        "fresh_periods_local": [
+          [
+            "2026-12-05T20:00",
+            "2026-12-06T08:00"
+          ],
+          [
+            "2026-12-06T08:00",
+            "2026-12-06T20:00"
+          ]
+        ],
+        "public_files": [
+          "https://isnet.co.il/weather/ashdod/sea.json",
+          "https://isnet.co.il/weather/ashdod/central.json"
+        ],
+        "public_issued_local": "2026-12-04T15:59",
+        "public_valid_until_local": "2026-12-05T20:00",
+        "public_valid_at_check": true,
+        "validator_behavior_expected": true,
         "new_signature": false,
-        "evidence": "ops/tlvnet-stability/observations/2026-12-02/dcfb5b59-5314-8326-8697-34bcfadda5fc.json"
+        "retry_attempted": false
       },
       "last_observation": {
         "incident_id": "ims-sea-no-currently-valid-period",
@@ -14340,48 +14380,70 @@
             "source_commit": "b97dae582abd4f08cfc532307e991b0ead62d4f5",
             "url": "https://isnet.co.il/deployment-version.json"
           }
+        },
+        {
+          "at": "2026-12-05T16:32:39Z",
+          "run_id": "de572728-b764-8332-937c-b6f200276bf9",
+          "incident_id": "pages-provider-deploy-failed-after-artifact-20261205",
+          "status": "live_delivery_recovered_on_later_regular_run",
+          "previous_failure_run_id": 47526169500,
+          "success": {
+            "run_id": 47539030036,
+            "source_commit": "5cb9aa67165d7679073ef5ae08ef6bd22d9e8eb8",
+            "run_attempt": 1,
+            "url": "https://isnet.co.il/deployment-version.json"
+          },
+          "successful_actions_run_url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47539030036",
+          "previous_failure_cause_still_unknown": true,
+          "evidence": "ops/tlvnet-stability/observations/2026-12-05/de572728-b764-8332-937c-b6f200276bf9.json"
         }
       ],
       "inbox": "ops/incident-response/inbox/47526169500-1.json",
-      "updated_at": "2026-12-05T13:59:16Z",
+      "updated_at": "2026-12-05T16:32:39Z",
       "last_seen_at": "2026-12-05T13:59:16Z",
-      "last_observed_at": "2026-12-05T13:59:16Z",
+      "last_observed_at": "2026-12-05T16:32:39Z",
       "latest_occurrence": {
-        "at": "2026-12-05T13:59:16Z",
-        "run_id": 47526169500,
-        "status": "pages_provider_deploy_failed_after_artifact_found",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-05/624cc030-b978-8332-b5ba-352c5f3ad6cd.json",
-        "inbox": "ops/incident-response/inbox/47526169500-1.json",
-        "run_attempt": 1,
-        "job_id": 145693091700,
-        "source_commit": "9cb618a5d35148288688d38d4354059a27c9b563",
-        "failed_step": "Deploy",
-        "artifact_visible": true,
-        "artifact_id": 15934034837,
-        "provider_deployment_created": true,
-        "provider_result": "Deployment failed, try again later.",
-        "underlying_provider_cause": null,
-        "older_version_still_public": true,
-        "nonblocking_ofek_assertion_separate": true,
-        "retry_attempted": false,
-        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47526169500",
-        "live_marker": {
-          "run_id": 47525413966,
+        "at": "2026-12-05T16:32:39Z",
+        "run_id": "de572728-b764-8332-937c-b6f200276bf9",
+        "incident_id": "pages-provider-deploy-failed-after-artifact-20261205",
+        "status": "live_delivery_recovered_on_later_regular_run",
+        "previous_failure_run_id": 47526169500,
+        "success": {
+          "run_id": 47539030036,
+          "source_commit": "5cb9aa67165d7679073ef5ae08ef6bd22d9e8eb8",
           "run_attempt": 1,
-          "source_commit": "b97dae582abd4f08cfc532307e991b0ead62d4f5",
           "url": "https://isnet.co.il/deployment-version.json"
-        }
+        },
+        "successful_actions_run_url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47539030036",
+        "previous_failure_cause_still_unknown": true,
+        "evidence": "ops/tlvnet-stability/observations/2026-12-05/de572728-b764-8332-937c-b6f200276bf9.json"
       },
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-05/624cc030-b978-8332-b5ba-352c5f3ad6cd.json",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-05/de572728-b764-8332-937c-b6f200276bf9.json",
       "latest_inbox": "ops/incident-response/inbox/47526169500-1.json",
-      "status": "open",
+      "status": "mitigated",
       "classification": "deployment_provider_failure",
       "root_cause": "GitHub Pages accepted the visible artifact and created a deployment, then returned a terminal provider error. Underlying provider cause unknown. Distinct from artifact metadata missing.",
       "impact": "The attempted publish did not go live. The public release marker still points to the prior successful deployment.",
-      "next_action": "Leave the current public release in place. Verify the next regular Pages deployment and public marker. If repeated, review provider deployment history and escalate to the release owner."
+      "next_action": "Normal subsequent Pages deployment is independently live; retain original provider failure signature and reopen if it recurs.",
+      "recovery": {
+        "at": "2026-12-05T16:32:39Z",
+        "run_id": "de572728-b764-8332-937c-b6f200276bf9",
+        "incident_id": "pages-provider-deploy-failed-after-artifact-20261205",
+        "status": "live_delivery_recovered_on_later_regular_run",
+        "previous_failure_run_id": 47526169500,
+        "success": {
+          "run_id": 47539030036,
+          "source_commit": "5cb9aa67165d7679073ef5ae08ef6bd22d9e8eb8",
+          "run_attempt": 1,
+          "url": "https://isnet.co.il/deployment-version.json"
+        },
+        "successful_actions_run_url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47539030036",
+        "previous_failure_cause_still_unknown": true,
+        "evidence": "ops/tlvnet-stability/observations/2026-12-05/de572728-b764-8332-937c-b6f200276bf9.json"
+      }
     }
   ],
-  "last_review_runKey": "6b5b4013-62bc-8332-9cba-dd7ecea227e3",
+  "last_review_runKey": "de572728-b764-8332-937c-b6f200276bf9",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
