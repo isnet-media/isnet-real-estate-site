@@ -17,7 +17,7 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-05T19:54:56.251Z",
+  "last_observation_at": "2026-12-05T20:53:44.966Z",
   "last_daily_summary_at": "2026-12-05T16:32:39Z",
   "observations": [
     {
@@ -1779,6 +1779,12 @@
       "run_id": "226a387d-0480-8332-b681-5bcfd4551609",
       "status": "existing_sports_update_and_scheduled_social_verified_no_new_incident",
       "evidence": "ops/tlvnet-stability/observations/2026-12-05/226a387d-0480-8332-b681-5bcfd4551609.json"
+    },
+    {
+      "at": "2026-12-05T20:53:44.966Z",
+      "run_id": "04becdd4-8e30-832e-972f-c8769dcc069d",
+      "status": "no_material_change_live_routes_and_owner_metadata_rechecked",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-05/04becdd4-8e30-832e-972f-c8769dcc069d.json"
     }
   ],
   "remaining": [
@@ -1800,17 +1806,17 @@
     "owner": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
     "receipt_commit": "ceba3bf6b800ae8846f5985e26720e117055c901",
     "write_by_controller": false,
-    "observed_at": "2026-12-05T19:54:56.251Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-05/226a387d-0480-8332-b681-5bcfd4551609.json",
-    "terminal_reobserved_at": "2026-12-05T19:54:56.251Z"
+    "observed_at": "2026-12-05T20:53:44.966Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-05/04becdd4-8e30-832e-972f-c8769dcc069d.json",
+    "terminal_reobserved_at": "2026-12-05T20:53:44.966Z"
   },
   "daily_summary_status": "ready_for_controller_delivery",
   "access_request": "BACKUP_ACCESS_REQUEST_20261115.md",
   "latest_controller_observation": {
-    "at": "2026-12-05T19:54:56.251Z",
-    "run_id": "226a387d-0480-8332-b681-5bcfd4551609",
-    "status": "existing_sports_update_and_scheduled_social_verified_no_new_incident",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-05/226a387d-0480-8332-b681-5bcfd4551609.json"
+    "at": "2026-12-05T20:53:44.966Z",
+    "run_id": "04becdd4-8e30-832e-972f-c8769dcc069d",
+    "status": "no_material_change_live_routes_and_owner_metadata_rechecked",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-05/04becdd4-8e30-832e-972f-c8769dcc069d.json"
   },
   "latest_contact_repair": {
     "status": "fixed_verified",
@@ -1870,8 +1876,8 @@
       }
     ]
   },
-  "last_observation": "ops/tlvnet-stability/observations/2026-12-05/226a387d-0480-8332-b681-5bcfd4551609.json",
-  "updated_at": "2026-12-05T19:54:56.251Z",
+  "last_observation": "ops/tlvnet-stability/observations/2026-12-05/04becdd4-8e30-832e-972f-c8769dcc069d.json",
+  "updated_at": "2026-12-05T20:53:44.966Z",
   "latest_daily_summary": {
     "at": "2026-12-05T16:32:39Z",
     "date_local": "2026-12-05",
@@ -2148,22 +2154,28 @@
       {
         "id": "administrative-state",
         "updated_at": "2026-11-27T07:17:07.889Z",
-        "error": null
+        "error_present": false
       },
       {
         "id": "recent-news",
         "updated_at": "2026-12-05T19:27:23.987Z",
-        "error": null
+        "error_present": false
       },
       {
         "id": "source-configuration",
         "updated_at": "2026-12-05T19:27:25.911Z",
-        "error": null
+        "error_present": false
       }
     ],
     "full_offsite_and_restored_live_production_unverified": true,
-    "observed_at": "2026-12-05T19:54:56.251Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-05/226a387d-0480-8332-b681-5bcfd4551609.json"
+    "observed_at": "2026-12-05T20:53:44.966Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-05/04becdd4-8e30-832e-972f-c8769dcc069d.json",
+    "gates": {
+      "automated_full_offsite_backup": "not_verified",
+      "full_production_data_restore": "actual_d1_r2_data_restored_running_site_not_verified",
+      "isolated_capacity_test": "offline_application_handlers_passed_hosted_capacity_not_measured",
+      "scheduled_publication_reconciliation": "partial"
+    }
   },
   "latest_verified_news": {
     "task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
@@ -2232,15 +2244,16 @@
   "latest_public_health_sample": {
     "public_latency_ms": null,
     "provider_sample": {
-      "sample_size": 3,
-      "returned_statuses": [
-        null,
-        null,
-        null
-      ],
-      "errors_in_sample": 0,
+      "window_minutes": 60,
+      "count": 4,
+      "by_status": {
+        "404": 3
+      },
+      "error_count": 0,
       "error_rate": null
-    }
+    },
+    "observed_at": "2026-12-05T20:53:44.966Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-05/04becdd4-8e30-832e-972f-c8769dcc069d.json"
   },
   "latest_editorial_gap": {
     "culture": {
@@ -2590,7 +2603,41 @@
     "source_commit": "7c758a506b8538feb8742305da3b24d5506ebdd7",
     "observed_at": "2026-12-02T19:29:10Z",
     "public_readback": "not_verified_this_cycle",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json"
+    "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json",
+    "latest_home_sample": {
+      "lead_cards": {
+        "news": {
+          "url": "https://tlvnet.com/news/itai-margi-parole-decision-reported-20261205",
+          "visible_published_local": "2026-12-05T19:01+02:00"
+        },
+        "real-estate": {
+          "url": "https://tlvnet.com/news/ashira-sde-dov-sales-financing-milestone-20261205",
+          "visible_published_local": "2026-12-05T16:52+02:00"
+        },
+        "economy-tech": {
+          "url": "https://tlvnet.com/news/f5-zenity-ai-agent-security-acquisition-20261205",
+          "visible_published_local": "2026-12-05T12:51+02:00"
+        },
+        "community": {
+          "url": "https://tlvnet.com/news/headspace-teen-social-skills-dec2026",
+          "visible_published_local": "2026-12-04T22:10+02:00"
+        },
+        "consumer": {
+          "url": "https://tlvnet.com/news/moh-rozela-slimming-honey-warnings-20261203",
+          "visible_published_local": "2026-12-05T14:03+02:00"
+        },
+        "sports": {
+          "url": "https://tlvnet.com/news/shimshon-mahane-yehuda-home-loss-20261205",
+          "visible_published_local": "2026-12-05T09:08+02:00"
+        },
+        "culture-news": {
+          "url": "https://tlvnet.com/news/borerot-reuven-fisher-meshulash-20261205",
+          "visible_published_local": "2026-12-05T09:31+02:00"
+        }
+      },
+      "observed_at": "2026-12-05T20:53:44.966Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-05/04becdd4-8e30-832e-972f-c8769dcc069d.json"
+    }
   },
   "latest_reader_feed_sample": {
     "observed_at": "2026-11-29T08:11:58.000Z",
@@ -2738,8 +2785,8 @@
     "last_new_live_at": "2026-12-04T07:37:17.785534+00:00",
     "last_new_magazine_at": "2026-11-07T18:00:12.650340+00:00",
     "gap_signature": "after_start_of_tonight_events_remaining_future_count_below_3",
-    "observed_at": "2026-12-05T19:54:56.251Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-05/226a387d-0480-8332-b681-5bcfd4551609.json",
+    "observed_at": "2026-12-05T20:53:44.966Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-05/04becdd4-8e30-832e-972f-c8769dcc069d.json",
     "occurrences_local": [
       "2026-12-05T20:00:00+02:00",
       "2026-12-05T20:30:00+02:00",
@@ -2934,13 +2981,13 @@
   },
   "latest_observation": {
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "run_id": "226a387d-0480-8332-b681-5bcfd4551609",
-    "runKey": "226a387d-0480-8332-b681-5bcfd4551609",
-    "scheduled_for": "2026-12-05T19:35:00Z",
-    "started_at": "2026-12-05T19:46:39.473285Z",
-    "observed_at": "2026-12-05T19:54:56.251Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-05/226a387d-0480-8332-b681-5bcfd4551609.json",
-    "status": "existing_sports_update_and_scheduled_social_verified_no_new_incident",
+    "run_id": "04becdd4-8e30-832e-972f-c8769dcc069d",
+    "runKey": "04becdd4-8e30-832e-972f-c8769dcc069d",
+    "scheduled_for": "2026-12-05T20:35:00Z",
+    "started_at": "2026-12-05T20:49:46.083779Z",
+    "observed_at": "2026-12-05T20:53:44.966Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-05/04becdd4-8e30-832e-972f-c8769dcc069d.json",
+    "status": "no_material_change_live_routes_and_owner_metadata_rechecked",
     "policy_version": "2026-11-15/1.2",
     "private_definition_revision": 5
   },
