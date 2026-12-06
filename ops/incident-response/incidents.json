@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T16:10:30.078Z",
+  "updated_at": "2026-12-06T16:28:31.680Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -15042,26 +15042,77 @@
     {
       "id": "tlvnet-administrative-state-backup-write-failed-20261206",
       "fingerprint": "tlvnet/administrative-state/private-snapshot-upsert/backup_write_failed",
-      "status": "mitigated",
+      "status": "regression",
       "first_seen_at": "2026-12-06T07:48:51.579Z",
-      "last_seen_at": "2026-12-06T14:44:10.313Z",
-      "root_cause": "Runtime backup reached private Supabase snapshot upsert, which returned an error; exact database cause unavailable. Recent-news and source-configuration component markers have no error. Corrected targeted PostgreSQL log sample returned no rows; constraints read did not identify a violated constraint.",
+      "last_seen_at": "2026-12-06T16:24:14.600Z",
+      "root_cause": "Database writes to the administrative snapshot exceeded PostgreSQL statement timeout (57014); underlying database wait not yet profiled.",
       "latest_observation": {
-        "component": "administrative-state",
+        "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
         "status": "regression",
-        "latest_error": "backup_write_failed",
-        "latest_failure_at": "2026-12-06T14:44:10.313Z",
-        "last_good_remote": "2026-12-06 14:23:27.609694+00",
-        "checksum_present": true,
-        "full_restore_verified": false,
-        "observed_at": "2026-12-06T15:12:46.686Z",
-        "runKey": "e9e14979-d704-832a-8af5-36215964fc41",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-06/e9e14979-d704-832a-8af5-36215964fc41.json"
+        "component": "administrative-state",
+        "latest_failure_at": "2026-12-06T16:24:14.600Z",
+        "runtime_error": "backup_unreachable",
+        "latest_confirmed_remote": {
+          "kind": "editorial-state",
+          "revision": 1796570376841,
+          "created_at": "2026-12-06 15:19:45.038449+00",
+          "checksum_present": true
+        },
+        "evidence_details": {
+          "db_statement_timeouts": [
+            "2026-12-06 16:23:37.560000000",
+            "2026-12-06 16:24:24.926000000"
+          ],
+          "failure_edge": {
+            "db_query_inserts": 0,
+            "db_query_targets_snapshot": 0,
+            "db_state": "",
+            "duration_ms": "18768",
+            "edge_status": "503",
+            "request_bytes": "12777086",
+            "source": "function_edge_logs",
+            "ts": "2026-12-06 16:23:38.128000000"
+          },
+          "success_edge": {
+            "db_query_inserts": 0,
+            "db_query_targets_snapshot": 0,
+            "db_state": "",
+            "duration_ms": "17483",
+            "edge_status": "200",
+            "request_bytes": "12776254",
+            "source": "function_edge_logs",
+            "ts": "2026-12-06 15:19:55.021000000"
+          },
+          "previous_snapshot_sizes": [
+            {
+              "created_at": "2026-12-06 15:19:45.038449+00",
+              "stored_bytes": 4257467,
+              "logical_text_bytes": 12864377
+            },
+            {
+              "created_at": "2026-12-06 14:23:27.609694+00",
+              "stored_bytes": 4257330,
+              "logical_text_bytes": 12863510
+            },
+            {
+              "created_at": "2026-12-06 10:23:26.651312+00",
+              "stored_bytes": 4256690,
+              "logical_text_bytes": 12860074
+            }
+          ]
+        },
+        "diagnosis": "PostgreSQL cancelled two inserts into the administrative snapshot table due to statement timeout. An approximately 12.8 MB request returned HTTP 503 after 18.8 seconds; a similar successful request took 17.5 seconds. No end-to-end request ID proves attribution of every invocation. Underlying slow database operation not profiled.",
+        "next_action": "Reproduce on staging with synthetic snapshots of representative size and compare database write time, waits and idempotent dedup. Verify a staged recovery before attempting a supported backup-only change. Keep confirmed generations and do not just increase the timeout.",
+        "no_full_restore_proof": true,
+        "source_inbox": "ops/incident-response/inbox/20261206-tlvnet-admin-snapshot-statement-timeout.json",
+        "observed_at": "2026-12-06T16:28:31.680Z",
+        "runKey": "f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2.json"
       },
       "evidence": "ops/tlvnet-stability/observations/2026-12-06/cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
       "source_inbox": "ops/incident-response/inbox/20261206-tlvnet-administrative-backup-write-cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
       "reported_runKey": "cdb5ba01-eef4-832e-b6bf-4e30b2d64c15",
-      "next_action": "Retain confirmed remote generation and keep watching intermittent failures. Full restore remains unverified.",
+      "next_action": "Reproduce on staging with synthetic snapshots of representative size and compare database write time, waits and idempotent dedup. Verify a staged recovery before attempting a supported backup-only change. Keep confirmed generations and do not just increase the timeout.",
       "latest_recovery": {
         "component": "administrative-state",
         "status": "mitigated",
@@ -15157,7 +15208,7 @@
       "source_inbox": "ops/incident-response/inbox/20261206-ashdod-huun-huur-tu-shared-pages-gate.json"
     }
   ],
-  "last_review_runKey": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172",
+  "last_review_runKey": "f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
