@@ -1052,6 +1052,43 @@ function renderActiveFilters(){
   if(state.favoritesOnly)x.push({k:"favorites",label:"מועדפים"});
   $("activeFilters").innerHTML=x.map(i=>'<button class="filterChip" data-remove="'+i.k+'">'+escapeHtml(i.label)+' ×</button>').join("");
 }
+// Rolling local-calendar window, independent of the category rails.
+function upcomingDays(events, start){
+  const first=iso(start), last=iso(daysFrom(start,6));
+  const days=new Map(), seen=new Set();
+  const items=events.filter(e=>e.start_date>=first&&e.start_date<=last)
+    .sort((a,b)=>(a.start_date+(a.start_time||"99:99")).localeCompare(b.start_date+(b.start_time||"99:99")));
+  for(const e of items){
+    const key=JSON.stringify([eventGroupKey(e),e.start_date,e.start_time||""]);
+    if(seen.has(key))continue;
+    seen.add(key);
+    if(!days.has(e.start_date))days.set(e.start_date,[]);
+    days.get(e.start_date).push(e);
+  }
+  return days;
+}
+function upcomingDaysHTML(){
+  if(!$("isnet-upcoming-styles")){
+    const style=document.createElement("style");
+    style.id="isnet-upcoming-styles";
+    style.textContent=".isnetUpcoming{grid-column:1/-1;width:100%;margin-block:0 1.6rem;padding-block:1rem;border-block-end:1px solid currentColor}.isnetUpcoming h3{margin:0;font-size:clamp(1.5rem,3vw,2rem)}.isnetUpcomingRange{margin:.35rem 0 1rem}.isnetUpcomingDay{margin-block:.8rem 1.2rem}.isnetUpcomingDay h4{margin:0 0 .55rem;font-size:1.12rem}.isnetUpcomingCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.isnetUpcomingCards .eventCard{min-width:0;width:auto}.isnetUpcoming summary{cursor:pointer;font-weight:700;padding-block:.65rem}@media(max-width:600px){.isnetUpcomingCards{grid-template-columns:1fr}}";
+    document.head.append(style);
+  }
+  const start=today(), last=daysFrom(start,6);
+  const days=upcomingDays(state.events,start);
+  const count=[...days.values()].reduce((n,items)=>n+items.length,0);
+  function cards(skip,take){
+    let offset=0;
+    return [...days].map(([day,items])=>{
+      const visible=items.filter(()=>{const index=offset++;return index>=skip&&index<skip+take});
+      return visible.length?'<div class="isnetUpcomingDay"><h4>'+escapeHtml(fmtFull.format(localDate(day)))+'</h4><div class="isnetUpcomingCards">'+visible.map(e=>eventCard({...e,_occurrences:[e]})).join("")+'</div></div>':"";
+    }).join("");
+  }
+  const preview=6;
+  return '<section id="upcoming-7-days" class="isnetUpcoming" aria-labelledby="isnetUpcomingTitle"><h3 id="isnetUpcomingTitle">אירועים ב־7 הימים הקרובים</h3><p class="isnetUpcomingRange">'+escapeHtml(fmtDate.format(start)+" עד "+fmtDate.format(last))+' · '+count+' אירועים</p>'+
+    (count?cards(0,preview):'<p>לא נמצאו אירועים ב־7 הימים הקרובים.</p>')+
+    (count>preview?'<details><summary>לכל האירועים ב־7 הימים הקרובים ('+count+')</summary>'+cards(preview,Infinity)+'</details>':'')+'</section>';
+}
 function renderResults(){
   const arr=filtered();
   const groupedView=!state.query.trim()&&!state.category&&!state.subcategory&&!state.favoritesOnly&&!sharedSaved;
@@ -1067,7 +1104,7 @@ function renderResults(){
       const ai=preferred.indexOf(a),bi=preferred.indexOf(b);
       return (ai<0?999:ai)-(bi<0?999:bi);
     });
-    $("eventsGrid").innerHTML=keys.map((key,index)=>{
+    $("eventsGrid").innerHTML=(!state.date&&!state.periodStart&&state.quick==="all"?upcomingDaysHTML():"")+keys.map((key,index)=>{
       if(key==="cinema"){
         const films=state.cinema.filter(m=>m.venues.some(cinemaVenueActive)).slice(0,18);
         const screenings=buckets.get("cinema")||[];
