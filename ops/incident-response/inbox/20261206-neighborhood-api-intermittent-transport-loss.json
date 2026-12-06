@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "incident_id": "tlvnet-neighborhood-api-intermittent-transport-loss",
+  "controller_task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "run_id": "82f35e92-aeac-832e-9075-122a8664369a",
+  "created_at": "2026-12-06T05:37:09.421Z",
+  "evidence": "ops/tlvnet-stability/observations/2026-12-06/82f35e92-aeac-832e-9075-122a8664369a.json",
+  "source": "Sites worker telemetry and public readback",
+  "classification": "intermittent_api_transport",
+  "occurrences": [
+    {
+      "at": "2026-12-06T01:42:34.128Z",
+      "area": "new-north",
+      "provider_response_status": null,
+      "signature": "Network connection lost.",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-06/f5199341-9764-832e-b447-53ecd0364372.json"
+    },
+    {
+      "at": "2026-12-06T04:19:46.473Z",
+      "area": "neve-shaanan",
+      "provider_response_status": null,
+      "signature": "Network connection lost.",
+      "observed_at": "2026-12-06T05:37:09.421Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-06/82f35e92-aeac-832e-9075-122a8664369a.json",
+      "arrived_after_prior_log_sample": true
+    }
+  ],
+  "impact": "No persistent user-facing failure reproduced; total traffic and error rate are unknown.",
+  "next_action": "Monitor the existing error sample. Escalate and investigate server behavior if the same signature clusters or a live readback fails. No change to site or schedule."
+}
