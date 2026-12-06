@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T07:53:47.574Z",
+  "updated_at": "2026-12-06T08:40:30.963Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -5361,7 +5361,7 @@
         "controller_evidence": "ops/tlvnet-stability/observations/2026-11-29/46995374-4e50-8330-af90-ada3546d8159.json",
         "next_action": "Platform runtime owner must inspect the two exact task/run/chat bindings. Connector does not expose execution routing logs or an attribution repair."
       },
-      "last_seen_at": "2026-12-04T08:16:07Z",
+      "last_seen_at": "2026-12-06T08:40:30.963Z",
       "latest_occurrence": {
         "incident_id": "controller-active-scope-inherited-writer-approval",
         "task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
@@ -5647,12 +5647,14 @@
       },
       "updated_at": "2026-12-04T08:16:07Z",
       "latest_result_attribution_observation": {
-        "controller_previous_run_id": "5969a93e-27d8-8326-977e-9d2d9dc875bd",
-        "sports_run_id": "1103f1e0-a248-8320-a95f-479998e53842",
-        "identical_result_text": true,
-        "release_source_matches_sports_receipt": true,
-        "scope_recurrence": "same previous result delivered in two runs; owner release evidence kept separate; runtime cause unverified",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-04/bfaeef9b-2290-8322-9d21-f50697d912ce.json"
+        "incident_id": "controller-active-scope-inherited-writer-approval",
+        "sports_run_id": "a55ff9e7-b63c-8328-8928-b5f77e60b2b9",
+        "sports_result_run_id": "a55ff9e7-b63c-8328-8928-b5f77e60b2b9",
+        "identical_to_previous_controller_result": true,
+        "previous_controller_result_run_id": "cdb5ba01-eef4-832e-b6bf-4e30b2d64c15",
+        "conclusion": "Matching run ID but result text belongs to controller scope; sports publication evidence remains separately verified; no replay.",
+        "observed_at": "2026-12-06T08:40:30.963Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/60beb160-897c-832e-8f3f-f6c22705d7b2.json"
       },
       "latest_owner_recovery": {
         "at": "2026-12-03T07:43:46Z",
@@ -8706,7 +8708,7 @@
       "status": "open",
       "severity": "publication_single_destination",
       "first_seen_at": "2026-11-21T09:55:07.000Z",
-      "last_seen_at": "2026-12-05T09:41:02Z",
+      "last_seen_at": "2026-12-06T08:40:30.963Z",
       "root_cause": "Current direct handoff awaits approved local image import and a local media.fileId.",
       "impact": "Single Herzliya destination pending; TLVNET and ISNET edition readbacks recorded.",
       "owner_task_id": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
@@ -8715,10 +8717,10 @@
       "evidence": "ops/tlvnet-stability/observations/2026-11-21/fe24fdfe-2cb0-8328-a30e-495cb5ce471b.json",
       "latest_evidence": "ops/tlvnet-stability/observations/2026-12-02/0e9f4ed8-53fc-8326-9e21-bdd93d26eb96.json",
       "latest_pending_article": {
-        "id": "daily-2026-12-02",
-        "owner_task_id": "Automation_09c630803fe481919ccd2f476f0d6916",
-        "owner_checkpoint": "ops/incident-response/inbox/20261202-future-robot-reading-public-verified-01a1a705.json",
-        "missing": "Approved Herzliya local media fileId"
+        "source_inbox": "ops/incident-response/inbox/20261206-culture-sugah-results-5d7f5f62.json",
+        "event_key": "daily-2026-12-06",
+        "local_file_id_missing": true,
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/60beb160-897c-832e-8f3f-f6c22705d7b2.json"
       },
       "latest_controller_recheck": {
         "at": "2026-12-05T09:41:02Z",
@@ -14013,7 +14015,7 @@
       "next_action": "Restore and verify the existing TLVNET source lane with a lightweight same-project reference read before the owner resumes the saved delivery. Preserve the existing article and queue. Keep Herzliya's direct handoff and local media ID on its separate path.",
       "observed_at": "2026-12-03T10:02:53Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-03/42b93b33-23d8-8332-baca-500e35f6b38c.json",
-      "last_seen_at": "2026-12-05T09:41:02Z",
+      "last_seen_at": "2026-12-06T08:40:30.963Z",
       "latest_scope_check": {
         "observed_at": "2026-12-03T10:42:59Z",
         "evidence": "ops/tlvnet-stability/observations/2026-12-03/e37d5438-f218-832e-8b31-5053ede1e18e.json",
@@ -14023,7 +14025,14 @@
         "article_specific_recovery_verified": false
       },
       "latest_owner_receipt": "ops/incident-response/inbox/20261204-culture-sunset-results-a8792b4c.json",
-      "latest_affected_delivery": "daily-2026-12-04",
+      "latest_affected_delivery": {
+        "source_inbox": "ops/incident-response/inbox/20261206-culture-sugah-results-5d7f5f62.json",
+        "owner_runtime_run_id": "73b6e6e4-ecfc-832a-af5b-57227ae01efe",
+        "event_key": "daily-2026-12-06",
+        "source_write": false,
+        "deploy": false,
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/60beb160-897c-832e-8f3f-f6c22705d7b2.json"
+      },
       "latest_observation": {
         "at": "2026-12-04T09:29:24Z",
         "run_id": "27de6f05-aa98-832a-b088-80e17253f12d",
@@ -14716,7 +14725,7 @@
     {
       "id": "tlvnet-administrative-state-backup-write-failed-20261206",
       "fingerprint": "tlvnet/administrative-state/private-snapshot-upsert/backup_write_failed",
-      "status": "open",
+      "status": "mitigated",
       "first_seen_at": "2026-12-06T07:48:51.579Z",
       "last_seen_at": "2026-12-06T07:48:51.579Z",
       "root_cause": "Runtime backup reached private Supabase snapshot upsert, which returned an error; exact database cause unavailable. Recent-news and source-configuration component markers have no error. Corrected targeted PostgreSQL log sample returned no rows; constraints read did not identify a violated constraint.",
@@ -14734,10 +14743,27 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-06/cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
       "source_inbox": "ops/incident-response/inbox/20261206-tlvnet-administrative-backup-write-cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
       "reported_runKey": "cdb5ba01-eef4-832e-b6bf-4e30b2d64c15",
-      "next_action": "Investigate exact private function/database write error before one targeted repair. Preserve prior good snapshots and permissions; no blind replay, DDL, new key or whole-site redeploy."
+      "next_action": "Monitor future backup generations; on recurrence capture the exact private write error. Full offsite backup and restore qualification remain separate.",
+      "latest_recovery": {
+        "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
+        "status": "mitigated",
+        "component": "administrative-state",
+        "previous_error": "backup_write_failed",
+        "remote_created_at": "2026-12-06T08:23:28.252774+00:00",
+        "component_updated_at": "2026-12-06T08:23:38.782Z",
+        "checksum": "5da818102f23254745d9ddfd6b146f0454dcac2088d0a782eb34724f4d3cf471",
+        "remote_match_by_id_and_checksum": true,
+        "remote_format": "tlvnet-admin-recovery",
+        "underlying_cause_known": false,
+        "controller_retries": 0,
+        "full_backup_verified": false,
+        "full_restore_verified": false,
+        "observed_at": "2026-12-06T08:40:30.963Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/60beb160-897c-832e-8f3f-f6c22705d7b2.json"
+      }
     }
   ],
-  "last_review_runKey": "cdb5ba01-eef4-832e-b6bf-4e30b2d64c15",
+  "last_review_runKey": "60beb160-897c-832e-8f3f-f6c22705d7b2",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
