@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T13:25:55.213Z",
+  "updated_at": "2026-12-06T15:12:46.686Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -5197,6 +5197,14 @@
         ],
         "controller_direct_public_readback": false,
         "evidence": "ops/tlvnet-stability/observations/2026-11-25/c78bb9df-821c-832c-ac38-7bd92caa6865.json"
+      },
+      "latest_delta_observation": {
+        "run_id": 47656576927,
+        "signature": "pages-artifact-metadata-transient-missing",
+        "not_the_same_as_current_build_gate": true,
+        "observed_at": "2026-12-06T15:12:46.686Z",
+        "runKey": "e9e14979-d704-832a-8af5-36215964fc41",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/e9e14979-d704-832a-8af5-36215964fc41.json"
       }
     },
     {
@@ -9485,7 +9493,17 @@
       },
       "next_action": "Preserve the last live feed; expose existing subprocess diagnostic output in the authorized build path or identify the failed generated scope before a focused retry. Do not skip shared integrity checks.",
       "last_seen_at": "2026-11-22T13:50:45Z",
-      "reported_runKey": "ops-2026-11-22-e5bb335c-bb60-8330-b57d-ee4eac785e9c"
+      "reported_runKey": "ops-2026-11-22-e5bb335c-bb60-8330-b57d-ee4eac785e9c",
+      "latest_delta_observation": {
+        "run_id": 47661601303,
+        "failed_step": "build_event_public_assets.py",
+        "child_error_hidden_by_capture_output": true,
+        "exact_trigger_not_proven": true,
+        "no_retry": true,
+        "observed_at": "2026-12-06T15:12:46.686Z",
+        "runKey": "e9e14979-d704-832a-8af5-36215964fc41",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/e9e14979-d704-832a-8af5-36215964fc41.json"
+      }
     },
     {
       "schema_version": 1,
@@ -9614,7 +9632,14 @@
         "run_id": 46272320162,
         "kind": "Existing Ofek empty-future warning persisted; the independent event-identity gate blocked final publication."
       },
-      "updated_at": "2026-12-01T04:39:28.523Z"
+      "updated_at": "2026-12-01T04:39:28.523Z",
+      "latest_delta_observation": {
+        "assertion": "Ofek verified future snapshot is empty",
+        "event_qa_unresolved": true,
+        "observed_at": "2026-12-06T15:12:46.686Z",
+        "runKey": "e9e14979-d704-832a-8af5-36215964fc41",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/e9e14979-d704-832a-8af5-36215964fc41.json"
+      }
     },
     {
       "schema_version": 1,
@@ -14893,24 +14918,19 @@
       "fingerprint": "tlvnet/administrative-state/private-snapshot-upsert/backup_write_failed",
       "status": "regression",
       "first_seen_at": "2026-12-06T07:48:51.579Z",
-      "last_seen_at": "2026-12-06T13:08:04.866Z",
+      "last_seen_at": "2026-12-06T14:44:10.313Z",
       "root_cause": "Runtime backup reached private Supabase snapshot upsert, which returned an error; exact database cause unavailable. Recent-news and source-configuration component markers have no error. Corrected targeted PostgreSQL log sample returned no rows; constraints read did not identify a violated constraint.",
       "latest_observation": {
         "component": "administrative-state",
         "status": "regression",
-        "latest_error": "backup_unreachable",
-        "previous_error": "backup_write_failed",
-        "latest_failure_at": "2026-12-06T13:08:04.866Z",
-        "last_good_remote": "2026-12-06 10:23:26.651312+00",
-        "remote_format": "tlvnet-admin-recovery",
+        "latest_error": "backup_write_failed",
+        "latest_failure_at": "2026-12-06T14:44:10.313Z",
+        "last_good_remote": "2026-12-06 14:23:27.609694+00",
         "checksum_present": true,
-        "meaning": "The exact live source maps timeout, network rejection or response JSON failure to backup_unreachable. No evidence distinguishes them. Previous backup_write_failed means the endpoint returned its snapshot-upsert failure code.",
-        "recent_news_and_source_configuration_error_free": true,
         "full_restore_verified": false,
-        "observed_at": "2026-12-06T13:25:55.213Z",
-        "runKey": "6edf533d-f688-832a-9567-7ae5edf985fd",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-06/6edf533d-f688-832a-9567-7ae5edf985fd.json",
-        "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206"
+        "observed_at": "2026-12-06T15:12:46.686Z",
+        "runKey": "e9e14979-d704-832a-8af5-36215964fc41",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/e9e14979-d704-832a-8af5-36215964fc41.json"
       },
       "evidence": "ops/tlvnet-stability/observations/2026-12-06/cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
       "source_inbox": "ops/incident-response/inbox/20261206-tlvnet-administrative-backup-write-cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
@@ -14987,9 +15007,77 @@
       },
       "next_action": "Retain original owner checkpoint. Verify exact prepared commit and immutable editorial/media approval before any release. Resolve archive size with tested lossless packaging and real headroom without weakening the cap; no replay of the known failing artifact.",
       "last_seen_at": "2026-12-06T11:34:04.002Z"
+    },
+    {
+      "id": "ashdod-huun-huur-tu-exact-occurrence-shared-pages-gate-20261206",
+      "status": "open",
+      "classification": "verified_exact_occurrence_identity_collision",
+      "root_cause": "Two source IDs for the same venue/date/time performance were not recognized by the release gate.",
+      "first_seen_at": "2026-12-06T14:27:09Z",
+      "last_seen_at": "2026-12-06T14:48:36Z",
+      "next_action": "Apply the exact-ID patch only through the existing release owner after rechecking hashes; bump the six overlay cache markers, run all city integrity and public assets checks including Ofek separately, then verify public Pages source marker. Never bypass the publication gate.",
+      "latest_observation": {
+        "incident_id": "ashdod-huun-huur-tu-exact-occurrence-shared-pages-gate-20261206",
+        "status": "open",
+        "current_main_overlay_blob": "7fb9423bfca249d3613cb815fd764da1e1ecb40b",
+        "current_main_event_blob": "bbe0dec2bdfeb833290558e2f83a0f1088bfcacc",
+        "exact_failing_source": "149cb9d189fc3cce826af61d5f0b9b43feeae369",
+        "runs_same_assertion_verified": [
+          47662983821,
+          47660770943,
+          47661110114
+        ],
+        "other_same_step_unconfirmed": [
+          47662500589,
+          47662407947
+        ],
+        "assertion": "ashdod has unresolved candidates before release, 1 vs 0",
+        "test": "scripts/test-event-integrity.cjs:141",
+        "pair": [
+          {
+            "event_id": "board_e005f01292b2f45d15",
+            "title": "Huun Huur Tu",
+            "category": "music",
+            "start_date": "2027-01-12",
+            "start_time": "20:00",
+            "venue": "המשכן לאמנויות הבמה אשדוד",
+            "purchase_url": "https://sababaevents.kartisim.co.il/announce/buy/214151",
+            "content_source_url": "https://sababa.events/he/event/huun-huur-tu-ce0ef25c-cbf8-523e-bf30-eab3c5d03ffd/ashdod/"
+          },
+          {
+            "event_id": "local_65617ebf57df69bce1c5a4",
+            "title": "HUUN HUUR TU — סיבוב הופעות גדול בישראל",
+            "category": "music",
+            "start_date": "2027-01-12",
+            "start_time": "20:00",
+            "venue": "המשכן לאמנויות הבמה - אשדוד..",
+            "purchase_url": "https://mishkan-ashdod.co.il/tickets.asp?showURL=8274",
+            "content_source_url": "https://www.mishkan-ashdod.co.il/event.asp?event=5747"
+          }
+        ],
+        "venue_listing": "https://www.mishkan-ashdod.co.il/mishkanmob/eventslist.asp",
+        "local_regression": {
+          "priorAshdodUnresolved": 1,
+          "afterAshdodUnresolved": 0,
+          "identityInputs": 1288,
+          "oldSourceIdsResolveToSameOccurrence": true,
+          "alternateOfferRetained": true,
+          "differentTimeDateVenueTitleAndIdRemainDistinct": true
+        },
+        "unreviewed_other_listing_time_excluded": true,
+        "shared_build_recovery_verified": false,
+        "patch_state": "isolated scope, no repo code or deployment mutations",
+        "next_action": "Apply the exact-ID patch only through the existing release owner after rechecking hashes; bump the six overlay cache markers, run all city integrity and public assets checks including Ofek separately, then verify public Pages source marker. Never bypass the publication gate.",
+        "inbox": "ops/incident-response/inbox/20261206-ashdod-huun-huur-tu-shared-pages-gate.json",
+        "observed_at": "2026-12-06T15:12:46.686Z",
+        "runKey": "e9e14979-d704-832a-8af5-36215964fc41",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/e9e14979-d704-832a-8af5-36215964fc41.json"
+      },
+      "evidence": "ops/tlvnet-stability/observations/2026-12-06/e9e14979-d704-832a-8af5-36215964fc41.json",
+      "source_inbox": "ops/incident-response/inbox/20261206-ashdod-huun-huur-tu-shared-pages-gate.json"
     }
   ],
-  "last_review_runKey": "6edf533d-f688-832a-9567-7ae5edf985fd",
+  "last_review_runKey": "e9e14979-d704-832a-8af5-36215964fc41",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
