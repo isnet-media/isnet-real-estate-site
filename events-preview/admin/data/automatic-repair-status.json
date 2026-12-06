@@ -1,16 +1,51 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-06T14:42:50.354605+00:00",
+  "checked_at": "2026-12-06T15:50:25.920706+00:00",
   "mode": "apply",
   "state": "attention",
   "scope": "Ashdod source feeds; CMS overlays remain authoritative; no claim of live-page verification",
   "input_sha256": {
-    "events-preview/ashdod/data/events.json": "1d05918e43d9848226725ad37e3e3cf4aa7f55c143395c238a0c0386924660cf",
+    "events-preview/ashdod/data/events.json": "b8a08cfd589c34308016427da3f1fa314b1c1a6815b07ea75a03d2e481b29cd4",
     "events-preview/admin/data/taxonomy.json": "6a555cbbff3e90470cf51f2410f9022c5d5b136509093cd8dd2031a5ab8adab4",
     "events-preview/admin/data/subcategory-definitions.json": "6c2273cba22422c976f2834c424b8229c222037ca7090f86faffafc6c4f7223b",
     "events-preview/shared/standup-videos.json": "d1e6b4414492ed406bec59c7e4066f4ce9fd6c13f30ec2a4e9d036a3a6de41d7"
   },
-  "repairs": [],
+  "repairs": [
+    {
+      "event_id": "local_5e5eb4203926e6a08a8ee8",
+      "reason": "verified_same_source_production_image",
+      "before": {
+        "image_url": "/events-preview/shared/images/defaults/seniors-workshops.webp",
+        "image_origin_url": "/events-preview/shared/images/defaults/seniors-workshops.webp",
+        "image_represents_event": false,
+        "source_image_kind": "illustration",
+        "image_strategy": "local_topic_photo_bank",
+        "thumbnail_ready": null
+      },
+      "after": {
+        "image_url": "https://ashdod.smarticket.co.il//uploads/thumbs/thmb6b1166e6eb660835322592.jpeg",
+        "image_origin_url": "https://ashdod.smarticket.co.il//uploads/thumbs/thmb6b1166e6eb660835322592.jpeg",
+        "image_represents_event": true,
+        "source_image_kind": "source_card_image",
+        "image_strategy": "source_card_image",
+        "thumbnail_ready": false
+      }
+    },
+    {
+      "event_id": "local_7de878c4cb898c2384bbfb",
+      "reason": "verified_subcategory_rule",
+      "before": {
+        "subcategory": "kids-activities",
+        "subcategory_review_status": null,
+        "subcategory_review_confidence": null
+      },
+      "after": {
+        "subcategory": "story-time",
+        "subcategory_review_status": "auto_repaired_from_explicit_evidence",
+        "subcategory_review_confidence": 0.99
+      }
+    }
+  ],
   "unresolved": [
     {
       "id": "cd5f7d917527b38a2361",
@@ -447,25 +482,18 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
+      "id": "c35fe4be2d4d16652d69",
+      "type": "possible_duplicate",
+      "event_id": "local_1cf0e0b74bc59c772d4125",
+      "title": "עיצוב נרות בצורת קינוח",
+      "reason": "Same title/date/time/venue as makore_as_4d9cc28160169615fc; preserve IDs pending source comparison"
+    },
+    {
       "id": "af2b768ace762606dee6",
       "type": "subcategory",
       "event_id": "makore_as_7f6c0104f74cb41d4e",
       "title": "הצגת ענק עלילות המכבים",
       "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "0d26f9ef7031c01f4123",
-      "type": "subcategory",
-      "event_id": "local_dbbbc827210b3ad558ef46",
-      "title": "הקסם שבצבע - בכיכובה של סתיו בכל הצבעים",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "0b403198d134a938dcab",
-      "type": "image",
-      "event_id": "local_dbbbc827210b3ad558ef46",
-      "title": "הקסם שבצבע - בכיכובה של סתיו בכל הצבעים",
-      "reason": "No unique verified same-production source image; research required"
     },
     {
       "id": "b08f2db6f8b9e902a6d6",
@@ -557,6 +585,13 @@
       "event_id": "local_11721962c382d4ba13d752",
       "title": "סיפור בקופסה סדנת כתיבה יצירתית עם הסופרת איריס ארגמן",
       "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "ef79a40f9924c7e0f179",
+      "type": "possible_duplicate",
+      "event_id": "local_11721962c382d4ba13d752",
+      "title": "סיפור בקופסה סדנת כתיבה יצירתית עם הסופרת איריס ארגמן",
+      "reason": "Same title/date/time/venue as makore_as_cb07b43345ef403302; preserve IDs pending source comparison"
     },
     {
       "id": "5f39a6ff17f4371a9065",
@@ -748,20 +783,6 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "fa917783ff3824f5978f",
-      "type": "subcategory",
-      "event_id": "local_61acf8d9ad74301b5bb830",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "9d80e2735fb9066fad68",
-      "type": "image",
-      "event_id": "local_61acf8d9ad74301b5bb830",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "311d88e471289331d27a",
       "type": "subcategory",
       "event_id": "mevalim_as_132131",
@@ -783,18 +804,18 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "e8f586c8ee312b18623c",
-      "type": "image",
-      "event_id": "makore_as_415a37645cd0816551",
-      "title": "הרפתקה באפלה- חנוכה במוזיאון לתרבות הפלשתים",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "ed6bb0970bdb47d4930e",
       "type": "image",
       "event_id": "local_f432f213c2bafbd9519568",
       "title": "הרפתקה באפלה- חנוכה במוזיאון לתרבות הפלשתים",
       "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "98927c4e0d1347ad66e3",
+      "type": "possible_duplicate",
+      "event_id": "local_f432f213c2bafbd9519568",
+      "title": "הרפתקה באפלה- חנוכה במוזיאון לתרבות הפלשתים",
+      "reason": "Same title/date/time/venue as makore_as_415a37645cd0816551; preserve IDs pending source comparison"
     },
     {
       "id": "d3605dcede0ee35feb32",
@@ -809,6 +830,13 @@
       "event_id": "local_53272b5c521b6526441844",
       "title": "סופגניות בסטייל סדנה חווייתית להכנת סופגניות וקישוט בשלל צבעים וטעמים",
       "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "af26eefca57591b025c7",
+      "type": "possible_duplicate",
+      "event_id": "local_53272b5c521b6526441844",
+      "title": "סופגניות בסטייל סדנה חווייתית להכנת סופגניות וקישוט בשלל צבעים וטעמים",
+      "reason": "Same title/date/time/venue as makore_as_e494e5ab4c8cbe72b0; preserve IDs pending source comparison"
     },
     {
       "id": "5cd2a9e0d46fa4cefd8d",
@@ -829,20 +857,6 @@
       "type": "subcategory",
       "event_id": "local_5e5eb4203926e6a08a8ee8",
       "title": "הפנינג חנוכה ברובע א'",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "ff6b16c4145f57d817c0",
-      "type": "image",
-      "event_id": "local_5e5eb4203926e6a08a8ee8",
-      "title": "הפנינג חנוכה ברובע א'",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "8c7dc96b051fd0effe01",
-      "type": "subcategory",
-      "event_id": "local_d9a28813b6ecef7738bb41",
-      "title": "סדנת קישוט סופגניות בהדרכתה של ג'אנט אסידן",
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
@@ -972,6 +986,13 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
+      "id": "b78ac3cdd267effaf294",
+      "type": "possible_duplicate",
+      "event_id": "local_30a2fbecb494b6c23c3cf0",
+      "title": "סדנת עיצוב סופגניות – מתוק גם בלי גלוטן",
+      "reason": "Same title/date/time/venue as makore_as_2fce7301a910347772; preserve IDs pending source comparison"
+    },
+    {
       "id": "2bf73d3bfe653fd96708",
       "type": "subcategory",
       "event_id": "mevalim_as_132119",
@@ -984,13 +1005,6 @@
       "event_id": "makore_as_5e7b892fb6ee9d8bd8",
       "title": "כניסה למוזאון לתרבות הפלשתים- ביקור בתערוכת הקבע עולמם של הפלשתים ותערוכת קו התפר- אנתרופולוגיית אופנה",
       "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "6c68dcdc0399a801f1b5",
-      "type": "subcategory",
-      "event_id": "local_a01e2654e17513e80c8ffe",
-      "title": "רישום לאור נרות",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
       "id": "ece82a17564fee2dff67",
@@ -1266,62 +1280,6 @@
       "reason": "No unique verified same-production source image; research required"
     },
     {
-      "id": "fb35d05894f13fc3bf84",
-      "type": "subcategory",
-      "event_id": "local_dad41f88ceef9fb27220df",
-      "title": "טעמים של בריאות | קורס של 6 מפגשים לבישול אוכל בריא",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "549fb3b591c27067861b",
-      "type": "image",
-      "event_id": "local_dad41f88ceef9fb27220df",
-      "title": "טעמים של בריאות | קורס של 6 מפגשים לבישול אוכל בריא",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "7b7837b80ef72130e598",
-      "type": "subcategory",
-      "event_id": "local_f5b637084895a131d36411",
-      "title": "מפגשי קריאה -סדנת עידוד ושיפור קריאה בעזרת כלבים לילדי גן חובה – כיתה א'",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "0e7d217c29e5691f09a9",
-      "type": "image",
-      "event_id": "local_f5b637084895a131d36411",
-      "title": "מפגשי קריאה -סדנת עידוד ושיפור קריאה בעזרת כלבים לילדי גן חובה – כיתה א'",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "13f0f3ff04941c10d16a",
-      "type": "subcategory",
-      "event_id": "local_486ced3c09a061fe4e2fe7",
-      "title": "מפגשי קריאה -סדנת עידוד ושיפור קריאה בעזרת כלבים כיתות ב' – ג'",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "c1a2baa7a46053f2628b",
-      "type": "image",
-      "event_id": "local_486ced3c09a061fe4e2fe7",
-      "title": "מפגשי קריאה -סדנת עידוד ושיפור קריאה בעזרת כלבים כיתות ב' – ג'",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "449147472105b61ab63b",
-      "type": "subcategory",
-      "event_id": "local_54d9b82792fbf49634177a",
-      "title": "מפגשי קריאה -סדנת עידוד ושיפור קריאה בעזרת כלבים כיתות ג' עד ד'",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "be925a2ced4110244965",
-      "type": "image",
-      "event_id": "local_54d9b82792fbf49634177a",
-      "title": "מפגשי קריאה -סדנת עידוד ושיפור קריאה בעזרת כלבים כיתות ג' עד ד'",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "c4409aba9460b9a0898f",
       "type": "subcategory",
       "event_id": "makore_as_83ac71fc0075830f44",
@@ -1350,6 +1308,13 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
+      "id": "f69da77cf455103a4f48",
+      "type": "possible_duplicate",
+      "event_id": "local_e22ba21bfdb91abe1960c2",
+      "title": "שחרחרת לבי - מופע פיוטי פואטי עם איריס אליה כהן ורקפת אמסלם",
+      "reason": "Same title/date/time/venue as makore_as_be2ac37ad3f8925bf9; preserve IDs pending source comparison"
+    },
+    {
       "id": "73289276f33deb907ca0",
       "type": "subcategory",
       "event_id": "friends_as_f2f584aac974a75830",
@@ -1371,39 +1336,11 @@
       "reason": "No unique verified same-production source image; research required"
     },
     {
-      "id": "020d6c4bf01a9256ada3",
-      "type": "subcategory",
-      "event_id": "local_a93d2d940dc1c5ad631442",
-      "title": "קסם של פסטיבל",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
       "id": "bcee7a1fd84cb7a8a613",
       "type": "subcategory",
       "event_id": "local_4b1cb64cf600846dc26f2c",
       "title": "מועדון קריאה - סדרת מפגשים מרתקים על יצירות ספרותיות בהנחיית הסופרת איריס ארגמן",
       "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "79a1d9240566251f1534",
-      "type": "image",
-      "event_id": "local_25c27b600c62355609cc0d",
-      "title": "קסם של פסטיבל - חנוכה 2026",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "6ebaa74ed4eaf4edbcd6",
-      "type": "subcategory",
-      "event_id": "local_745585176b085a6b706c41",
-      "title": "35 שנה על הבמה מאיה ורדזולי",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "63f43a0650287c82d330",
-      "type": "image",
-      "event_id": "local_745585176b085a6b706c41",
-      "title": "35 שנה על הבמה מאיה ורדזולי",
-      "reason": "No unique verified same-production source image; research required"
     },
     {
       "id": "50aecb65ec087f3e7ebc",
@@ -1469,34 +1406,6 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "70863c221ea8a62fde05",
-      "type": "subcategory",
-      "event_id": "local_c3e2b654c604db95fdb617",
-      "title": "השועל המוסיקלי החיפושיות",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "8fd4c108bda5c926a503",
-      "type": "image",
-      "event_id": "local_c3e2b654c604db95fdb617",
-      "title": "השועל המוסיקלי החיפושיות",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "fddc5ddb6ff28a85ac02",
-      "type": "subcategory",
-      "event_id": "local_ea1330ea7d9de206a0106d",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "92d779801d05b5ecc8f0",
-      "type": "image",
-      "event_id": "local_ea1330ea7d9de206a0106d",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "319bc83213692519c73b",
       "type": "subcategory",
       "event_id": "local_54a8bbd5b2760bd1b31ea2",
@@ -1523,20 +1432,6 @@
       "event_id": "makore_as_28a9f865f348e8f0bd",
       "title": "אדון חורף",
       "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "448a25b1e0aebb3df1ae",
-      "type": "subcategory",
-      "event_id": "local_22ebbb7cb83395c9fb2aa3",
-      "title": "המכבים 2026",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "43ceee9de57c67f49387",
-      "type": "image",
-      "event_id": "local_22ebbb7cb83395c9fb2aa3",
-      "title": "המכבים 2026",
-      "reason": "No unique verified same-production source image; research required"
     },
     {
       "id": "194798d3f58503f79acd",
@@ -1651,6 +1546,13 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
+      "id": "3a420625d769f0980629",
+      "type": "possible_duplicate",
+      "event_id": "local_9727f4eb0175edff3ed8f2",
+      "title": "יעל קלו מור – משוררת קשב פנימי מפגש אישי - ואם תשאלי אותך מה שלומך",
+      "reason": "Same title/date/time/venue as makore_as_4cdd5ce319eb664b8f; preserve IDs pending source comparison"
+    },
+    {
       "id": "e933d11780f3b5eb8ceb",
       "type": "subcategory",
       "event_id": "makore_as_9c46f1038ff0d38fac",
@@ -1742,20 +1644,6 @@
       "reason": "No unique verified same-production source image; research required"
     },
     {
-      "id": "c7804e9c59b9d449b061",
-      "type": "subcategory",
-      "event_id": "local_e02c20ad8366fc29a04d11",
-      "title": "עיר אומנים אשדוד",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "d25a679c32ad88191b36",
-      "type": "image",
-      "event_id": "local_e02c20ad8366fc29a04d11",
-      "title": "עיר אומנים אשדוד",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "742c3e0d0e1ba79be937",
       "type": "subcategory",
       "event_id": "makore_as_7187d58cf17ea24865",
@@ -1791,25 +1679,18 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
+      "id": "65ff87d5469978535d96",
+      "type": "possible_duplicate",
+      "event_id": "local_292cb28460357d890de6c4",
+      "title": "את הכי הכי מופע מוזיקלי מיצירתה של נעמי שמר, ללי שמר, תמר גלעדי וורד פיקר בשירי נשים, אחיות ובנות",
+      "reason": "Same title/date/time/venue as makore_as_95a9cb376bc7d17400; preserve IDs pending source comparison"
+    },
+    {
       "id": "e2983c941e8e4c91d92b",
       "type": "standup_video",
       "event_id": "auto_as_2b8d59b9f755ec9b7983",
       "title": "מתן פרץ",
       "reason": "No recent verified exact artist clip; never guess a video"
-    },
-    {
-      "id": "9dc40a5ddb9b412ebb90",
-      "type": "subcategory",
-      "event_id": "local_3842434be6000ddd1e4c80",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "da66d4b8caa8504a75e1",
-      "type": "image",
-      "event_id": "local_3842434be6000ddd1e4c80",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
     },
     {
       "id": "21323f5f0d06bf4fb367",
@@ -1903,20 +1784,6 @@
       "reason": "No unique verified same-production source image; research required"
     },
     {
-      "id": "f7f002f95a466c34120a",
-      "type": "subcategory",
-      "event_id": "local_c6e0dc075753b4535e4c5a",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "86a9b5a0715a1830e52e",
-      "type": "image",
-      "event_id": "local_c6e0dc075753b4535e4c5a",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "93000c4302d45be7e764",
       "type": "image",
       "event_id": "makore_as_bbfd895707b4dbc934",
@@ -1945,6 +1812,13 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
+      "id": "1167ad30703b1edafa82",
+      "type": "possible_duplicate",
+      "event_id": "local_e28f910f46cc1456ba8006",
+      "title": "מסע הקסם הספרותי מפגש ספרותי מוזיקלי עם אדיבה גפן ונתן סלור | פסנתר: עידן גבריאל",
+      "reason": "Same title/date/time/venue as makore_as_6c66ddcf4b0148f150; preserve IDs pending source comparison"
+    },
+    {
       "id": "ca7b4ac073e301826075",
       "type": "image",
       "event_id": "makore_as_c13cca34e49804b813",
@@ -1964,20 +1838,6 @@
       "event_id": "makore_as_d6bf9086a3015f3f3d",
       "title": "סדנת קסם וצחוק לפתיחת הלב",
       "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "eb8a5b698f30a3fe1fad",
-      "type": "subcategory",
-      "event_id": "local_7c0dfff00abf4b0859ce8f",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "e7f10b738ef9781331de",
-      "type": "image",
-      "event_id": "local_7c0dfff00abf4b0859ce8f",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
     },
     {
       "id": "95a6fa6c6c2453811c0c",
@@ -2078,32 +1938,18 @@
       "reason": "No unique verified same-production source image; research required"
     },
     {
-      "id": "e42bf279778383bb1bf8",
-      "type": "image",
-      "event_id": "local_fa547996ff760e24dc8cbc",
-      "title": "סדנא \"עוף החול \" (דקה לנשום, לצמוח מהכאב ומהקושי ) -יעודי לגדולות מהחיים",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "8e90fbf083d263de0cad",
-      "type": "subcategory",
-      "event_id": "local_4acb930133adbdddb60f82",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "744cda5e33afdcd40907",
-      "type": "image",
-      "event_id": "local_4acb930133adbdddb60f82",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "870e0ad5af54db750c2e",
       "type": "subcategory",
       "event_id": "makore_as_dd2e8079b8797a4a2e",
       "title": "חצי כיכר לחם ופרח מפגש ספרותי עם המשורר רוני סומק על הרגע שבו נולד שיר",
       "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "d13b03b7deebd228a291",
+      "type": "possible_duplicate",
+      "event_id": "local_4983f1c97c814aafaa3df8",
+      "title": "חצי כיכר לחם ופרח מפגש ספרותי עם המשורר רוני סומק על הרגע שבו נולד שיר",
+      "reason": "Same title/date/time/venue as makore_as_dd2e8079b8797a4a2e; preserve IDs pending source comparison"
     },
     {
       "id": "175d443b39f5f26017d8",
@@ -2124,20 +1970,6 @@
       "type": "image",
       "event_id": "makore_as_e22793922292f7bbb2",
       "title": "כניסה למוזאון לתרבות הפלשתים- ביקור בתערוכת הקבע עולמם של הפלשתים ותערוכת קו התפר- אנתרופולוגיית אופנה",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "d00c700aecffc8b87d38",
-      "type": "subcategory",
-      "event_id": "local_7d3f08e5044ce406620007",
-      "title": "ערב שנה אזרחית חדשה 2027",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "e3aa8e965ff5fbb86a77",
-      "type": "image",
-      "event_id": "local_7d3f08e5044ce406620007",
-      "title": "ערב שנה אזרחית חדשה 2027",
       "reason": "No unique verified same-production source image; research required"
     },
     {
@@ -2162,13 +1994,6 @@
       "reason": "No unique verified same-production source image; research required"
     },
     {
-      "id": "609342b1bb5c9aee3897",
-      "type": "content",
-      "event_id": "auto_as_c57ba3668dcd1d60db9b",
-      "title": "טוק טוק",
-      "reason": "Missing event description; source research required"
-    },
-    {
       "id": "22f01a701b7a73bae651",
       "type": "image",
       "event_id": "makore_as_50c30b9c820846f19f",
@@ -2180,20 +2005,6 @@
       "type": "image",
       "event_id": "makore_as_12c34b0ae52e33d05d",
       "title": "\"סדנה ריקודי עם \" - יעודי לגדולות מהחיים",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "789f66eba040f7f39a12",
-      "type": "subcategory",
-      "event_id": "local_cedcfadb0c08d99ca445c3",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "dee773135af629a75b61",
-      "type": "image",
-      "event_id": "local_cedcfadb0c08d99ca445c3",
-      "title": "סטודיו פתוח",
       "reason": "No unique verified same-production source image; research required"
     },
     {
@@ -2211,20 +2022,6 @@
       "reason": "No unique verified same-production source image; research required"
     },
     {
-      "id": "319d1797d9ded8ec2ba1",
-      "type": "subcategory",
-      "event_id": "local_13ae2705d7cdaabf7b2ac3",
-      "title": "סוד השעון של השנה חדשה (הצגה בשפה רוסית )",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "de477a64c860cfbce634",
-      "type": "image",
-      "event_id": "local_13ae2705d7cdaabf7b2ac3",
-      "title": "סוד השעון של השנה חדשה (הצגה בשפה רוסית )",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "693b37e162ce0d6b9427",
       "type": "subcategory",
       "event_id": "makore_as_d021753f98009308de",
@@ -2239,25 +2036,18 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
+      "id": "00585aac04394624aee4",
+      "type": "possible_duplicate",
+      "event_id": "local_dc851947db33fcdaf821cb",
+      "title": "שיעורים בפיתוח קול בין מילים לצלילים – מפגש של ספרות, מוזיקה ושורשים | דורית רביניאן ומורין נהדר",
+      "reason": "Same title/date/time/venue as makore_as_d021753f98009308de; preserve IDs pending source comparison"
+    },
+    {
       "id": "5f73252876689958ccd4",
       "type": "image",
       "event_id": "makore_as_eb1ea675a7cb9e0b3a",
       "title": "כניסה למוזאון לתרבות הפלשתים- ביקור בתערוכת הקבע עולמם של הפלשתים ותערוכת קו התפר- אנתרופולוגיית אופנה",
       "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "7bd4dced4d72f11ee0fb",
-      "type": "subcategory",
-      "event_id": "local_bd78eb5f8118be03793501",
-      "title": "הרצאה בנושא צוואה ירושה וייפוי כוח מתמשך",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "a06e509500e4fd12946d",
-      "type": "subcategory",
-      "event_id": "local_515c9c8a9acf93738f9192",
-      "title": "גע גע בקרקס המשוגע - לעובדי עיריית אשדוד",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
       "id": "b1386427922d5da9a44a",
@@ -2274,6 +2064,20 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
+      "id": "0b10e5903636d91461cd",
+      "type": "possible_duplicate",
+      "event_id": "local_0eb87b9fd7371073943c76",
+      "title": "דברים שלמדתי מנשות התנ״ך מפגש ספרותי עם הסופרת שהרה בלאו בעקבות ספרה ״הראשונות״",
+      "reason": "Same title/date/time/venue as makore_as_66faab22122e40d696; preserve IDs pending source comparison"
+    },
+    {
+      "id": "99bb437d6332568c1898",
+      "type": "possible_duplicate",
+      "event_id": "local_f56bc07a89f4fde2b57d1e",
+      "title": "סיור מודרך במוזיאון לקהל הרחב",
+      "reason": "Same title/date/time/venue as makore_as_dabbdf82f4e75799c6; preserve IDs pending source comparison"
+    },
+    {
       "id": "39c668761db4bd7f13b4",
       "type": "image",
       "event_id": "local_8ec6f3b1103629edaa11c8",
@@ -2285,13 +2089,6 @@
       "type": "image",
       "event_id": "makore_as_980d831a791d8b7f61",
       "title": "כניסה למוזאון לתרבות הפלשתים- ביקור בתערוכת הקבע עולמם של הפלשתים ותערוכת קו התפר- אנתרופולוגיית אופנה",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "f21fbc4e7740031fd413",
-      "type": "image",
-      "event_id": "local_caa564fc2d808387ca99ba",
-      "title": "דקה לנשום – לצמוח מהכאב והקושי-ייעודי לגדולות מהחיים",
       "reason": "No unique verified same-production source image; research required"
     },
     {
@@ -2307,20 +2104,6 @@
       "event_id": "makore_as_97070f0271e48ac7bf",
       "title": "סדנת תקשורת מקרבת בהנחיית :אתי לב ממרכז גישור",
       "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "e9bb35e8c7eeacd57e9c",
-      "type": "subcategory",
-      "event_id": "local_d8575c84fdc941ab88972d",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "0c1fb4ac33dc627d47ce",
-      "type": "image",
-      "event_id": "local_d8575c84fdc941ab88972d",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
     },
     {
       "id": "ff87dc308ef971d9932b",
@@ -2348,13 +2131,6 @@
       "type": "subcategory",
       "event_id": "makore_as_bb2b62e8911aed4998",
       "title": "הדבורה מאיה הצגת וידאו מוסיקלית על הדבורה האהובה בעולם",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "ca2fda97b2578be085f9",
-      "type": "subcategory",
-      "event_id": "local_035b9020b040f407ddefea",
-      "title": "קולאז' לוח השראה לשנה חדשה סדנה למבוגרים",
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
@@ -2505,20 +2281,6 @@
       "reason": "No recent verified exact artist clip; never guess a video"
     },
     {
-      "id": "eb61d4d84940c6e1fce9",
-      "type": "subcategory",
-      "event_id": "local_cca34b4e2ebe546806578b",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "680885b6b6f736dd4ebb",
-      "type": "image",
-      "event_id": "local_cca34b4e2ebe546806578b",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "ec2a1a663f5d25f5a0b7",
       "type": "subcategory",
       "event_id": "makore_as_6ced290fda4a9fe5f0",
@@ -2582,20 +2344,6 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "3966ee45b722de8f8202",
-      "type": "subcategory",
-      "event_id": "local_9c85201debd41919c17f42",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "972a313ea52b26845716",
-      "type": "image",
-      "event_id": "local_9c85201debd41919c17f42",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "4d090d26424bd4d4900d",
       "type": "subcategory",
       "event_id": "makore_as_2c53196c3b317a1aee",
@@ -2643,20 +2391,6 @@
       "event_id": "makore_as_b74ae857298e4336ec",
       "title": "מצפה עומרי כהן ז\"ל- פארק איקולוגי",
       "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "6b5ce63888bf647da1c4",
-      "type": "subcategory",
-      "event_id": "local_e8be6e23e5d0a1113938e4",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "9e113a0a208fca2d4437",
-      "type": "image",
-      "event_id": "local_e8be6e23e5d0a1113938e4",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
     },
     {
       "id": "b8eede5986ec3aa95a01",
@@ -2743,20 +2477,6 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "2b03b43a176239ae3d47",
-      "type": "subcategory",
-      "event_id": "local_d980dd0f98bad72d762619",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "3205424c9f4f6c17d241",
-      "type": "image",
-      "event_id": "local_d980dd0f98bad72d762619",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "95c6ee5fb53a5cd31c32",
       "type": "subcategory",
       "event_id": "mevalim_as_134700",
@@ -2834,20 +2554,6 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "400c861b868618e2d39c",
-      "type": "subcategory",
-      "event_id": "local_b4454348ac2ef007b578d8",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "6d6e2a6f20d865612d89",
-      "type": "image",
-      "event_id": "local_b4454348ac2ef007b578d8",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "63a1a0b62abaf1e2ea66",
       "type": "subcategory",
       "event_id": "makore_as_fdfe7746ee96120ccd",
@@ -2876,31 +2582,10 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "8d6d3fed7c8cc377885e",
-      "type": "subcategory",
-      "event_id": "local_8872e00d6714bd5abf621a",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "b07e7be69da991637cfe",
-      "type": "image",
-      "event_id": "local_8872e00d6714bd5abf621a",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "3fcc755ecedae3feaf15",
       "type": "subcategory",
       "event_id": "local_9f889dc9e3d4d2974be925",
       "title": "מועדון קריאה שכולו אהבה - סדרת מפגשים בהנחיית הסופרת שרית חיים",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "56808186c53994fbd611",
-      "type": "subcategory",
-      "event_id": "local_65617ebf57df69bce1c5a4",
-      "title": "HUUN HUUR TU — סיבוב הופעות גדול בישראל",
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
@@ -2957,13 +2642,6 @@
       "type": "subcategory",
       "event_id": "sababa_as_a24459a3cd3d04e3f2",
       "title": "אגדת הטנגו העולמי מרכוס אשלה - Tango Buenos Aires",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "3a27ea1f3128397ffedd",
-      "type": "subcategory",
-      "event_id": "local_8c22bf0cbd1225ae7054bf",
-      "title": "אגדת הטנגו העולמית",
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
@@ -3030,20 +2708,6 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "ba4f815226c40921442d",
-      "type": "subcategory",
-      "event_id": "local_88734773563cdb0a9f00ff",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "6f3269dd697621f895e4",
-      "type": "image",
-      "event_id": "local_88734773563cdb0a9f00ff",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "2282bea388a39bebb167",
       "type": "subcategory",
       "event_id": "makore_as_6d3e6910e84e75e7c2",
@@ -3062,20 +2726,6 @@
       "type": "subcategory",
       "event_id": "makore_as_c3868498e24bfc8f04",
       "title": "מצפה עומרי כהן ז\"ל- פארק איקולוגי",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "1a944380e9032c959acd",
-      "type": "image",
-      "event_id": "local_96710cfe4d7de5264346e8",
-      "title": "ספורט על כיסא עם אסתר-ייעודי לגדולות מהחיים",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "0321f97ce0365eb7600c",
-      "type": "subcategory",
-      "event_id": "local_1dad09c8aca05259dec751",
-      "title": "סרט- תיק 137 - עונת המנויים 26-27",
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
@@ -3098,34 +2748,6 @@
       "event_id": "makore_as_aec9f877d86376e732",
       "title": "מצפה עומרי כהן ז\"ל- פארק איקולוגי",
       "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "5d72c429523fb85a5b51",
-      "type": "subcategory",
-      "event_id": "local_4612e1a719ebf205fc96d1",
-      "title": "השועל המוסיקלי המוסיקה האירית",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "659d4e61a857a049140d",
-      "type": "image",
-      "event_id": "local_4612e1a719ebf205fc96d1",
-      "title": "השועל המוסיקלי המוסיקה האירית",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "c279a0fbeebb456b3dd7",
-      "type": "subcategory",
-      "event_id": "local_85e62162c5df435544730f",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "4a6ae03b77145a19eda2",
-      "type": "image",
-      "event_id": "local_85e62162c5df435544730f",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
     },
     {
       "id": "3eaa8627c219ed591873",
@@ -3161,27 +2783,6 @@
       "event_id": "makore_as_2c6f0b3dff8b91e044",
       "title": "מצפה עומרי כהן ז\"ל- פארק איקולוגי",
       "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "54f7142970207626105d",
-      "type": "image",
-      "event_id": "local_d44f7e34ce2d5555d652fa",
-      "title": "עיסת נייר דלעת עם רחל חציר-ייעודי לגדולות מהחיים",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "30a50caa36bfd2eafa1c",
-      "type": "subcategory",
-      "event_id": "local_a351297fb645558bb9eedd",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "5b10965c298a7aa41676",
-      "type": "image",
-      "event_id": "local_a351297fb645558bb9eedd",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
     },
     {
       "id": "6c9ed2af692d431bf583",
@@ -3261,34 +2862,6 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "a121fdf6a1c138f0bced",
-      "type": "image",
-      "event_id": "local_d2b89c7ea674f542d21e9a",
-      "title": "ריקודי עם רונית זוהר- ייעודי לגדולות מהחיים",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "63b6267938e15e2395a2",
-      "type": "subcategory",
-      "event_id": "local_21d2c216e6f688f2325792",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "207db96ab8264b7115de",
-      "type": "image",
-      "event_id": "local_21d2c216e6f688f2325792",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "a226ff8025a2f5004f64",
-      "type": "subcategory",
-      "event_id": "local_ac822dd3ced02ca262bd83",
-      "title": "VIVO",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
       "id": "60c5073c7b2f5bab27ed",
       "type": "subcategory",
       "event_id": "makore_as_0e9903425b4fd16fc3",
@@ -3310,32 +2883,11 @@
       "reason": "No unique verified same-production source image; research required"
     },
     {
-      "id": "8e055ffe6f26da72fa3e",
-      "type": "standup_video",
-      "event_id": "local_130fa78f616d6eb9d6a42d",
-      "title": "עדי אשכנזי - מופע סטנד-אפ",
-      "reason": "No recent verified exact artist clip; never guess a video"
-    },
-    {
       "id": "8dba2b2b73b8f207578a",
       "type": "subcategory",
       "event_id": "makore_as_6ab517fb3c50faef1d",
       "title": "מצפה עומרי כהן ז\"ל- פארק איקולוגי",
       "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "7d3bd618e6644a97c433",
-      "type": "subcategory",
-      "event_id": "local_6ac182770086ba5f675b73",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "98171656690946c95e88",
-      "type": "image",
-      "event_id": "local_6ac182770086ba5f675b73",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
     },
     {
       "id": "6e1add070d38c15fcdab",
@@ -3401,20 +2953,6 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "4f8848d1674307e4b8ee",
-      "type": "subcategory",
-      "event_id": "local_791df51565e19b55c464ba",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "a0a58fe28b842c89fc96",
-      "type": "image",
-      "event_id": "local_791df51565e19b55c464ba",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "764cd43b26377895fb97",
       "type": "subcategory",
       "event_id": "local_6767153b6c026423fc90d5",
@@ -3447,20 +2985,6 @@
       "type": "image",
       "event_id": "makore_as_1c29fd7eeab5b7a7aa",
       "title": "לחיות, להרגיש, להבין | הרצאה על המשוררת שיבטה טויו עם תמי כהן",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "a3f26f497ff668655454",
-      "type": "subcategory",
-      "event_id": "local_8bc083cd66c1f6e591c969",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "9b71252ab69e942584f8",
-      "type": "image",
-      "event_id": "local_8bc083cd66c1f6e591c969",
-      "title": "סטודיו פתוח",
       "reason": "No unique verified same-production source image; research required"
     },
     {
@@ -3497,13 +3021,6 @@
       "event_id": "mevalim_as_131425",
       "title": "מותרת לכל אדם - תאטרון באר שבע",
       "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "b866a72860623fd0adda",
-      "type": "image",
-      "event_id": "local_8ca01503bfe83499d7e26f",
-      "title": "קורס עיצוב אלבום משפחתי-ייעודי לגדולות מהחיים",
-      "reason": "No unique verified same-production source image; research required"
     },
     {
       "id": "aa1a84d6061dce2b3818",
@@ -3583,20 +3100,6 @@
       "reason": "No recent verified exact artist clip; never guess a video"
     },
     {
-      "id": "1f2b995544ff624ef86b",
-      "type": "subcategory",
-      "event_id": "local_bc2e7dd3ced5b8837c261e",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "1887ef8db52a91f8063d",
-      "type": "image",
-      "event_id": "local_bc2e7dd3ced5b8837c261e",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "0e71506e002c75cd167b",
       "type": "subcategory",
       "event_id": "makore_as_d05650e346beae9e1e",
@@ -3625,41 +3128,6 @@
       "reason": "No unique verified same-production source image; research required"
     },
     {
-      "id": "689cbd3576489c32550b",
-      "type": "image",
-      "event_id": "local_bc8748f857cf741df600d5",
-      "title": "בואי נעשה לנו חג",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "ff768c77975eb7c99364",
-      "type": "image",
-      "event_id": "local_a814f41d26ce47a18325db",
-      "title": "בואי נעשה לנו חג",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "96cfd78b45db43fd6bd2",
-      "type": "subcategory",
-      "event_id": "local_ada00dad8d3b2a86ceeeb0",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "b59b0b4bef2903d36f46",
-      "type": "image",
-      "event_id": "local_ada00dad8d3b2a86ceeeb0",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "d2560ccac2dea72b7e17",
-      "type": "image",
-      "event_id": "local_ad6574f70fd74d5eb36b4d",
-      "title": "מאמא דייאלי",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "3b4c6c5b5d4fb4fece7e",
       "type": "subcategory",
       "event_id": "local_c8e799c5da9dbf8bf4f523",
@@ -3672,20 +3140,6 @@
       "event_id": "makore_as_ee95dfb0af5b873377",
       "title": "המחזמר ואני",
       "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "4621b0533fdae64f2e09",
-      "type": "subcategory",
-      "event_id": "local_00391e5c3dfa1753096814",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "34926907487adfa87dd9",
-      "type": "image",
-      "event_id": "local_00391e5c3dfa1753096814",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
     },
     {
       "id": "a10785dccb9fbd437b51",
@@ -3737,27 +3191,6 @@
       "reason": "No recent verified exact artist clip; never guess a video"
     },
     {
-      "id": "0b62bdde6277c2a73b25",
-      "type": "image",
-      "event_id": "local_b209d36902851279a34a03",
-      "title": "כח המילים והשפעותיהם על החיים -ייעודי לגדולות מהחיים",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "d0be7ac4186c8d58e00b",
-      "type": "subcategory",
-      "event_id": "local_bb96f1c134fd594948149b",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "b43f6d10fb67fff923fa",
-      "type": "image",
-      "event_id": "local_bb96f1c134fd594948149b",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "2023d1ebbea885b0f003",
       "type": "subcategory",
       "event_id": "local_9a65a281255587c1bbd88c",
@@ -3765,31 +3198,10 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "04f4c982d78a0235e1d7",
-      "type": "subcategory",
-      "event_id": "local_e7d60155cf5c5bc42870de",
-      "title": "מפה לשם",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
       "id": "57e2accb4614e8023105",
       "type": "image",
       "event_id": "local_b23269bb7ee752fb531d2d",
       "title": "סיור טעימות במחנה יהודה 16/02/2027",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "146e95ea2adc458c439f",
-      "type": "subcategory",
-      "event_id": "local_e469e8b42de25225289cb6",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "733820e52e5a3509908b",
-      "type": "image",
-      "event_id": "local_e469e8b42de25225289cb6",
-      "title": "סטודיו פתוח",
       "reason": "No unique verified same-production source image; research required"
     },
     {
@@ -3842,27 +3254,6 @@
       "reason": "No unique verified same-production source image; research required"
     },
     {
-      "id": "99827fd59136217b8d37",
-      "type": "subcategory",
-      "event_id": "local_3047fb8da3f11a2f17f372",
-      "title": "רומאו ויוליה - בלט פלמנקו ברצלונה",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "061c3d29a71e70e4d52b",
-      "type": "image",
-      "event_id": "local_3047fb8da3f11a2f17f372",
-      "title": "רומאו ויוליה - בלט פלמנקו ברצלונה",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "3fc5596cf3a1caa2734e",
-      "type": "subcategory",
-      "event_id": "local_7f85e65285ec66bdccd120",
-      "title": "רומיאו ויוליה -הבלט הפלמנקו ברצלונה - Barcelona Flamenco Ballet",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
       "id": "dd5e3f81c84aaa0c954f",
       "type": "subcategory",
       "event_id": "sababa_as_f9f86a3190dd12cd34",
@@ -3898,20 +3289,6 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "63be31e1b9e1e01762e2",
-      "type": "subcategory",
-      "event_id": "local_8d975cc41413a6931b6c92",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "5830326ad9318df661a0",
-      "type": "image",
-      "event_id": "local_8d975cc41413a6931b6c92",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "034b0e1149e8be74b8bd",
       "type": "image",
       "event_id": "local_28664d380e247ed343330d",
@@ -3919,45 +3296,10 @@
       "reason": "No unique verified same-production source image; research required"
     },
     {
-      "id": "e724786a6ed88d14e813",
-      "type": "subcategory",
-      "event_id": "local_f3c1843d748a097a21fdd8",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "6723b65cab9cbc63bde3",
-      "type": "image",
-      "event_id": "local_f3c1843d748a097a21fdd8",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "9df736dcbc2190db555f",
       "type": "image",
       "event_id": "makore_as_ce66b23aa637bf23f8",
       "title": "קלאב 60 + מקום בילוי לאזרחים וותיקים",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "13a6a53b52c283a99f80",
-      "type": "image",
-      "event_id": "local_0e96bf65958584870bff17",
-      "title": "נמרולוגיה קבלתי עם קארן - יעודי לגדולות מהחיים",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "3ae7cc8e13fb4e744e90",
-      "type": "subcategory",
-      "event_id": "local_9b44eaed6d384481fb0162",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "9b396abf31f441160e02",
-      "type": "image",
-      "event_id": "local_9b44eaed6d384481fb0162",
-      "title": "סטודיו פתוח",
       "reason": "No unique verified same-production source image; research required"
     },
     {
@@ -3975,39 +3317,11 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "e247dec5631ef1ad7366",
-      "type": "subcategory",
-      "event_id": "local_030bc58bc46671d91a53c0",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "ce6a093c3e5c46a1ee49",
-      "type": "image",
-      "event_id": "local_030bc58bc46671d91a53c0",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "5938cea9220c2960976a",
       "type": "subcategory",
       "event_id": "makore_as_5ee4d8a85fd9e7fe1a",
       "title": "שִׂמְחַת עוֹלָם",
       "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "8f5fbf04d9fbab9537cf",
-      "type": "subcategory",
-      "event_id": "local_8c08bb5f71b4a1f505004c",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "e468aa97d4a208edd625",
-      "type": "image",
-      "event_id": "local_8c08bb5f71b4a1f505004c",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
     },
     {
       "id": "aef22f7ad151cd669f80",
@@ -4031,38 +3345,10 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "083459f626844e8a690f",
-      "type": "subcategory",
-      "event_id": "local_587a5a05883b144aefa704",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "461475868640d22045e9",
-      "type": "image",
-      "event_id": "local_587a5a05883b144aefa704",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "490f7cac790450cfe96d",
       "type": "image",
       "event_id": "local_f28e5922478e17d7a33d29",
       "title": "סיור פריחה דבש ויין בגדרה והסביבה 09/03/2027",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "fb358aa3432987e7fa10",
-      "type": "subcategory",
-      "event_id": "local_4a24f1ae38a16683817dee",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "831d8bff1e027c500fff",
-      "type": "image",
-      "event_id": "local_4a24f1ae38a16683817dee",
-      "title": "סטודיו פתוח",
       "reason": "No unique verified same-production source image; research required"
     },
     {
@@ -4073,60 +3359,11 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "13125ad52726b087a08c",
-      "type": "subcategory",
-      "event_id": "local_c0b0083555010c420f7a49",
-      "title": "INOSTRANKA בכיכובה של מאשה משקובה",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "f3b1a562508e0d770381",
-      "type": "image",
-      "event_id": "local_c0b0083555010c420f7a49",
-      "title": "INOSTRANKA בכיכובה של מאשה משקובה",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "4126d6865b96f8d1814e",
-      "type": "image",
-      "event_id": "local_615d94a030e3e75ae1d60d",
-      "title": "קורס קנווה עם מרים-ייעודי לגדולות מהחיים",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "7c561b03c609253ba17f",
-      "type": "subcategory",
-      "event_id": "local_57e6c62e72221f399d8a1e",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "17fdfedcc50713a130ce",
-      "type": "image",
-      "event_id": "local_57e6c62e72221f399d8a1e",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "1367b72b0aa4f40c3c03",
       "type": "subcategory",
       "event_id": "makore_as_fd9daa1fe882d94c6c",
       "title": "שירים וחיוכים",
       "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "a83247d7f78c3408f4a3",
-      "type": "subcategory",
-      "event_id": "local_86d1814e692c17c19f1ea9",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "24eb384ae47a61dbd17b",
-      "type": "image",
-      "event_id": "local_86d1814e692c17c19f1ea9",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
     },
     {
       "id": "573d82a8d7a9b91e81ec",
@@ -4192,20 +3429,6 @@
       "reason": "No unique verified same-production source image; research required"
     },
     {
-      "id": "9818ad809ec53fc8a55d",
-      "type": "subcategory",
-      "event_id": "local_d7f8423cf2742e45e4726f",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "1afcad7b36a9737eb197",
-      "type": "image",
-      "event_id": "local_d7f8423cf2742e45e4726f",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "38caa1a201756dcb531f",
       "type": "subcategory",
       "event_id": "makore_as_f85a22ee99a6181fc8",
@@ -4241,20 +3464,6 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "33a6c9392c706b826266",
-      "type": "subcategory",
-      "event_id": "local_c128e5b5a21cdb8c6e379d",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "46c04ad51ea07af868e8",
-      "type": "image",
-      "event_id": "local_c128e5b5a21cdb8c6e379d",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "e9d2838644cd7f56e269",
       "type": "subcategory",
       "event_id": "mevalim_as_129854",
@@ -4262,53 +3471,11 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "e47e1bbb840e30052984",
-      "type": "subcategory",
-      "event_id": "local_da07244fafa3a681719904",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "aed85a4fa271cce08a3b",
-      "type": "image",
-      "event_id": "local_da07244fafa3a681719904",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "b5591f24a163764f9931",
       "type": "subcategory",
       "event_id": "friends_as_ce04a715721639eb3f",
       "title": "נופר בטאט – סיבה לשמוח",
       "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "7ea99f955864358029e4",
-      "type": "subcategory",
-      "event_id": "local_ef2be0236db534bc5a7901",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "cef88d3f13abd3db4637",
-      "type": "image",
-      "event_id": "local_ef2be0236db534bc5a7901",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "5fda239007df7b382cce",
-      "type": "subcategory",
-      "event_id": "local_a2e5fa41a6adf7105b2eae",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "fa00c6762f1b64feb901",
-      "type": "image",
-      "event_id": "local_a2e5fa41a6adf7105b2eae",
-      "title": "סטודיו פתוח",
-      "reason": "No unique verified same-production source image; research required"
     },
     {
       "id": "109fd6c54c30540873a9",
@@ -4322,20 +3489,6 @@
       "type": "image",
       "event_id": "local_c4ab5cf9e39cb5aabda7d3",
       "title": "בעקבות \"ימים אדומים\" בירושלים 30/03/2027",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "f081b379bc282245bf53",
-      "type": "subcategory",
-      "event_id": "local_908991b74a524a24175929",
-      "title": "סטודיו פתוח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "31c1fec668ad6d37d157",
-      "type": "image",
-      "event_id": "local_908991b74a524a24175929",
-      "title": "סטודיו פתוח",
       "reason": "No unique verified same-production source image; research required"
     },
     {
@@ -4406,13 +3559,6 @@
       "type": "image",
       "event_id": "makore_as_a443cd01658da0e9ac",
       "title": "שביליסט",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "b971e0feecb11bb8cff7",
-      "type": "image",
-      "event_id": "local_4322e9cdd2ac62f5395cf9",
-      "title": "הרצאה סגולות ונפלאות האלוורה עם ליטל - יעודי לגדולות מהחיים",
       "reason": "No unique verified same-production source image; research required"
     },
     {
@@ -4556,11 +3702,25 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
+      "id": "bc188be10923068fd084",
+      "type": "possible_duplicate",
+      "event_id": "local_51cf1dd32cc1fb2dad46e9",
+      "title": "המדורה של רינתי",
+      "reason": "Same title/date/time/venue as makore_as_a4512df68527a3e3ec; preserve IDs pending source comparison"
+    },
+    {
       "id": "c801760041a1f5ca01d2",
       "type": "image",
       "event_id": "local_6b4b91f95f95e96fba22e1",
       "title": "פסיפסים ועוד בגליל המערבי 18/05/2027",
       "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "f0474509738e7d7c1ee4",
+      "type": "possible_duplicate",
+      "event_id": "local_e58234264f1d4f0a6ad382",
+      "title": "המדורה של רינתי | שעת סיפור עם רינתי",
+      "reason": "Same title/date/time/venue as makore_as_cfa161a300cca4780e; preserve IDs pending source comparison"
     },
     {
       "id": "fba1973d120906cc27e1",
@@ -4577,13 +3737,6 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "4c4cc86da21c5b02afc1",
-      "type": "subcategory",
-      "event_id": "local_ca6b46c77f1d67db16aca1",
-      "title": "סרט- עכשיו הזמן לאהבה- עונת המנויים 26-27",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
       "id": "150c633d618c49efc59c",
       "type": "subcategory",
       "event_id": "tickchak_as_ded28148ca12678d6f",
@@ -4596,13 +3749,6 @@
       "event_id": "local_19a3d077ad15b0f8488dbf",
       "title": "סיור טעימות ואתרים באשדוד 01/06/2027",
       "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "9150a7c9ae4ba95ad171",
-      "type": "subcategory",
-      "event_id": "local_f0799999e05455158f5f70",
-      "title": "נדל\"ן סיפור אהבה-הקרנת סרט ומפגש שיח",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
       "id": "8ce0343fb3e2cd59eadd",
@@ -4651,20 +3797,6 @@
       "type": "image",
       "event_id": "makore_as_4910a701fca5561e30",
       "title": "לחיות , להרגיש , להבין | מותו של איוואן איליץ : מרצה תמי כהן",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "9b9b21050c9999c89562",
-      "type": "image",
-      "event_id": "local_ec80444fd87984f893e835",
-      "title": "קורס טיפים בנייד -ייעודי לגדולות מהחיים",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "ce399c1984947239262f",
-      "type": "image",
-      "event_id": "local_0b5aaa71244af493b1def3",
-      "title": "CON TEH PARTIRO",
       "reason": "No unique verified same-production source image; research required"
     },
     {
@@ -4743,13 +3875,6 @@
       "event_id": "auto_as_fc0d1b66d8a9c4b76ef5",
       "title": "להתראות ותודה על הקרמשניט - תיאטרון הבימה",
       "reason": "No unique verified same-production source image; research required"
-    },
-    {
-      "id": "3709ecf0809011b706fa",
-      "type": "subcategory",
-      "event_id": "local_5d388e9d8c5e86f4efadcf",
-      "title": "סרט- מחר יהיה טוב- עונת המנויים 26-27",
-      "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
       "id": "9abfc48e71948d338fb1",
@@ -4864,13 +3989,6 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "f4ed18bc347f3c1978c5",
-      "type": "image",
-      "event_id": "board_703cd53eb6758a28a5",
-      "title": "Семён Слепаков, программа \"СИДИДИ И НЕ ПИДИДИ\" – We’ll Still Have a Laugh! – A Concert by Semyon Slepakov",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "eccc6defad539dfdf188",
       "type": "subcategory",
       "event_id": "board_f43a3d1b0cde1b8c0d",
@@ -4913,25 +4031,11 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "000056612b8116279ca6",
-      "type": "image",
-      "event_id": "board_4e6a3489e75bb56133",
-      "title": "חנוכה בחווה קהילת אשדודטף",
-      "reason": "No unique verified same-production source image; research required"
-    },
-    {
       "id": "02598b74416a328f1e30",
       "type": "subcategory",
       "event_id": "board_ade616d3faad63f224",
       "title": "חנוכה בחווה קהילת אבוקדו",
       "reason": "No unambiguous approved subtype from explicit event evidence"
-    },
-    {
-      "id": "87d2f271e687d2fc68ac",
-      "type": "image",
-      "event_id": "board_ade616d3faad63f224",
-      "title": "חנוכה בחווה קהילת אבוקדו",
-      "reason": "No unique verified same-production source image; research required"
     },
     {
       "id": "9a3f785ed2d984a446eb",
@@ -4955,17 +4059,1180 @@
       "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
-      "id": "664599943083a77b511a",
+      "id": "5a143e9f63ebe9a5f556",
+      "type": "subcategory",
+      "event_id": "local_372584eedf304ad059aadd",
+      "title": "המרחב הבטוח לילדים ולהורים",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "673df0b98e82a7f50dfb",
       "type": "image",
-      "event_id": "board_e005f01292b2f45d15",
-      "title": "Huun Huur Tu",
+      "event_id": "local_372584eedf304ad059aadd",
+      "title": "המרחב הבטוח לילדים ולהורים",
       "reason": "No unique verified same-production source image; research required"
     },
     {
-      "id": "stale-ashdod-local-report.json",
-      "type": "source_stale",
-      "title": "ashdod-local-report.json",
-      "reason": "Last source report exceeds 36 hours"
+      "id": "fa917783ff3824f5978f",
+      "type": "subcategory",
+      "event_id": "local_61acf8d9ad74301b5bb830",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "9d80e2735fb9066fad68",
+      "type": "image",
+      "event_id": "local_61acf8d9ad74301b5bb830",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "ea69e7e066bbdf0f380f",
+      "type": "subcategory",
+      "event_id": "local_d3d8e35bf79be8de485e07",
+      "title": "הפנינג חנוכה ברובע א'",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "ce0a8f8ddf4ec5a84cdb",
+      "type": "subcategory",
+      "event_id": "local_eef55dff16521c1e64813e",
+      "title": "המרחב הבטוח לילדים ולהורים",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "81994a5b3b245f559d3c",
+      "type": "image",
+      "event_id": "local_eef55dff16521c1e64813e",
+      "title": "המרחב הבטוח לילדים ולהורים",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "36e8407dea8a6e9c5160",
+      "type": "subcategory",
+      "event_id": "local_c46a4b627499184e108d79",
+      "title": "ערוץ ההרפתקאות",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "7edbcac4a42612cdc5e2",
+      "type": "image",
+      "event_id": "local_c46a4b627499184e108d79",
+      "title": "ערוץ ההרפתקאות",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "63fdd00e71d3b76ba109",
+      "type": "subcategory",
+      "event_id": "local_fd647393c2b2b2f0eeca10",
+      "title": "ערוץ ההרפתקאות",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "69851d0f0f0ba0a217b1",
+      "type": "image",
+      "event_id": "local_fd647393c2b2b2f0eeca10",
+      "title": "ערוץ ההרפתקאות",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "3078a9042dd97edbc987",
+      "type": "subcategory",
+      "event_id": "local_cbdca5134d2d9ffb61b369",
+      "title": "המרחב הבטוח לילדים ולהורים",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "81c38514fc68507fb6ec",
+      "type": "image",
+      "event_id": "local_cbdca5134d2d9ffb61b369",
+      "title": "המרחב הבטוח לילדים ולהורים",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "fb35d05894f13fc3bf84",
+      "type": "subcategory",
+      "event_id": "local_dad41f88ceef9fb27220df",
+      "title": "טעמים של בריאות | קורס של 6 מפגשים לבישול אוכל בריא",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "549fb3b591c27067861b",
+      "type": "image",
+      "event_id": "local_dad41f88ceef9fb27220df",
+      "title": "טעמים של בריאות | קורס של 6 מפגשים לבישול אוכל בריא",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "7b7837b80ef72130e598",
+      "type": "subcategory",
+      "event_id": "local_f5b637084895a131d36411",
+      "title": "מפגשי קריאה -סדנת עידוד ושיפור קריאה בעזרת כלבים לילדי גן חובה – כיתה א'",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "0e7d217c29e5691f09a9",
+      "type": "image",
+      "event_id": "local_f5b637084895a131d36411",
+      "title": "מפגשי קריאה -סדנת עידוד ושיפור קריאה בעזרת כלבים לילדי גן חובה – כיתה א'",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "13f0f3ff04941c10d16a",
+      "type": "subcategory",
+      "event_id": "local_486ced3c09a061fe4e2fe7",
+      "title": "מפגשי קריאה -סדנת עידוד ושיפור קריאה בעזרת כלבים כיתות ב' – ג'",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "c1a2baa7a46053f2628b",
+      "type": "image",
+      "event_id": "local_486ced3c09a061fe4e2fe7",
+      "title": "מפגשי קריאה -סדנת עידוד ושיפור קריאה בעזרת כלבים כיתות ב' – ג'",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "449147472105b61ab63b",
+      "type": "subcategory",
+      "event_id": "local_54d9b82792fbf49634177a",
+      "title": "מפגשי קריאה -סדנת עידוד ושיפור קריאה בעזרת כלבים כיתות ג' עד ד'",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "be925a2ced4110244965",
+      "type": "image",
+      "event_id": "local_54d9b82792fbf49634177a",
+      "title": "מפגשי קריאה -סדנת עידוד ושיפור קריאה בעזרת כלבים כיתות ג' עד ד'",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "70863c221ea8a62fde05",
+      "type": "subcategory",
+      "event_id": "local_c3e2b654c604db95fdb617",
+      "title": "השועל המוסיקלי החיפושיות",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "8fd4c108bda5c926a503",
+      "type": "image",
+      "event_id": "local_c3e2b654c604db95fdb617",
+      "title": "השועל המוסיקלי החיפושיות",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "fddc5ddb6ff28a85ac02",
+      "type": "subcategory",
+      "event_id": "local_ea1330ea7d9de206a0106d",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "92d779801d05b5ecc8f0",
+      "type": "image",
+      "event_id": "local_ea1330ea7d9de206a0106d",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "c7804e9c59b9d449b061",
+      "type": "subcategory",
+      "event_id": "local_e02c20ad8366fc29a04d11",
+      "title": "עיר אומנים אשדוד",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "d25a679c32ad88191b36",
+      "type": "image",
+      "event_id": "local_e02c20ad8366fc29a04d11",
+      "title": "עיר אומנים אשדוד",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "9dc40a5ddb9b412ebb90",
+      "type": "subcategory",
+      "event_id": "local_3842434be6000ddd1e4c80",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "da66d4b8caa8504a75e1",
+      "type": "image",
+      "event_id": "local_3842434be6000ddd1e4c80",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "f7f002f95a466c34120a",
+      "type": "subcategory",
+      "event_id": "local_c6e0dc075753b4535e4c5a",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "86a9b5a0715a1830e52e",
+      "type": "image",
+      "event_id": "local_c6e0dc075753b4535e4c5a",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "eb8a5b698f30a3fe1fad",
+      "type": "subcategory",
+      "event_id": "local_7c0dfff00abf4b0859ce8f",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "e7f10b738ef9781331de",
+      "type": "image",
+      "event_id": "local_7c0dfff00abf4b0859ce8f",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "e42bf279778383bb1bf8",
+      "type": "image",
+      "event_id": "local_fa547996ff760e24dc8cbc",
+      "title": "סדנא \"עוף החול \" (דקה לנשום, לצמוח מהכאב ומהקושי ) -יעודי לגדולות מהחיים",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "8e90fbf083d263de0cad",
+      "type": "subcategory",
+      "event_id": "local_4acb930133adbdddb60f82",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "744cda5e33afdcd40907",
+      "type": "image",
+      "event_id": "local_4acb930133adbdddb60f82",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "797c43222526624b2b38",
+      "type": "subcategory",
+      "event_id": "local_37c80d572acfb5660878d8",
+      "title": "ברודוויי מדליק עם כוכבים",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "db4f02dd765f6b0f3cc0",
+      "type": "image",
+      "event_id": "local_37c80d572acfb5660878d8",
+      "title": "ברודוויי מדליק עם כוכבים",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "d00c700aecffc8b87d38",
+      "type": "subcategory",
+      "event_id": "local_7d3f08e5044ce406620007",
+      "title": "ערב שנה אזרחית חדשה 2027",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "e3aa8e965ff5fbb86a77",
+      "type": "image",
+      "event_id": "local_7d3f08e5044ce406620007",
+      "title": "ערב שנה אזרחית חדשה 2027",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "789f66eba040f7f39a12",
+      "type": "subcategory",
+      "event_id": "local_cedcfadb0c08d99ca445c3",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "dee773135af629a75b61",
+      "type": "image",
+      "event_id": "local_cedcfadb0c08d99ca445c3",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "319d1797d9ded8ec2ba1",
+      "type": "subcategory",
+      "event_id": "local_13ae2705d7cdaabf7b2ac3",
+      "title": "סוד השעון של השנה חדשה (הצגה בשפה רוסית )",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "de477a64c860cfbce634",
+      "type": "image",
+      "event_id": "local_13ae2705d7cdaabf7b2ac3",
+      "title": "סוד השעון של השנה חדשה (הצגה בשפה רוסית )",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "7bd4dced4d72f11ee0fb",
+      "type": "subcategory",
+      "event_id": "local_bd78eb5f8118be03793501",
+      "title": "הרצאה בנושא צוואה ירושה וייפוי כוח מתמשך",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "f21fbc4e7740031fd413",
+      "type": "image",
+      "event_id": "local_caa564fc2d808387ca99ba",
+      "title": "דקה לנשום – לצמוח מהכאב והקושי-ייעודי לגדולות מהחיים",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "e9bb35e8c7eeacd57e9c",
+      "type": "subcategory",
+      "event_id": "local_d8575c84fdc941ab88972d",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "0c1fb4ac33dc627d47ce",
+      "type": "image",
+      "event_id": "local_d8575c84fdc941ab88972d",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "4aa3f613069710fb2a1d",
+      "type": "image",
+      "event_id": "local_b6b99beb0678089cca1267",
+      "title": "סדנא \"יצור תליון מסריגה\" יעודי לגדולות מהחיים",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "f03ab1422327abe40c40",
+      "type": "subcategory",
+      "event_id": "local_25e74ed0204bfa3856e658",
+      "title": "עיד אל בנאט | הרבנית רחל בזק ולינור אברג'יל נפגשות על במה אחת",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "a7b17b6a55d09d08c230",
+      "type": "image",
+      "event_id": "local_25e74ed0204bfa3856e658",
+      "title": "עיד אל בנאט | הרבנית רחל בזק ולינור אברג'יל נפגשות על במה אחת",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "eb61d4d84940c6e1fce9",
+      "type": "subcategory",
+      "event_id": "local_cca34b4e2ebe546806578b",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "680885b6b6f736dd4ebb",
+      "type": "image",
+      "event_id": "local_cca34b4e2ebe546806578b",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "3966ee45b722de8f8202",
+      "type": "subcategory",
+      "event_id": "local_9c85201debd41919c17f42",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "972a313ea52b26845716",
+      "type": "image",
+      "event_id": "local_9c85201debd41919c17f42",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "6b5ce63888bf647da1c4",
+      "type": "subcategory",
+      "event_id": "local_e8be6e23e5d0a1113938e4",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "9e113a0a208fca2d4437",
+      "type": "image",
+      "event_id": "local_e8be6e23e5d0a1113938e4",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "2b03b43a176239ae3d47",
+      "type": "subcategory",
+      "event_id": "local_d980dd0f98bad72d762619",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "3205424c9f4f6c17d241",
+      "type": "image",
+      "event_id": "local_d980dd0f98bad72d762619",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "400c861b868618e2d39c",
+      "type": "subcategory",
+      "event_id": "local_b4454348ac2ef007b578d8",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "6d6e2a6f20d865612d89",
+      "type": "image",
+      "event_id": "local_b4454348ac2ef007b578d8",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "8d6d3fed7c8cc377885e",
+      "type": "subcategory",
+      "event_id": "local_8872e00d6714bd5abf621a",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "b07e7be69da991637cfe",
+      "type": "image",
+      "event_id": "local_8872e00d6714bd5abf621a",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "ba4f815226c40921442d",
+      "type": "subcategory",
+      "event_id": "local_88734773563cdb0a9f00ff",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "6f3269dd697621f895e4",
+      "type": "image",
+      "event_id": "local_88734773563cdb0a9f00ff",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "1a944380e9032c959acd",
+      "type": "image",
+      "event_id": "local_96710cfe4d7de5264346e8",
+      "title": "ספורט על כיסא עם אסתר-ייעודי לגדולות מהחיים",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "5d72c429523fb85a5b51",
+      "type": "subcategory",
+      "event_id": "local_4612e1a719ebf205fc96d1",
+      "title": "השועל המוסיקלי המוסיקה האירית",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "659d4e61a857a049140d",
+      "type": "image",
+      "event_id": "local_4612e1a719ebf205fc96d1",
+      "title": "השועל המוסיקלי המוסיקה האירית",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "c279a0fbeebb456b3dd7",
+      "type": "subcategory",
+      "event_id": "local_85e62162c5df435544730f",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "4a6ae03b77145a19eda2",
+      "type": "image",
+      "event_id": "local_85e62162c5df435544730f",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "54f7142970207626105d",
+      "type": "image",
+      "event_id": "local_d44f7e34ce2d5555d652fa",
+      "title": "עיסת נייר דלעת עם רחל חציר-ייעודי לגדולות מהחיים",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "30a50caa36bfd2eafa1c",
+      "type": "subcategory",
+      "event_id": "local_a351297fb645558bb9eedd",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "5b10965c298a7aa41676",
+      "type": "image",
+      "event_id": "local_a351297fb645558bb9eedd",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "a121fdf6a1c138f0bced",
+      "type": "image",
+      "event_id": "local_d2b89c7ea674f542d21e9a",
+      "title": "ריקודי עם רונית זוהר- ייעודי לגדולות מהחיים",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "63b6267938e15e2395a2",
+      "type": "subcategory",
+      "event_id": "local_21d2c216e6f688f2325792",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "207db96ab8264b7115de",
+      "type": "image",
+      "event_id": "local_21d2c216e6f688f2325792",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "7ed2e1f3637e0ff968b5",
+      "type": "image",
+      "event_id": "local_13549d41c4f97d6d511922",
+      "title": "טיול מתנה בארצנו היפה | ורדה גנזך",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "7d3bd618e6644a97c433",
+      "type": "subcategory",
+      "event_id": "local_6ac182770086ba5f675b73",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "98171656690946c95e88",
+      "type": "image",
+      "event_id": "local_6ac182770086ba5f675b73",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "4f8848d1674307e4b8ee",
+      "type": "subcategory",
+      "event_id": "local_791df51565e19b55c464ba",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "a0a58fe28b842c89fc96",
+      "type": "image",
+      "event_id": "local_791df51565e19b55c464ba",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "a3f26f497ff668655454",
+      "type": "subcategory",
+      "event_id": "local_8bc083cd66c1f6e591c969",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "9b71252ab69e942584f8",
+      "type": "image",
+      "event_id": "local_8bc083cd66c1f6e591c969",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "b866a72860623fd0adda",
+      "type": "image",
+      "event_id": "local_8ca01503bfe83499d7e26f",
+      "title": "קורס עיצוב אלבום משפחתי-ייעודי לגדולות מהחיים",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "1f2b995544ff624ef86b",
+      "type": "subcategory",
+      "event_id": "local_bc2e7dd3ced5b8837c261e",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "1887ef8db52a91f8063d",
+      "type": "image",
+      "event_id": "local_bc2e7dd3ced5b8837c261e",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "96cfd78b45db43fd6bd2",
+      "type": "subcategory",
+      "event_id": "local_ada00dad8d3b2a86ceeeb0",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "b59b0b4bef2903d36f46",
+      "type": "image",
+      "event_id": "local_ada00dad8d3b2a86ceeeb0",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "d2560ccac2dea72b7e17",
+      "type": "image",
+      "event_id": "local_ad6574f70fd74d5eb36b4d",
+      "title": "מאמא דייאלי",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "4621b0533fdae64f2e09",
+      "type": "subcategory",
+      "event_id": "local_00391e5c3dfa1753096814",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "34926907487adfa87dd9",
+      "type": "image",
+      "event_id": "local_00391e5c3dfa1753096814",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "0b62bdde6277c2a73b25",
+      "type": "image",
+      "event_id": "local_b209d36902851279a34a03",
+      "title": "כח המילים והשפעותיהם על החיים -ייעודי לגדולות מהחיים",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "d0be7ac4186c8d58e00b",
+      "type": "subcategory",
+      "event_id": "local_bb96f1c134fd594948149b",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "b43f6d10fb67fff923fa",
+      "type": "image",
+      "event_id": "local_bb96f1c134fd594948149b",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "146e95ea2adc458c439f",
+      "type": "subcategory",
+      "event_id": "local_e469e8b42de25225289cb6",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "733820e52e5a3509908b",
+      "type": "image",
+      "event_id": "local_e469e8b42de25225289cb6",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "63be31e1b9e1e01762e2",
+      "type": "subcategory",
+      "event_id": "local_8d975cc41413a6931b6c92",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "5830326ad9318df661a0",
+      "type": "image",
+      "event_id": "local_8d975cc41413a6931b6c92",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "e724786a6ed88d14e813",
+      "type": "subcategory",
+      "event_id": "local_f3c1843d748a097a21fdd8",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "6723b65cab9cbc63bde3",
+      "type": "image",
+      "event_id": "local_f3c1843d748a097a21fdd8",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "13a6a53b52c283a99f80",
+      "type": "image",
+      "event_id": "local_0e96bf65958584870bff17",
+      "title": "נמרולוגיה קבלתי עם קארן - יעודי לגדולות מהחיים",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "3ae7cc8e13fb4e744e90",
+      "type": "subcategory",
+      "event_id": "local_9b44eaed6d384481fb0162",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "9b396abf31f441160e02",
+      "type": "image",
+      "event_id": "local_9b44eaed6d384481fb0162",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "e247dec5631ef1ad7366",
+      "type": "subcategory",
+      "event_id": "local_030bc58bc46671d91a53c0",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "ce6a093c3e5c46a1ee49",
+      "type": "image",
+      "event_id": "local_030bc58bc46671d91a53c0",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "8f5fbf04d9fbab9537cf",
+      "type": "subcategory",
+      "event_id": "local_8c08bb5f71b4a1f505004c",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "e468aa97d4a208edd625",
+      "type": "image",
+      "event_id": "local_8c08bb5f71b4a1f505004c",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "083459f626844e8a690f",
+      "type": "subcategory",
+      "event_id": "local_587a5a05883b144aefa704",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "461475868640d22045e9",
+      "type": "image",
+      "event_id": "local_587a5a05883b144aefa704",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "fb358aa3432987e7fa10",
+      "type": "subcategory",
+      "event_id": "local_4a24f1ae38a16683817dee",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "831d8bff1e027c500fff",
+      "type": "image",
+      "event_id": "local_4a24f1ae38a16683817dee",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "4126d6865b96f8d1814e",
+      "type": "image",
+      "event_id": "local_615d94a030e3e75ae1d60d",
+      "title": "קורס קנווה עם מרים-ייעודי לגדולות מהחיים",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "7c561b03c609253ba17f",
+      "type": "subcategory",
+      "event_id": "local_57e6c62e72221f399d8a1e",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "17fdfedcc50713a130ce",
+      "type": "image",
+      "event_id": "local_57e6c62e72221f399d8a1e",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "a83247d7f78c3408f4a3",
+      "type": "subcategory",
+      "event_id": "local_86d1814e692c17c19f1ea9",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "24eb384ae47a61dbd17b",
+      "type": "image",
+      "event_id": "local_86d1814e692c17c19f1ea9",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "9818ad809ec53fc8a55d",
+      "type": "subcategory",
+      "event_id": "local_d7f8423cf2742e45e4726f",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "1afcad7b36a9737eb197",
+      "type": "image",
+      "event_id": "local_d7f8423cf2742e45e4726f",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "33a6c9392c706b826266",
+      "type": "subcategory",
+      "event_id": "local_c128e5b5a21cdb8c6e379d",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "46c04ad51ea07af868e8",
+      "type": "image",
+      "event_id": "local_c128e5b5a21cdb8c6e379d",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "e47e1bbb840e30052984",
+      "type": "subcategory",
+      "event_id": "local_da07244fafa3a681719904",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "aed85a4fa271cce08a3b",
+      "type": "image",
+      "event_id": "local_da07244fafa3a681719904",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "7ea99f955864358029e4",
+      "type": "subcategory",
+      "event_id": "local_ef2be0236db534bc5a7901",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "cef88d3f13abd3db4637",
+      "type": "image",
+      "event_id": "local_ef2be0236db534bc5a7901",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "5fda239007df7b382cce",
+      "type": "subcategory",
+      "event_id": "local_a2e5fa41a6adf7105b2eae",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "fa00c6762f1b64feb901",
+      "type": "image",
+      "event_id": "local_a2e5fa41a6adf7105b2eae",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "f081b379bc282245bf53",
+      "type": "subcategory",
+      "event_id": "local_908991b74a524a24175929",
+      "title": "סטודיו פתוח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "31c1fec668ad6d37d157",
+      "type": "image",
+      "event_id": "local_908991b74a524a24175929",
+      "title": "סטודיו פתוח",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "b971e0feecb11bb8cff7",
+      "type": "image",
+      "event_id": "local_4322e9cdd2ac62f5395cf9",
+      "title": "הרצאה סגולות ונפלאות האלוורה עם ליטל - יעודי לגדולות מהחיים",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "0aed60d5b34a0834b421",
+      "type": "image",
+      "event_id": "local_08a63312b92dce116fbf01",
+      "title": "גיל קופטש, משה פרסטר, אריק זילברמן - אמני הקומדי קלאב – צוחקים ושרים",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "2762b2118c5bb29b757e",
+      "type": "standup_video",
+      "event_id": "local_08a63312b92dce116fbf01",
+      "title": "גיל קופטש, משה פרסטר, אריק זילברמן - אמני הקומדי קלאב – צוחקים ושרים",
+      "reason": "No recent verified exact artist clip; never guess a video"
+    },
+    {
+      "id": "9150a7c9ae4ba95ad171",
+      "type": "subcategory",
+      "event_id": "local_f0799999e05455158f5f70",
+      "title": "נדל\"ן סיפור אהבה-הקרנת סרט ומפגש שיח",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "9b9b21050c9999c89562",
+      "type": "image",
+      "event_id": "local_ec80444fd87984f893e835",
+      "title": "קורס טיפים בנייד -ייעודי לגדולות מהחיים",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "5c0d530d8f2b222bce07",
+      "type": "subcategory",
+      "event_id": "local_a7a8c8fbf336f7c8e27ec3",
+      "title": "חני נחמיאס – קלסיקה ישראלית",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "07d42fb45b2737696ae3",
+      "type": "image",
+      "event_id": "local_a7a8c8fbf336f7c8e27ec3",
+      "title": "חני נחמיאס – קלסיקה ישראלית",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "79a1d9240566251f1534",
+      "type": "image",
+      "event_id": "local_25c27b600c62355609cc0d",
+      "title": "קסם של פסטיבל - חנוכה 2026",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "43c27b01add034ad9f19",
+      "type": "subcategory",
+      "event_id": "local_e991b82c4f40cc15df4a3c",
+      "title": "HUUN HUUR TU",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "fe3cb18570d5e4c893da",
+      "type": "image",
+      "event_id": "local_e991b82c4f40cc15df4a3c",
+      "title": "HUUN HUUR TU",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "689cbd3576489c32550b",
+      "type": "image",
+      "event_id": "local_bc8748f857cf741df600d5",
+      "title": "בואי נעשה לנו חג",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "ff768c77975eb7c99364",
+      "type": "image",
+      "event_id": "local_a814f41d26ce47a18325db",
+      "title": "בואי נעשה לנו חג",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "99827fd59136217b8d37",
+      "type": "subcategory",
+      "event_id": "local_3047fb8da3f11a2f17f372",
+      "title": "רומאו ויוליה - בלט פלמנקו ברצלונה",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "061c3d29a71e70e4d52b",
+      "type": "image",
+      "event_id": "local_3047fb8da3f11a2f17f372",
+      "title": "רומאו ויוליה - בלט פלמנקו ברצלונה",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "ce399c1984947239262f",
+      "type": "image",
+      "event_id": "local_0b5aaa71244af493b1def3",
+      "title": "CON TEH PARTIRO",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "3a27ea1f3128397ffedd",
+      "type": "subcategory",
+      "event_id": "local_8c22bf0cbd1225ae7054bf",
+      "title": "אגדת הטנגו העולמית",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "13151033c10a4e00797a",
+      "type": "subcategory",
+      "event_id": "local_dca433d4cde58c5a16190c",
+      "title": "הגדה מרוקאית- עונת המנויים 26-27",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "21e23882830d45e94dbb",
+      "type": "subcategory",
+      "event_id": "local_f356ec8c297bc06aaa9486",
+      "title": "הגדה מרוקאית- עונת המנויים 26-27",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "0321f97ce0365eb7600c",
+      "type": "subcategory",
+      "event_id": "local_1dad09c8aca05259dec751",
+      "title": "סרט- תיק 137 - עונת המנויים 26-27",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "4c4cc86da21c5b02afc1",
+      "type": "subcategory",
+      "event_id": "local_ca6b46c77f1d67db16aca1",
+      "title": "סרט- עכשיו הזמן לאהבה- עונת המנויים 26-27",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "3709ecf0809011b706fa",
+      "type": "subcategory",
+      "event_id": "local_5d388e9d8c5e86f4efadcf",
+      "title": "סרט- מחר יהיה טוב- עונת המנויים 26-27",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "04f4c982d78a0235e1d7",
+      "type": "subcategory",
+      "event_id": "local_e7d60155cf5c5bc42870de",
+      "title": "מפה לשם",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "3fc5596cf3a1caa2734e",
+      "type": "subcategory",
+      "event_id": "local_7f85e65285ec66bdccd120",
+      "title": "רומיאו ויוליה -הבלט הפלמנקו ברצלונה - Barcelona Flamenco Ballet",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "80b335bc2b486053c2fa",
+      "type": "subcategory",
+      "event_id": "local_47f408005c125733fa2463",
+      "title": "סתיו בכל הצבעים - הקסם שבצבע",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "020d6c4bf01a9256ada3",
+      "type": "subcategory",
+      "event_id": "local_a93d2d940dc1c5ad631442",
+      "title": "קסם של פסטיבל",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "448a25b1e0aebb3df1ae",
+      "type": "subcategory",
+      "event_id": "local_22ebbb7cb83395c9fb2aa3",
+      "title": "המכבים 2026",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "43ceee9de57c67f49387",
+      "type": "image",
+      "event_id": "local_22ebbb7cb83395c9fb2aa3",
+      "title": "המכבים 2026",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "13125ad52726b087a08c",
+      "type": "subcategory",
+      "event_id": "local_c0b0083555010c420f7a49",
+      "title": "INOSTRANKA בכיכובה של מאשה משקובה",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "f3b1a562508e0d770381",
+      "type": "image",
+      "event_id": "local_c0b0083555010c420f7a49",
+      "title": "INOSTRANKA בכיכובה של מאשה משקובה",
+      "reason": "No unique verified same-production source image; research required"
+    },
+    {
+      "id": "a226ff8025a2f5004f64",
+      "type": "subcategory",
+      "event_id": "local_ac822dd3ced02ca262bd83",
+      "title": "VIVO",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "a06e509500e4fd12946d",
+      "type": "subcategory",
+      "event_id": "local_515c9c8a9acf93738f9192",
+      "title": "גע גע בקרקס המשוגע - לעובדי עיריית אשדוד",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "8e055ffe6f26da72fa3e",
+      "type": "standup_video",
+      "event_id": "local_130fa78f616d6eb9d6a42d",
+      "title": "עדי אשכנזי - מופע סטנד-אפ",
+      "reason": "No recent verified exact artist clip; never guess a video"
+    },
+    {
+      "id": "ccc5d0f522a2c2e872e9",
+      "type": "subcategory",
+      "event_id": "local_fec9c6225a997d26c7df89",
+      "title": "THE LAS VEGAS SHOW",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "dcbed6f85d2154eec2d5",
+      "type": "subcategory",
+      "event_id": "local_06c07479f748badacba0a8",
+      "title": "35 שנה מאיה ורדזולי",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "d9f16d5c4a488d86f1fc",
+      "type": "subcategory",
+      "event_id": "local_8f3500bd421e8016f5b147",
+      "title": "הפנינג חנוכה",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "7c1bbe38b899e188f349",
+      "type": "subcategory",
+      "event_id": "local_98d384c1b458d3c12e2a17",
+      "title": "חנוכה של אור, שמחה והפתעות לכל המשפחה",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "8d2b0f4d947a131b71e9",
+      "type": "subcategory",
+      "event_id": "local_860a06053c74dd07c1cc8a",
+      "title": "מצעד לפידים",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "9ee7603baafb443c3c70",
+      "type": "subcategory",
+      "event_id": "local_3ff8005168cc89030460c1",
+      "title": "סדנת קישוט סופגניות בהדרכתה של ג'אנט אסידן",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "ca2fda97b2578be085f9",
+      "type": "subcategory",
+      "event_id": "local_035b9020b040f407ddefea",
+      "title": "קולאז' לוח השראה לשנה חדשה סדנה למבוגרים",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
+    },
+    {
+      "id": "6c68dcdc0399a801f1b5",
+      "type": "subcategory",
+      "event_id": "local_a01e2654e17513e80c8ffe",
+      "title": "רישום לאור נרות",
+      "reason": "No unambiguous approved subtype from explicit event evidence"
     },
     {
       "id": "source-ofek_ashdod",
@@ -5002,17 +5269,11 @@
       "type": "source_partial",
       "title": "leaan",
       "reason": "Source reports failed or partial collection"
-    },
-    {
-      "id": "upstream-workflow",
-      "type": "source_workflow_failed",
-      "title": "Daily Ashdod supplemental source publication",
-      "reason": "Upstream workflow cancelled; https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47662268105"
     }
   ],
   "counts": {
-    "repairs": 0,
-    "unresolved": 715
+    "repairs": 2,
+    "unresolved": 747
   },
   "data_readback_verified": true
 }
