@@ -1067,6 +1067,12 @@ function upcomingDays(events, start){
   return days;
 }
 function upcomingDaysHTML(){
+  if(!$("isnet-upcoming-styles")){
+    const style=document.createElement("style");
+    style.id="isnet-upcoming-styles";
+    style.textContent=".isnetUpcoming{grid-column:1/-1;width:100%;margin-block:0 1.6rem;padding-block:1rem;border-block-end:1px solid currentColor}.isnetUpcoming h3{margin:0;font-size:clamp(1.5rem,3vw,2rem)}.isnetUpcomingRange{margin:.35rem 0 1rem}.isnetUpcomingDay{margin-block:.8rem 1.2rem}.isnetUpcomingDay h4{margin:0 0 .55rem;font-size:1.12rem}.isnetUpcomingCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}.isnetUpcomingCards .eventCard{min-width:0;width:auto}.isnetUpcoming summary{cursor:pointer;font-weight:700;padding-block:.65rem}@media(max-width:600px){.isnetUpcomingCards{grid-template-columns:1fr}}";
+    document.head.append(style);
+  }
   const start=today(), last=daysFrom(start,6);
   const days=upcomingDays(state.events,start);
   const count=[...days.values()].reduce((n,items)=>n+items.length,0);
