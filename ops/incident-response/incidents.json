@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T12:41:54.020Z",
+  "updated_at": "2026-12-06T13:25:55.213Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -5055,24 +5055,25 @@
         "evidence": "ops/tlvnet-stability/observations/2026-11-23/1a2e43a6-9c70-8328-806b-991d6d800dd4.json"
       },
       "evidence": "ops/incident-response/evidence/ops-2026-11-15-51efb7ad-f444-8326-ac9e-e0d1c88ecf19.json",
-      "next_action": "Observe pending regular deployments. Do not retry unchanged transient failure or weaken artifact validation.",
+      "next_action": "Keep exact artifact validation. Monitor ordinary deployments and verify public marker when the reader is available; do not rerun the stale failed SHA.",
       "reported_runKey": "ops-2026-11-15-51efb7ad-f444-8326-ac9e-e0d1c88ecf19",
       "latest_observation": {
-        "observed_at": "2026-12-06T07:53:47.574Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-06/cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
-        "run_id": 47622339851,
-        "status": "public_recovery_verified",
-        "public_marker": {
-          "url": "https://isnet.co.il/deployment-version.json",
-          "run_id": 47622678875,
-          "run_attempt": 1,
-          "source_commit": "5376b9b27a5c1c2d1c1979374257d5ea9af4e625",
-          "direct_browser_read": true
-        },
-        "controller_retries": 0,
-        "permanent_cause_fixed": false
+        "run_id": 47650478920,
+        "job_id": 146085136576,
+        "signature": "pages-artifact-metadata-transient-missing",
+        "artifact_visible_later": true,
+        "subsequent_regular_deploy_run_id": 47650519212,
+        "subsequent_deploy_success": true,
+        "subsequent_different_sha": true,
+        "exact_public_marker_confirmed": false,
+        "rerun": false,
+        "observed_at": "2026-12-06T13:25:55.213Z",
+        "runKey": "6edf533d-f688-832a-9567-7ae5edf985fd",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/6edf533d-f688-832a-9567-7ae5edf985fd.json",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47650478920",
+        "next_deploy": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47650519212"
       },
-      "last_seen_at": "2026-12-06T07:53:47.574Z",
+      "last_seen_at": "2026-12-06T12:40:55Z",
       "reconciled_prior_occurrences": [
         {
           "observed_at": "2026-11-25T09:59:20.777Z",
@@ -11428,13 +11429,13 @@
           "owner_run_id": "3b768cea-8044-8332-a48c-e6f26c66f1f8"
         }
       ],
-      "status": "mitigated",
+      "status": "fixed_verified",
       "classification": "writer_lease",
       "root_cause": "Production read-only evidence shows an unexpired active Desk claim 11 with no live URL linked to published and acknowledged culture article 129. In its latest exact result the local writer reported a null lease. The underlying claim-finalization defect was not reproduced.",
-      "next_action": "Read back the exact regular writer run and independently verify its first new publication. Do not modify the active claim or invoke the writer again.",
-      "last_seen_at": "2026-12-06T12:41:54.020Z",
+      "next_action": "Keep exact-article daily verification and track version counter/caption separately. Do not reopen old claims or republish a live article.",
+      "last_seen_at": "2026-12-06T13:25:55.213Z",
       "evidence": "ops/tlvnet-stability/observations/2026-11-27/e1e7bd73-82e4-8330-8432-8811075361c4.json",
-      "updated_at": "2026-12-06T12:41:54.020Z",
+      "updated_at": "2026-12-06T13:25:55.213Z",
       "impact": "The local writer reported about 25 hours without a local-news update. Culture article 129, its video and its homepage link are live.",
       "last_evidence": "ops/incident-response/inbox/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32-herzliya-desk-assignment-ads-txt.json",
       "last_observation": {
@@ -11453,7 +11454,7 @@
         "observed_at": "2026-12-02T17:45:11Z",
         "evidence": "ops/tlvnet-stability/observations/2026-12-02/a28dc97c-1bd8-8322-bc39-cd7a7d4e1b32.json"
       },
-      "verified_at": "2026-11-28T13:36:41Z",
+      "verified_at": "2026-12-06T13:25:55.213Z",
       "recovery": {
         "owner_run_id": "575087ad-d3f8-832c-a50d-0731e30b63d8",
         "deployment_id": "appgdep_6b0acbc859648191b85d47adc7042adb",
@@ -11615,21 +11616,48 @@
         "evidence": "ops/tlvnet-stability/observations/2026-12-06/6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e.json"
       },
       "latest_claim_observation": {
-        "incident_id": "herzliya-shared-writer-lease-null-20261127",
-        "status": "mitigated",
-        "checked_at": "2026-12-06 12:41:20.280254+00",
-        "old_claim_completed": true,
-        "new_claim_acquired_by_existing_writer": true,
-        "writer_run_id": "83d53e05-03a8-832e-bb96-45c77b70cb5f",
-        "writer_run_status": "in_progress",
-        "older_result_not_attributed": true,
-        "new_live_article_confirmed": false,
-        "latest_public_news_date": "2026-12-04",
-        "news_url": "https://herzliyanet.co.il/חדשות",
-        "controller_writes": 0,
-        "observed_at": "2026-12-06T12:41:54.020Z",
-        "runKey": "dcdb1786-074c-832a-afd5-a7df9fcfde60",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-06/dcdb1786-074c-832a-afd5-a7df9fcfde60.json"
+        "owner_run_id": "83d53e05-03a8-832e-bb96-45c77b70cb5f",
+        "owner_result_exact": true,
+        "owner_terminal_status": "completed",
+        "checked_at": "2026-12-06 13:22:15.350228+00",
+        "claim": {
+          "id": 12,
+          "owner": "chatgpt-herzliya",
+          "status": "completed",
+          "live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-sidney-ali-cliff-report-20261205-20261206/",
+          "article_id": 135,
+          "updated_at": "2026-12-06T12:42:16.122+00:00"
+        },
+        "article": {
+          "id": 135,
+          "status": "acknowledged",
+          "live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-sidney-ali-cliff-report-20261205-20261206/",
+          "first_published_at": "2026-12-06T12:42:15.869+00:00",
+          "matching_claim_url": true,
+          "last_version_matches": false
+        },
+        "public_url": "https://herzliyanet.co.il/חדשות/herzliya-sidney-ali-cliff-report-20261205-20261206",
+        "new_live_article_confirmed": true,
+        "body_verified": true,
+        "section_top_verified": true,
+        "home_news_top_verified": true,
+        "visible_ai_label_and_credit": true,
+        "image_served": true,
+        "mobile_not_tested": true,
+        "metadata_counter_discrepancy": {
+          "publish_version": "1",
+          "published_version": "0",
+          "in_sample": 4,
+          "sample_size": 5,
+          "no_republication_required": true
+        },
+        "controller_desk_writes": 0,
+        "caption_issue": "Public caption explicitly identifies AI but still uses a photo label and old context; owner already noted it.",
+        "observed_at": "2026-12-06T13:25:55.213Z",
+        "runKey": "6edf533d-f688-832a-9567-7ae5edf985fd",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/6edf533d-f688-832a-9567-7ae5edf985fd.json",
+        "status": "fixed_verified",
+        "scope": "Blocked writer claim acquisition and closure only; does not certify version-counter parity, caption, or mobile presentation."
       }
     },
     {
@@ -14834,23 +14862,29 @@
       "fingerprint": "tlvnet/administrative-state/private-snapshot-upsert/backup_write_failed",
       "status": "regression",
       "first_seen_at": "2026-12-06T07:48:51.579Z",
-      "last_seen_at": "2026-12-06T12:24:52.587Z",
+      "last_seen_at": "2026-12-06T13:08:04.866Z",
       "root_cause": "Runtime backup reached private Supabase snapshot upsert, which returned an error; exact database cause unavailable. Recent-news and source-configuration component markers have no error. Corrected targeted PostgreSQL log sample returned no rows; constraints read did not identify a violated constraint.",
       "latest_observation": {
-        "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
+        "component": "administrative-state",
         "status": "regression",
-        "latest_error": "backup_write_failed",
-        "latest_failure_at": "2026-12-06T12:24:52.587Z",
+        "latest_error": "backup_unreachable",
+        "previous_error": "backup_write_failed",
+        "latest_failure_at": "2026-12-06T13:08:04.866Z",
         "last_good_remote": "2026-12-06 10:23:26.651312+00",
+        "remote_format": "tlvnet-admin-recovery",
+        "checksum_present": true,
+        "meaning": "The exact live source maps timeout, network rejection or response JSON failure to backup_unreachable. No evidence distinguishes them. Previous backup_write_failed means the endpoint returned its snapshot-upsert failure code.",
+        "recent_news_and_source_configuration_error_free": true,
         "full_restore_verified": false,
-        "observed_at": "2026-12-06T12:41:54.020Z",
-        "runKey": "dcdb1786-074c-832a-afd5-a7df9fcfde60",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-06/dcdb1786-074c-832a-afd5-a7df9fcfde60.json"
+        "observed_at": "2026-12-06T13:25:55.213Z",
+        "runKey": "6edf533d-f688-832a-9567-7ae5edf985fd",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/6edf533d-f688-832a-9567-7ae5edf985fd.json",
+        "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206"
       },
       "evidence": "ops/tlvnet-stability/observations/2026-12-06/cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
       "source_inbox": "ops/incident-response/inbox/20261206-tlvnet-administrative-backup-write-cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
       "reported_runKey": "cdb5ba01-eef4-832e-b6bf-4e30b2d64c15",
-      "next_action": "Retain last good administrative snapshot and diagnose the intermittent private backup request; only retry on materially changed cause. Do not infer backup health from public reachability.",
+      "next_action": "Preserve last confirmed remote snapshot. Disambiguate Worker timeout or fetch/JSON failure using redacted function request metadata; no blind production replay or schema change.",
       "latest_recovery": {
         "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
         "status": "mitigated",
@@ -14924,7 +14958,7 @@
       "last_seen_at": "2026-12-06T11:34:04.002Z"
     }
   ],
-  "last_review_runKey": "dcdb1786-074c-832a-afd5-a7df9fcfde60",
+  "last_review_runKey": "6edf533d-f688-832a-9567-7ae5edf985fd",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
