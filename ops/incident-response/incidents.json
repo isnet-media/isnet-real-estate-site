@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T03:17:07.100Z",
+  "updated_at": "2026-12-06T05:37:09.421Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -14684,9 +14684,52 @@
         }
       ],
       "related_incident_unconfirmed": "tlvnet-desk-connector-site-scope-denied"
+    },
+    {
+      "id": "tlvnet-neighborhood-api-intermittent-transport-loss",
+      "classification": "intermittent_api_transport",
+      "status": "open",
+      "root_signature": "GET /api/neighborhood-updates / Network connection lost. / missing response status",
+      "root_cause": "The provider logged two disconnects on different area requests. Client cancellation, network path and origin failure are not distinguished by these records. The separate canceled samples were not counted as the same error.",
+      "impact": "No persistent user-facing failure reproduced; total traffic and error rate are unknown.",
+      "current_readback": {
+        "url": "https://tlvnet.com/api/neighborhood-updates?area=neve-shaanan",
+        "json_parsed": true,
+        "error_reported": false,
+        "items": 7,
+        "sales": 0,
+        "feed_total": 147,
+        "known_article_present": true,
+        "area_url": "https://tlvnet.com/city-hub/areas/neve-shaanan/",
+        "area_rendered": true
+      },
+      "next_action": "Monitor the existing error sample. Escalate and investigate server behavior if the same signature clusters or a live readback fails. No change to site or schedule.",
+      "occurrences": [
+        {
+          "at": "2026-12-06T01:42:34.128Z",
+          "area": "new-north",
+          "provider_response_status": null,
+          "signature": "Network connection lost.",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-06/f5199341-9764-832e-b447-53ecd0364372.json"
+        },
+        {
+          "at": "2026-12-06T04:19:46.473Z",
+          "area": "neve-shaanan",
+          "provider_response_status": null,
+          "signature": "Network connection lost.",
+          "observed_at": "2026-12-06T05:37:09.421Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-06/82f35e92-aeac-832e-9075-122a8664369a.json",
+          "arrived_after_prior_log_sample": true
+        }
+      ],
+      "first_seen_at": "2026-12-06T01:42:34.128Z",
+      "last_seen_at": "2026-12-06T04:19:46.473Z",
+      "updated_at": "2026-12-06T05:37:09.421Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-06/82f35e92-aeac-832e-9075-122a8664369a.json",
+      "inbox": "ops/incident-response/inbox/20261206-neighborhood-api-intermittent-transport-loss.json"
     }
   ],
-  "last_review_runKey": "cd543ea5-08bc-832e-8ce2-9ce2d0940162",
+  "last_review_runKey": "82f35e92-aeac-832e-9075-122a8664369a",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
