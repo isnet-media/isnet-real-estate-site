@@ -17,7 +17,7 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-06T16:10:30.078Z",
+  "last_observation_at": "2026-12-06T16:28:31.680Z",
   "last_daily_summary_at": "2026-12-05T16:32:39Z",
   "observations": [
     {
@@ -1985,6 +1985,22 @@
         "older_unresolved_preserved": true
       },
       "historical_pending_retained": true
+    },
+    {
+      "at": "2026-12-06T16:28:31.680Z",
+      "run_id": "f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2",
+      "status": "admin_backup_statement_timeout_diagnosed",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-06/f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2.json",
+      "inbox": {
+        "new": [
+          {
+            "path": "ops/incident-response/inbox/20261206-tlvnet-admin-snapshot-statement-timeout.json",
+            "sha": "55ff3187c1a035c8b67032d1a3d917be094d19fc"
+          }
+        ],
+        "older_unresolved_preserved": true
+      },
+      "historical_pending_retained": true
     }
   ],
   "remaining": [
@@ -2005,14 +2021,14 @@
   "daily_summary_status": "ready_for_controller_delivery",
   "access_request": "BACKUP_ACCESS_REQUEST_20261115.md",
   "latest_controller_observation": {
-    "observed_at": "2026-12-06T16:10:30.078Z",
-    "runKey": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172.json",
+    "observed_at": "2026-12-06T16:28:31.680Z",
+    "runKey": "f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2.json",
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "run_id": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172",
-    "started_at": "2026-12-06T16:03:34.368758Z",
-    "scheduled_for": "2026-12-06T15:35:00Z",
-    "status": "rishon_new_gate_regression_isolated_test_passed_tlv_admin_component_recovered",
+    "run_id": "f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2",
+    "started_at": "2026-12-06T16:23:35.095972Z",
+    "scheduled_for": "2026-12-06T16:35:00Z",
+    "status": "admin_backup_statement_timeout_diagnosed",
     "policy_version": "2026-11-15/1.2",
     "private_definition_revision": 5
   },
@@ -2075,7 +2091,7 @@
     ]
   },
   "last_observation": "ops/tlvnet-stability/observations/2026-12-06/ee7a7fb1-e948-832e-8ec1-26604228311a.json",
-  "updated_at": "2026-12-06T16:10:30.078Z",
+  "updated_at": "2026-12-06T16:28:31.680Z",
   "latest_daily_summary": {
     "at": "2026-12-05T16:32:39Z",
     "date_local": "2026-12-05",
@@ -2376,8 +2392,8 @@
       "full_restore_not_verified": true
     },
     "full_offsite_and_restored_live_production_unverified": true,
-    "observed_at": "2026-12-06T16:10:30.078Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172.json",
+    "observed_at": "2026-12-06T16:28:31.680Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2.json",
     "gates": {
       "automated_full_offsite_backup": "not_verified",
       "full_production_data_restore": "actual_d1_r2_data_restored_running_site_not_verified",
@@ -2385,20 +2401,66 @@
       "scheduled_publication_reconciliation": "partial"
     },
     "admin_state_write": {
+      "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
+      "status": "regression",
       "component": "administrative-state",
-      "status": "mitigated",
-      "component_updated_at": "2026-12-06T15:19:55.023Z",
-      "component_error": null,
-      "matching_remote": {
-        "created_at": "2026-12-06 15:19:45.038449+00",
+      "latest_failure_at": "2026-12-06T16:24:14.600Z",
+      "runtime_error": "backup_unreachable",
+      "latest_confirmed_remote": {
+        "kind": "editorial-state",
         "revision": 1796570376841,
-        "kind": "editorial-state"
+        "created_at": "2026-12-06 15:19:45.038449+00",
+        "checksum_present": true
       },
-      "exact_id_and_checksum_match": true,
-      "full_restore_verified": false,
-      "stability_gate_not_started": true
+      "evidence_details": {
+        "db_statement_timeouts": [
+          "2026-12-06 16:23:37.560000000",
+          "2026-12-06 16:24:24.926000000"
+        ],
+        "failure_edge": {
+          "db_query_inserts": 0,
+          "db_query_targets_snapshot": 0,
+          "db_state": "",
+          "duration_ms": "18768",
+          "edge_status": "503",
+          "request_bytes": "12777086",
+          "source": "function_edge_logs",
+          "ts": "2026-12-06 16:23:38.128000000"
+        },
+        "success_edge": {
+          "db_query_inserts": 0,
+          "db_query_targets_snapshot": 0,
+          "db_state": "",
+          "duration_ms": "17483",
+          "edge_status": "200",
+          "request_bytes": "12776254",
+          "source": "function_edge_logs",
+          "ts": "2026-12-06 15:19:55.021000000"
+        },
+        "previous_snapshot_sizes": [
+          {
+            "created_at": "2026-12-06 15:19:45.038449+00",
+            "stored_bytes": 4257467,
+            "logical_text_bytes": 12864377
+          },
+          {
+            "created_at": "2026-12-06 14:23:27.609694+00",
+            "stored_bytes": 4257330,
+            "logical_text_bytes": 12863510
+          },
+          {
+            "created_at": "2026-12-06 10:23:26.651312+00",
+            "stored_bytes": 4256690,
+            "logical_text_bytes": 12860074
+          }
+        ]
+      },
+      "diagnosis": "PostgreSQL cancelled two inserts into the administrative snapshot table due to statement timeout. An approximately 12.8 MB request returned HTTP 503 after 18.8 seconds; a similar successful request took 17.5 seconds. No end-to-end request ID proves attribution of every invocation. Underlying slow database operation not profiled.",
+      "next_action": "Reproduce on staging with synthetic snapshots of representative size and compare database write time, waits and idempotent dedup. Verify a staged recovery before attempting a supported backup-only change. Keep confirmed generations and do not just increase the timeout.",
+      "no_full_restore_proof": true,
+      "source_inbox": "ops/incident-response/inbox/20261206-tlvnet-admin-snapshot-statement-timeout.json"
     },
-    "runKey": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172"
+    "runKey": "f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2"
   },
   "latest_verified_news": {
     "url": "https://tlvnet.com/news/levinsky-chelnov-savidor-night-works-20261206",
@@ -2595,15 +2657,15 @@
       "oldest_updated_at": null
     },
     "new_threshold_violations": 0,
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172.json",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2.json",
     "latest_staging_sample": {
-      "checked_at": "2026-12-06 16:04:24.238605+00",
+      "checked_at": "2026-12-06 16:24:49.416863+00",
       "health": {
         "handoff_failed": 3,
         "last_backup_at": "2026-12-06T01:15:00.018743+00:00",
         "last_migration": "20261202_080000_desk_direct",
         "failed_backups_7d": 0,
-        "hours_since_backup": 14.823394406111111,
+        "hours_since_backup": 15.1637217,
         "autopublish_enabled": false,
         "handoff_stuck_over_2h": 0
       },
@@ -2621,10 +2683,10 @@
       ],
       "reconciliation": {
         "jobid": 2,
-        "runid": 1511,
+        "runid": 1513,
         "status": "succeeded",
-        "end_time": "2026-12-06T16:00:00.145799+00:00",
-        "start_time": "2026-12-06T16:00:00.109058+00:00"
+        "end_time": "2026-12-06T16:20:00.089745+00:00",
+        "start_time": "2026-12-06T16:20:00.081788+00:00"
       },
       "herzliya_queue": {
         "count": 0,
@@ -2632,8 +2694,8 @@
         "oldest_updated_at": null
       }
     },
-    "observed_at": "2026-12-06T16:10:30.078Z",
-    "runKey": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172"
+    "observed_at": "2026-12-06T16:28:31.680Z",
+    "runKey": "f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2"
   },
   "latest_verified_culture": {
     "owner_run_id": "ddeda95c-ec24-8325-ab24-b006e6f1a7cc",
@@ -3020,8 +3082,8 @@
     "last_owner_run_id": "390fa24c-be10-8331-99c8-ddf6f9dfc56b",
     "last_new_live_at": "2026-12-04T07:37:17.785534+00:00",
     "last_new_magazine_at": "2026-11-07T18:00:12.650340+00:00",
-    "observed_at": "2026-12-06T16:10:30.078Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172.json",
+    "observed_at": "2026-12-06T16:28:31.680Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2.json",
     "routes_live": true,
     "after_today": 1,
     "after_today_changed_only_by_local_date_rollover": false,
@@ -3031,7 +3093,7 @@
     "source_runKey": "culture-20261206-e02db836-6017-4984-a2c2-1de16b3b3736",
     "new_recovery_claimed": false,
     "verification": "Both public routes read through web; no new publication counted.",
-    "runKey": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172",
+    "runKey": "f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2",
     "prior_evidence": "ops/tlvnet-stability/observations/2026-12-06/dcdb1786-074c-832a-afd5-a7df9fcfde60.json",
     "public_routes_checked": true,
     "upcoming_7d": 2,
@@ -3227,39 +3289,15 @@
     "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json"
   },
   "latest_observation": {
-    "at": "2026-12-06T16:10:30.078Z",
-    "run_id": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172",
-    "status": "rishon_new_gate_regression_isolated_test_passed_tlv_admin_component_recovered",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172.json",
+    "at": "2026-12-06T16:28:31.680Z",
+    "run_id": "f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2",
+    "status": "admin_backup_statement_timeout_diagnosed",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2.json",
     "inbox": {
       "new": [
         {
-          "path": "ops/incident-response/inbox/47666180509-1.json",
-          "sha": "fd0fd111397082a3df39d42c17ea63681fa016f9"
-        },
-        {
-          "path": "ops/incident-response/inbox/47669265361-1.json",
-          "sha": "1d345655532c22fb628c7eaa2d0c0e131ee1f77d"
-        },
-        {
-          "path": "ops/incident-response/inbox/47669372182-1.json",
-          "sha": "c31c704d693a6985a5bcebfa635295cc00c6a66f"
-        },
-        {
-          "path": "ops/incident-response/inbox/47669968534-1.json",
-          "sha": "89d4969f2d18fa3239cd7715e755432a77b19d10"
-        },
-        {
-          "path": "ops/incident-response/inbox/47670035529-1.json",
-          "sha": "556ab7ac9b53a81c49ec731a8ff2c658582896a6"
-        },
-        {
-          "path": "ops/incident-response/inbox/47670116255-1.json",
-          "sha": "08a98863ca00ca26b4c56253ca6fffeaccd66ed4"
-        },
-        {
-          "path": "ops/incident-response/inbox/20261206-rishon-three-exact-occurrences-shared-pages-gate.json",
-          "sha": "f076e460a9c962bfca69fa5449396e78b97a0db8"
+          "path": "ops/incident-response/inbox/20261206-tlvnet-admin-snapshot-statement-timeout.json",
+          "sha": "55ff3187c1a035c8b67032d1a3d917be094d19fc"
         }
       ],
       "older_unresolved_preserved": true
