@@ -3677,6 +3677,37 @@
     "no_candidate_deployment_attempted": true,
     "observed_at": "2026-12-06T12:41:54.020Z",
     "runKey": "dcdb1786-074c-832a-afd5-a7df9fcfde60",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/dcdb1786-074c-832a-afd5-a7df9fcfde60.json"
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/dcdb1786-074c-832a-afd5-a7df9fcfde60.json",
+    "latest_candidate_probe": {
+      "observed_at": "2026-12-06T13:29:37.427Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-06/6edf533d-f688-832a-9567-7ae5edf985fd.json",
+      "current_owner_source_commit": "09f8821a566fe8c82e6a238a4b66fc1519908685",
+      "status": "dual_consumer_isolated_prototype_passed_not_released",
+      "prototype_aliases": 74,
+      "all_74_in_prior_static_recovery_manifest": true,
+      "all_74_still_tracked_and_byte_identical_on_owner_source": true,
+      "prototype_archive_reduction_bytes_prior_built_fixture": 9953280,
+      "public_fallback_only_is_insufficient": true,
+      "source_proof": [
+        "worker/index.ts uses env.ASSETS.fetch for public fallback",
+        "lib/static-source-backup.mjs directly uses env.ASSETS.fetch, validates the original manifest hash and preserves the original path"
+      ],
+      "isolated_test": {
+        "aliases": 74,
+        "public_bytes_preserved": true,
+        "backup_original_path_and_sha_verified_against_real_static_backup_module": true,
+        "remote_backup_stubbed": true,
+        "actual_worker_bundle_deployment": false
+      },
+      "exact_candidate_full_build": {
+        "result": "timeout_exit_124",
+        "seconds": 150,
+        "produced_dist": false,
+        "retried": false,
+        "prebuild_checks_passed": true
+      },
+      "next": "Generate a verified map from the exact compiled public assets and use it in both public fallback and static backup, with original path/checksum untouched. Verify end-to-end archive size and isolated restore before a release through the current owner.",
+      "no_remote_mutations": true
+    }
   }
 }
