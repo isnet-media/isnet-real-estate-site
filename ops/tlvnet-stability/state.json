@@ -17,7 +17,7 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-06T11:34:04.002Z",
+  "last_observation_at": "2026-12-06T12:41:54.020Z",
   "last_daily_summary_at": "2026-12-05T16:32:39Z",
   "observations": [
     {
@@ -1869,6 +1869,25 @@
       "run_id": "d7a7bd42-a918-832a-821a-e7c3904600ec",
       "status": "private_policy_read_restored_lossless_packaging_prototype_passed_expanded_limit_still_blocks",
       "evidence": "ops/tlvnet-stability/observations/2026-12-06/d7a7bd42-a918-832a-821a-e7c3904600ec.json"
+    },
+    {
+      "at": "2026-12-06T12:41:54.020Z",
+      "run_id": "dcdb1786-074c-832a-afd5-a7df9fcfde60",
+      "status": "herzliya_writer_claim_reacquired_expanded_package_alias_prototype_passed",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-06/dcdb1786-074c-832a-afd5-a7df9fcfde60.json",
+      "inbox": {
+        "changed": [
+          {
+            "path": "ops/incident-response/inbox/tlvnet-community-expanded-archive-20261206-61tzrlmr.json",
+            "sha": "e62a893e36e000b47bcac43274c1d4ebf8c430c9"
+          },
+          {
+            "path": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
+            "sha": "bd16a541fb861cfeea12c3b8fe502fd05c71ff46"
+          }
+        ]
+      },
+      "historical_pending_retained": true
     }
   ],
   "remaining": [
@@ -1890,15 +1909,15 @@
   "access_request": "BACKUP_ACCESS_REQUEST_20261115.md",
   "latest_controller_observation": {
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "run_id": "d7a7bd42-a918-832a-821a-e7c3904600ec",
-    "runKey": "d7a7bd42-a918-832a-821a-e7c3904600ec",
-    "scheduled_for": "2026-12-06T11:35:00Z",
-    "started_at": "2026-12-06T11:29:43.466116Z",
-    "observed_at": "2026-12-06T11:34:04.002Z",
+    "run_id": "dcdb1786-074c-832a-afd5-a7df9fcfde60",
+    "runKey": "dcdb1786-074c-832a-afd5-a7df9fcfde60",
+    "scheduled_for": "2026-12-06T12:35:00Z",
+    "started_at": "2026-12-06T12:37:45.242975Z",
+    "observed_at": "2026-12-06T12:41:54.020Z",
     "policy_version": "2026-11-15/1.2",
     "private_definition_revision": 5,
-    "status": "private_policy_read_restored_lossless_packaging_prototype_passed_expanded_limit_still_blocks",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/d7a7bd42-a918-832a-821a-e7c3904600ec.json"
+    "status": "herzliya_writer_claim_reacquired_expanded_package_alias_prototype_passed",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/dcdb1786-074c-832a-afd5-a7df9fcfde60.json"
   },
   "latest_contact_repair": {
     "status": "fixed_verified",
@@ -1959,7 +1978,7 @@
     ]
   },
   "last_observation": "ops/tlvnet-stability/observations/2026-12-06/ee7a7fb1-e948-832e-8ec1-26604228311a.json",
-  "updated_at": "2026-12-06T11:34:04.002Z",
+  "updated_at": "2026-12-06T12:41:54.020Z",
   "latest_daily_summary": {
     "at": "2026-12-05T16:32:39Z",
     "date_local": "2026-12-05",
@@ -2260,14 +2279,23 @@
       "full_restore_not_verified": true
     },
     "full_offsite_and_restored_live_production_unverified": true,
-    "observed_at": "2026-12-06T11:34:04.002Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/d7a7bd42-a918-832a-821a-e7c3904600ec.json",
+    "observed_at": "2026-12-06T12:41:54.020Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/dcdb1786-074c-832a-afd5-a7df9fcfde60.json",
     "gates": {
       "automated_full_offsite_backup": "not_verified",
       "full_production_data_restore": "actual_d1_r2_data_restored_running_site_not_verified",
       "isolated_capacity_test": "offline_application_handlers_passed_hosted_capacity_not_measured",
       "scheduled_publication_reconciliation": "partial"
-    }
+    },
+    "admin_state_write": {
+      "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
+      "status": "regression",
+      "latest_error": "backup_write_failed",
+      "latest_failure_at": "2026-12-06T12:24:52.587Z",
+      "last_good_remote": "2026-12-06 10:23:26.651312+00",
+      "full_restore_verified": false
+    },
+    "runKey": "dcdb1786-074c-832a-afd5-a7df9fcfde60"
   },
   "latest_verified_news": {
     "url": "https://tlvnet.com/news/levinsky-chelnov-savidor-night-works-20261206",
@@ -2464,7 +2492,46 @@
       "oldest_updated_at": null
     },
     "new_threshold_violations": 0,
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/d7a7bd42-a918-832a-821a-e7c3904600ec.json"
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/dcdb1786-074c-832a-afd5-a7df9fcfde60.json",
+    "latest_staging_sample": {
+      "checked_at": "2026-12-06 12:38:46.946215+00",
+      "health": {
+        "handoff_failed": 3,
+        "last_backup_at": "2026-12-06T01:15:00.018743+00:00",
+        "last_migration": "20261202_080000_desk_direct",
+        "failed_backups_7d": 0,
+        "hours_since_backup": 11.396368742222222,
+        "autopublish_enabled": false,
+        "handoff_stuck_over_2h": 0
+      },
+      "backups": [
+        {
+          "ok": true,
+          "kind": "db",
+          "created_at": "2026-12-06T02:41:05.306565+00:00"
+        },
+        {
+          "ok": true,
+          "kind": "media",
+          "created_at": "2026-12-06T03:12:23.225654+00:00"
+        }
+      ],
+      "reconciliation": {
+        "jobid": 2,
+        "runid": 1490,
+        "status": "succeeded",
+        "end_time": "2026-12-06T12:30:00.084066+00:00",
+        "start_time": "2026-12-06T12:30:00.069518+00:00"
+      },
+      "herzliya_queue": {
+        "count": 0,
+        "oldest_created_at": null,
+        "oldest_updated_at": null
+      },
+      "new_threshold_violations": 0
+    },
+    "observed_at": "2026-12-06T12:41:54.020Z",
+    "runKey": "dcdb1786-074c-832a-afd5-a7df9fcfde60"
   },
   "latest_verified_culture": {
     "owner_run_id": "ddeda95c-ec24-8325-ab24-b006e6f1a7cc",
@@ -2843,8 +2910,8 @@
     "last_owner_run_id": "390fa24c-be10-8331-99c8-ddf6f9dfc56b",
     "last_new_live_at": "2026-12-04T07:37:17.785534+00:00",
     "last_new_magazine_at": "2026-11-07T18:00:12.650340+00:00",
-    "observed_at": "2026-12-06T11:34:04.002Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/d7a7bd42-a918-832a-821a-e7c3904600ec.json",
+    "observed_at": "2026-12-06T12:41:54.020Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/dcdb1786-074c-832a-afd5-a7df9fcfde60.json",
     "routes_live": true,
     "after_today": 1,
     "after_today_changed_only_by_local_date_rollover": false,
@@ -2853,7 +2920,8 @@
     "live_start_rows_match": true,
     "source_runKey": "culture-20261206-e02db836-6017-4984-a2c2-1de16b3b3736",
     "new_recovery_claimed": false,
-    "verification": "Both public routes read through web; no new publication counted."
+    "verification": "Both public routes read through web; no new publication counted.",
+    "runKey": "dcdb1786-074c-832a-afd5-a7df9fcfde60"
   },
   "latest_verified_future": {
     "id": "daily-2026-12-02",
@@ -3033,88 +3101,23 @@
     "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json"
   },
   "latest_observation": {
-    "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "run_id": "d7a7bd42-a918-832a-821a-e7c3904600ec",
-    "runKey": "d7a7bd42-a918-832a-821a-e7c3904600ec",
-    "scheduled_for": "2026-12-06T11:35:00Z",
-    "started_at": "2026-12-06T11:29:43.466116Z",
-    "observed_at": "2026-12-06T11:34:04.002Z",
-    "policy_version": "2026-11-15/1.2",
-    "private_definition_revision": 5,
-    "status": "private_policy_read_restored_lossless_packaging_prototype_passed_expanded_limit_still_blocks",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/d7a7bd42-a918-832a-821a-e7c3904600ec.json",
-    "health": {
-      "status": "not_observed",
-      "reason": "public health endpoint not accessible to web read in this cycle; no outage inferred"
-    },
-    "backup": {
-      "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
-      "status": "regression",
-      "error": "backup_unreachable",
-      "latest_failed_at": "2026-12-06T11:24:13.395Z",
-      "latest_remote_success_at": "2026-12-06 10:23:26.651312+00",
-      "matches_failed_attempt": false,
-      "root_not_confirmed": true,
-      "full_restore_not_verified": true
-    },
-    "source_capacity": {
-      "incident_id": "tlvnet-full-source-recovery-gzip-limit-8388608",
-      "status": "isolated_mitigation_verified_not_released",
-      "events_inbox": "ops/incident-response/inbox/events-seniors-20261206-source-archive-limit.json",
-      "events_inbox_blob": "1859cfaff44f12bc54ef76786535563bb0265557",
-      "economic_run": {
-        "task_id": "Automation_a32c48a7ae848191a5769078a5c74a09",
-        "runKey": "economy-tech-20261206-1796554297483",
-        "recorded_at": "2026-12-06T10:58:26.660Z",
-        "status": "prepared_release_blocked",
-        "source_commit": "74ea36d2898f7b4520040bb235b5a70c6ac38524",
-        "prepared_article_ids": [
-          "pqc-business-migration-checklist-tlv-20261206"
-        ],
-        "source_ledger": "public/news/agents/economy-tech/ledger.json",
-        "build_attempts": 1,
-        "framework_build_not_reached": true,
-        "deployed": false,
-        "read_only_source_size_measurement": {
-          "gzip_bytes": 8391385,
-          "limit_bytes": 8388608,
-          "over_bytes": 2777,
-          "scope": "Final source-only draft and checkpoint after restoring generated release outputs; not a second build attempt."
+    "at": "2026-12-06T12:41:54.020Z",
+    "run_id": "dcdb1786-074c-832a-afd5-a7df9fcfde60",
+    "status": "herzliya_writer_claim_reacquired_expanded_package_alias_prototype_passed",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/dcdb1786-074c-832a-afd5-a7df9fcfde60.json",
+    "inbox": {
+      "changed": [
+        {
+          "path": "ops/incident-response/inbox/tlvnet-community-expanded-archive-20261206-61tzrlmr.json",
+          "sha": "e62a893e36e000b47bcac43274c1d4ebf8c430c9"
         },
-        "next_action": "Keep approved draft and existing source/media evidence; resolve shared guard through existing controller, then original owner mechanical release with fresh source and own CAS. Homepage/public/render validation remains pending."
-      },
-      "probe": {
-        "base": "74ea36d2898f7b4520040bb235b5a70c6ac38524",
-        "before_gzip_bytes": 8391385,
-        "after_gzip_bytes": 8202449,
-        "headroom_bytes": 186159,
-        "source_files_verified": 1984,
-        "external_assets_verified": 1291,
-        "archive_sha256": "ed378cb5d2e56ef3a40ece6df2ea1f489b5719fc321554bd0a1514faac8d3269",
-        "actual_builder_passed": true,
-        "diff_check_passed": true,
-        "round_trip_hash_check_passed": true,
-        "source_ordering_file": "scripts/build-full-owner-code.mjs",
-        "implementation": "Group records by file extension while keeping index order and fingerprint; stable original order within each extension. Use gzip level 9 and memLevel 7. Preserve the existing cap, format, header, paths and each source byte.",
-        "main_source_modified": false,
-        "deployed": false
-      }
+        {
+          "path": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
+          "sha": "bd16a541fb861cfeea12c3b8fe502fd05c71ff46"
+        }
+      ]
     },
-    "expanded_capacity": {
-      "incident_id": "tlvnet-site-archive-expanded-256mib",
-      "status": "regression",
-      "source_inbox": "ops/incident-response/inbox/tlvnet-community-expanded-archive-20261206-61tzrlmr.json",
-      "owner_reported": true,
-      "source_commit": "b0b4f2eb444e69dc5276e50a08d998fd5fae1213",
-      "expanded_bytes": 274556888,
-      "limit_bytes": 268435456,
-      "over_bytes": 6121432,
-      "prepared_ids": [
-        "noga-style-fashion-tour-20261225"
-      ],
-      "no_version_saved": true,
-      "next": "Measure the produced tar on the exact current candidate and test an independent asset/package reduction or supported split delivery. No safe asset deletion was identified by the original owner. Apply combined release only through existing checks and owner lease."
-    }
+    "historical_pending_retained": true
   },
   "latest_sports_recovery": {
     "owner_task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
@@ -3574,8 +3577,8 @@
     "observed_at": "2026-12-05T19:54:56.251Z",
     "evidence": "ops/tlvnet-stability/observations/2026-12-05/226a387d-0480-8332-b681-5bcfd4551609.json"
   },
-  "latest_owner_pending": [
-    {
+  "latest_owner_pending": {
+    "0": {
       "id": "kristin-double-viewing-suzanne-dellal-20270121",
       "section": "culture-news",
       "body_sha256": "b58cf15c3d9bb7ae6f6fef79c37f293543bdb44614fe9fbb236602892e027c3e",
@@ -3585,7 +3588,7 @@
       "current_lease": "free",
       "remaining": "Owner must recheck current event/ticket and exact source/asset, complete desktop/mobile render review. Controller-only policy forbids publication in writer name."
     },
-    {
+    "1": {
       "id": "nigun-quartet-shablul-20261208",
       "section": "night",
       "body_sha256": "3888c8c6a9eadb3ae87644c4bf8839b26fbce129907528c09abc8a5711e9ad57",
@@ -3594,6 +3597,54 @@
       "previous_blocker": "sports lease active during owner run",
       "current_lease": "free",
       "remaining": "Owner must recheck current event/ticket and exact source/asset, complete desktop/mobile render review. Controller-only policy forbids publication in writer name."
-    }
-  ]
+    },
+    "observed_at": "2026-12-06T12:41:54.020Z",
+    "runKey": "dcdb1786-074c-832a-afd5-a7df9fcfde60",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/dcdb1786-074c-832a-afd5-a7df9fcfde60.json",
+    "tlvnet_holds": {
+      "news": 2,
+      "consumer": 1,
+      "news_deadlines_local": [
+        "2026-12-06T19:00:00+02:00",
+        "2026-12-10T17:00:00+02:00"
+      ],
+      "stale_content_not_replayed": true
+    },
+    "herzliya_writer_run": "in_progress"
+  },
+  "latest_tlvnet_expanded_archive_capacity": {
+    "incident_id": "tlvnet-site-archive-expanded-256mib",
+    "status": "isolated_prototype_verified_not_released",
+    "prior_rejected_expanded_bytes": 274556888,
+    "limit_bytes": 268435456,
+    "local_probe": {
+      "input": "previously built local dist; not current owner candidate",
+      "measurement": [
+        {
+          "pairs": 74,
+          "groups": 56,
+          "exact_bytes_verified": true,
+          "gross_tar_bytes": 9958912,
+          "mapping_json_bytes": 7722,
+          "estimated_net_less_mapping_file_tar": 9950208
+        },
+        {
+          "tested": 74,
+          "get_head_range_conditionals": true,
+          "mutations": false,
+          "byte_parity": true
+        }
+      ],
+      "baseline_tar_bytes": 260433920,
+      "tar_without_duplicate_payloads_bytes": 250480640,
+      "saved_tar_bytes": 9953280,
+      "actual_worker_integration_verified": false,
+      "exact_current_release_tar_verified": false
+    },
+    "implementation": "Build an internal map alias->canonical for same extension and SHA256 plus exact byte comparison on output. Preserve every existing URL. Only map GET/HEAD at the existing public static asset fallback, keep origin/query/conditional/range request, and omit only the matching duplicate asset files in build output. Retain original source and all public credit and rights entries. Measure final package with integrated Worker output, run live-equivalent acceptance and respect owner lease.",
+    "no_candidate_deployment_attempted": true,
+    "observed_at": "2026-12-06T12:41:54.020Z",
+    "runKey": "dcdb1786-074c-832a-afd5-a7df9fcfde60",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/dcdb1786-074c-832a-afd5-a7df9fcfde60.json"
+  }
 }
