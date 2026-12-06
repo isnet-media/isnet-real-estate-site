@@ -17,7 +17,7 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-06T08:40:30.963Z",
+  "last_observation_at": "2026-12-06T09:50:25.707Z",
   "last_daily_summary_at": "2026-12-05T16:32:39Z",
   "observations": [
     {
@@ -1857,6 +1857,12 @@
       "run_id": "60beb160-897c-832e-8f3f-f6c22705d7b2",
       "status": "administrative_backup_recovered_verified_writer_result_attribution_mismatch_retained",
       "evidence": "ops/tlvnet-stability/observations/2026-12-06/60beb160-897c-832e-8f3f-f6c22705d7b2.json"
+    },
+    {
+      "at": "2026-12-06T09:50:25.707Z",
+      "run_id": "6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e",
+      "status": "herzliya_blocking_claim_closed_tlvnet_backup_regression_and_release_capacity_block",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-06/6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e.json"
     }
   ],
   "remaining": [
@@ -1878,13 +1884,13 @@
   "access_request": "BACKUP_ACCESS_REQUEST_20261115.md",
   "latest_controller_observation": {
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "run_id": "60beb160-897c-832e-8f3f-f6c22705d7b2",
-    "runKey": "60beb160-897c-832e-8f3f-f6c22705d7b2",
-    "scheduled_for": "2026-12-06T08:35:00Z",
-    "started_at": "2026-12-06T08:37:16.920978Z",
-    "observed_at": "2026-12-06T08:40:30.963Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/60beb160-897c-832e-8f3f-f6c22705d7b2.json",
-    "status": "administrative_backup_recovered_verified_writer_result_attribution_mismatch_retained",
+    "run_id": "6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e",
+    "runKey": "6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e",
+    "scheduled_for": "2026-12-06T09:35:00Z",
+    "started_at": "2026-12-06T09:46:08.311390Z",
+    "observed_at": "2026-12-06T09:50:25.707Z",
+    "status": "herzliya_blocking_claim_closed_tlvnet_backup_regression_and_release_capacity_block",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e.json",
     "policy_version": "2026-11-15/1.2",
     "private_definition_revision": 5
   },
@@ -1947,7 +1953,7 @@
     ]
   },
   "last_observation": "ops/tlvnet-stability/observations/2026-12-06/ee7a7fb1-e948-832e-8ec1-26604228311a.json",
-  "updated_at": "2026-12-06T08:40:30.963Z",
+  "updated_at": "2026-12-06T09:50:25.707Z",
   "latest_daily_summary": {
     "at": "2026-12-05T16:32:39Z",
     "date_local": "2026-12-05",
@@ -2223,8 +2229,8 @@
     "components": [
       {
         "id": "administrative-state",
-        "updated_at": "2026-12-06T08:23:38.782Z",
-        "error": null
+        "updated_at": "2026-12-06T09:24:13.646Z",
+        "error": "backup_unreachable"
       },
       {
         "id": "recent-news",
@@ -2237,24 +2243,22 @@
         "error": null
       }
     ],
-    "recovery": {
+    "regression": {
       "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
-      "status": "mitigated",
+      "status": "regression",
       "component": "administrative-state",
-      "previous_error": "backup_write_failed",
-      "remote_created_at": "2026-12-06T08:23:28.252774+00:00",
-      "component_updated_at": "2026-12-06T08:23:38.782Z",
-      "checksum": "5da818102f23254745d9ddfd6b146f0454dcac2088d0a782eb34724f4d3cf471",
-      "remote_match_by_id_and_checksum": true,
-      "remote_format": "tlvnet-admin-recovery",
-      "underlying_cause_known": false,
-      "controller_retries": 0,
-      "full_backup_verified": false,
-      "full_restore_verified": false
+      "error": "backup_unreachable",
+      "failed_attempt_at": "2026-12-06T09:24:13.646Z",
+      "last_good_remote_at": "2026-12-06 08:23:28.252774+00",
+      "new_generation_for_failed_attempt_found": false,
+      "bounded_related_log_matches": 0,
+      "root": "Different runtime failure code than previous write error. Endpoint reachability/response failure indicated; exact cause unverified.",
+      "full_backup_and_restore_verified": false,
+      "retries": 0
     },
+    "observed_at": "2026-12-06T09:50:25.707Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e.json",
     "full_offsite_and_restored_live_production_unverified": true,
-    "observed_at": "2026-12-06T08:40:30.963Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/60beb160-897c-832e-8f3f-f6c22705d7b2.json",
     "gates": {
       "automated_full_offsite_backup": "not_verified",
       "full_production_data_restore": "actual_d1_r2_data_restored_running_site_not_verified",
@@ -2308,15 +2312,15 @@
   },
   "latest_public_health_sample": {
     "url": "https://tlvnet.com/api/site-health",
-    "checked_at": "2026-12-06T08:39:13.168Z",
+    "checked_at": "2026-12-06T09:48:54.470Z",
     "status": "ok",
     "database": "ok",
     "publicationDatabase": "ok",
     "mediaStorage": "reachable",
     "publicationStorage": "not_verified",
-    "scope": "Reachability only",
+    "scope": "reachability only",
     "latency_ms": null,
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/60beb160-897c-832e-8f3f-f6c22705d7b2.json"
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e.json"
   },
   "latest_editorial_gap": {
     "culture": {
@@ -2422,13 +2426,13 @@
     }
   },
   "latest_desk_health_observation": {
-    "checked_at": "2026-12-06 08:38:29.614239+00",
+    "checked_at": "2026-12-06 09:46:59.063381+00",
     "health": {
       "handoff_failed": 3,
       "last_backup_at": "2026-12-06T01:15:00.018743+00:00",
       "last_migration": "20261202_080000_desk_direct",
       "failed_backups_7d": 0,
-      "hours_since_backup": 7.391554304444444,
+      "hours_since_backup": 8.533067955,
       "autopublish_enabled": false,
       "handoff_stuck_over_2h": 0
     },
@@ -2446,10 +2450,10 @@
     ],
     "reconciliation": {
       "jobid": 2,
-      "runid": 1466,
+      "runid": 1473,
       "status": "succeeded",
-      "end_time": "2026-12-06T08:30:00.046003+00:00",
-      "start_time": "2026-12-06T08:30:00.038888+00:00"
+      "end_time": "2026-12-06T09:40:00.090608+00:00",
+      "start_time": "2026-12-06T09:40:00.083216+00:00"
     },
     "herzliya_queue": {
       "count": 0,
@@ -2457,8 +2461,7 @@
       "oldest_updated_at": null
     },
     "new_threshold_violations": 0,
-    "production_health_inferred": false,
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/60beb160-897c-832e-8f3f-f6c22705d7b2.json"
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e.json"
   },
   "latest_verified_culture": {
     "owner_run_id": "ddeda95c-ec24-8325-ab24-b006e6f1a7cc",
@@ -2837,8 +2840,8 @@
     "last_owner_run_id": "390fa24c-be10-8331-99c8-ddf6f9dfc56b",
     "last_new_live_at": "2026-12-04T07:37:17.785534+00:00",
     "last_new_magazine_at": "2026-11-07T18:00:12.650340+00:00",
-    "observed_at": "2026-12-06T08:40:30.963Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/60beb160-897c-832e-8f3f-f6c22705d7b2.json",
+    "observed_at": "2026-12-06T09:50:25.707Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e.json",
     "routes_live": true,
     "after_today": 1,
     "after_today_changed_only_by_local_date_rollover": false,
@@ -3027,41 +3030,40 @@
   },
   "latest_observation": {
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "run_id": "60beb160-897c-832e-8f3f-f6c22705d7b2",
-    "runKey": "60beb160-897c-832e-8f3f-f6c22705d7b2",
-    "scheduled_for": "2026-12-06T08:35:00Z",
-    "started_at": "2026-12-06T08:37:16.920978Z",
-    "observed_at": "2026-12-06T08:40:30.963Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/60beb160-897c-832e-8f3f-f6c22705d7b2.json",
-    "status": "administrative_backup_recovered_verified_writer_result_attribution_mismatch_retained",
+    "run_id": "6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e",
+    "runKey": "6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e",
+    "scheduled_for": "2026-12-06T09:35:00Z",
+    "started_at": "2026-12-06T09:46:08.311390Z",
+    "observed_at": "2026-12-06T09:50:25.707Z",
+    "status": "herzliya_blocking_claim_closed_tlvnet_backup_regression_and_release_capacity_block",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e.json",
     "policy_version": "2026-11-15/1.2",
     "private_definition_revision": 5,
     "health": {
       "url": "https://tlvnet.com/api/site-health",
-      "checked_at": "2026-12-06T08:39:13.168Z",
+      "checked_at": "2026-12-06T09:48:54.470Z",
       "status": "ok",
       "database": "ok",
       "publicationDatabase": "ok",
       "mediaStorage": "reachable",
       "publicationStorage": "not_verified",
-      "scope": "Reachability only",
+      "scope": "reachability only",
       "latency_ms": null
     },
-    "backup_recovery": {
+    "backup_regression": {
       "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
-      "status": "mitigated",
+      "status": "regression",
       "component": "administrative-state",
-      "previous_error": "backup_write_failed",
-      "remote_created_at": "2026-12-06T08:23:28.252774+00:00",
-      "component_updated_at": "2026-12-06T08:23:38.782Z",
-      "checksum": "5da818102f23254745d9ddfd6b146f0454dcac2088d0a782eb34724f4d3cf471",
-      "remote_match_by_id_and_checksum": true,
-      "remote_format": "tlvnet-admin-recovery",
-      "underlying_cause_known": false,
-      "controller_retries": 0,
-      "full_backup_verified": false,
-      "full_restore_verified": false
-    }
+      "error": "backup_unreachable",
+      "failed_attempt_at": "2026-12-06T09:24:13.646Z",
+      "last_good_remote_at": "2026-12-06 08:23:28.252774+00",
+      "new_generation_for_failed_attempt_found": false,
+      "bounded_related_log_matches": 0,
+      "root": "Different runtime failure code than previous write error. Endpoint reachability/response failure indicated; exact cause unverified.",
+      "full_backup_and_restore_verified": false,
+      "retries": 0
+    },
+    "archive_block": "tlvnet-full-source-recovery-gzip-limit-8388608"
   },
   "latest_sports_recovery": {
     "owner_task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
@@ -3305,24 +3307,19 @@
     "mobile_review": "pending"
   },
   "latest_social_publication_observation": {
-    "previous_watermark": "2026-12-06T07:00:11.607Z",
     "rows": [
       {
-        "slot": "2026-12-06T08",
         "status": "published",
-        "article_url": "https://tlvnet.com/news/maccabi-youth-fifteenth-win-raanana-five-goals-20261206.html",
-        "post_id": "1520426491146188_122118354669545268",
-        "finished_at": "2026-12-06T08:00:12.984Z",
-        "detail": null,
+        "slot": "2026-12-06T09",
+        "finished_at": "2026-12-06T09:00:11.890Z",
+        "article_url": "https://tlvnet.com/news/hapoel-ness-ziona-bryant-fourth-quarter-win-20261206.html",
+        "post_id": "1520426491146188_122118370737545268",
         "public_verified": false
       }
     ],
-    "returned_last_page": true,
-    "prior_pending_public_post_count": 1,
     "independent_public_readback": false,
     "resends": 0,
-    "observed_at": "2026-12-06T08:40:30.963Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/60beb160-897c-832e-8f3f-f6c22705d7b2.json"
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e.json"
   },
   "latest_economy_owner_publication_observation": {
     "task_id": "Automation_a32c48a7ae848191a5769078a5c74a09",
