@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "incident_id": "ashdod-huun-huur-tu-exact-occurrence-shared-pages-gate-20261206",
+  "status": "open",
+  "current_main_overlay_blob": "7fb9423bfca249d3613cb815fd764da1e1ecb40b",
+  "current_main_event_blob": "bbe0dec2bdfeb833290558e2f83a0f1088bfcacc",
+  "exact_failing_source": "149cb9d189fc3cce826af61d5f0b9b43feeae369",
+  "runs_same_assertion_verified": [
+    47662983821,
+    47660770943,
+    47661110114
+  ],
+  "other_same_step_unconfirmed": [
+    47662500589,
+    47662407947
+  ],
+  "assertion": "ashdod has unresolved candidates before release, 1 vs 0",
+  "test": "scripts/test-event-integrity.cjs:141",
+  "pair": [
+    {
+      "event_id": "board_e005f01292b2f45d15",
+      "title": "Huun Huur Tu",
+      "category": "music",
+      "start_date": "2027-01-12",
+      "start_time": "20:00",
+      "venue": "המשכן לאמנויות הבמה אשדוד",
+      "purchase_url": "https://sababaevents.kartisim.co.il/announce/buy/214151",
+      "content_source_url": "https://sababa.events/he/event/huun-huur-tu-ce0ef25c-cbf8-523e-bf30-eab3c5d03ffd/ashdod/"
+    },
+    {
+      "event_id": "local_65617ebf57df69bce1c5a4",
+      "title": "HUUN HUUR TU — סיבוב הופעות גדול בישראל",
+      "category": "music",
+      "start_date": "2027-01-12",
+      "start_time": "20:00",
+      "venue": "המשכן לאמנויות הבמה - אשדוד..",
+      "purchase_url": "https://mishkan-ashdod.co.il/tickets.asp?showURL=8274",
+      "content_source_url": "https://www.mishkan-ashdod.co.il/event.asp?event=5747"
+    }
+  ],
+  "venue_listing": "https://www.mishkan-ashdod.co.il/mishkanmob/eventslist.asp",
+  "local_regression": {
+    "priorAshdodUnresolved": 1,
+    "afterAshdodUnresolved": 0,
+    "identityInputs": 1288,
+    "oldSourceIdsResolveToSameOccurrence": true,
+    "alternateOfferRetained": true,
+    "differentTimeDateVenueTitleAndIdRemainDistinct": true
+  },
+  "unreviewed_other_listing_time_excluded": true,
+  "shared_build_recovery_verified": false,
+  "patch_state": "isolated scope, no repo code or deployment mutations",
+  "next_action": "Apply the exact-ID patch only through the existing release owner after rechecking hashes; bump the six overlay cache markers, run all city integrity and public assets checks including Ofek separately, then verify public Pages source marker. Never bypass the publication gate.",
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "runKey": "e9e14979-d704-832a-8af5-36215964fc41",
+  "created_at": "2026-12-06T15:12:46.686Z",
+  "evidence": "ops/tlvnet-stability/observations/2026-12-06/e9e14979-d704-832a-8af5-36215964fc41.json",
+  "controller_report": "The existing release lane owns production. This is a tested narrow fix candidate, not an instruction to bypass unresolved city or source checks.",
+  "proposed_patch": "--- a/events-preview/shared/event-overlay.js\n+++ b/events-preview/shared/event-overlay.js\n@@ -108,7 +108,16 @@\n // FRIENDS 20 Mar 2027 11:30, exact Hansel & Gretel children's performance.\n reviewedProductions.push({id:'hansel-gretel-friends-2027',titles:['עמי ותמי','עמי ותמי - הצגת ילדים'],source:'https://www.hakartis.co.il/event/עמי-ותמי/'});\n const reviewedTitleKeys=new Map(reviewedProductions.flatMap(p=>p.titles.map(t=>[norm(t),'production:'+p.id])));\n-function titleKey(e){return ['theatre','music','kids','standup'].includes(e.category)&&reviewedTitleKeys.get(norm(e.title))||baseTitleKey(e)}\n+// Venue-confirmed occurrence, 12 Jan 2027 20:00. Keep raw titles, source IDs and offers.\n+const reviewedAshdodHuunTitles=new Map([\n+ ['board_e005f01292b2f45d15','Huun Huur Tu'],\n+ ['local_65617ebf57df69bce1c5a4','HUUN HUUR TU — סיבוב הופעות גדול בישראל']\n+]);\n+function titleKey(e){\n+ const reviewed=reviewedAshdodHuunTitles.get(e.event_id||e.id);\n+ if(reviewed&&e.category==='music'&&e.start_date==='2027-01-12'&&e.start_time==='20:00'&&venueKey(e)==='mishkan_ashdod'&&norm(e.title)===norm(reviewed))return 'production:ashdod-huun-huur-tu-20270112';\n+ return ['theatre','music','kids','standup'].includes(e.category)&&reviewedTitleKeys.get(norm(e.title))||baseTitleKey(e)\n+}\n function venueKey(e){const room=String(e.venue||'').match(/(?:אולם|חדר)\\s*([1-9]\\d*)/);const v=norm(e.venue||e.venue_name||'').replace(/(?:אולם|חדר)\\s*\\d+/g,'').replace(/^(?:אולם|אודיטוריום)\\s+/,'');let key=e.venue_institution_id;\n if(!key){for(const [re,id] of [[/שיכוני המזרח|השדרה 50/,'rishon_shikunei'],[/(?:friends|mofet|מופת).*ראשון/,'rishon_friends'],[/פלשתים/,'philisti-museum'],[/מאירהוף/,'ashdod_city_library'],[/היכל.*(?:מאיר ניצן|ראשון)|מאיר ניצן.*היכל/,'htrl'],[/דיונה/,'ironit_diyona'],[/מונארט/,'ironit_monart'],[/משכן.*אשדוד/,'mishkan_ashdod'],[/תיאטרון חולון/,'holon-theatre'],[/שטיינברג/,'holon-steinberg'],[/הוט סינמה|dream stage/,'hot-cinema'],[/סינמטק יבנה/,'yavne-cinema']])if(re.test(v)){key=id;break}}\n return String(key||v.replace(/אשדוד|ראשון לציון|הרצליה|חולון|יבנה|קרית גת|קריית גת/g,'').replace(/\\b(?:אולם|מופעים)\\b/g,'').trim())+(room?':room'+room[1]:'')}\n"
+}
