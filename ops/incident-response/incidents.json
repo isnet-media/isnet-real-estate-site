@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T15:12:46.686Z",
+  "updated_at": "2026-12-06T16:10:30.078Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
-      "status": "fixed_verified",
+      "status": "regression",
       "root_cause": "Same verified Rishon performance imported under exact short and long titles; source integrity release gate blocked publication.",
       "occurrences": {
         "sample_runs": 100,
@@ -286,7 +286,133 @@
         "sha256_prefix": "7d30d2722a6d",
         "verified_alias": "lets-not-talk-yael-guy-2026"
       },
-      "prevention": "Add exact primary-source-reviewed alias and regression check; weekly maintenance and source-change publication instead of repeated timer retries."
+      "prevention": "Add exact primary-source-reviewed alias and regression check; weekly maintenance and source-change publication instead of repeated timer retries.",
+      "last_seen_at": "2026-12-06T15:58:52Z",
+      "latest_observation": {
+        "incident_id": "rishon-reviewed-duplicate-blocks-pages",
+        "status": "regression",
+        "workflow_run": 47670116255,
+        "failed_commit": "6a7836d6bb98db9e7ece2c99f52de9c9e0bd5286",
+        "verified_source_blob": "98e15bcc223f629058b4ec9d4ef64e1120638585",
+        "unchanged_on_main": true,
+        "overlay_blob": "7fb9423bfca249d3613cb815fd764da1e1ecb40b",
+        "verification_paths": [
+          "scripts/test-event-integrity.cjs:141",
+          "events-preview/rishon-lezion/data/events.json",
+          "events-preview/shared/event-overlay.js"
+        ],
+        "assertion_count": 3,
+        "local_proof": {
+          "rishon_input": 2506,
+          "rishon_before": 3,
+          "rishon_after": 0,
+          "ashdod_input": 1304,
+          "ashdod_after": 0,
+          "all_seven_old_ids_resolve": true,
+          "each_source_id_retained": true,
+          "raw_ticket_offers_unchanged": true,
+          "date_time_venue_and_new_id_negative_tests": true
+        },
+        "groups": [
+          [
+            {
+              "id": "board_6bb909814248333e75",
+              "title": "Gennady Khazanov",
+              "date": "2027-01-26",
+              "time": "20:30",
+              "venue": "htrl",
+              "kind": "music",
+              "occ": "rishon-reviewed-20261206-0"
+            },
+            {
+              "id": "board_e507ed84cfda65ed7b",
+              "title": "Gennady Khazanov | היכל התרבות ראשון לציון",
+              "date": "2027-01-26",
+              "time": "20:30",
+              "venue": "htrl",
+              "kind": "music",
+              "occ": "rishon-reviewed-20261206-0"
+            }
+          ],
+          [
+            {
+              "id": "board_92076c57d007fc02e7",
+              "title": "אורן זוזל במופע סטנד אפ – קומדי בר",
+              "date": "2027-01-28",
+              "time": "21:30",
+              "venue": "htrl",
+              "kind": "standup",
+              "occ": "rishon-reviewed-20261206-1"
+            },
+            {
+              "id": "mevalim_ri_134387",
+              "title": "אורן זוזל במופע סטנדאפ",
+              "date": "2027-01-28",
+              "time": "21:30",
+              "venue": "htrl",
+              "kind": "standup",
+              "occ": "rishon-reviewed-20261206-1"
+            },
+            {
+              "id": "board_6257a6324aef9bbd8e",
+              "title": "אורן זוזל במופע סטנד אפ – קומדי בר",
+              "date": "2027-01-28",
+              "time": "21:30",
+              "venue": "htrl",
+              "kind": "standup",
+              "occ": "rishon-reviewed-20261206-1"
+            }
+          ],
+          [
+            {
+              "id": "rishon_friends_355bbe6758fd3f649b90",
+              "title": "דניאל סטיופין",
+              "date": "2027-03-11",
+              "time": "21:00",
+              "venue": "rishon_friends",
+              "kind": "standup",
+              "occ": "rishon-reviewed-20261206-2"
+            },
+            {
+              "id": "board_83203a24e9b9606ee4",
+              "title": "דניאל סטיופין (\"קופה ראשית\") - מופע סטנדאפ",
+              "date": "2027-03-11",
+              "time": "21:00",
+              "venue": "rishon_friends",
+              "kind": "standup",
+              "occ": "rishon-reviewed-20261206-2"
+            }
+          ]
+        ],
+        "authoritative_sources": [
+          {
+            "group": "Gennady Khazanov",
+            "url": "https://showman.co.il/e/hazanov-vechera-2027/",
+            "venue_and_time_confirmed": true
+          },
+          {
+            "group": "Oren Zuzal",
+            "url": "https://live.tickchak.co.il/standup/event/eAnReaAZj",
+            "venue_and_time_confirmed": true
+          },
+          {
+            "group": "Daniel Styopin",
+            "url": "https://www.leaan.co.il/events/e/7961",
+            "other_official": "https://friends-hist.co.il/show/דניאל-סטיופין/",
+            "venue_names_equivalent": true,
+            "ticket_sources_spell_street_number_differently": true,
+            "street_address_not_rewritten": true
+          }
+        ],
+        "separate_ofek_source_assertion_still_fails": true,
+        "not_deployed": true,
+        "next_action": "Check the current owner source, apply only these exact IDs and regenerate the six cache references, then run the full all-city integrity suite and verify the shared deployment publicly. Resolve the separate Ofek QA independently; do not bypass either check.",
+        "inbox": "ops/incident-response/inbox/20261206-rishon-three-exact-occurrences-shared-pages-gate.json",
+        "observed_at": "2026-12-06T16:10:30.078Z",
+        "runKey": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172.json"
+      },
+      "next_action": "Check the current owner source, apply only these exact IDs and regenerate the six cache references, then run the full all-city integrity suite and verify the shared deployment publicly. Resolve the separate Ofek QA independently; do not bypass either check."
     },
     {
       "id": "supermarket-out-of-window-start",
@@ -14916,7 +15042,7 @@
     {
       "id": "tlvnet-administrative-state-backup-write-failed-20261206",
       "fingerprint": "tlvnet/administrative-state/private-snapshot-upsert/backup_write_failed",
-      "status": "regression",
+      "status": "mitigated",
       "first_seen_at": "2026-12-06T07:48:51.579Z",
       "last_seen_at": "2026-12-06T14:44:10.313Z",
       "root_cause": "Runtime backup reached private Supabase snapshot upsert, which returned an error; exact database cause unavailable. Recent-news and source-configuration component markers have no error. Corrected targeted PostgreSQL log sample returned no rows; constraints read did not identify a violated constraint.",
@@ -14935,23 +15061,23 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-06/cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
       "source_inbox": "ops/incident-response/inbox/20261206-tlvnet-administrative-backup-write-cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
       "reported_runKey": "cdb5ba01-eef4-832e-b6bf-4e30b2d64c15",
-      "next_action": "Preserve last confirmed remote snapshot. Disambiguate Worker timeout or fetch/JSON failure using redacted function request metadata; no blind production replay or schema change.",
+      "next_action": "Retain confirmed remote generation and keep watching intermittent failures. Full restore remains unverified.",
       "latest_recovery": {
-        "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
-        "status": "mitigated",
         "component": "administrative-state",
-        "previous_error": "backup_write_failed",
-        "remote_created_at": "2026-12-06T08:23:28.252774+00:00",
-        "component_updated_at": "2026-12-06T08:23:38.782Z",
-        "checksum": "5da818102f23254745d9ddfd6b146f0454dcac2088d0a782eb34724f4d3cf471",
-        "remote_match_by_id_and_checksum": true,
-        "remote_format": "tlvnet-admin-recovery",
-        "underlying_cause_known": false,
-        "controller_retries": 0,
-        "full_backup_verified": false,
+        "status": "mitigated",
+        "component_updated_at": "2026-12-06T15:19:55.023Z",
+        "component_error": null,
+        "matching_remote": {
+          "created_at": "2026-12-06 15:19:45.038449+00",
+          "revision": 1796570376841,
+          "kind": "editorial-state"
+        },
+        "exact_id_and_checksum_match": true,
         "full_restore_verified": false,
-        "observed_at": "2026-12-06T08:40:30.963Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-06/60beb160-897c-832e-8f3f-f6c22705d7b2.json"
+        "stability_gate_not_started": true,
+        "observed_at": "2026-12-06T16:10:30.078Z",
+        "runKey": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172.json"
       }
     },
     {
@@ -15010,74 +15136,28 @@
     },
     {
       "id": "ashdod-huun-huur-tu-exact-occurrence-shared-pages-gate-20261206",
-      "status": "open",
+      "status": "mitigated",
       "classification": "verified_exact_occurrence_identity_collision",
       "root_cause": "Two source IDs for the same venue/date/time performance were not recognized by the release gate.",
       "first_seen_at": "2026-12-06T14:27:09Z",
       "last_seen_at": "2026-12-06T14:48:36Z",
-      "next_action": "Apply the exact-ID patch only through the existing release owner after rechecking hashes; bump the six overlay cache markers, run all city integrity and public assets checks including Ofek separately, then verify public Pages source marker. Never bypass the publication gate.",
+      "next_action": "Do not apply obsolete alias patch to a one-row candidate; independently verify shared public deployment when available.",
       "latest_observation": {
-        "incident_id": "ashdod-huun-huur-tu-exact-occurrence-shared-pages-gate-20261206",
-        "status": "open",
-        "current_main_overlay_blob": "7fb9423bfca249d3613cb815fd764da1e1ecb40b",
-        "current_main_event_blob": "bbe0dec2bdfeb833290558e2f83a0f1088bfcacc",
-        "exact_failing_source": "149cb9d189fc3cce826af61d5f0b9b43feeae369",
-        "runs_same_assertion_verified": [
-          47662983821,
-          47660770943,
-          47661110114
-        ],
-        "other_same_step_unconfirmed": [
-          47662500589,
-          47662407947
-        ],
-        "assertion": "ashdod has unresolved candidates before release, 1 vs 0",
-        "test": "scripts/test-event-integrity.cjs:141",
-        "pair": [
-          {
-            "event_id": "board_e005f01292b2f45d15",
-            "title": "Huun Huur Tu",
-            "category": "music",
-            "start_date": "2027-01-12",
-            "start_time": "20:00",
-            "venue": "המשכן לאמנויות הבמה אשדוד",
-            "purchase_url": "https://sababaevents.kartisim.co.il/announce/buy/214151",
-            "content_source_url": "https://sababa.events/he/event/huun-huur-tu-ce0ef25c-cbf8-523e-bf30-eab3c5d03ffd/ashdod/"
-          },
-          {
-            "event_id": "local_65617ebf57df69bce1c5a4",
-            "title": "HUUN HUUR TU — סיבוב הופעות גדול בישראל",
-            "category": "music",
-            "start_date": "2027-01-12",
-            "start_time": "20:00",
-            "venue": "המשכן לאמנויות הבמה - אשדוד..",
-            "purchase_url": "https://mishkan-ashdod.co.il/tickets.asp?showURL=8274",
-            "content_source_url": "https://www.mishkan-ashdod.co.il/event.asp?event=5747"
-          }
-        ],
-        "venue_listing": "https://www.mishkan-ashdod.co.il/mishkanmob/eventslist.asp",
-        "local_regression": {
-          "priorAshdodUnresolved": 1,
-          "afterAshdodUnresolved": 0,
-          "identityInputs": 1288,
-          "oldSourceIdsResolveToSameOccurrence": true,
-          "alternateOfferRetained": true,
-          "differentTimeDateVenueTitleAndIdRemainDistinct": true
-        },
-        "unreviewed_other_listing_time_excluded": true,
-        "shared_build_recovery_verified": false,
-        "patch_state": "isolated scope, no repo code or deployment mutations",
-        "next_action": "Apply the exact-ID patch only through the existing release owner after rechecking hashes; bump the six overlay cache markers, run all city integrity and public assets checks including Ofek separately, then verify public Pages source marker. Never bypass the publication gate.",
-        "inbox": "ops/incident-response/inbox/20261206-ashdod-huun-huur-tu-shared-pages-gate.json",
-        "observed_at": "2026-12-06T15:12:46.686Z",
-        "runKey": "e9e14979-d704-832a-8af5-36215964fc41",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-06/e9e14979-d704-832a-8af5-36215964fc41.json"
+        "prior_exact_pair_source_rows_now_one": true,
+        "latest_build_passed_ashdod_assertion_then_failed_rishon": true,
+        "isolated_count": 0,
+        "public_shared_release_not_verified": true,
+        "venue_canonical_record_not_in_exact_failed_input": true,
+        "no_reapply": true,
+        "observed_at": "2026-12-06T16:10:30.078Z",
+        "runKey": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172.json"
       },
       "evidence": "ops/tlvnet-stability/observations/2026-12-06/e9e14979-d704-832a-8af5-36215964fc41.json",
       "source_inbox": "ops/incident-response/inbox/20261206-ashdod-huun-huur-tu-shared-pages-gate.json"
     }
   ],
-  "last_review_runKey": "e9e14979-d704-832a-8af5-36215964fc41",
+  "last_review_runKey": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
