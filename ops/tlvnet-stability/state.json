@@ -17,7 +17,7 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-06T15:12:46.686Z",
+  "last_observation_at": "2026-12-06T16:10:30.078Z",
   "last_daily_summary_at": "2026-12-05T16:32:39Z",
   "observations": [
     {
@@ -1945,6 +1945,46 @@
         "older_unresolved_preserved": true
       },
       "historical_pending_retained": true
+    },
+    {
+      "at": "2026-12-06T16:10:30.078Z",
+      "run_id": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172",
+      "status": "rishon_new_gate_regression_isolated_test_passed_tlv_admin_component_recovered",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-06/8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172.json",
+      "inbox": {
+        "new": [
+          {
+            "path": "ops/incident-response/inbox/47666180509-1.json",
+            "sha": "fd0fd111397082a3df39d42c17ea63681fa016f9"
+          },
+          {
+            "path": "ops/incident-response/inbox/47669265361-1.json",
+            "sha": "1d345655532c22fb628c7eaa2d0c0e131ee1f77d"
+          },
+          {
+            "path": "ops/incident-response/inbox/47669372182-1.json",
+            "sha": "c31c704d693a6985a5bcebfa635295cc00c6a66f"
+          },
+          {
+            "path": "ops/incident-response/inbox/47669968534-1.json",
+            "sha": "89d4969f2d18fa3239cd7715e755432a77b19d10"
+          },
+          {
+            "path": "ops/incident-response/inbox/47670035529-1.json",
+            "sha": "556ab7ac9b53a81c49ec731a8ff2c658582896a6"
+          },
+          {
+            "path": "ops/incident-response/inbox/47670116255-1.json",
+            "sha": "08a98863ca00ca26b4c56253ca6fffeaccd66ed4"
+          },
+          {
+            "path": "ops/incident-response/inbox/20261206-rishon-three-exact-occurrences-shared-pages-gate.json",
+            "sha": "f076e460a9c962bfca69fa5449396e78b97a0db8"
+          }
+        ],
+        "older_unresolved_preserved": true
+      },
+      "historical_pending_retained": true
     }
   ],
   "remaining": [
@@ -1965,16 +2005,16 @@
   "daily_summary_status": "ready_for_controller_delivery",
   "access_request": "BACKUP_ACCESS_REQUEST_20261115.md",
   "latest_controller_observation": {
-    "observed_at": "2026-12-06T15:12:46.686Z",
-    "runKey": "e9e14979-d704-832a-8af5-36215964fc41",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/e9e14979-d704-832a-8af5-36215964fc41.json",
+    "observed_at": "2026-12-06T16:10:30.078Z",
+    "runKey": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172.json",
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "run_id": "e9e14979-d704-832a-8af5-36215964fc41",
-    "started_at": "2026-12-06T15:03:48.190656Z",
-    "scheduled_for": "2026-12-06T14:35:00Z",
+    "run_id": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172",
+    "started_at": "2026-12-06T16:03:34.368758Z",
+    "scheduled_for": "2026-12-06T15:35:00Z",
+    "status": "rishon_new_gate_regression_isolated_test_passed_tlv_admin_component_recovered",
     "policy_version": "2026-11-15/1.2",
-    "private_definition_revision": 5,
-    "status": "shared_pages_exact_duplicate_diagnosed_and_isolated_fix_passed"
+    "private_definition_revision": 5
   },
   "latest_contact_repair": {
     "status": "fixed_verified",
@@ -2035,7 +2075,7 @@
     ]
   },
   "last_observation": "ops/tlvnet-stability/observations/2026-12-06/ee7a7fb1-e948-832e-8ec1-26604228311a.json",
-  "updated_at": "2026-12-06T15:12:46.686Z",
+  "updated_at": "2026-12-06T16:10:30.078Z",
   "latest_daily_summary": {
     "at": "2026-12-05T16:32:39Z",
     "date_local": "2026-12-05",
@@ -2336,8 +2376,8 @@
       "full_restore_not_verified": true
     },
     "full_offsite_and_restored_live_production_unverified": true,
-    "observed_at": "2026-12-06T15:12:46.686Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/e9e14979-d704-832a-8af5-36215964fc41.json",
+    "observed_at": "2026-12-06T16:10:30.078Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172.json",
     "gates": {
       "automated_full_offsite_backup": "not_verified",
       "full_production_data_restore": "actual_d1_r2_data_restored_running_site_not_verified",
@@ -2346,14 +2386,19 @@
     },
     "admin_state_write": {
       "component": "administrative-state",
-      "status": "regression",
-      "latest_error": "backup_write_failed",
-      "latest_failure_at": "2026-12-06T14:44:10.313Z",
-      "last_good_remote": "2026-12-06 14:23:27.609694+00",
-      "checksum_present": true,
-      "full_restore_verified": false
+      "status": "mitigated",
+      "component_updated_at": "2026-12-06T15:19:55.023Z",
+      "component_error": null,
+      "matching_remote": {
+        "created_at": "2026-12-06 15:19:45.038449+00",
+        "revision": 1796570376841,
+        "kind": "editorial-state"
+      },
+      "exact_id_and_checksum_match": true,
+      "full_restore_verified": false,
+      "stability_gate_not_started": true
     },
-    "runKey": "e9e14979-d704-832a-8af5-36215964fc41"
+    "runKey": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172"
   },
   "latest_verified_news": {
     "url": "https://tlvnet.com/news/levinsky-chelnov-savidor-night-works-20261206",
@@ -2550,15 +2595,15 @@
       "oldest_updated_at": null
     },
     "new_threshold_violations": 0,
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/e9e14979-d704-832a-8af5-36215964fc41.json",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172.json",
     "latest_staging_sample": {
-      "checked_at": "2026-12-06 15:08:45.502893+00",
+      "checked_at": "2026-12-06 16:04:24.238605+00",
       "health": {
         "handoff_failed": 3,
         "last_backup_at": "2026-12-06T01:15:00.018743+00:00",
         "last_migration": "20261202_080000_desk_direct",
         "failed_backups_7d": 0,
-        "hours_since_backup": 13.895967819444444,
+        "hours_since_backup": 14.823394406111111,
         "autopublish_enabled": false,
         "handoff_stuck_over_2h": 0
       },
@@ -2576,10 +2621,10 @@
       ],
       "reconciliation": {
         "jobid": 2,
-        "runid": 1505,
+        "runid": 1511,
         "status": "succeeded",
-        "end_time": "2026-12-06T15:00:00.100804+00:00",
-        "start_time": "2026-12-06T15:00:00.090823+00:00"
+        "end_time": "2026-12-06T16:00:00.145799+00:00",
+        "start_time": "2026-12-06T16:00:00.109058+00:00"
       },
       "herzliya_queue": {
         "count": 0,
@@ -2587,8 +2632,8 @@
         "oldest_updated_at": null
       }
     },
-    "observed_at": "2026-12-06T15:12:46.686Z",
-    "runKey": "e9e14979-d704-832a-8af5-36215964fc41"
+    "observed_at": "2026-12-06T16:10:30.078Z",
+    "runKey": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172"
   },
   "latest_verified_culture": {
     "owner_run_id": "ddeda95c-ec24-8325-ab24-b006e6f1a7cc",
@@ -2707,17 +2752,25 @@
     "pending_image": 1
   },
   "latest_investigation_draft_observation": {
-    "observed_at": "2026-11-28T09:16:49.678Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-11-28/000c7557-396c-832c-bc47-8bd3e9cb648c.json",
     "task_id": "Automation_c1b175347cc481918eaba3cbaf3582d2",
-    "state": "research_draft",
-    "cover_retained": true,
-    "case_file": "libfile_21b4f5e8f1ec8191a58410b754dc01f3",
-    "remaining": [
-      "Current municipal scope and enforcement data",
-      "Suitable licensed image selection"
-    ],
-    "library_read_through_line": 81
+    "run_id": "f3f47fcd-a684-8326-9c79-0c3985ef2990",
+    "status": "completed",
+    "result_run_id": "f3f47fcd-a684-8326-9c79-0c3985ef2990",
+    "result_matches_run_id": true,
+    "started_at": "2026-12-06T08:34:37.496308Z",
+    "scheduled_for": "2026-12-06T08:00:00Z",
+    "latest_public_lead": "rabin-square-street-access-20261202",
+    "public_lead_at_local": "2026-12-02T14:40:00+02:00",
+    "public_url": "https://tlvnet.com/news/rabin-square-street-access-20261202",
+    "section_url": "https://tlvnet.com/news/bli-heshbon",
+    "owner_latest_reported_no_publication": true,
+    "central_bus_station_research_only": true,
+    "needs_field_verification_and_responses_per_owner": true,
+    "not_an_editorial_approval_request": true,
+    "controller_did_not_publish": true,
+    "observed_at": "2026-12-06T16:10:30.078Z",
+    "runKey": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172.json"
   },
   "latest_public_section_readback": {
     "source_metadata": {
@@ -2967,8 +3020,8 @@
     "last_owner_run_id": "390fa24c-be10-8331-99c8-ddf6f9dfc56b",
     "last_new_live_at": "2026-12-04T07:37:17.785534+00:00",
     "last_new_magazine_at": "2026-11-07T18:00:12.650340+00:00",
-    "observed_at": "2026-12-06T15:12:46.686Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/e9e14979-d704-832a-8af5-36215964fc41.json",
+    "observed_at": "2026-12-06T16:10:30.078Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172.json",
     "routes_live": true,
     "after_today": 1,
     "after_today_changed_only_by_local_date_rollover": false,
@@ -2978,7 +3031,7 @@
     "source_runKey": "culture-20261206-e02db836-6017-4984-a2c2-1de16b3b3736",
     "new_recovery_claimed": false,
     "verification": "Both public routes read through web; no new publication counted.",
-    "runKey": "e9e14979-d704-832a-8af5-36215964fc41",
+    "runKey": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172",
     "prior_evidence": "ops/tlvnet-stability/observations/2026-12-06/dcdb1786-074c-832a-afd5-a7df9fcfde60.json",
     "public_routes_checked": true,
     "upcoming_7d": 2,
@@ -3174,39 +3227,39 @@
     "evidence": "ops/tlvnet-stability/observations/2026-12-02/5ee81d90-f554-8322-9586-51186577dcac.json"
   },
   "latest_observation": {
-    "at": "2026-12-06T15:12:46.686Z",
-    "run_id": "e9e14979-d704-832a-8af5-36215964fc41",
-    "status": "shared_pages_exact_duplicate_diagnosed_and_isolated_fix_passed",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-06/e9e14979-d704-832a-8af5-36215964fc41.json",
+    "at": "2026-12-06T16:10:30.078Z",
+    "run_id": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172",
+    "status": "rishon_new_gate_regression_isolated_test_passed_tlv_admin_component_recovered",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-06/8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172.json",
     "inbox": {
       "new": [
         {
-          "path": "ops/incident-response/inbox/47656576927-1.json",
-          "sha": "30c25abb0d817b4243f51fff6b310ea897955856"
+          "path": "ops/incident-response/inbox/47666180509-1.json",
+          "sha": "fd0fd111397082a3df39d42c17ea63681fa016f9"
         },
         {
-          "path": "ops/incident-response/inbox/47660770943-1.json",
-          "sha": "9be54d6e9d682537522b0fee67d23826f6c034a5"
+          "path": "ops/incident-response/inbox/47669265361-1.json",
+          "sha": "1d345655532c22fb628c7eaa2d0c0e131ee1f77d"
         },
         {
-          "path": "ops/incident-response/inbox/47661110114-1.json",
-          "sha": "a8801b9f468c5d75f7f86ad71601ef58688f2ce8"
+          "path": "ops/incident-response/inbox/47669372182-1.json",
+          "sha": "c31c704d693a6985a5bcebfa635295cc00c6a66f"
         },
         {
-          "path": "ops/incident-response/inbox/47661601303-1.json",
-          "sha": "dbc2155ff252d0b06443e31a16117ccd08951c38"
+          "path": "ops/incident-response/inbox/47669968534-1.json",
+          "sha": "89d4969f2d18fa3239cd7715e755432a77b19d10"
         },
         {
-          "path": "ops/incident-response/inbox/47662500589-1.json",
-          "sha": "4e1de7eb4175307c8634d5b4281be2e42ca57402"
+          "path": "ops/incident-response/inbox/47670035529-1.json",
+          "sha": "556ab7ac9b53a81c49ec731a8ff2c658582896a6"
         },
         {
-          "path": "ops/incident-response/inbox/47662983821-1.json",
-          "sha": "d7c166b032b1f1a8390f29746ade5f1edefcb4ce"
+          "path": "ops/incident-response/inbox/47670116255-1.json",
+          "sha": "08a98863ca00ca26b4c56253ca6fffeaccd66ed4"
         },
         {
-          "path": "ops/incident-response/inbox/20261206-ashdod-huun-huur-tu-shared-pages-gate.json",
-          "sha": "afecd289b50e93612facbfce233b3e064963aa66"
+          "path": "ops/incident-response/inbox/20261206-rishon-three-exact-occurrences-shared-pages-gate.json",
+          "sha": "f076e460a9c962bfca69fa5449396e78b97a0db8"
         }
       ],
       "older_unresolved_preserved": true
