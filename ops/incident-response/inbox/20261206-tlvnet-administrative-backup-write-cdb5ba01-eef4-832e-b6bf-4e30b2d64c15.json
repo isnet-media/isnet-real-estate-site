@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "run_id": "cdb5ba01-eef4-832e-b6bf-4e30b2d64c15",
+  "runKey": "cdb5ba01-eef4-832e-b6bf-4e30b2d64c15",
+  "created_at": "2026-12-06T07:53:26.551Z",
+  "site": "TLVNET",
+  "status": "open",
+  "evidence": "ops/tlvnet-stability/observations/2026-12-06/cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
+  "component": "administrative-state",
+  "error": "backup_write_failed",
+  "observed_at": "2026-12-06T07:48:51.579Z",
+  "checksum": "79ad824c16acad644c7e8b3a725f16905df1ccce4abd1cccc90f1ac959915ccb",
+  "last_remote_nonzero_revision_snapshot_at": "2026-12-06T07:07:43.501552+00:00",
+  "diagnosis": "Runtime backup reached private Supabase snapshot upsert, which returned an error; exact database cause unavailable. Recent-news and source-configuration component markers have no error. Corrected targeted PostgreSQL log sample returned no rows; constraints read did not identify a violated constraint.",
+  "repair_attempts": 0,
+  "next_action": "Investigate exact private function/database write error before one targeted repair. Preserve prior good snapshots and permissions; no blind replay, DDL, new key or whole-site redeploy."
+}
