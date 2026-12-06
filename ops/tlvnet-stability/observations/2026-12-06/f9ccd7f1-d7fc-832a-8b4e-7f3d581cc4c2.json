@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "run_id": "f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2",
+  "runKey": "f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2",
+  "started_at": "2026-12-06T16:23:35.095972Z",
+  "scheduled_for": "2026-12-06T16:35:00Z",
+  "observed_at": "2026-12-06T16:28:31.680Z",
+  "status": "admin_backup_statement_timeout_diagnosed",
+  "policy_version": "2026-11-15/1.2",
+  "policy": {
+    "revision": 5,
+    "full_text": true,
+    "receipt_at": "2026-12-06 16:24:25.321357+00"
+  },
+  "actions": {
+    "watermark": "2026-12-06T15:59:58Z",
+    "same_timestamp_ids": [
+      47670286042
+    ],
+    "complete": true,
+    "new_rows": 0,
+    "failed_rows": [],
+    "pending_run_ids": []
+  },
+  "inbox": {
+    "new": [
+      {
+        "path": "ops/incident-response/inbox/20261206-tlvnet-admin-snapshot-statement-timeout.json",
+        "sha": "55ff3187c1a035c8b67032d1a3d917be094d19fc"
+      }
+    ],
+    "older_unresolved_preserved": true
+  },
+  "desk_staging": {
+    "checked_at": "2026-12-06 16:24:49.416863+00",
+    "health": {
+      "handoff_failed": 3,
+      "last_backup_at": "2026-12-06T01:15:00.018743+00:00",
+      "last_migration": "20261202_080000_desk_direct",
+      "failed_backups_7d": 0,
+      "hours_since_backup": 15.1637217,
+      "autopublish_enabled": false,
+      "handoff_stuck_over_2h": 0
+    },
+    "backups": [
+      {
+        "ok": true,
+        "kind": "db",
+        "created_at": "2026-12-06T02:41:05.306565+00:00"
+      },
+      {
+        "ok": true,
+        "kind": "media",
+        "created_at": "2026-12-06T03:12:23.225654+00:00"
+      }
+    ],
+    "reconciliation": {
+      "jobid": 2,
+      "runid": 1513,
+      "status": "succeeded",
+      "end_time": "2026-12-06T16:20:00.089745+00:00",
+      "start_time": "2026-12-06T16:20:00.081788+00:00"
+    },
+    "herzliya_queue": {
+      "count": 0,
+      "oldest_created_at": null,
+      "oldest_updated_at": null
+    }
+  },
+  "backup": {
+    "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
+    "status": "regression",
+    "component": "administrative-state",
+    "latest_failure_at": "2026-12-06T16:24:14.600Z",
+    "runtime_error": "backup_unreachable",
+    "latest_confirmed_remote": {
+      "kind": "editorial-state",
+      "revision": 1796570376841,
+      "created_at": "2026-12-06 15:19:45.038449+00",
+      "checksum_present": true
+    },
+    "evidence_details": {
+      "db_statement_timeouts": [
+        "2026-12-06 16:23:37.560000000",
+        "2026-12-06 16:24:24.926000000"
+      ],
+      "failure_edge": {
+        "db_query_inserts": 0,
+        "db_query_targets_snapshot": 0,
+        "db_state": "",
+        "duration_ms": "18768",
+        "edge_status": "503",
+        "request_bytes": "12777086",
+        "source": "function_edge_logs",
+        "ts": "2026-12-06 16:23:38.128000000"
+      },
+      "success_edge": {
+        "db_query_inserts": 0,
+        "db_query_targets_snapshot": 0,
+        "db_state": "",
+        "duration_ms": "17483",
+        "edge_status": "200",
+        "request_bytes": "12776254",
+        "source": "function_edge_logs",
+        "ts": "2026-12-06 15:19:55.021000000"
+      },
+      "previous_snapshot_sizes": [
+        {
+          "created_at": "2026-12-06 15:19:45.038449+00",
+          "stored_bytes": 4257467,
+          "logical_text_bytes": 12864377
+        },
+        {
+          "created_at": "2026-12-06 14:23:27.609694+00",
+          "stored_bytes": 4257330,
+          "logical_text_bytes": 12863510
+        },
+        {
+          "created_at": "2026-12-06 10:23:26.651312+00",
+          "stored_bytes": 4256690,
+          "logical_text_bytes": 12860074
+        }
+      ]
+    },
+    "diagnosis": "PostgreSQL cancelled two inserts into the administrative snapshot table due to statement timeout. An approximately 12.8 MB request returned HTTP 503 after 18.8 seconds; a similar successful request took 17.5 seconds. No end-to-end request ID proves attribution of every invocation. Underlying slow database operation not profiled.",
+    "next_action": "Reproduce on staging with synthetic snapshots of representative size and compare database write time, waits and idempotent dedup. Verify a staged recovery before attempting a supported backup-only change. Keep confirmed generations and do not just increase the timeout.",
+    "no_full_restore_proof": true,
+    "source_inbox": "ops/incident-response/inbox/20261206-tlvnet-admin-snapshot-statement-timeout.json"
+  },
+  "tlvnet": {
+    "version": 879,
+    "source_commit": "8e55da048319593686a9b8740c99c82ce31cd9f6",
+    "deployment_id": "appgdep_6b1510a76984819184c1987f91643462",
+    "terminal_status": "succeeded",
+    "worker_log_rows": 13,
+    "error_rate_not_established": true,
+    "night": {
+      "routes": [
+        "https://tlvnet.com/night/",
+        "https://tlvnet.com/night/sections/tonight"
+      ],
+      "future_7d": 2,
+      "after_today": 1,
+      "owner_run_id": "390fa24c-be10-8331-99c8-ddf6f9dfc56b"
+    },
+    "carried_pending": {
+      "news": 2,
+      "consumer": 1,
+      "news_deadlines_local": [
+        "2026-12-06T19:00:00+02:00",
+        "2026-12-10T17:00:00+02:00"
+      ],
+      "stale_content_not_replayed": true
+    }
+  },
+  "owner_checks": [
+    {
+      "task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+      "run_id": "2677eea1-5fb4-8322-a677-e3f36e8a5ca9",
+      "status": "completed",
+      "result_run_id": "2677eea1-5fb4-8322-a677-e3f36e8a5ca9",
+      "result_matches_run_id": true
+    },
+    {
+      "task_id": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
+      "run_id": "83d53e05-03a8-832e-bb96-45c77b70cb5f",
+      "status": "completed",
+      "result_run_id": "83d53e05-03a8-832e-bb96-45c77b70cb5f",
+      "result_matches_run_id": true
+    },
+    {
+      "task_id": "Automation_845f7ef0033c8191b7490e0dc5748754",
+      "run_id": "86f4524b-bb48-8321-8a03-45d787e66472",
+      "status": "completed",
+      "result_run_id": "86f4524b-bb48-8321-8a03-45d787e66472",
+      "result_matches_run_id": true
+    },
+    {
+      "task_id": "Automation_e2f02000cdf4819190022b85f4391076",
+      "run_id": "b3582b6b-2780-8332-b23e-f8432f1fd84b",
+      "status": "completed",
+      "result_run_id": "b3582b6b-2780-8332-b23e-f8432f1fd84b",
+      "result_matches_run_id": true
+    },
+    {
+      "task_id": "Automation_53543605ce188191ba90f3f1979203dc",
+      "run_id": "390fa24c-be10-8331-99c8-ddf6f9dfc56b",
+      "status": "completed",
+      "result_run_id": "390fa24c-be10-8331-99c8-ddf6f9dfc56b",
+      "result_matches_run_id": true
+    },
+    {
+      "task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
+      "run_id": "a55ff9e7-b63c-8328-8928-b5f77e60b2b9",
+      "status": "completed",
+      "result_run_id": "a55ff9e7-b63c-8328-8928-b5f77e60b2b9",
+      "result_matches_run_id": true
+    },
+    {
+      "task_id": "Automation_a32c48a7ae848191a5769078a5c74a09",
+      "run_id": "c7c3841b-74a8-8323-aac9-aa0d632a7b8d",
+      "status": "completed",
+      "result_run_id": "c7c3841b-74a8-8323-aac9-aa0d632a7b8d",
+      "result_matches_run_id": true
+    },
+    {
+      "task_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "run_id": "da9ac8de-99e8-8324-a7b8-96c55a0faeb5",
+      "status": "completed",
+      "result_run_id": "da9ac8de-99e8-8324-a7b8-96c55a0faeb5",
+      "result_matches_run_id": true
+    },
+    {
+      "task_id": "Automation_82add5edecd8819197814e83bac85a75",
+      "run_id": "61213b41-3054-832d-a086-96326caa9bb2",
+      "status": "completed",
+      "result_run_id": "61213b41-3054-832d-a086-96326caa9bb2",
+      "result_matches_run_id": true
+    },
+    {
+      "task_id": "Automation_c1b175347cc481918eaba3cbaf3582d2",
+      "run_id": "f3f47fcd-a684-8326-9c79-0c3985ef2990",
+      "status": "completed",
+      "result_run_id": "f3f47fcd-a684-8326-9c79-0c3985ef2990",
+      "result_matches_run_id": true
+    },
+    {
+      "task_id": "Automation_09c630803fe481919ccd2f476f0d6916",
+      "run_id": "cb00e89e-d764-8324-952a-ab3260bd015c",
+      "status": "completed",
+      "result_run_id": "cb00e89e-d764-8324-952a-ab3260bd015c",
+      "result_matches_run_id": true
+    },
+    {
+      "task_id": "Automation_fa808d30470c8191b3eb981f197bbb1d",
+      "run_id": "cdc90dbd-59a8-8323-b041-57d3749be908",
+      "status": "completed",
+      "result_run_id": "cdc90dbd-59a8-8323-b041-57d3749be908",
+      "result_matches_run_id": true
+    },
+    {
+      "task_id": "Automation_9776808c73848191a9d748dd09315960",
+      "run_id": "f9ccd7f1-d7fc-832a-8b4e-7f3d581cc4c2",
+      "status": "in_progress",
+      "result_run_id": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172",
+      "result_matches_run_id": false
+    }
+  ],
+  "social": {
+    "new_rows": [],
+    "d1_tail_reached": true,
+    "resends": 0
+  },
+  "shared_pages": {
+    "next_action_unchanged": true,
+    "new_public_release_verified": false,
+    "prior_local_fix_evidence": "ops/tlvnet-stability/observations/2026-12-06/8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172.json"
+  },
+  "qualification_started": false,
+  "no_schedule_permissions_or_agent_changes": true
+}
