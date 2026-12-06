@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T21:36:39.000Z",
+  "updated_at": "2026-12-06T22:29:02.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -14290,7 +14290,7 @@
       "root_cause": "The expanded upload archive, including TAR padding, exceeded the provider's 256 MiB limit.",
       "current_evidence": "Archive accepted and deployed; live custom-domain content, card placement and dispatch endpoint verified.",
       "source_report": "ops/incident-response/inbox/20261202-site-archive-expanded-limit-ded63f13.json",
-      "next_action": "Generate a verified map from the exact compiled public assets and use it in both public fallback and static backup, with original path/checksum untouched. Verify end-to-end archive size and isolated restore before a release through the current owner.",
+      "next_action": "Compare GET, HEAD, Range and conditional responses with canonical assets in a stable preview, verify fresh private source before packaging, measure the exact bundle again and leave production publication to the existing owner path. Maintain full restore separately.",
       "observed_at": "2026-12-03T20:25:28Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-03/8e25992a-0834-832a-a209-1f71b9d0eb57.json",
       "latest_observation": {
@@ -14321,7 +14321,7 @@
         "permanent_fix_verified": false
       },
       "change": "Compress copied specialist-ledger bytes in the Worker module at build time; lazy unpacking preserves all source records and agent dispatch inputs; no change to media or editorial data.",
-      "last_seen_at": "2026-12-06T21:36:39.000Z",
+      "last_seen_at": "2026-12-06T22:29:02.000Z",
       "latest_prototype_observation": {
         "incident_id": "tlvnet-site-archive-expanded-256mib",
         "status": "isolated_prototype_verified_not_released",
@@ -14457,47 +14457,43 @@
         "evidence": "ops/tlvnet-stability/observations/2026-12-06/f95983ef-3afc-8326-b67a-44377ac0cffb.json"
       },
       "latest_isolated_build_probe": {
-        "status": "isolated_build_not_packaged",
-        "candidate_base": "7c21624f3da5e70d97a57d9d5dc9fac89ceaf665",
-        "base_verified_last_cycle_unchanged_native_production_version": true,
-        "aliases": 94,
-        "duplicate_payload_bytes": 9409980,
-        "fixture_tar_estimated_reduction_bytes": 9479168,
-        "full_candidate_tar_measured": false,
-        "public_urls_preserved_in_fixture": true,
-        "public_get_head_range_conditional_fixture_passed": true,
-        "backup_requested_original_path_sha_preserved_in_fixture": true,
-        "source_gzip_bytes": 8191541,
-        "source_restore_verified_files": 1991,
-        "source_index_retains_external_assets": 1294,
-        "source_cap_bytes": 8388608,
-        "full_framework_build_not_run": true,
-        "full_framework_dependencies_available": true,
+        "incident_id": "tlvnet-site-archive-expanded-256mib",
+        "verified_base_checkout": "7c21624f3da5e70d97a57d9d5dc9fac89ceaf665",
+        "fresh_private_branch_head_unverified_this_cycle": true,
+        "previously_accepted_live_archive_bytes": 265041920,
+        "prior_rejected_expanded_bytes": 274556888,
+        "compressed_bytes": 225456828,
+        "expanded_tar_bytes": 267274240,
+        "expanded_cap_bytes": 268435456,
+        "expanded_headroom_bytes": 1161216,
+        "archive_sha256": "2becd98aa2622765075201087aa09dbe477d2ca57ee2bd7cde15e44dbdfd0332",
+        "archive_entries": 2468,
+        "official_local_packager_completed": true,
+        "preparation_fingerprinted": true,
+        "framework_build_passed": true,
+        "omitted_exact_duplicate_payloads": 94,
+        "omitted_payload_bytes": 9409980,
+        "canonical_archived_hashes_verified": 59,
+        "all_aliases_embedded_in_worker": true,
+        "source_gzip_bytes": 8172062,
+        "source_gzip_cap_bytes": 8388608,
+        "isolated_source_restore_files": 1991,
+        "external_assets_index_count": 1294,
+        "static_backup_regression_passed": true,
+        "asset_stub_protocol_tests_passed": true,
+        "compiled_runtime": {
+          "alias_and_canonical_get_status": 200,
+          "alias_head_status": 200,
+          "alias_range_expected_206_observed_200": true,
+          "canonical_range_status": null,
+          "followup_parity_preview_not_ready_during_probe": true,
+          "live_protocol_compatibility_not_certified": true
+        },
         "production_changed": false,
-        "implementation": "Plan exact-byte same-extension public image aliases before the Worker build. Resolve at the static fallback and static backup without changing auth routes or original backup keys. Omit duplicate output files only if both built files still match. Use extension-grouped source compression. Re-run framework build and unpackaged asset/provider compatibility checks on fresh owner source before release.",
-        "foundation_passed": true,
-        "without_python": {
-          "exit_code": 1,
-          "first_mismatched_file": "data/neighborhoods/coverage-plan.json",
-          "hash_entries": 2562,
-          "actual_mismatches": 793,
-          "missing": 0,
-          "lfs_pointer_mismatches": 0,
-          "representative_mismatches_verified_against_tracked_bytes": 2
-        },
-        "with_isolated_python": {
-          "dependency_setup_succeeded": true,
-          "exit_code": 124,
-          "timeout_seconds": 150,
-          "last_completed_step": "prepare-social-follow.mjs",
-          "full_public_snapshot_regenerated": false,
-          "framework_compiled": false,
-          "exact_archive_measured": false
-        },
-        "next": "Run isolated preparation and framework as separately timed stages with the approved Python dependency. Verify the prepared manifest, measure the provider package and test both public alias serving and backup readback with the actual bundle. Do not upload a candidate without bounds and owner synchronization.",
-        "observed_at": "2026-12-06T21:36:39.000Z",
-        "runKey": "d6774297-3124-8326-98b1-3144ea41a7fe",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-06/d6774297-3124-8326-98b1-3144ea41a7fe.json"
+        "next": "Compare GET, HEAD, Range and conditional responses with canonical assets in a stable preview, verify fresh private source before packaging, measure the exact bundle again and leave production publication to the existing owner path. Maintain full restore separately.",
+        "observed_at": "2026-12-06T22:29:02.000Z",
+        "runKey": "e96ca51a-1600-8326-a745-9ff336f3d2e3",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/e96ca51a-1600-8326-a745-9ff336f3d2e3.json"
       }
     },
     {
@@ -15592,7 +15588,7 @@
       "source_inbox": "ops/incident-response/inbox/20261206-ashdod-huun-huur-tu-shared-pages-gate.json"
     }
   ],
-  "last_review_runKey": "d6774297-3124-8326-98b1-3144ea41a7fe",
+  "last_review_runKey": "e96ca51a-1600-8326-a745-9ff336f3d2e3",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
