@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T22:29:02.000Z",
+  "updated_at": "2026-12-06T23:18:55.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -14290,7 +14290,7 @@
       "root_cause": "The expanded upload archive, including TAR padding, exceeded the provider's 256 MiB limit.",
       "current_evidence": "Archive accepted and deployed; live custom-domain content, card placement and dispatch endpoint verified.",
       "source_report": "ops/incident-response/inbox/20261202-site-archive-expanded-limit-ded63f13.json",
-      "next_action": "Compare GET, HEAD, Range and conditional responses with canonical assets in a stable preview, verify fresh private source before packaging, measure the exact bundle again and leave production publication to the existing owner path. Maintain full restore separately.",
+      "next_action": "Before release, verify the private source head, rebuild/re-measure the exact current candidate with margin under the cap, and obtain terminal hosted readback through the existing release path. Do not promote this isolated archive or treat code-only recovery as a full restore.",
       "observed_at": "2026-12-03T20:25:28Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-03/8e25992a-0834-832a-a209-1f71b9d0eb57.json",
       "latest_observation": {
@@ -14321,7 +14321,7 @@
         "permanent_fix_verified": false
       },
       "change": "Compress copied specialist-ledger bytes in the Worker module at build time; lazy unpacking preserves all source records and agent dispatch inputs; no change to media or editorial data.",
-      "last_seen_at": "2026-12-06T22:29:02.000Z",
+      "last_seen_at": "2026-12-06T23:18:55.000Z",
       "latest_prototype_observation": {
         "incident_id": "tlvnet-site-archive-expanded-256mib",
         "status": "isolated_prototype_verified_not_released",
@@ -14482,18 +14482,43 @@
         "static_backup_regression_passed": true,
         "asset_stub_protocol_tests_passed": true,
         "compiled_runtime": {
-          "alias_and_canonical_get_status": 200,
-          "alias_head_status": 200,
-          "alias_range_expected_206_observed_200": true,
-          "canonical_range_status": null,
-          "followup_parity_preview_not_ready_during_probe": true,
-          "live_protocol_compatibility_not_certified": true
+          "fresh_probe": true,
+          "exact_archive_sha256_verified_before_preview": true,
+          "local_only": true,
+          "get_pairs_verified": 94,
+          "protocol_pairs": [
+            {
+              "mode": "HEAD",
+              "alias": 200,
+              "canonical": 200,
+              "body_and_headers_equal": true,
+              "count": 8
+            },
+            {
+              "mode": "Range",
+              "alias": 200,
+              "canonical": 200,
+              "body_and_headers_equal": true,
+              "count": 8
+            },
+            {
+              "mode": "Conditional",
+              "alias": 304,
+              "canonical": 304,
+              "body_and_headers_equal": true,
+              "count": 8
+            }
+          ],
+          "documented_provider_range_behavior_matches_sample": true,
+          "documentation_url": "https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/",
+          "hosted_preview_or_production_not_certified": true
         },
         "production_changed": false,
-        "next": "Compare GET, HEAD, Range and conditional responses with canonical assets in a stable preview, verify fresh private source before packaging, measure the exact bundle again and leave production publication to the existing owner path. Maintain full restore separately.",
-        "observed_at": "2026-12-06T22:29:02.000Z",
-        "runKey": "e96ca51a-1600-8326-a745-9ff336f3d2e3",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-06/e96ca51a-1600-8326-a745-9ff336f3d2e3.json"
+        "next": "Before release, verify the private source head, rebuild/re-measure the exact current candidate with margin under the cap, and obtain terminal hosted readback through the existing release path. Do not promote this isolated archive or treat code-only recovery as a full restore.",
+        "status": "isolated_packaged_candidate_passed_asset_parity",
+        "observed_at": "2026-12-06T23:18:55.000Z",
+        "runKey": "c9d5204f-1f14-8326-b9f1-134664600091",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/c9d5204f-1f14-8326-b9f1-134664600091.json"
       }
     },
     {
@@ -15588,7 +15613,7 @@
       "source_inbox": "ops/incident-response/inbox/20261206-ashdod-huun-huur-tu-shared-pages-gate.json"
     }
   ],
-  "last_review_runKey": "e96ca51a-1600-8326-a745-9ff336f3d2e3",
+  "last_review_runKey": "c9d5204f-1f14-8326-b9f1-134664600091",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
