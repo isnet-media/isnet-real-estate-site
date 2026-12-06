@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T08:40:30.963Z",
+  "updated_at": "2026-12-06T09:50:25.707Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -11449,10 +11449,10 @@
           "owner_run_id": "3b768cea-8044-8332-a48c-e6f26c66f1f8"
         }
       ],
-      "status": "regression",
+      "status": "mitigated",
       "classification": "writer_lease",
       "root_cause": "Production read-only evidence shows an unexpired active Desk claim 11 with no live URL linked to published and acknowledged culture article 129. In its latest exact result the local writer reported a null lease. The underlying claim-finalization defect was not reproduced.",
-      "next_action": "The Desk owner fixes assignment closure and reconciles a known live URL to prevent duplicate publication. Assignment expiry alone is not a fix.",
+      "next_action": "Confirm a new eligible article succeeds in the regular writer run, including public home/section proof. Leave the expired historical version mismatch untouched until exact version proof.",
       "last_seen_at": "2026-12-06T06:47:30.877Z",
       "evidence": "ops/tlvnet-stability/observations/2026-11-27/e1e7bd73-82e4-8330-8432-8811075361c4.json",
       "updated_at": "2026-12-06T06:47:30.877Z",
@@ -11565,7 +11565,76 @@
         "production_assignment_not_requeried": true,
         "next_action": "The Desk owner fixes assignment closure and reconciles a known live URL to prevent duplicate publication. Assignment expiry alone is not a fix."
       },
-      "latest_inbox": "ops/incident-response/inbox/20261205-herzliya-sidney-ali-lease-06247df5.json"
+      "latest_inbox": "ops/incident-response/inbox/20261205-herzliya-sidney-ali-lease-06247df5.json",
+      "latest_recovery": {
+        "incident_id": "herzliya-shared-writer-lease-null-20261127",
+        "status": "mitigated",
+        "ticket": "https://github.com/isnet-media/isnet-desk/issues/315",
+        "ticket_state": "open",
+        "merged_release": "https://github.com/isnet-media/isnet-desk/pull/332",
+        "merged_at": "2026-12-06T07:52:31Z",
+        "source_commit": "0b34519de7a4b5837c4f1d7f872ba708b89361e0",
+        "production_commit_status": "success",
+        "prod_checked_at": "2026-12-06 09:48:28.53369+00",
+        "claims": [
+          {
+            "id": 11,
+            "status": "completed",
+            "article_id": 129,
+            "updated_at": "2026-12-06T07:54:11.669+00:00",
+            "lease_until": "2026-12-06T11:06:57.19+00:00",
+            "live_url_present": true
+          },
+          {
+            "id": 10,
+            "status": "active",
+            "article_id": 128,
+            "updated_at": "2026-12-04T11:18:47.155+00:00",
+            "lease_until": "2026-12-05T11:10:17.959+00:00",
+            "live_url_present": false
+          },
+          {
+            "id": 4,
+            "status": "expired",
+            "article_id": 124,
+            "updated_at": "2026-12-03T12:28:36.877+00:00",
+            "lease_until": "2026-12-03T11:13:22.28+00:00",
+            "live_url_present": false
+          }
+        ],
+        "active_unexpired": 0,
+        "claim_11_closed_before_expiry": true,
+        "article_129_urls_match": true,
+        "article_129_public_url": "https://herzliyanet.co.il/%D7%AA%D7%A8%D7%91%D7%95%D7%AA-%D7%95%D7%91%D7%99%D7%93%D7%95%D7%A8/herzliya-desk-129-20261205",
+        "article_129_public_evidence": {
+          "heading": true,
+          "nonempty_article_paragraphs": 14,
+          "lead_video_dimensions": [
+            1280,
+            720
+          ],
+          "video_ready_state": 4,
+          "caption_visible": true,
+          "desktop_browser_only": true
+        },
+        "same_first_publication_before_fix": "2026-12-05T11:06:56.694+00:00",
+        "current_news_top_at": "2026-12-04",
+        "news_section": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA",
+        "new_owner_news_verified_after_fix": false,
+        "article_128_claim_expired_and_version_not_matched": true,
+        "production_db_backup_latest": {
+          "created_at": "2026-12-06 02:40:35.28407+00",
+          "ok": false,
+          "error_class": "unspecified"
+        },
+        "production_media_backup_latest": {
+          "ok": true,
+          "kind": "media",
+          "created_at": "2026-12-06T03:11:59.459337+00:00"
+        },
+        "controller_db_writes": 0,
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e.json"
+      }
     },
     {
       "id": "tlvnet-real-estate-unresolved-sde-dov-neighborhood-slug",
@@ -14291,6 +14360,15 @@
         "successes_retained": 0,
         "last_run_at": "2026-12-04 02:40:35.420114+00",
         "failed_7d": 5
+      },
+      "latest_observation": {
+        "latest_db_backup": {
+          "created_at": "2026-12-06 02:40:35.28407+00",
+          "ok": false,
+          "error_class": "unspecified"
+        },
+        "reason_not_independently_reconfirmed": true,
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e.json"
       }
     },
     {
@@ -14725,25 +14803,28 @@
     {
       "id": "tlvnet-administrative-state-backup-write-failed-20261206",
       "fingerprint": "tlvnet/administrative-state/private-snapshot-upsert/backup_write_failed",
-      "status": "mitigated",
+      "status": "regression",
       "first_seen_at": "2026-12-06T07:48:51.579Z",
-      "last_seen_at": "2026-12-06T07:48:51.579Z",
+      "last_seen_at": "2026-12-06T09:24:13.646Z",
       "root_cause": "Runtime backup reached private Supabase snapshot upsert, which returned an error; exact database cause unavailable. Recent-news and source-configuration component markers have no error. Corrected targeted PostgreSQL log sample returned no rows; constraints read did not identify a violated constraint.",
       "latest_observation": {
         "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
+        "status": "regression",
         "component": "administrative-state",
-        "error": "backup_write_failed",
-        "observed_at": "2026-12-06T07:48:51.579Z",
-        "checksum": "79ad824c16acad644c7e8b3a725f16905df1ccce4abd1cccc90f1ac959915ccb",
-        "last_remote_nonzero_revision_snapshot_at": "2026-12-06T07:07:43.501552+00:00",
-        "diagnosis": "Runtime backup reached private Supabase snapshot upsert, which returned an error; exact database cause unavailable. Recent-news and source-configuration component markers have no error. Corrected targeted PostgreSQL log sample returned no rows; constraints read did not identify a violated constraint.",
-        "repair_attempts": 0,
-        "next_action": "Investigate exact private function/database write error before one targeted repair. Preserve prior good snapshots and permissions; no blind replay, DDL, new key or whole-site redeploy."
+        "error": "backup_unreachable",
+        "failed_attempt_at": "2026-12-06T09:24:13.646Z",
+        "last_good_remote_at": "2026-12-06 08:23:28.252774+00",
+        "new_generation_for_failed_attempt_found": false,
+        "bounded_related_log_matches": 0,
+        "root": "Different runtime failure code than previous write error. Endpoint reachability/response failure indicated; exact cause unverified.",
+        "full_backup_and_restore_verified": false,
+        "retries": 0,
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e.json"
       },
       "evidence": "ops/tlvnet-stability/observations/2026-12-06/cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
       "source_inbox": "ops/incident-response/inbox/20261206-tlvnet-administrative-backup-write-cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
       "reported_runKey": "cdb5ba01-eef4-832e-b6bf-4e30b2d64c15",
-      "next_action": "Monitor future backup generations; on recurrence capture the exact private write error. Full offsite backup and restore qualification remain separate.",
+      "next_action": "Retain last good administrative snapshot and diagnose the intermittent private backup request; only retry on materially changed cause. Do not infer backup health from public reachability.",
       "latest_recovery": {
         "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
         "status": "mitigated",
@@ -14761,9 +14842,38 @@
         "observed_at": "2026-12-06T08:40:30.963Z",
         "evidence": "ops/tlvnet-stability/observations/2026-12-06/60beb160-897c-832e-8f3f-f6c22705d7b2.json"
       }
+    },
+    {
+      "id": "tlvnet-full-source-recovery-gzip-limit-8388608",
+      "fingerprint": "TLVNET/full-source-recovery/8388608-limit",
+      "status": "open",
+      "first_seen_at": "2026-12-06T09:50:25.707Z",
+      "root_cause": "Original-owner package exceeds the private source recovery archive limit even after lossless compaction.",
+      "source_inbox": "ops/incident-response/inbox/events-seniors-20261206-source-archive-limit.json",
+      "latest_observation": {
+        "incident_id": "tlvnet-full-source-recovery-gzip-limit-8388608",
+        "status": "open",
+        "source_inbox": "ops/incident-response/inbox/events-seniors-20261206-source-archive-limit.json",
+        "owner": "Automation_50ecabf864448191ac5bee0edaecca74",
+        "owner_result_run_id": "0cda30c1-b424-8326-8906-171420540772",
+        "owner_source_runKey": "events-20261206-1796546413014",
+        "owner_source_commit": "ed07cbf170c6ece7ffb2d38024440cfd6af6bde8",
+        "limit_bytes": 8388608,
+        "after_compaction_bytes": 8389055,
+        "over_bytes": 447,
+        "owner_attempts": 2,
+        "prepared_events": 416,
+        "prepared_senior_events": 2,
+        "framework_build_started": false,
+        "deployed": false,
+        "controller_retries": 0,
+        "next": "Retain original owner checkpoint. Verify exact prepared commit and immutable editorial/media approval before any release. Resolve archive size with tested lossless packaging and real headroom without weakening the cap; no replay of the known failing artifact.",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e.json"
+      },
+      "next_action": "Retain original owner checkpoint. Verify exact prepared commit and immutable editorial/media approval before any release. Resolve archive size with tested lossless packaging and real headroom without weakening the cap; no replay of the known failing artifact."
     }
   ],
-  "last_review_runKey": "60beb160-897c-832e-8f3f-f6c22705d7b2",
+  "last_review_runKey": "6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
