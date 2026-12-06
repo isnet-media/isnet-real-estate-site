@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T17:24:27.051Z",
+  "updated_at": "2026-12-06T18:10:50.017Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -287,7 +287,7 @@
         "verified_alias": "lets-not-talk-yael-guy-2026"
       },
       "prevention": "Add exact primary-source-reviewed alias and regression check; weekly maintenance and source-change publication instead of repeated timer retries.",
-      "last_seen_at": "2026-12-06T17:14:45.421Z",
+      "last_seen_at": "2026-12-06T18:10:50.017Z",
       "latest_observation": {
         "incident_id": "rishon-reviewed-duplicate-blocks-pages",
         "status": "regression",
@@ -414,15 +414,34 @@
       },
       "next_action": "Check the current owner source, apply only these exact IDs and regenerate the six cache references, then run the full all-city integrity suite and verify the shared deployment publicly. Resolve the separate Ofek QA independently; do not bypass either check.",
       "latest_runtime_readback": {
-        "latest_failed_run": 47677860694,
-        "confirmed_failed_at": "2026-12-06T17:14:45.421Z",
-        "assertion": "Rishon 3 unresolved candidates",
-        "ofek_source_qa_still_failing": true,
-        "previous_local_patch_not_verified_on_live": true,
-        "older_workflow_failures_same_step_only": true,
-        "observed_at": "2026-12-06T17:24:27.051Z",
-        "runKey": "22df9baa-1204-832a-b5b5-5a49fdb30f98",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-06/22df9baa-1204-832a-b5b5-5a49fdb30f98.json"
+        "run_id": 47682439695,
+        "job_id": 146186387855,
+        "source_commit": "d5c12247fe96576e5ae9edf987e424cc5e3c058a",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47682439695",
+        "completed_at": "2026-12-06T18:00:17Z",
+        "status": "known_root_fresh_public_parity_impact",
+        "rishon_unresolved_pairs": 3,
+        "exact_ids_match_prior_incident": true,
+        "provider_report": [
+          {
+            "city": "ashdod",
+            "http_status": 200,
+            "missing_public_ids": 27,
+            "extra_public_ids": 4
+          },
+          {
+            "city": "rishon-lezion",
+            "http_status": 200,
+            "missing_public_ids": 74,
+            "extra_public_ids": 0
+          }
+        ],
+        "public_outage_claimed": false,
+        "latest_deployment_marker_independently_read": false,
+        "patch_retried": false,
+        "observed_at": "2026-12-06T18:10:50.017Z",
+        "runKey": "7a4eb7c9-3634-832a-9546-ea5058291aba",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/7a4eb7c9-3634-832a-9546-ea5058291aba.json"
       }
     },
     {
@@ -3566,7 +3585,7 @@
         "qualification": "Current original audit job compared public JSON successfully. Full success logs not read; current root mitigation evidence, not field-level reconstruction or controller fixed_verified."
       },
       "latest_variant": "Ashdod/subcategory/1record",
-      "latest_observed_at": "2026-11-15T13:27:43.278Z",
+      "latest_observed_at": "2026-12-06T18:10:50.017Z",
       "latest_successful_comparison": {
         "run_id": 43723242290,
         "source_commit": "9538850d2f992bbd8c9cdbf263ecd8249fb79d73",
@@ -3575,7 +3594,7 @@
         "evidence": "ops/incident-response/evidence/ops-2026-11-15-51efb7ad-f444-8326-ac9e-e0d1c88ecf19.json",
         "qualification": "Different snapshot; historical mismatch cause not proved fixed. No re-read of unchanged failure log."
       },
-      "last_seen_at": "2026-11-17T06:14:58.331Z",
+      "last_seen_at": "2026-12-06T18:10:50.017Z",
       "latest_historical_triage": {
         "run_id": 42578488800,
         "workflow": "Verify public event feed read-back",
@@ -3607,6 +3626,36 @@
           "exact_values_and_cause": "unestablished",
           "evidence": "ops/incident-response/evidence/ops-2026-11-17-ea75c661-52f4-832e-9990-8a6e3ab173eb.json"
         }
+      },
+      "latest_runtime_readback": {
+        "run_id": 47682439695,
+        "job_id": 146186387855,
+        "source_commit": "d5c12247fe96576e5ae9edf987e424cc5e3c058a",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47682439695",
+        "completed_at": "2026-12-06T18:00:17Z",
+        "status": "known_root_fresh_public_parity_impact",
+        "rishon_unresolved_pairs": 3,
+        "exact_ids_match_prior_incident": true,
+        "provider_report": [
+          {
+            "city": "ashdod",
+            "http_status": 200,
+            "missing_public_ids": 27,
+            "extra_public_ids": 4
+          },
+          {
+            "city": "rishon-lezion",
+            "http_status": 200,
+            "missing_public_ids": 74,
+            "extra_public_ids": 0
+          }
+        ],
+        "public_outage_claimed": false,
+        "latest_deployment_marker_independently_read": false,
+        "patch_retried": false,
+        "observed_at": "2026-12-06T18:10:50.017Z",
+        "runKey": "7a4eb7c9-3634-832a-9546-ea5058291aba",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/7a4eb7c9-3634-832a-9546-ea5058291aba.json"
       }
     },
     {
@@ -11674,7 +11723,7 @@
         "owner_run_id": "3b768cea-8044-8332-a48c-e6f26c66f1f8"
       },
       "latest_evidence": "ops/tlvnet-stability/observations/2026-12-06/ee7a7fb1-e948-832e-8ec1-26604228311a.json",
-      "last_observed_at": "2026-12-06T06:47:30.877Z",
+      "last_observed_at": "2026-12-06T18:10:50.017Z",
       "latest_assignment_readback": {
         "checked_at": "2026-12-05 13:56:45.324914+00",
         "claims": [
@@ -11814,51 +11863,181 @@
           "created_at": "2026-12-06T03:11:59.459337+00:00"
         },
         "controller_db_writes": 0,
-        "evidence": "ops/tlvnet-stability/observations/2026-12-06/6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e.json"
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/6f47ddb3-85b4-832e-8b5f-bbbc5f7a3b6e.json",
+        "latest_public_pair": {
+          "owner_run_id": "415a9d42-dda4-832e-8ea9-ec517c00c256",
+          "owner_result_run_id": "415a9d42-dda4-832e-8ea9-ec517c00c256",
+          "owner_terminal_status": "completed",
+          "production_read_only": {
+            "checked_at": "2026-12-06 18:09:43.768041+00",
+            "articles": [
+              {
+                "id": 135,
+                "title": "שבוע אחרי אפולוניה: דווח על קריסת מצוק בחוף סידני עלי",
+                "live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-sidney-ali-cliff-report-20261205-20261206/",
+                "handoff_status": "acknowledged",
+                "editorial_status": "published",
+                "first_published_at": "2026-12-06T12:42:15.869+00:00"
+              },
+              {
+                "id": 136,
+                "title": "אחרי הניצחון בנס ציונה: בני הרצליה תארח את ערד בשישי ב־13:00",
+                "live_url": "https://herzliyanet.co.il/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/herzliya-handball-arad-home-preview-20261211-20261206/",
+                "handoff_status": "acknowledged",
+                "editorial_status": "published",
+                "first_published_at": "2026-12-06T17:40:05.314+00:00"
+              },
+              {
+                "id": 137,
+                "title": "הצפות בהרצליה: העירייה דיווחה על טיפול בחמישה מוקדים",
+                "live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-rain-flooding-five-locations-20261206-20261206/",
+                "handoff_status": "acknowledged",
+                "editorial_status": "published",
+                "first_published_at": "2026-12-06T17:40:50.061+00:00"
+              }
+            ],
+            "claims": [
+              {
+                "id": 14,
+                "status": "completed",
+                "live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-rain-flooding-five-locations-20261206-20261206/",
+                "article_id": 137
+              },
+              {
+                "id": 13,
+                "status": "completed",
+                "live_url": "https://herzliyanet.co.il/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/herzliya-handball-arad-home-preview-20261211-20261206/",
+                "article_id": 136
+              },
+              {
+                "id": 12,
+                "status": "completed",
+                "live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-sidney-ali-cliff-report-20261205-20261206/",
+                "article_id": 135
+              }
+            ]
+          },
+          "verified_new_count": 2,
+          "local_news_today_count": 2,
+          "sports_today_count": 1,
+          "public_articles": [
+            {
+              "id": 136,
+              "title": "אחרי הניצחון בנס ציונה: בני הרצליה תארח את ערד בשישי ב־13:00",
+              "live_url": "https://herzliyanet.co.il/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/herzliya-handball-arad-home-preview-20261211-20261206/",
+              "handoff_status": "acknowledged",
+              "editorial_status": "published",
+              "first_published_at": "2026-12-06T17:40:05.314+00:00",
+              "public_body": true,
+              "visible_image_and_credit": true,
+              "category_and_home_visible": true
+            },
+            {
+              "id": 137,
+              "title": "הצפות בהרצליה: העירייה דיווחה על טיפול בחמישה מוקדים",
+              "live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-rain-flooding-five-locations-20261206-20261206/",
+              "handoff_status": "acknowledged",
+              "editorial_status": "published",
+              "first_published_at": "2026-12-06T17:40:50.061+00:00",
+              "public_body": true,
+              "visible_image_and_credit": true,
+              "category_and_home_visible": true
+            }
+          ],
+          "mobile_visual_check": false,
+          "receipt_v1_3_still_not_exposed_owner_report": true,
+          "unchanged_first_post_not_replayed": true,
+          "observed_at": "2026-12-06T18:10:50.017Z",
+          "runKey": "7a4eb7c9-3634-832a-9546-ea5058291aba",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-06/7a4eb7c9-3634-832a-9546-ea5058291aba.json"
+        }
       },
       "latest_claim_observation": {
-        "owner_run_id": "83d53e05-03a8-832e-bb96-45c77b70cb5f",
-        "owner_result_exact": true,
+        "owner_run_id": "415a9d42-dda4-832e-8ea9-ec517c00c256",
+        "owner_result_run_id": "415a9d42-dda4-832e-8ea9-ec517c00c256",
         "owner_terminal_status": "completed",
-        "checked_at": "2026-12-06 13:22:15.350228+00",
-        "claim": {
-          "id": 12,
-          "owner": "chatgpt-herzliya",
-          "status": "completed",
-          "live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-sidney-ali-cliff-report-20261205-20261206/",
-          "article_id": 135,
-          "updated_at": "2026-12-06T12:42:16.122+00:00"
+        "production_read_only": {
+          "checked_at": "2026-12-06 18:09:43.768041+00",
+          "articles": [
+            {
+              "id": 135,
+              "title": "שבוע אחרי אפולוניה: דווח על קריסת מצוק בחוף סידני עלי",
+              "live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-sidney-ali-cliff-report-20261205-20261206/",
+              "handoff_status": "acknowledged",
+              "editorial_status": "published",
+              "first_published_at": "2026-12-06T12:42:15.869+00:00"
+            },
+            {
+              "id": 136,
+              "title": "אחרי הניצחון בנס ציונה: בני הרצליה תארח את ערד בשישי ב־13:00",
+              "live_url": "https://herzliyanet.co.il/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/herzliya-handball-arad-home-preview-20261211-20261206/",
+              "handoff_status": "acknowledged",
+              "editorial_status": "published",
+              "first_published_at": "2026-12-06T17:40:05.314+00:00"
+            },
+            {
+              "id": 137,
+              "title": "הצפות בהרצליה: העירייה דיווחה על טיפול בחמישה מוקדים",
+              "live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-rain-flooding-five-locations-20261206-20261206/",
+              "handoff_status": "acknowledged",
+              "editorial_status": "published",
+              "first_published_at": "2026-12-06T17:40:50.061+00:00"
+            }
+          ],
+          "claims": [
+            {
+              "id": 14,
+              "status": "completed",
+              "live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-rain-flooding-five-locations-20261206-20261206/",
+              "article_id": 137
+            },
+            {
+              "id": 13,
+              "status": "completed",
+              "live_url": "https://herzliyanet.co.il/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/herzliya-handball-arad-home-preview-20261211-20261206/",
+              "article_id": 136
+            },
+            {
+              "id": 12,
+              "status": "completed",
+              "live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-sidney-ali-cliff-report-20261205-20261206/",
+              "article_id": 135
+            }
+          ]
         },
-        "article": {
-          "id": 135,
-          "status": "acknowledged",
-          "live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-sidney-ali-cliff-report-20261205-20261206/",
-          "first_published_at": "2026-12-06T12:42:15.869+00:00",
-          "matching_claim_url": true,
-          "last_version_matches": false
-        },
-        "public_url": "https://herzliyanet.co.il/חדשות/herzliya-sidney-ali-cliff-report-20261205-20261206",
-        "new_live_article_confirmed": true,
-        "body_verified": true,
-        "section_top_verified": true,
-        "home_news_top_verified": true,
-        "visible_ai_label_and_credit": true,
-        "image_served": true,
-        "mobile_not_tested": true,
-        "metadata_counter_discrepancy": {
-          "publish_version": "1",
-          "published_version": "0",
-          "in_sample": 4,
-          "sample_size": 5,
-          "no_republication_required": true
-        },
-        "controller_desk_writes": 0,
-        "caption_issue": "Public caption explicitly identifies AI but still uses a photo label and old context; owner already noted it.",
-        "observed_at": "2026-12-06T13:25:55.213Z",
-        "runKey": "6edf533d-f688-832a-9567-7ae5edf985fd",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-06/6edf533d-f688-832a-9567-7ae5edf985fd.json",
-        "status": "fixed_verified",
-        "scope": "Blocked writer claim acquisition and closure only; does not certify version-counter parity, caption, or mobile presentation."
+        "verified_new_count": 2,
+        "local_news_today_count": 2,
+        "sports_today_count": 1,
+        "public_articles": [
+          {
+            "id": 136,
+            "title": "אחרי הניצחון בנס ציונה: בני הרצליה תארח את ערד בשישי ב־13:00",
+            "live_url": "https://herzliyanet.co.il/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/herzliya-handball-arad-home-preview-20261211-20261206/",
+            "handoff_status": "acknowledged",
+            "editorial_status": "published",
+            "first_published_at": "2026-12-06T17:40:05.314+00:00",
+            "public_body": true,
+            "visible_image_and_credit": true,
+            "category_and_home_visible": true
+          },
+          {
+            "id": 137,
+            "title": "הצפות בהרצליה: העירייה דיווחה על טיפול בחמישה מוקדים",
+            "live_url": "https://herzliyanet.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/herzliya-rain-flooding-five-locations-20261206-20261206/",
+            "handoff_status": "acknowledged",
+            "editorial_status": "published",
+            "first_published_at": "2026-12-06T17:40:50.061+00:00",
+            "public_body": true,
+            "visible_image_and_credit": true,
+            "category_and_home_visible": true
+          }
+        ],
+        "mobile_visual_check": false,
+        "receipt_v1_3_still_not_exposed_owner_report": true,
+        "unchanged_first_post_not_replayed": true,
+        "observed_at": "2026-12-06T18:10:50.017Z",
+        "runKey": "7a4eb7c9-3634-832a-9546-ea5058291aba",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/7a4eb7c9-3634-832a-9546-ea5058291aba.json"
       }
     },
     {
@@ -15121,7 +15300,7 @@
       "fingerprint": "tlvnet/administrative-state/private-snapshot-upsert/backup_write_failed",
       "status": "regression",
       "first_seen_at": "2026-12-06T07:48:51.579Z",
-      "last_seen_at": "2026-12-06T16:24:14.600Z",
+      "last_seen_at": "2026-12-06T18:10:50.017Z",
       "root_cause": "Database writes to the administrative snapshot exceeded PostgreSQL statement timeout (57014); underlying database wait not yet profiled.",
       "latest_observation": {
         "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
@@ -15206,6 +15385,24 @@
         "observed_at": "2026-12-06T16:10:30.078Z",
         "runKey": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172",
         "evidence": "ops/tlvnet-stability/observations/2026-12-06/8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172.json"
+      },
+      "latest_runtime_readback": {
+        "component": "administrative-state",
+        "latest_state_at": "2026-12-06T17:42:30.396Z",
+        "latest_error": "backup_unreachable",
+        "latest_confirmed_remote": {
+          "kind": "editorial-state",
+          "revision": 1796577799823,
+          "created_at": "2026-12-06 17:23:28.529545+00",
+          "checksum_present": true
+        },
+        "successful_remote_generation_since_prior_check": true,
+        "later_local_attempt_failed": true,
+        "known_signature": true,
+        "full_restore_verified": false,
+        "observed_at": "2026-12-06T18:10:50.017Z",
+        "runKey": "7a4eb7c9-3634-832a-9546-ea5058291aba",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/7a4eb7c9-3634-832a-9546-ea5058291aba.json"
       }
     },
     {
@@ -15285,7 +15482,7 @@
       "source_inbox": "ops/incident-response/inbox/20261206-ashdod-huun-huur-tu-shared-pages-gate.json"
     }
   ],
-  "last_review_runKey": "22df9baa-1204-832a-b5b5-5a49fdb30f98",
+  "last_review_runKey": "7a4eb7c9-3634-832a-9546-ea5058291aba",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
