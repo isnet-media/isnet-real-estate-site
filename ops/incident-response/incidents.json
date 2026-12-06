@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-05T18:54:40Z",
+  "updated_at": "2026-12-06T03:17:07.100Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -11192,36 +11192,87 @@
             "result": "succeeded"
           },
           "has_new_media_success_receipt": false
+        },
+        {
+          "at": "2026-12-06T03:17:07.100Z",
+          "run_id": "cd543ea5-08bc-832e-8ce2-9ce2d0940162",
+          "status": "staging_media_backup_freshness_recovered",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-06/cd543ea5-08bc-832e-8ce2-9ce2d0940162.json",
+          "recovery": {
+            "id": "desk-staging-external-media-backup-stale",
+            "status": "mitigated",
+            "environment": "staging",
+            "previous_latest_success_receipt": {
+              "kind": "media",
+              "ok": true,
+              "created_at": "2026-12-04 10:05:51.410806+00"
+            },
+            "success_receipt": {
+              "kind": "media",
+              "ok": true,
+              "created_at": "2026-12-06 03:12:23.225654+00"
+            },
+            "age_hours": null,
+            "freshness_threshold_hours": 26,
+            "media_scheduler": {
+              "jobname": "desk-backup-media",
+              "runid": 1434,
+              "status": "succeeded",
+              "start_time": "2026-12-06 03:10:00.051594+00",
+              "end_time": "2026-12-06 03:10:00.059116+00"
+            },
+            "receipt_after_job_end": false,
+            "observed_at": "2026-12-06T03:17:07.100Z",
+            "evidence": "ops/tlvnet-stability/observations/2026-12-06/cd543ea5-08bc-832e-8ce2-9ce2d0940162.json",
+            "restore_verified": false,
+            "external_object_independently_verified": false,
+            "permanent_fix_verified": false,
+            "production_rechecked": false,
+            "controller_triggered_backup": false
+          }
         }
       ],
-      "status": "regression",
+      "status": "mitigated",
       "classification": "backup_freshness",
       "root_cause": "No successful staging external media backup receipt within 26 hours despite scheduled execution reporting success. Output/object presence and the underlying cause have not been confirmed.",
-      "next_action": "Backup owner checks the scheduled job output and external destination object and records a verified successful receipt. No manual controller trigger.",
+      "next_action": "Watch the next expected receipt. Check external object, recurrence cause and isolated restore separately; this read did not verify them.",
       "inbox": "ops/incident-response/inbox/20261127-desk-staging-external-media-backup-age.json",
-      "last_seen_at": "2026-12-05T13:59:16Z",
+      "last_seen_at": "2026-12-06T03:17:07.100Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-04/3d1b807f-c9b0-8326-a09b-8d110d504c96.json",
-      "updated_at": "2026-12-05T13:59:16Z",
-      "freshness_alert_active": true,
-      "mitigation": "A newer successful offsite media receipt followed the failed staging attempt.",
+      "updated_at": "2026-12-06T03:17:07.100Z",
+      "freshness_alert_active": false,
+      "mitigation": "A new success receipt landed within the 26-hour threshold after the successful scheduled media job. The prior gap is no longer active.",
       "recovery": {
         "id": "desk-staging-external-media-backup-stale",
         "status": "mitigated",
         "environment": "staging",
-        "failed_receipt": {
-          "ok": false,
+        "previous_latest_success_receipt": {
           "kind": "media",
-          "created_at": "2026-12-04T09:11:18.160372+00:00"
+          "ok": true,
+          "created_at": "2026-12-04 10:05:51.410806+00"
         },
         "success_receipt": {
-          "ok": true,
           "kind": "media",
-          "created_at": "2026-12-04T10:05:51.410806+00:00"
+          "ok": true,
+          "created_at": "2026-12-06 03:12:23.225654+00"
         },
-        "observed_at": "2026-12-04T10:28:51Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-04/3d1b807f-c9b0-8326-a09b-8d110d504c96.json",
-        "operator_context": "Separate operator report describes a deliberate missing-media test and cleanup. The controller verified the independent failure and recovery receipts; the drill actions and a full restore were not reproduced.",
-        "isolated_restore_verified": false
+        "age_hours": null,
+        "freshness_threshold_hours": 26,
+        "media_scheduler": {
+          "jobname": "desk-backup-media",
+          "runid": 1434,
+          "status": "succeeded",
+          "start_time": "2026-12-06 03:10:00.051594+00",
+          "end_time": "2026-12-06 03:10:00.059116+00"
+        },
+        "receipt_after_job_end": false,
+        "observed_at": "2026-12-06T03:17:07.100Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/cd543ea5-08bc-832e-8ce2-9ce2d0940162.json",
+        "restore_verified": false,
+        "external_object_independently_verified": false,
+        "permanent_fix_verified": false,
+        "production_rechecked": false,
+        "controller_triggered_backup": false
       },
       "latest_inbox": "ops/incident-response/inbox/20261205-desk-staging-media-backup-stale-624cc030.json",
       "latest_failure": {
@@ -11238,28 +11289,46 @@
         "observed_at": "2026-12-04T09:29:24Z"
       },
       "failure_alert_active": false,
-      "last_observed_at": "2026-12-05T13:59:16Z",
+      "last_observed_at": "2026-12-06T03:17:07.100Z",
       "latest_occurrence": {
-        "at": "2026-12-05T13:59:16Z",
-        "run_id": "624cc030-b978-8332-b5ba-352c5f3ad6cd",
-        "status": "staging_media_backup_success_receipt_over_26h",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-05/624cc030-b978-8332-b5ba-352c5f3ad6cd.json",
-        "inbox": "ops/incident-response/inbox/20261205-desk-staging-media-backup-stale-624cc030.json",
-        "environment": "staging",
-        "age_hours": 27.83,
-        "threshold_hours": 26,
-        "media_scheduler": {
-          "jobname": "desk-backup-media",
-          "schedule": "10 3 * * *",
-          "active": true,
-          "status": "succeeded",
-          "start_time": "2026-12-05 03:10:00.108342+00",
-          "end_time": "2026-12-05 03:10:00.113807+00",
-          "result": "succeeded"
-        },
-        "has_new_media_success_receipt": false
+        "at": "2026-12-06T03:17:07.100Z",
+        "run_id": "cd543ea5-08bc-832e-8ce2-9ce2d0940162",
+        "status": "staging_media_backup_freshness_recovered",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/cd543ea5-08bc-832e-8ce2-9ce2d0940162.json",
+        "recovery": {
+          "id": "desk-staging-external-media-backup-stale",
+          "status": "mitigated",
+          "environment": "staging",
+          "previous_latest_success_receipt": {
+            "kind": "media",
+            "ok": true,
+            "created_at": "2026-12-04 10:05:51.410806+00"
+          },
+          "success_receipt": {
+            "kind": "media",
+            "ok": true,
+            "created_at": "2026-12-06 03:12:23.225654+00"
+          },
+          "age_hours": null,
+          "freshness_threshold_hours": 26,
+          "media_scheduler": {
+            "jobname": "desk-backup-media",
+            "runid": 1434,
+            "status": "succeeded",
+            "start_time": "2026-12-06 03:10:00.051594+00",
+            "end_time": "2026-12-06 03:10:00.059116+00"
+          },
+          "receipt_after_job_end": false,
+          "observed_at": "2026-12-06T03:17:07.100Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-06/cd543ea5-08bc-832e-8ce2-9ce2d0940162.json",
+          "restore_verified": false,
+          "external_object_independently_verified": false,
+          "permanent_fix_verified": false,
+          "production_rechecked": false,
+          "controller_triggered_backup": false
+        }
       },
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-05/624cc030-b978-8332-b5ba-352c5f3ad6cd.json"
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-06/cd543ea5-08bc-832e-8ce2-9ce2d0940162.json"
     },
     {
       "id": "TLVNET/consumer/media-ingest/Commons-original-HTTP403",
@@ -14617,7 +14686,7 @@
       "related_incident_unconfirmed": "tlvnet-desk-connector-site-scope-denied"
     }
   ],
-  "last_review_runKey": "06247df5-1c90-8332-af09-ea5f776eccb9",
+  "last_review_runKey": "cd543ea5-08bc-832e-8ce2-9ce2d0940162",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
