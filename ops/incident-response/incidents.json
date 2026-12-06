@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T06:47:30.877Z",
+  "updated_at": "2026-12-06T07:53:47.574Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -5008,6 +5008,30 @@
           "observed_error": "No artifacts named github-pages-45616684350-1",
           "source_inbox": "ops/incident-response/inbox/45616684350-1.json",
           "evidence": "ops/tlvnet-stability/observations/2026-11-25/fc49f081-8ec0-832c-982b-1df6923a7624.json"
+        },
+        {
+          "run_id": 47622339851,
+          "job_id": 145996010702,
+          "failed_step": "Deploy",
+          "artifact_id": 15975828900,
+          "artifact_name": "github-pages-47622339851-1",
+          "source_commit": "09b0589469979441bced551f004337bd49b692ec",
+          "observed_error": "Artifact finalized and visibility guard found it; deploy-pages immediately returned 0 artifacts. Underlying provider consistency cause unconfirmed.",
+          "controller_retries": 0,
+          "recovery_success_run_ids": [
+            47622421138,
+            47622593899,
+            47622678875
+          ],
+          "public_marker": {
+            "url": "https://isnet.co.il/deployment-version.json",
+            "run_id": 47622678875,
+            "run_attempt": 1,
+            "source_commit": "5376b9b27a5c1c2d1c1979374257d5ea9af4e625",
+            "direct_browser_read": true
+          },
+          "status": "mitigated_public_recovery_verified",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-06/cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json"
         }
       ],
       "recovery": {
@@ -5034,15 +5058,21 @@
       "next_action": "Observe pending regular deployments. Do not retry unchanged transient failure or weaken artifact validation.",
       "reported_runKey": "ops-2026-11-15-51efb7ad-f444-8326-ac9e-e0d1c88ecf19",
       "latest_observation": {
-        "observed_at": "2026-11-25T13:49:37Z",
-        "run_id": 45616684350,
-        "failed_step": "Deploy",
-        "later_success_run_id": 45621887119,
-        "later_success_same_sha": false,
-        "public_readback_verified": false,
-        "evidence": "ops/tlvnet-stability/observations/2026-11-25/fc49f081-8ec0-832c-982b-1df6923a7624.json"
+        "observed_at": "2026-12-06T07:53:47.574Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-06/cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
+        "run_id": 47622339851,
+        "status": "public_recovery_verified",
+        "public_marker": {
+          "url": "https://isnet.co.il/deployment-version.json",
+          "run_id": 47622678875,
+          "run_attempt": 1,
+          "source_commit": "5376b9b27a5c1c2d1c1979374257d5ea9af4e625",
+          "direct_browser_read": true
+        },
+        "controller_retries": 0,
+        "permanent_cause_fixed": false
       },
-      "last_seen_at": "2026-11-25T13:49:37Z",
+      "last_seen_at": "2026-12-06T07:53:47.574Z",
       "reconciled_prior_occurrences": [
         {
           "observed_at": "2026-11-25T09:59:20.777Z",
@@ -14682,9 +14712,32 @@
       "updated_at": "2026-12-06T05:37:09.421Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-06/82f35e92-aeac-832e-9075-122a8664369a.json",
       "inbox": "ops/incident-response/inbox/20261206-neighborhood-api-intermittent-transport-loss.json"
+    },
+    {
+      "id": "tlvnet-administrative-state-backup-write-failed-20261206",
+      "fingerprint": "tlvnet/administrative-state/private-snapshot-upsert/backup_write_failed",
+      "status": "open",
+      "first_seen_at": "2026-12-06T07:48:51.579Z",
+      "last_seen_at": "2026-12-06T07:48:51.579Z",
+      "root_cause": "Runtime backup reached private Supabase snapshot upsert, which returned an error; exact database cause unavailable. Recent-news and source-configuration component markers have no error. Corrected targeted PostgreSQL log sample returned no rows; constraints read did not identify a violated constraint.",
+      "latest_observation": {
+        "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
+        "component": "administrative-state",
+        "error": "backup_write_failed",
+        "observed_at": "2026-12-06T07:48:51.579Z",
+        "checksum": "79ad824c16acad644c7e8b3a725f16905df1ccce4abd1cccc90f1ac959915ccb",
+        "last_remote_nonzero_revision_snapshot_at": "2026-12-06T07:07:43.501552+00:00",
+        "diagnosis": "Runtime backup reached private Supabase snapshot upsert, which returned an error; exact database cause unavailable. Recent-news and source-configuration component markers have no error. Corrected targeted PostgreSQL log sample returned no rows; constraints read did not identify a violated constraint.",
+        "repair_attempts": 0,
+        "next_action": "Investigate exact private function/database write error before one targeted repair. Preserve prior good snapshots and permissions; no blind replay, DDL, new key or whole-site redeploy."
+      },
+      "evidence": "ops/tlvnet-stability/observations/2026-12-06/cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
+      "source_inbox": "ops/incident-response/inbox/20261206-tlvnet-administrative-backup-write-cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
+      "reported_runKey": "cdb5ba01-eef4-832e-b6bf-4e30b2d64c15",
+      "next_action": "Investigate exact private function/database write error before one targeted repair. Preserve prior good snapshots and permissions; no blind replay, DDL, new key or whole-site redeploy."
     }
   ],
-  "last_review_runKey": "ee7a7fb1-e948-832e-8ec1-26604228311a",
+  "last_review_runKey": "cdb5ba01-eef4-832e-b6bf-4e30b2d64c15",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
