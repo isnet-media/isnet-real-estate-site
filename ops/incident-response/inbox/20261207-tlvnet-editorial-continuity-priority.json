@@ -392,7 +392,46 @@
       ],
       "visual_qa": "Owner reported desktop; independent mobile visual not run"
     },
-    "next_action": "Before existing owner release, reopen the canonical source, revalidate pending facts and rights and test both size guards using the deployed lossless optimization. Capacity warnings alone never block. Preserve live version and backup controls. Drafts are not releases."
+    "next_action": "Before existing owner release, reopen the canonical source, revalidate pending facts and rights and test both size guards using the deployed lossless optimization. Capacity warnings alone never block. Preserve live version and backup controls. Drafts are not releases.",
+    "latest_controller_release": {
+      "run_id": "9e9dfab4-298c-8322-92b3-2e3924707a90",
+      "runKey": "9e9dfab4-298c-8322-92b3-2e3924707a90",
+      "task_id": "Automation_9776808c73848191a9d748dd09315960",
+      "started_at": "2026-12-07T19:11:35.727547Z",
+      "scheduled_for": "2026-12-07T19:35:00Z",
+      "observed_at": "2026-12-07T19:28:10.896Z",
+      "policy_revision": 7,
+      "policy_version": "2026-11-15/1.2",
+      "status": "night_fallback_expiry_released_public_surfaces_verified",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-07/9e9dfab4-298c-8322-92b3-2e3924707a90.json",
+      "site_version": 889,
+      "capacity": {
+        "local_archive": {
+          "expanded_archive_bytes": 263444480,
+          "expanded_cap_bytes": 268435456,
+          "expanded_headroom_bytes": 4990976,
+          "compressed_archive_bytes": 221946134,
+          "expanded_sha256": "6d442f2b10a0d658bb738e8ec4b891e39b73914587b6d5287e3fd8956293e778"
+        },
+        "native_archive": {
+          "archive_format": "tar",
+          "sediment_file_id": "file_000000005820821097f00b1f6c829a97",
+          "content_hash": "sha256:38706456740f59950fec211a919fa7f458739c0ee28d89183fc5cb622eb19840",
+          "size_bytes": 263342080,
+          "file_count": 2286
+        },
+        "gzip_bytes": 8294867,
+        "gzip_headroom_bytes": 93741,
+        "expanded_headroom_bytes": 5093376,
+        "warning_not_blocker": true,
+        "no_limit_raised_no_backup_removed": true
+      },
+      "sports_previews_expired": [
+        "bnei-yehuda-jaffa-hatikva-ticket-service-20261207",
+        "hapoel-sakhnin-barda-preview-20261207"
+      ],
+      "sports_handoff": "ops/incident-response/inbox/20261207-controller-sports-research-handoff-9e9dfab4.json"
+    }
   },
   "latest_owner_handoff_followup": {
     "run_id": "4ec1e95c-084c-8326-9062-0375f58bdf46",
@@ -1020,5 +1059,55 @@
     "selected_fallback_patch_still_applies_to_v888": true,
     "patch_receipt": "ops/tlvnet-stability/observations/2026-12-07/6a53f96a-0d18-8326-ace2-d7b1b7982ff8.json",
     "published_fix": false
+  },
+  "latest_night_fallback_fix": {
+    "run_id": "9e9dfab4-298c-8322-92b3-2e3924707a90",
+    "runKey": "9e9dfab4-298c-8322-92b3-2e3924707a90",
+    "task_id": "Automation_9776808c73848191a9d748dd09315960",
+    "started_at": "2026-12-07T19:11:35.727547Z",
+    "scheduled_for": "2026-12-07T19:35:00Z",
+    "observed_at": "2026-12-07T19:28:10.896Z",
+    "policy_revision": 7,
+    "policy_version": "2026-11-15/1.2",
+    "status": "fixed_verified_public_surfaces",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-07/9e9dfab4-298c-8322-92b3-2e3924707a90.json",
+    "source_commit": "f6f69262ab8f59532f82b07e909843011c6858b4",
+    "site_version": 889,
+    "deployment_id": "appgdep_6b1707d9e7d08191ad81b98c7f261a5e",
+    "tests": {
+      "full_framework_build": "passed",
+      "night_feed": "passed_12_unique_current_records",
+      "fallback_home_tonight_vm": "passed_before_and_exact_start_expires_at_invalid_timestamp_timer_hidden_tab_visibility",
+      "photo_bank": "passed_266_files",
+      "image_presentation": "passed",
+      "homepage_lead": "3_passed",
+      "full_owner_source": "passed_owner_only_and_traversal_checks",
+      "source_roundtrip": {
+        "gzip_bytes": 8294867,
+        "gzip_headroom": 93741,
+        "restored_source_records": 2012,
+        "external_local_file_hashes_verified": 1296,
+        "fingerprint": "1085ef6fc3cb3e654fb054f11e000202f048aa502b3ac05bef8d26872d2ec11d",
+        "full_database_media_restore_tested": false
+      }
+    },
+    "public_readback": {
+      "native_deployment": "succeeded",
+      "desktop_cloud_browser_both_routes": true,
+      "expired_card_absent_both": true,
+      "next_event_id": "nigun-quartet-shablul-20261208",
+      "next_event_start": "2026-12-08T21:00:00+02:00",
+      "seven_day_future_events": 1,
+      "desktop_screenshots_viewed": true,
+      "mobile_visual_review": "pending",
+      "archive_body_unchanged_in_source": true,
+      "authored_news_night_and_bank_catalogs_byte_unchanged": true
+    },
+    "limitations": [
+      "Failed-feed branch was simulated against exact source in Node VM; no live browser request interception performed.",
+      "Post-release parallel HTTP readback returned403; not evidence of public outage. Cloud browser HTML surfaces loaded successfully.",
+      "Raw JS navigation was blocked by browser client. Subsequent tab action authority failed; no browser-policy workaround attempted.",
+      "Standalone legacy validate-night.py fails on existing missing source_names and an undated archive item. Night authored data unchanged, validator not weakened; existing required release pipeline and night feed tests passed."
+    ]
   }
 }
