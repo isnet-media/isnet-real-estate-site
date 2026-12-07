@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T04:37:29.000Z",
+  "updated_at": "2026-12-07T05:35:03Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -15414,9 +15414,9 @@
     {
       "id": "tlvnet-administrative-state-backup-write-failed-20261206",
       "fingerprint": "tlvnet/administrative-state/private-snapshot-upsert/backup_write_failed",
-      "status": "regression",
+      "status": "mitigated",
       "first_seen_at": "2026-12-06T07:48:51.579Z",
-      "last_seen_at": "2026-12-07T04:37:29.000Z",
+      "last_seen_at": "2026-12-07T05:35:03Z",
       "root_cause": "Database writes to the administrative snapshot exceeded PostgreSQL statement timeout (57014); underlying database wait not yet profiled.",
       "latest_observation": {
         "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
@@ -15484,33 +15484,24 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-06/cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
       "source_inbox": "ops/incident-response/inbox/20261206-tlvnet-administrative-backup-write-cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
       "reported_runKey": "cdb5ba01-eef4-832e-b6bf-4e30b2d64c15",
-      "next_action": "Reproduce on staging with synthetic snapshots of representative size and compare database write time, waits and idempotent dedup. Verify a staged recovery before attempting a supported backup-only change. Keep confirmed generations and do not just increase the timeout.",
+      "next_action": "Continue monitoring snapshot success and verified checksum. Compare timeouts and representative staged write timing before backup-only fix; a single successful write is not root-cause repair or full restore.",
       "latest_recovery": {
-        "component": "administrative-state",
-        "status": "mitigated",
-        "component_updated_at": "2026-12-06T15:19:55.023Z",
-        "component_error": null,
-        "matching_remote": {
-          "created_at": "2026-12-06 15:19:45.038449+00",
-          "revision": 1796570376841,
-          "kind": "editorial-state"
+        "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
+        "status": "new_administrative_snapshot_reconciled_remote_and_runtime",
+        "d1_success_at": "2026-12-07T05:23:27.194Z",
+        "remote": {
+          "id": "dde6e04e-6a74-48b8-894e-a457082de613",
+          "revision": 1796620999528,
+          "checksum": "317312cbc2c2c30c6194575630e61ac36c4243c16f48b36dff370db72ee45fd6",
+          "created_at": "2026-12-07 05:23:22.905254+00"
         },
         "exact_id_and_checksum_match": true,
+        "previous_timeout_root_fixed": false,
         "full_restore_verified": false,
-        "stability_gate_not_started": true,
-        "observed_at": "2026-12-06T19:45:22.488Z",
-        "runKey": "9b4db94d-f8e8-832a-8842-609005b0ca9a",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-06/9b4db94d-f8e8-832a-8842-609005b0ca9a.json",
-        "remote": {
-          "kind": "editorial-state",
-          "revision": 1796584999577,
-          "created_at": "2026-12-06 19:23:27.081986+00",
-          "checksum_matches_runtime": true
-        },
-        "d1_success_at": "2026-12-06T19:23:36.956Z",
-        "d1_error": null,
-        "validated_new_generation": true,
-        "previous_timeouts_root_not_fixed": true
+        "full_offsite_gate_unchanged": true,
+        "observed_at": "2026-12-07T05:35:03Z",
+        "runKey": "3d60138d-f20c-8326-b316-5a83422fbcb0",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/3d60138d-f20c-8326-b316-5a83422fbcb0.json"
       },
       "latest_runtime_readback": {
         "remote": {
@@ -15613,7 +15604,7 @@
         "evidence": "ops/tlvnet-stability/observations/2026-12-06/d7a7bd42-a918-832a-821a-e7c3904600ec.json"
       },
       "next_action": "Retain original owner checkpoint. Verify exact prepared commit and immutable editorial/media approval before any release. Resolve archive size with tested lossless packaging and real headroom without weakening the cap; no replay of the known failing artifact.",
-      "last_seen_at": "2026-12-07T04:02:55.000Z",
+      "last_seen_at": "2026-12-07T05:35:03Z",
       "latest_exact_source_probe": {
         "exact_current_main": "7c21624f3da5e70d97a57d9d5dc9fac89ceaf665",
         "baseline_source_gzip_bytes": 8379300,
@@ -15639,6 +15630,27 @@
         "inbox": "ops/incident-response/inbox/20261207-tlvnet-editorial-continuity-priority.json",
         "production_change": false,
         "guide_prepared_occurrences": 416
+      },
+      "latest_exact_prepared_candidate": {
+        "at": "2026-12-07T05:35:03Z",
+        "run_id": "3d60138d-f20c-8326-b316-5a83422fbcb0",
+        "runKey": "3d60138d-f20c-8326-b316-5a83422fbcb0",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/3d60138d-f20c-8326-b316-5a83422fbcb0.json",
+        "status": "backup_component_recovered_and_exact_prepared_source_compression_verified_no_production_release",
+        "owner_result_run_id": "791eba18-45b4-832a-ad58-5bb9ad514871",
+        "exact_local_owner_source": "04413d9c0a2d06102bf4d43a28b0105f82b59ede",
+        "original_owner_approved_articles": [
+          "jaffa-grade-seven-ecology-diplomacy-20261207",
+          "waterspout-tel-aviv-explained-20261206",
+          "metropoline-12-andersen-dec06-10-20261206"
+        ],
+        "stock_source_gzip_bytes": 8384563,
+        "source_headroom_bytes": null,
+        "exact_remote_main_verified": false,
+        "expanded_package_on_this_candidate_verified": false,
+        "source_patch_location": "prepared_source.compression.patch in evidence",
+        "patch_sha256": "e4b8167681d76b34b8afd1f61f4c5cf3d950b70a6e209d4bb616b48968208a34",
+        "next": "Existing authorized release lane validates the remote private main and applies the tested patch, merges any concurrent edits, marks only unchanged approved and revalidated items for mechanical release, reruns source restore and exact expanded package verification, then acquires verified CAS and publishes once. Verify each eligible article, section and homepage; no repeated attempt from unchanged inputs. Do not release the isolated archive, edit editorial content, or conflate the two size limits."
       }
     },
     {
@@ -15759,7 +15771,7 @@
       }
     }
   ],
-  "last_review_runKey": "06ea0b24-6d44-8326-9d8b-5f0433daa169",
+  "last_review_runKey": "3d60138d-f20c-8326-b316-5a83422fbcb0",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
