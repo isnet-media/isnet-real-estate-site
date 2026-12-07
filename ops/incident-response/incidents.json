@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T05:35:03Z",
+  "updated_at": "2026-12-07T06:39:22Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -14286,7 +14286,7 @@
     },
     {
       "id": "tlvnet-site-archive-expanded-256mib",
-      "status": "regression",
+      "status": "mitigated",
       "root_cause": "The expanded upload archive, including TAR padding, exceeded the provider's 256 MiB limit.",
       "current_evidence": "Archive accepted and deployed; live custom-domain content, card placement and dispatch endpoint verified.",
       "source_report": "ops/incident-response/inbox/20261202-site-archive-expanded-limit-ded63f13.json",
@@ -14321,7 +14321,7 @@
         "permanent_fix_verified": false
       },
       "change": "Compress copied specialist-ledger bytes in the Worker module at build time; lazy unpacking preserves all source records and agent dispatch inputs; no change to media or editorial data.",
-      "last_seen_at": "2026-12-06T23:18:55.000Z",
+      "last_seen_at": "2026-12-07T06:39:22Z",
       "latest_prototype_observation": {
         "incident_id": "tlvnet-site-archive-expanded-256mib",
         "status": "isolated_prototype_verified_not_released",
@@ -14519,6 +14519,79 @@
         "observed_at": "2026-12-06T23:18:55.000Z",
         "runKey": "c9d5204f-1f14-8326-b9f1-134664600091",
         "evidence": "ops/tlvnet-stability/observations/2026-12-06/c9d5204f-1f14-8326-b9f1-134664600091.json"
+      },
+      "latest_live_release": {
+        "at": "2026-12-07T06:39:22Z",
+        "observed_at": "2026-12-07T06:39:22Z",
+        "run_id": "6a53f96a-0d18-8326-ace2-d7b1b7982ff8",
+        "runKey": "6a53f96a-0d18-8326-ace2-d7b1b7982ff8",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/6a53f96a-0d18-8326-ace2-d7b1b7982ff8.json",
+        "status": "tlvnet_live_news_recovery_verified_and_backup_recurred",
+        "versions": [
+          {
+            "version": 881,
+            "source_commit": "41d5487148a0a59049e406d2a8db5a8ee161d71f",
+            "deployment_id": "appgdep_6b164d5889f8819184d615d5947962fc",
+            "status": "succeeded",
+            "terminal_at": "2026-12-07T06:08:40.584601+00:00",
+            "archive_storage_bytes": 262082560
+          },
+          {
+            "version": 880,
+            "source_commit": "3f99b928eadcac9a22e2b78421c129e5fee85200",
+            "deployment_id": "appgdep_6b16494fa4c08191ae68fa8c991f3e4d",
+            "status": "succeeded",
+            "terminal_at": "2026-12-07T05:51:36.012704+00:00",
+            "archive_storage_bytes": 262041600
+          }
+        ],
+        "news": {
+          "new_live_verified": [
+            {
+              "url": "https://tlvnet.com/news/jaffa-grade-seven-ecology-diplomacy-20261207",
+              "version": 880,
+              "published_at_local": "2026-12-07T07:41:00+02:00",
+              "home_and_news": true,
+              "body_image_credit": true,
+              "neighborhood": "https://tlvnet.com/neighborhoods/jaffa/"
+            },
+            {
+              "url": "https://tlvnet.com/news/metropoline-12-andersen-dec06-10-20261206",
+              "version": 880,
+              "published_at_local": "2026-12-07T07:41:00+02:00",
+              "home_and_news": true,
+              "body_image_credit": true,
+              "neighborhood": "https://tlvnet.com/neighborhoods/neve-avivim/"
+            },
+            {
+              "url": "https://tlvnet.com/news/waterspout-tel-aviv-explained-20261206",
+              "version": 881,
+              "published_at_local": "2026-12-07T08:01:00+02:00",
+              "home_and_news": true,
+              "body_image_credit": true
+            }
+          ],
+          "existing_live_updates": [
+            "https://tlvnet.com/news/rothschild-night-shooting-20261202",
+            "https://tlvnet.com/news/asirei-zion-explosions-arrest-reported-20261126"
+          ],
+          "new_items_not_counted_existing_updates": true,
+          "news_owner_run": "7434f01f-8f5c-8332-bf9f-84582e1338cd",
+          "news_owner_routine_release_verified": true,
+          "media_elements_and_credits_observed_desktop_mobile_visual_pending": true,
+          "mix_first_six": 3,
+          "mix_transport_in_first_six": 3
+        },
+        "technical_guard": {
+          "source_grouping_and_assets_alias_code_present_in_exact_v881_git_object": true,
+          "configured_caps_bytes": [
+            8388608,
+            268435456
+          ],
+          "guide_416_not_verified_release": true,
+          "capacity_beyond_observed_sizes_not_certified": true
+        },
+        "known_gates_not_closed": true
       }
     },
     {
@@ -15414,9 +15487,9 @@
     {
       "id": "tlvnet-administrative-state-backup-write-failed-20261206",
       "fingerprint": "tlvnet/administrative-state/private-snapshot-upsert/backup_write_failed",
-      "status": "mitigated",
+      "status": "regression",
       "first_seen_at": "2026-12-06T07:48:51.579Z",
-      "last_seen_at": "2026-12-07T05:35:03Z",
+      "last_seen_at": "2026-12-07T06:39:22Z",
       "root_cause": "Database writes to the administrative snapshot exceeded PostgreSQL statement timeout (57014); underlying database wait not yet profiled.",
       "latest_observation": {
         "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
@@ -15484,7 +15557,7 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-06/cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
       "source_inbox": "ops/incident-response/inbox/20261206-tlvnet-administrative-backup-write-cdb5ba01-eef4-832e-b6bf-4e30b2d64c15.json",
       "reported_runKey": "cdb5ba01-eef4-832e-b6bf-4e30b2d64c15",
-      "next_action": "Continue monitoring snapshot success and verified checksum. Compare timeouts and representative staged write timing before backup-only fix; a single successful write is not root-cause repair or full restore.",
+      "next_action": "Retain confirmed remote snapshots. Compare write timings in isolated stage with a representative payload and an end-to-end request correlation ID. Confirm retries over multiple generations; no timeout increase or wholesale backup fix claimed.",
       "latest_recovery": {
         "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
         "status": "new_administrative_snapshot_reconciled_remote_and_runtime",
@@ -15520,19 +15593,35 @@
         "evidence": "ops/tlvnet-stability/observations/2026-12-06/9b4db94d-f8e8-832a-8842-609005b0ca9a.json"
       },
       "latest_recurrence": {
-        "observed_at": "2026-12-07T04:37:29.000Z",
-        "runKey": "06ea0b24-6d44-8326-9d8b-5f0433daa169",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-07/06ea0b24-6d44-8326-9d8b-5f0433daa169.json",
         "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
-        "status": "same_signature_recurred_after_last_success",
-        "d1_latest_attempt_at": "2026-12-07T04:24:13.342Z",
-        "d1_error": "backup_unreachable",
-        "last_confirmed_remote_created_at": "2026-12-06 19:23:27.081986+00",
-        "last_confirmed_remote_revision": 1796584999577,
-        "postgres_same_record_snapshot_timeout_57014": 1,
-        "postgres_timestamp_utc": "2026-12-07T04:24:18.916000",
-        "causal_join_without_request_id": false,
-        "full_restore_verified": false
+        "status": "recurrence_after_confirmed_generation",
+        "runtime_error": "backup_unreachable",
+        "attempt_at": "2026-12-07T06:24:13.319Z",
+        "unsaved_checksum": "683c5aa209c53960d57d0330f6d6d8acc5160b6cfee3187ebb09f369ce2d1c34",
+        "latest_remote": {
+          "id": "a70473b8-0daf-4c26-a6a9-91b42ce4cd9f",
+          "kind": "editorial-state",
+          "revision": 1796624599849,
+          "created_at": "2026-12-07 06:23:45.592684+00",
+          "checksum": "92ef52f966f5dca99a9848fd941eaaa14d515b4765a2a314344a1b6594b4a900"
+        },
+        "remote_differs_from_failed_attempt": true,
+        "postgres_timeout_sample": [
+          {
+            "code57014": 0,
+            "kind": "statement_timeout",
+            "names_snapshot": 0,
+            "source": "postgres_logs",
+            "timestamp": "2026-12-07T06:24:24.251000"
+          }
+        ],
+        "causal_join_not_proved": true,
+        "full_restore_not_verified": true,
+        "at": "2026-12-07T06:39:22Z",
+        "observed_at": "2026-12-07T06:39:22Z",
+        "run_id": "6a53f96a-0d18-8326-ace2-d7b1b7982ff8",
+        "runKey": "6a53f96a-0d18-8326-ace2-d7b1b7982ff8",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/6a53f96a-0d18-8326-ace2-d7b1b7982ff8.json"
       },
       "occurrences": [
         {
@@ -15549,13 +15638,44 @@
           "postgres_timestamp_utc": "2026-12-07T04:24:18.916000",
           "causal_join_without_request_id": false,
           "full_restore_verified": false
+        },
+        {
+          "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
+          "status": "recurrence_after_confirmed_generation",
+          "runtime_error": "backup_unreachable",
+          "attempt_at": "2026-12-07T06:24:13.319Z",
+          "unsaved_checksum": "683c5aa209c53960d57d0330f6d6d8acc5160b6cfee3187ebb09f369ce2d1c34",
+          "latest_remote": {
+            "id": "a70473b8-0daf-4c26-a6a9-91b42ce4cd9f",
+            "kind": "editorial-state",
+            "revision": 1796624599849,
+            "created_at": "2026-12-07 06:23:45.592684+00",
+            "checksum": "92ef52f966f5dca99a9848fd941eaaa14d515b4765a2a314344a1b6594b4a900"
+          },
+          "remote_differs_from_failed_attempt": true,
+          "postgres_timeout_sample": [
+            {
+              "code57014": 0,
+              "kind": "statement_timeout",
+              "names_snapshot": 0,
+              "source": "postgres_logs",
+              "timestamp": "2026-12-07T06:24:24.251000"
+            }
+          ],
+          "causal_join_not_proved": true,
+          "full_restore_not_verified": true,
+          "at": "2026-12-07T06:39:22Z",
+          "observed_at": "2026-12-07T06:39:22Z",
+          "run_id": "6a53f96a-0d18-8326-ace2-d7b1b7982ff8",
+          "runKey": "6a53f96a-0d18-8326-ace2-d7b1b7982ff8",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-07/6a53f96a-0d18-8326-ace2-d7b1b7982ff8.json"
         }
       ]
     },
     {
       "id": "tlvnet-full-source-recovery-gzip-limit-8388608",
       "fingerprint": "TLVNET/full-source-recovery/8388608-limit",
-      "status": "open",
+      "status": "mitigated",
       "first_seen_at": "2026-12-06T09:50:25.707Z",
       "root_cause": "Original-owner package exceeds the private source recovery archive limit even after lossless compaction.",
       "source_inbox": "ops/incident-response/inbox/events-seniors-20261206-source-archive-limit.json",
@@ -15603,8 +15723,8 @@
         },
         "evidence": "ops/tlvnet-stability/observations/2026-12-06/d7a7bd42-a918-832a-821a-e7c3904600ec.json"
       },
-      "next_action": "Retain original owner checkpoint. Verify exact prepared commit and immutable editorial/media approval before any release. Resolve archive size with tested lossless packaging and real headroom without weakening the cap; no replay of the known failing artifact.",
-      "last_seen_at": "2026-12-07T05:35:03Z",
+      "next_action": "News delivery independently verified through v881. Keep guide 416, queue backlog and actual restore open until verified by their owners. Preserve guard caps and new lossless packaging.",
+      "last_seen_at": "2026-12-07T06:39:22Z",
       "latest_exact_source_probe": {
         "exact_current_main": "7c21624f3da5e70d97a57d9d5dc9fac89ceaf665",
         "baseline_source_gzip_bytes": 8379300,
@@ -15651,6 +15771,79 @@
         "source_patch_location": "prepared_source.compression.patch in evidence",
         "patch_sha256": "e4b8167681d76b34b8afd1f61f4c5cf3d950b70a6e209d4bb616b48968208a34",
         "next": "Existing authorized release lane validates the remote private main and applies the tested patch, merges any concurrent edits, marks only unchanged approved and revalidated items for mechanical release, reruns source restore and exact expanded package verification, then acquires verified CAS and publishes once. Verify each eligible article, section and homepage; no repeated attempt from unchanged inputs. Do not release the isolated archive, edit editorial content, or conflate the two size limits."
+      },
+      "latest_live_release": {
+        "at": "2026-12-07T06:39:22Z",
+        "observed_at": "2026-12-07T06:39:22Z",
+        "run_id": "6a53f96a-0d18-8326-ace2-d7b1b7982ff8",
+        "runKey": "6a53f96a-0d18-8326-ace2-d7b1b7982ff8",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/6a53f96a-0d18-8326-ace2-d7b1b7982ff8.json",
+        "status": "tlvnet_live_news_recovery_verified_and_backup_recurred",
+        "versions": [
+          {
+            "version": 881,
+            "source_commit": "41d5487148a0a59049e406d2a8db5a8ee161d71f",
+            "deployment_id": "appgdep_6b164d5889f8819184d615d5947962fc",
+            "status": "succeeded",
+            "terminal_at": "2026-12-07T06:08:40.584601+00:00",
+            "archive_storage_bytes": 262082560
+          },
+          {
+            "version": 880,
+            "source_commit": "3f99b928eadcac9a22e2b78421c129e5fee85200",
+            "deployment_id": "appgdep_6b16494fa4c08191ae68fa8c991f3e4d",
+            "status": "succeeded",
+            "terminal_at": "2026-12-07T05:51:36.012704+00:00",
+            "archive_storage_bytes": 262041600
+          }
+        ],
+        "news": {
+          "new_live_verified": [
+            {
+              "url": "https://tlvnet.com/news/jaffa-grade-seven-ecology-diplomacy-20261207",
+              "version": 880,
+              "published_at_local": "2026-12-07T07:41:00+02:00",
+              "home_and_news": true,
+              "body_image_credit": true,
+              "neighborhood": "https://tlvnet.com/neighborhoods/jaffa/"
+            },
+            {
+              "url": "https://tlvnet.com/news/metropoline-12-andersen-dec06-10-20261206",
+              "version": 880,
+              "published_at_local": "2026-12-07T07:41:00+02:00",
+              "home_and_news": true,
+              "body_image_credit": true,
+              "neighborhood": "https://tlvnet.com/neighborhoods/neve-avivim/"
+            },
+            {
+              "url": "https://tlvnet.com/news/waterspout-tel-aviv-explained-20261206",
+              "version": 881,
+              "published_at_local": "2026-12-07T08:01:00+02:00",
+              "home_and_news": true,
+              "body_image_credit": true
+            }
+          ],
+          "existing_live_updates": [
+            "https://tlvnet.com/news/rothschild-night-shooting-20261202",
+            "https://tlvnet.com/news/asirei-zion-explosions-arrest-reported-20261126"
+          ],
+          "new_items_not_counted_existing_updates": true,
+          "news_owner_run": "7434f01f-8f5c-8332-bf9f-84582e1338cd",
+          "news_owner_routine_release_verified": true,
+          "media_elements_and_credits_observed_desktop_mobile_visual_pending": true,
+          "mix_first_six": 3,
+          "mix_transport_in_first_six": 3
+        },
+        "technical_guard": {
+          "source_grouping_and_assets_alias_code_present_in_exact_v881_git_object": true,
+          "configured_caps_bytes": [
+            8388608,
+            268435456
+          ],
+          "guide_416_not_verified_release": true,
+          "capacity_beyond_observed_sizes_not_certified": true
+        },
+        "known_gates_not_closed": true
       }
     },
     {
@@ -15684,7 +15877,7 @@
       "inbox": "ops/incident-response/inbox/20261207-tlvnet-editorial-continuity-priority.json",
       "classification": "editorial_continuity_with_selector_unverified",
       "root_cause": "Same lead retained beyond 48 hours after deliberate placement. Current pin, expiry and fallback not yet verified.",
-      "next_action": "Read current private homepage selector and editor decision with timestamp. If no active pin, route only the existing owner-approved suitable live alternative through the supported selector, retaining the Rabin article and all links. Do not treat the owner's in-progress run or research as an update.",
+      "next_action": "Keep article live; newest eligible owner-approved investigation replaces it automatically. No homepage override without current editorial selection.",
       "public_proof": {
         "url": "https://tlvnet.com/",
         "canonical": "https://tlvnet.com/news/rabin-square-street-access-20261202",
@@ -15699,18 +15892,38 @@
         "eligible_alternative_for_hero_not_verified": true,
         "latest_exact_completed_result_was_research_only": true,
         "next": "Read current private homepage selector and editor decision with timestamp. If no active pin, route only the existing owner-approved suitable live alternative through the supported selector, retaining the Rabin article and all links. Do not treat the owner's in-progress run or research as an update."
+      },
+      "latest_observation": {
+        "at": "2026-12-07T06:39:22Z",
+        "observed_at": "2026-12-07T06:39:22Z",
+        "run_id": "6a53f96a-0d18-8326-ace2-d7b1b7982ff8",
+        "runKey": "6a53f96a-0d18-8326-ace2-d7b1b7982ff8",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/6a53f96a-0d18-8326-ace2-d7b1b7982ff8.json",
+        "status": "tlvnet_live_news_recovery_verified_and_backup_recurred",
+        "root": "https://tlvnet.com/",
+        "section": "https://tlvnet.com/news/bli-heshbon",
+        "article_id": "rabin-square-street-access-20261202",
+        "first_published_local": "2026-12-02T14:40:00+02:00",
+        "source_commit": "41d5487148a0a59049e406d2a8db5a8ee161d71f",
+        "manual_override_article_id": "allenby-purple-line-access-20261130",
+        "override_last_at_selection": "beit-bracha-sde-dov-replacement-housing-20261130",
+        "override_not_active_for_rabin": true,
+        "reason": "Latest published investigation by exact build selection, not active pin or failed display",
+        "editorially_eligible_new_alternative_not_verified": true,
+        "station_draft_retained_by_owner_not_released": true,
+        "next": "Keep article live; newest eligible owner-approved investigation replaces it automatically. No homepage override without current editorial selection."
       }
     },
     {
       "id": "tlvnet-night-ended-event-shown-as-upcoming",
-      "status": "open",
+      "status": "mitigated",
       "first_seen_at": "2026-12-07T04:02:55.000Z",
       "last_seen_at": "2026-12-07T04:02:55.000Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-07/7ab41640-1c00-8325-972a-5b39534de9be.json",
       "inbox": "ops/incident-response/inbox/20261207-tlvnet-editorial-continuity-priority.json",
       "classification": "public_schedule_freshness",
       "root_cause": "The public upcoming-category includes a prior-date event. Whether build or runtime filter is responsible is not yet verified.",
-      "next_action": "Existing night/release owner verifies runtime eligibility on home and tonight surfaces against Asia/Jerusalem time, adds date-bound regression with an already-started card and future card, and preserves article in archive. Empty recommendations are preferable to an expired recommendation.",
+      "next_action": "Original night/release owner apply on fresh source, run full generator/validator with dependencies, verify archive URLs, simulate failed feed on browser and verify home and tonight in same release; no competing release.",
       "public_proof": {
         "owner": "Automation_53543605ce188191ba90f3f1979203dc",
         "urls": [
@@ -15722,6 +15935,36 @@
         "future_event_count_next_seven_days": 1,
         "next_future_local": "2026-12-07T20:30:00+02:00",
         "next": "Existing night/release owner verifies runtime eligibility on home and tonight surfaces against Asia/Jerusalem time, adds date-bound regression with an already-started card and future card, and preserves article in archive. Empty recommendations are preferable to an expired recommendation."
+      },
+      "latest_observation": {
+        "at": "2026-12-07T06:39:22Z",
+        "observed_at": "2026-12-07T06:39:22Z",
+        "run_id": "6a53f96a-0d18-8326-ace2-d7b1b7982ff8",
+        "runKey": "6a53f96a-0d18-8326-ace2-d7b1b7982ff8",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/6a53f96a-0d18-8326-ace2-d7b1b7982ff8.json",
+        "status": "tlvnet_live_news_recovery_verified_and_backup_recurred",
+        "routes": [
+          "https://tlvnet.com/night/",
+          "https://tlvnet.com/night/sections/tonight"
+        ],
+        "previous_expired_card_now_absent_both_upcoming_lists": true,
+        "next_future_start_local": "2026-12-07T20:30:00+02:00",
+        "future_count_7d": 1,
+        "archive_detail_retained_in_exact_source_but_public_url_reader_unavailable": true,
+        "no_new_owner_run": true,
+        "recurrence_path": "Static HTML can become stale on a fetch failure before another build; healthy dynamic listing already filters expired events.",
+        "candidate": {
+          "patch_sha256": "4601351731aa3d44de2850563cf3008ab1e818f1c27e7d11f36da1d2fc45c3cd",
+          "isolated_base": "41d5487148a0a59049e406d2a8db5a8ee161d71f",
+          "actual_card_markup_test": true,
+          "live_feed_failure_vm_home_and_tonight_test": true,
+          "exact_expiry_boundary_test": true,
+          "article_untouched": true,
+          "full_generator_runtime_blocked_missing_bs4": true,
+          "deployed": false,
+          "next": "Original night/release owner apply on fresh source, run full generator/validator with dependencies, verify archive URLs, simulate failed feed on browser and verify home and tonight in same release; no competing release.",
+          "patch_loc": "tlvnet.night.candidate.patch in evidence"
+        }
       }
     },
     {
@@ -15771,7 +16014,7 @@
       }
     }
   ],
-  "last_review_runKey": "3d60138d-f20c-8326-b316-5a83422fbcb0",
+  "last_review_runKey": "6a53f96a-0d18-8326-ace2-d7b1b7982ff8",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
