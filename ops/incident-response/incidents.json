@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T13:34:08Z",
+  "updated_at": "2026-12-07T14:37:44Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -15639,28 +15639,34 @@
       "reported_runKey": "cdb5ba01-eef4-832e-b6bf-4e30b2d64c15",
       "next_action": "Retain confirmed remote snapshots. Compare write timings in isolated stage with a representative payload and an end-to-end request correlation ID. Confirm retries over multiple generations; no timeout increase or wholesale backup fix claimed.",
       "latest_recovery": {
-        "run_id": "4ec1e95c-084c-8326-9062-0375f58bdf46",
-        "runKey": "4ec1e95c-084c-8326-9062-0375f58bdf46",
-        "observed_at": "2026-12-07T09:37:35.286Z",
-        "at": "2026-12-07T09:37:35.286Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-07/4ec1e95c-084c-8326-9062-0375f58bdf46.json",
-        "status": "new_admin_generation_verified_second_consecutive_hourly_observation",
+        "run_id": "dd8e888c-5e40-8322-a0af-d9bc8af07d0b",
+        "runKey": "dd8e888c-5e40-8322-a0af-d9bc8af07d0b",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-07T14:34:18.281797Z",
+        "scheduled_for": "2026-12-07T14:35:00Z",
+        "policy_revision": 7,
+        "policy_version": "2026-11-15/1.2",
+        "policy_read_at": "2026-12-07 14:34:45.6331+00",
+        "observed_at": "2026-12-07T14:37:44Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/dd8e888c-5e40-8322-a0af-d9bc8af07d0b.json",
+        "status": "new_admin_generation_verified_after_previous_failed_attempt",
         "runtime": {
           "id": "administrative-state",
-          "checksum": "2a6267d9b26bb4717dbcb772a94e0b7f35ecabe3821c54720d815351532c783c",
-          "backup_id": "ff16c1da-52d4-452d-b7f6-b151bdd180da",
-          "updated_at": "2026-12-07T09:23:37.128Z",
+          "checksum": "44e94920ac221713f7b1e099a7ef00d02e8086f2df534e73fee4046d202c4898",
+          "backup_id": "fa44c34d-3d6d-48c0-97a9-2a9126f788e1",
+          "updated_at": "2026-12-07T14:16:41.361Z",
           "error": null
         },
         "remote": {
-          "id": "ff16c1da-52d4-452d-b7f6-b151bdd180da",
+          "id": "fa44c34d-3d6d-48c0-97a9-2a9126f788e1",
           "kind": "editorial-state",
-          "revision": 1796635400049,
-          "checksum": "2a6267d9b26bb4717dbcb772a94e0b7f35ecabe3821c54720d815351532c783c",
-          "created_at": "2026-12-07 09:23:27.716691+00"
+          "checksum": "44e94920ac221713f7b1e099a7ef00d02e8086f2df534e73fee4046d202c4898",
+          "created_at": "2026-12-07 14:16:33.887209+00"
         },
         "id_and_checksum_match": true,
-        "full_restore_verified": false
+        "new_after_previous_failure": true,
+        "full_restore_verified": false,
+        "underlying_regression_fixed": false
       },
       "latest_runtime_readback": {
         "remote": {
@@ -16195,7 +16201,7 @@
       "id": "isnet-event-pages-rishon-unresolved-candidates",
       "status": "open",
       "first_seen_at": "2026-12-07T04:02:55.000Z",
-      "last_seen_at": "2026-12-07T13:09:30Z",
+      "last_seen_at": "2026-12-07T14:15:11Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-07/7ab41640-1c00-8325-972a-5b39534de9be.json",
       "inbox": "ops/incident-response/inbox/20261207-tlvnet-editorial-continuity-priority.json",
       "classification": "event_integrity_gate",
@@ -16265,8 +16271,107 @@
             "source_commit": "90f385def8ec79c10059c383faee9e0567aca990"
           },
           "proposed_candidate_rejected_in_isolated_regression": true
+        },
+        {
+          "city": "kiryat-gat",
+          "run_id": 47835899625,
+          "attempt": 1,
+          "source_commit": "d875da815e229f128336f008d7a1892ca88a4cc6",
+          "job_id": 146686608366,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47835899625",
+          "completed_at": "2026-12-07T13:56:22Z",
+          "step": "Build compact event listings and canonical sitemap",
+          "inbox": "ops/incident-response/inbox/47835899625-1.json",
+          "rishon_feed_blob": "98e15bcc223f629058b4ec9d4ef64e1120638585",
+          "qualification": "Same source inputs and failing workflow step, compatible with prior exact diagnosis. No fresh error log asserted.",
+          "changed_files": [
+            "bus/kiryat-gat/data/network.json",
+            "bus/kiryat-gat/data/rail.json",
+            "bus/kiryat-gat/data/streets.json"
+          ],
+          "evidence": "ops/tlvnet-stability/observations/2026-12-07/dd8e888c-5e40-8322-a0af-d9bc8af07d0b.json"
+        },
+        {
+          "city": "beer-sheva",
+          "run_id": 47839521799,
+          "attempt": 1,
+          "source_commit": "721a6fbe85ef09d83c683330dfbb8180ce0c26d0",
+          "job_id": 146699198417,
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47839521799",
+          "completed_at": "2026-12-07T14:15:11Z",
+          "step": "Build compact event listings and canonical sitemap",
+          "inbox": "ops/incident-response/inbox/47839521799-1.json",
+          "rishon_feed_blob": "98e15bcc223f629058b4ec9d4ef64e1120638585",
+          "qualification": "Same source inputs and failing workflow step, compatible with prior exact diagnosis. No fresh error log asserted.",
+          "changed_files": [
+            "bus/beer-sheva/data/network.json",
+            "bus/beer-sheva/data/rail.json",
+            "bus/beer-sheva/data/streets.json"
+          ],
+          "evidence": "ops/tlvnet-stability/observations/2026-12-07/dd8e888c-5e40-8322-a0af-d9bc8af07d0b.json"
         }
-      ]
+      ],
+      "latest_observation": {
+        "run_id": "dd8e888c-5e40-8322-a0af-d9bc8af07d0b",
+        "runKey": "dd8e888c-5e40-8322-a0af-d9bc8af07d0b",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-07T14:34:18.281797Z",
+        "scheduled_for": "2026-12-07T14:35:00Z",
+        "policy_revision": 7,
+        "policy_version": "2026-11-15/1.2",
+        "policy_read_at": "2026-12-07 14:34:45.6331+00",
+        "observed_at": "2026-12-07T14:37:44Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/dd8e888c-5e40-8322-a0af-d9bc8af07d0b.json",
+        "status": "mitigated_in_isolation_production_still_pending",
+        "incident_id": "isnet-event-pages-rishon-unresolved-candidates",
+        "occurrences": [
+          {
+            "city": "kiryat-gat",
+            "run_id": 47835899625,
+            "attempt": 1,
+            "source_commit": "d875da815e229f128336f008d7a1892ca88a4cc6",
+            "job_id": 146686608366,
+            "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47835899625",
+            "completed_at": "2026-12-07T13:56:22Z",
+            "step": "Build compact event listings and canonical sitemap",
+            "inbox": "ops/incident-response/inbox/47835899625-1.json",
+            "rishon_feed_blob": "98e15bcc223f629058b4ec9d4ef64e1120638585",
+            "qualification": "Same source inputs and failing workflow step, compatible with prior exact diagnosis. No fresh error log asserted.",
+            "changed_files": [
+              "bus/kiryat-gat/data/network.json",
+              "bus/kiryat-gat/data/rail.json",
+              "bus/kiryat-gat/data/streets.json"
+            ]
+          },
+          {
+            "city": "beer-sheva",
+            "run_id": 47839521799,
+            "attempt": 1,
+            "source_commit": "721a6fbe85ef09d83c683330dfbb8180ce0c26d0",
+            "job_id": 146699198417,
+            "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47839521799",
+            "completed_at": "2026-12-07T14:15:11Z",
+            "step": "Build compact event listings and canonical sitemap",
+            "inbox": "ops/incident-response/inbox/47839521799-1.json",
+            "rishon_feed_blob": "98e15bcc223f629058b4ec9d4ef64e1120638585",
+            "qualification": "Same source inputs and failing workflow step, compatible with prior exact diagnosis. No fresh error log asserted.",
+            "changed_files": [
+              "bus/beer-sheva/data/network.json",
+              "bus/beer-sheva/data/rail.json",
+              "bus/beer-sheva/data/streets.json"
+            ]
+          }
+        ],
+        "last_good_marker": {
+          "http": 200,
+          "source_commit": "90f385def8ec79c10059c383faee9e0567aca990",
+          "run_id": "47660618191",
+          "run_attempt": "1"
+        },
+        "handoff": "ops/incident-response/inbox/20261207-rishon-pages-candidate-proof-47827372126.json",
+        "isolated_candidate_passed": true,
+        "production_verified": false
+      }
     },
     {
       "id": "tlvnet-investigation-draft-wrong-connector",
@@ -16292,7 +16397,7 @@
       }
     }
   ],
-  "last_review_runKey": "35b03705-5a08-8322-902e-bbd78bbb58e2",
+  "last_review_runKey": "dd8e888c-5e40-8322-a0af-d9bc8af07d0b",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
