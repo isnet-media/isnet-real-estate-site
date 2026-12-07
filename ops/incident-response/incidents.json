@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T07:20:35.029Z",
+  "updated_at": "2026-12-07T08:31:45.895Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -5556,7 +5556,7 @@
         "controller_evidence": "ops/tlvnet-stability/observations/2026-11-29/46995374-4e50-8330-af90-ada3546d8159.json",
         "next_action": "Platform runtime owner must inspect the two exact task/run/chat bindings. Connector does not expose execution routing logs or an attribution repair."
       },
-      "last_seen_at": "2026-12-07T07:20:35.029Z",
+      "last_seen_at": "2026-12-07T08:31:45.895Z",
       "latest_occurrence": {
         "observed_at": "2026-12-07T07:20:35.029Z",
         "run_id": "0d1dc1ae-2400-8326-8ecb-7f511b56125a",
@@ -5809,6 +5809,27 @@
           "release_commit": "5c8ba2b9bb78e6541efef9ea4e288992adc90dda",
           "private_library_save": "failed before upload HTTP401; stopped; full non-policy content checkpoint preserved in existing authorized incident inbox",
           "safety": "Draft approvals reset to pending; locally generated published HTML never pushed"
+        },
+        {
+          "at": "2026-12-07T08:31:45.895Z",
+          "observed_at": "2026-12-07T08:31:45.895Z",
+          "run_id": "9f5ccac8-c12c-8320-85dd-ff997fb42154",
+          "runKey": "eaaa7357-4a24-8326-9ed7-dd47f71628d9",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-07/eaaa7357-4a24-8326-9ed7-dd47f71628d9.json",
+          "status": "verified_culture_and_night_live_capacity_warning_sports_scope_mismatch",
+          "completed_at": "2026-12-07T07:22:06.547544Z",
+          "latest_result_exact_same_as_distinct_prior_controller_run": true,
+          "prior_controller_run_id": "0d1dc1ae-2400-8326-8ecb-7f511b56125a",
+          "scope_mismatch": true,
+          "source_ledger_latest": "sports-20261206-evening-e189c28a-acbc-8324-97c8-126c30642d96",
+          "handoff": "ops/incident-response/inbox/20261207-controller-sports-scope-handoff-0d1dc1ae.json",
+          "classification": "two time-sensitive drafts awaiting original owner review, not approved/ready or published",
+          "deadlines": [
+            "2026-12-07T19:00:00+02:00",
+            "2026-12-07T20:00:00+02:00"
+          ],
+          "next_normal_slot": "2026-12-07T21:00:00+02:00",
+          "action": "Original sports owner should use the existing handoff only while the items remain current; validate and publish only eligible items, otherwise close as expired. Investigate cross-task result attribution. No scheduling or ownership change."
         }
       ],
       "impact": "29 November evening TLVNET sports result repeats the controller result. No owner-approved publication under revision 5 verified; three draft checkpoints retained, including an alternate draft of an already published match.",
@@ -5848,14 +5869,25 @@
       },
       "updated_at": "2026-12-04T08:16:07Z",
       "latest_result_attribution_observation": {
-        "incident_id": "controller-active-scope-inherited-writer-approval",
-        "sports_run_id": "a55ff9e7-b63c-8328-8928-b5f77e60b2b9",
-        "sports_result_run_id": "a55ff9e7-b63c-8328-8928-b5f77e60b2b9",
-        "identical_to_previous_controller_result": true,
-        "previous_controller_result_run_id": "cdb5ba01-eef4-832e-b6bf-4e30b2d64c15",
-        "conclusion": "Matching run ID but result text belongs to controller scope; sports publication evidence remains separately verified; no replay.",
-        "observed_at": "2026-12-06T08:40:30.963Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-06/60beb160-897c-832e-8f3f-f6c22705d7b2.json"
+        "at": "2026-12-07T08:31:45.895Z",
+        "observed_at": "2026-12-07T08:31:45.895Z",
+        "run_id": "9f5ccac8-c12c-8320-85dd-ff997fb42154",
+        "runKey": "eaaa7357-4a24-8326-9ed7-dd47f71628d9",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/eaaa7357-4a24-8326-9ed7-dd47f71628d9.json",
+        "status": "verified_culture_and_night_live_capacity_warning_sports_scope_mismatch",
+        "completed_at": "2026-12-07T07:22:06.547544Z",
+        "latest_result_exact_same_as_distinct_prior_controller_run": true,
+        "prior_controller_run_id": "0d1dc1ae-2400-8326-8ecb-7f511b56125a",
+        "scope_mismatch": true,
+        "source_ledger_latest": "sports-20261206-evening-e189c28a-acbc-8324-97c8-126c30642d96",
+        "handoff": "ops/incident-response/inbox/20261207-controller-sports-scope-handoff-0d1dc1ae.json",
+        "classification": "two time-sensitive drafts awaiting original owner review, not approved/ready or published",
+        "deadlines": [
+          "2026-12-07T19:00:00+02:00",
+          "2026-12-07T20:00:00+02:00"
+        ],
+        "next_normal_slot": "2026-12-07T21:00:00+02:00",
+        "action": "Original sports owner should use the existing handoff only while the items remain current; validate and publish only eligible items, otherwise close as expired. Investigate cross-task result attribution. No scheduling or ownership change."
       },
       "latest_owner_recovery": {
         "at": "2026-12-03T07:43:46Z",
@@ -15493,9 +15525,9 @@
     {
       "id": "tlvnet-administrative-state-backup-write-failed-20261206",
       "fingerprint": "tlvnet/administrative-state/private-snapshot-upsert/backup_write_failed",
-      "status": "regression",
+      "status": "mitigated",
       "first_seen_at": "2026-12-06T07:48:51.579Z",
-      "last_seen_at": "2026-12-07T07:20:35.029Z",
+      "last_seen_at": "2026-12-07T08:31:45.895Z",
       "root_cause": "Database writes to the administrative snapshot exceeded PostgreSQL statement timeout (57014); underlying database wait not yet profiled.",
       "latest_observation": {
         "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
@@ -15565,22 +15597,30 @@
       "reported_runKey": "cdb5ba01-eef4-832e-b6bf-4e30b2d64c15",
       "next_action": "Retain confirmed remote snapshots. Compare write timings in isolated stage with a representative payload and an end-to-end request correlation ID. Confirm retries over multiple generations; no timeout increase or wholesale backup fix claimed.",
       "latest_recovery": {
-        "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
-        "status": "new_administrative_snapshot_reconciled_remote_and_runtime",
-        "d1_success_at": "2026-12-07T05:23:27.194Z",
-        "remote": {
-          "id": "dde6e04e-6a74-48b8-894e-a457082de613",
-          "revision": 1796620999528,
-          "checksum": "317312cbc2c2c30c6194575630e61ac36c4243c16f48b36dff370db72ee45fd6",
-          "created_at": "2026-12-07 05:23:22.905254+00"
+        "at": "2026-12-07T08:31:45.895Z",
+        "observed_at": "2026-12-07T08:31:45.895Z",
+        "run_id": "eaaa7357-4a24-8326-9ed7-dd47f71628d9",
+        "runKey": "eaaa7357-4a24-8326-9ed7-dd47f71628d9",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/eaaa7357-4a24-8326-9ed7-dd47f71628d9.json",
+        "status": "one_new_administrative_generation_verified",
+        "runtime": {
+          "id": "administrative-state",
+          "checksum": "93b949e297dcec6dc6000a226705b415a1da442b3ac2de24332199990008da91",
+          "backup_id": "f9c4eaf7-5f47-4229-920d-34df262b83eb",
+          "updated_at": "2026-12-07T08:23:37.717Z",
+          "error": null
         },
-        "exact_id_and_checksum_match": true,
-        "previous_timeout_root_fixed": false,
+        "remote": {
+          "id": "f9c4eaf7-5f47-4229-920d-34df262b83eb",
+          "kind": "editorial-state",
+          "revision": 1796631798934,
+          "checksum": "93b949e297dcec6dc6000a226705b415a1da442b3ac2de24332199990008da91",
+          "created_at": "2026-12-07 08:23:27.402271+00"
+        },
+        "id_and_checksum_match": true,
         "full_restore_verified": false,
-        "full_offsite_gate_unchanged": true,
-        "observed_at": "2026-12-07T05:35:03Z",
-        "runKey": "3d60138d-f20c-8326-b316-5a83422fbcb0",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-07/3d60138d-f20c-8326-b316-5a83422fbcb0.json"
+        "full_backup_gate_passed": false,
+        "repeatability_or_full_restore_proven": false
       },
       "latest_runtime_readback": {
         "remote": {
@@ -15701,48 +15741,32 @@
       "root_cause": "Original-owner package exceeds the private source recovery archive limit even after lossless compaction.",
       "source_inbox": "ops/incident-response/inbox/events-seniors-20261206-source-archive-limit.json",
       "latest_observation": {
-        "incident_id": "tlvnet-full-source-recovery-gzip-limit-8388608",
-        "status": "isolated_mitigation_verified_not_released",
-        "events_inbox": "ops/incident-response/inbox/events-seniors-20261206-source-archive-limit.json",
-        "events_inbox_blob": "1859cfaff44f12bc54ef76786535563bb0265557",
-        "economic_run": {
-          "task_id": "Automation_a32c48a7ae848191a5769078a5c74a09",
-          "runKey": "economy-tech-20261206-1796554297483",
-          "recorded_at": "2026-12-06T10:58:26.660Z",
-          "status": "prepared_release_blocked",
-          "source_commit": "74ea36d2898f7b4520040bb235b5a70c6ac38524",
-          "prepared_article_ids": [
-            "pqc-business-migration-checklist-tlv-20261206"
-          ],
-          "source_ledger": "public/news/agents/economy-tech/ledger.json",
-          "build_attempts": 1,
-          "framework_build_not_reached": true,
-          "deployed": false,
-          "read_only_source_size_measurement": {
-            "gzip_bytes": 8391385,
-            "limit_bytes": 8388608,
-            "over_bytes": 2777,
-            "scope": "Final source-only draft and checkpoint after restoring generated release outputs; not a second build attempt."
+        "at": "2026-12-07T08:31:45.895Z",
+        "observed_at": "2026-12-07T08:31:45.895Z",
+        "run_id": "eaaa7357-4a24-8326-9ed7-dd47f71628d9",
+        "runKey": "eaaa7357-4a24-8326-9ed7-dd47f71628d9",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/eaaa7357-4a24-8326-9ed7-dd47f71628d9.json",
+        "status": "published_with_headroom_warning_not_new_blocker",
+        "capacity": {
+          "expanded": {
+            "value_bytes": 262287360,
+            "cap_bytes": 268435456,
+            "warning_threshold_bytes": 12582912,
+            "evidence": "accepted Sites version 882 archive size",
+            "headroom_bytes": 6148096,
+            "warning": true
           },
-          "next_action": "Keep approved draft and existing source/media evidence; resolve shared guard through existing controller, then original owner mechanical release with fresh source and own CAS. Homepage/public/render validation remains pending."
+          "gzip": {
+            "value_bytes": 8218108,
+            "cap_bytes": 8388608,
+            "warning_threshold_bytes": 524288,
+            "evidence": "original release checkout generated server-only archive; five deployed-source entries matched hashes, no full restore claim",
+            "fingerprint": "1508a59cd636373e5b81d2fb054d8dfa62770c08bbf5ed3ace6516276f010a82",
+            "headroom_bytes": 170500,
+            "warning": true
+          }
         },
-        "probe": {
-          "base": "74ea36d2898f7b4520040bb235b5a70c6ac38524",
-          "before_gzip_bytes": 8391385,
-          "after_gzip_bytes": 8202449,
-          "headroom_bytes": 186159,
-          "source_files_verified": 1984,
-          "external_assets_verified": 1291,
-          "archive_sha256": "ed378cb5d2e56ef3a40ece6df2ea1f489b5719fc321554bd0a1514faac8d3269",
-          "actual_builder_passed": true,
-          "diff_check_passed": true,
-          "round_trip_hash_check_passed": true,
-          "source_ordering_file": "scripts/build-full-owner-code.mjs",
-          "implementation": "Group records by file extension while keeping index order and fingerprint; stable original order within each extension. Use gzip level 9 and memLevel 7. Preserve the existing cap, format, header, paths and each source byte.",
-          "main_source_modified": false,
-          "deployed": false
-        },
-        "evidence": "ops/tlvnet-stability/observations/2026-12-06/d7a7bd42-a918-832a-821a-e7c3904600ec.json"
+        "guide_release_verified": false
       },
       "next_action": "News delivery independently verified through v881. Keep guide 416, queue backlog and actual restore open until verified by their owners. Preserve guard caps and new lossless packaging.",
       "last_seen_at": "2026-12-07T06:39:22Z",
@@ -15958,34 +15982,20 @@
         "next": "Existing night/release owner verifies runtime eligibility on home and tonight surfaces against Asia/Jerusalem time, adds date-bound regression with an already-started card and future card, and preserves article in archive. Empty recommendations are preferable to an expired recommendation."
       },
       "latest_observation": {
-        "at": "2026-12-07T06:39:22Z",
-        "observed_at": "2026-12-07T06:39:22Z",
-        "run_id": "6a53f96a-0d18-8326-ace2-d7b1b7982ff8",
-        "runKey": "6a53f96a-0d18-8326-ace2-d7b1b7982ff8",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-07/6a53f96a-0d18-8326-ace2-d7b1b7982ff8.json",
-        "status": "tlvnet_live_news_recovery_verified_and_backup_recurred",
-        "routes": [
-          "https://tlvnet.com/night/",
-          "https://tlvnet.com/night/sections/tonight"
-        ],
-        "previous_expired_card_now_absent_both_upcoming_lists": true,
-        "next_future_start_local": "2026-12-07T20:30:00+02:00",
-        "future_count_7d": 1,
-        "archive_detail_retained_in_exact_source_but_public_url_reader_unavailable": true,
-        "no_new_owner_run": true,
-        "recurrence_path": "Static HTML can become stale on a fetch failure before another build; healthy dynamic listing already filters expired events.",
-        "candidate": {
-          "patch_sha256": "4601351731aa3d44de2850563cf3008ab1e818f1c27e7d11f36da1d2fc45c3cd",
-          "isolated_base": "41d5487148a0a59049e406d2a8db5a8ee161d71f",
-          "actual_card_markup_test": true,
-          "live_feed_failure_vm_home_and_tonight_test": true,
-          "exact_expiry_boundary_test": true,
-          "article_untouched": true,
-          "full_generator_runtime_blocked_missing_bs4": true,
-          "deployed": false,
-          "next": "Original night/release owner apply on fresh source, run full generator/validator with dependencies, verify archive URLs, simulate failed feed on browser and verify home and tonight in same release; no competing release.",
-          "patch_loc": "tlvnet.night.candidate.patch in evidence"
-        }
+        "at": "2026-12-07T08:31:45.895Z",
+        "observed_at": "2026-12-07T08:31:45.895Z",
+        "run_id": "eaaa7357-4a24-8326-9ed7-dd47f71628d9",
+        "runKey": "eaaa7357-4a24-8326-9ed7-dd47f71628d9",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/eaaa7357-4a24-8326-9ed7-dd47f71628d9.json",
+        "status": "verified_culture_and_night_live_capacity_warning_sports_scope_mismatch",
+        "future_count_7d": 2,
+        "days_after_today_count": 1,
+        "next_future": "2026-12-07T20:30:00+02:00",
+        "new_live_event_start": "2026-12-08T21:00:00+02:00",
+        "latest_owner_run_id": "da1d7d80-34bc-8329-8d05-af423b251503",
+        "expired_prior_recommendation_absent": true,
+        "stale_feed_fallback_live_fix": false,
+        "stale_feed_patch": "Existing isolated patch applies cleanly to exact v882. Full generator in minimal checkout did not complete, first missing photo-bank JPEG then missing guide asset referenced by image review registry. Existing v881 behavioral tests retained. No production change."
       }
     },
     {
@@ -16035,7 +16045,7 @@
       }
     }
   ],
-  "last_review_runKey": "0d1dc1ae-2400-8326-8ecb-7f511b56125a",
+  "last_review_runKey": "eaaa7357-4a24-8326-9ed7-dd47f71628d9",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
