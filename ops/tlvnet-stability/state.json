@@ -17,7 +17,7 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-07T12:30:50Z",
+  "last_observation_at": "2026-12-07T13:34:08Z",
   "last_daily_summary_at": "2026-12-06T17:24:27.051Z",
   "observations": [
     {
@@ -2237,7 +2237,8 @@
     "ops/tlvnet-stability/observations/2026-12-07/4ec1e95c-084c-8326-9062-0375f58bdf46.json",
     "ops/tlvnet-stability/observations/2026-12-07/0b4a7277-afec-8322-91ab-5a21aea61c91.json",
     "ops/tlvnet-stability/observations/2026-12-07/42cce009-27f8-8322-bf90-91152e8f590a.json",
-    "ops/tlvnet-stability/observations/2026-12-07/6e928721-9994-8322-a547-6b367dd42784.json"
+    "ops/tlvnet-stability/observations/2026-12-07/6e928721-9994-8322-a547-6b367dd42784.json",
+    "ops/tlvnet-stability/observations/2026-12-07/35b03705-5a08-8322-902e-bbd78bbb58e2.json"
   ],
   "remaining": [
     "Unattendedbackup identity/access and independentretention",
@@ -2265,12 +2266,17 @@
   "daily_summary_status": "reported_with_open_qualification_gates",
   "access_request": "BACKUP_ACCESS_REQUEST_20261115.md",
   "latest_controller_observation": {
-    "run_id": "6e928721-9994-8322-a547-6b367dd42784",
-    "runKey": "6e928721-9994-8322-a547-6b367dd42784",
-    "observed_at": "2026-12-07T12:30:50Z",
-    "at": "2026-12-07T12:30:50Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-07/6e928721-9994-8322-a547-6b367dd42784.json",
-    "status": "four_owner_publications_verified_live_no_controller_publication"
+    "run_id": "35b03705-5a08-8322-902e-bbd78bbb58e2",
+    "runKey": "35b03705-5a08-8322-902e-bbd78bbb58e2",
+    "task_id": "Automation_9776808c73848191a9d748dd09315960",
+    "policy_revision": 7,
+    "policy_version": "2026-11-15/1.2",
+    "policy_read_at": "2026-12-07 13:27:14.103479+00",
+    "started_at": "2026-12-07T13:26:44.111667Z",
+    "scheduled_for": "2026-12-07T13:35:00Z",
+    "observed_at": "2026-12-07T13:34:08Z",
+    "status": "shared_pages_blockers_exactly_identified_admin_backup_regression",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-07/35b03705-5a08-8322-902e-bbd78bbb58e2.json"
   },
   "latest_contact_repair": {
     "status": "fixed_verified",
@@ -2330,8 +2336,8 @@
       }
     ]
   },
-  "last_observation": "ops/tlvnet-stability/observations/2026-12-07/6e928721-9994-8322-a547-6b367dd42784.json",
-  "updated_at": "2026-12-07T12:30:50Z",
+  "last_observation": "ops/tlvnet-stability/observations/2026-12-07/35b03705-5a08-8322-902e-bbd78bbb58e2.json",
+  "updated_at": "2026-12-07T13:34:08Z",
   "latest_daily_summary": {
     "due": true,
     "last_summary_at": "2026-12-05T16:32:39Z",
@@ -2567,19 +2573,56 @@
     "older_article_in_first_six": false
   },
   "latest_backup_component_observation": {
-    "run_id": "6e928721-9994-8322-a547-6b367dd42784",
-    "runKey": "6e928721-9994-8322-a547-6b367dd42784",
-    "observed_at": "2026-12-07T12:30:50Z",
-    "at": "2026-12-07T12:30:50Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-07/6e928721-9994-8322-a547-6b367dd42784.json",
-    "status": "four_owner_publications_verified_live_no_controller_publication",
-    "id": "administrative-state",
-    "checksum": "0a084eda576442549864d99f9be2685cf389575a9a57caef39657f04b10f18d8",
-    "backup_id": "911579f8-def2-4506-a14d-b250668e93b9",
-    "updated_at": "2026-12-07T12:15:08.315Z",
-    "error": null,
-    "runtime_and_remote_receipt_match": true,
-    "full_restore_verified": false
+    "run_id": "35b03705-5a08-8322-902e-bbd78bbb58e2",
+    "runKey": "35b03705-5a08-8322-902e-bbd78bbb58e2",
+    "task_id": "Automation_9776808c73848191a9d748dd09315960",
+    "policy_revision": 7,
+    "policy_version": "2026-11-15/1.2",
+    "policy_read_at": "2026-12-07 13:27:14.103479+00",
+    "started_at": "2026-12-07T13:26:44.111667Z",
+    "scheduled_for": "2026-12-07T13:35:00Z",
+    "observed_at": "2026-12-07T13:34:08Z",
+    "status": "regression_after_successful_generation",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-07/35b03705-5a08-8322-902e-bbd78bbb58e2.json",
+    "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
+    "runtime": {
+      "id": "administrative-state",
+      "checksum": "3c1defec92f026bd743d84a393aec7d16431e5a8fead3e883acfb98f6d36e847",
+      "backup_id": null,
+      "updated_at": "2026-12-07T13:24:12.880Z",
+      "error": "backup_write_failed"
+    },
+    "last_existing_remote": {
+      "id": "55592db7-492a-459c-b0ea-3acccc2a1514",
+      "kind": "editorial-state",
+      "revision": 1796649799841,
+      "checksum": "8a5a5866366f436b685d5deb8d50d58f69e355f9e87fe515471c5001b4639167",
+      "created_at": "2026-12-07 13:23:27.744004+00"
+    },
+    "validated_other_backup_components": [
+      {
+        "id": "recent-news",
+        "runtime_reported_backup_ok": true,
+        "updated_at": "2026-12-07T12:39:42.983Z"
+      },
+      {
+        "id": "source-configuration",
+        "runtime_reported_backup_ok": true,
+        "updated_at": "2026-12-07T12:39:44.171Z"
+      }
+    ],
+    "exact_attempt_checksum_rows": 0,
+    "nearby_postgres_timeout": [
+      {
+        "names_snapshot": 0,
+        "source": "postgres_logs",
+        "sqlstate_timeout": 0,
+        "timestamp": "2026-12-07T13:24:12.373000"
+      }
+    ],
+    "causal_join_proven": false,
+    "full_restore_verified": false,
+    "next": "Existing admin backup owner to isolate staging write/waits around representative snapshot and test retained recovery without changing production timeout, schema, or generations."
   },
   "latest_verified_news": {
     "url": "https://tlvnet.com/news/levinsky-chelnov-savidor-night-works-20261206",
@@ -2740,20 +2783,25 @@
     }
   },
   "latest_desk_health_observation": {
-    "run_id": "6e928721-9994-8322-a547-6b367dd42784",
-    "runKey": "6e928721-9994-8322-a547-6b367dd42784",
-    "observed_at": "2026-12-07T12:30:50Z",
-    "at": "2026-12-07T12:30:50Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-07/6e928721-9994-8322-a547-6b367dd42784.json",
-    "status": "four_owner_publications_verified_live_no_controller_publication",
+    "run_id": "35b03705-5a08-8322-902e-bbd78bbb58e2",
+    "runKey": "35b03705-5a08-8322-902e-bbd78bbb58e2",
+    "task_id": "Automation_9776808c73848191a9d748dd09315960",
+    "policy_revision": 7,
+    "policy_version": "2026-11-15/1.2",
+    "policy_read_at": "2026-12-07 13:27:14.103479+00",
+    "started_at": "2026-12-07T13:26:44.111667Z",
+    "scheduled_for": "2026-12-07T13:35:00Z",
+    "observed_at": "2026-12-07T13:34:08Z",
+    "status": "shared_pages_blockers_exactly_identified_admin_backup_regression",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-07/35b03705-5a08-8322-902e-bbd78bbb58e2.json",
     "environment": "staging",
-    "checked_at": "2026-12-07 12:27:27.590652+00",
+    "checked_at": "2026-12-07 13:27:43.883256+00",
     "health": {
       "handoff_failed": 3,
       "last_backup_at": "2026-12-07T01:15:00.083546+00:00",
-      "last_migration": "20261202_080000_desk_direct",
+      "last_migration": "20261207_140000_wire_topics",
       "failed_backups_7d": 0,
-      "hours_since_backup": 11.207640862777778,
+      "hours_since_backup": 12.212166586111111,
       "autopublish_enabled": false,
       "handoff_stuck_over_2h": 0
     },
@@ -2770,9 +2818,9 @@
       }
     ],
     "reconciliation": {
-      "runid": 1635,
+      "runid": 1641,
       "status": "succeeded",
-      "end_time": "2026-12-07T12:20:00.176098+00:00"
+      "end_time": "2026-12-07T13:20:00.079558+00:00"
     },
     "queue": {
       "count": 0,
@@ -3334,12 +3382,17 @@
     "action": "Original sports owner should use the existing handoff only while the items remain current; validate and publish only eligible items, otherwise close as expired. Investigate cross-task result attribution. No scheduling or ownership change."
   },
   "latest_observation": {
-    "run_id": "6e928721-9994-8322-a547-6b367dd42784",
-    "runKey": "6e928721-9994-8322-a547-6b367dd42784",
-    "observed_at": "2026-12-07T12:30:50Z",
-    "at": "2026-12-07T12:30:50Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-07/6e928721-9994-8322-a547-6b367dd42784.json",
-    "status": "four_owner_publications_verified_live_no_controller_publication"
+    "run_id": "35b03705-5a08-8322-902e-bbd78bbb58e2",
+    "runKey": "35b03705-5a08-8322-902e-bbd78bbb58e2",
+    "task_id": "Automation_9776808c73848191a9d748dd09315960",
+    "policy_revision": 7,
+    "policy_version": "2026-11-15/1.2",
+    "policy_read_at": "2026-12-07 13:27:14.103479+00",
+    "started_at": "2026-12-07T13:26:44.111667Z",
+    "scheduled_for": "2026-12-07T13:35:00Z",
+    "observed_at": "2026-12-07T13:34:08Z",
+    "status": "shared_pages_blockers_exactly_identified_admin_backup_regression",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-07/35b03705-5a08-8322-902e-bbd78bbb58e2.json"
   },
   "latest_sports_recovery": {
     "owner_task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
@@ -3511,6 +3564,24 @@
           "article": "/news/north-tlv-workplace-injuries-levi-eshkol-hadar-yosef-20261207"
         }
       ]
+    },
+    "latest_completion": {
+      "run_id": "92437f4d-ced4-832e-bab6-49689680d0c5",
+      "runKey": "35b03705-5a08-8322-902e-bbd78bbb58e2",
+      "task_id": "Automation_9776808c73848191a9d748dd09315960",
+      "policy_revision": 7,
+      "policy_version": "2026-11-15/1.2",
+      "policy_read_at": "2026-12-07 13:27:14.103479+00",
+      "started_at": "2026-12-07T13:26:44.111667Z",
+      "scheduled_for": "2026-12-07T13:35:00Z",
+      "observed_at": "2026-12-07T13:34:08Z",
+      "status": "shared_pages_blockers_exactly_identified_admin_backup_regression",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-07/35b03705-5a08-8322-902e-bbd78bbb58e2.json",
+      "completed_and_exact_result": true,
+      "ledger_verified_via_owner_lease_receipt": true,
+      "prior_independent_public_readback": "ops/tlvnet-stability/observations/2026-12-07/6e928721-9994-8322-a547-6b367dd42784.json",
+      "replayed": false,
+      "lease_result": "three_article_full_body_JPEG_credit_home_and_news_verified"
     }
   },
   "latest_social_publication_readback": {
@@ -3713,13 +3784,19 @@
     "pending_image": 1
   },
   "latest_social_receipt_pending_public_verification": {
-    "observed_at": "2026-12-07T07:20:35.029Z",
-    "run_id": "0d1dc1ae-2400-8326-8ecb-7f511b56125a",
-    "runKey": "0d1dc1ae-2400-8326-8ecb-7f511b56125a",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-07/0d1dc1ae-2400-8326-8ecb-7f511b56125a.json",
-    "status": "live_herzliya_verified_admin_backup_still_failing_sports_scope_handoff",
-    "slot": "2026-12-07T07",
-    "post_id": "1520426491146188_122118717651545268",
+    "run_id": "35b03705-5a08-8322-902e-bbd78bbb58e2",
+    "runKey": "35b03705-5a08-8322-902e-bbd78bbb58e2",
+    "task_id": "Automation_9776808c73848191a9d748dd09315960",
+    "policy_revision": 7,
+    "policy_version": "2026-11-15/1.2",
+    "policy_read_at": "2026-12-07 13:27:14.103479+00",
+    "started_at": "2026-12-07T13:26:44.111667Z",
+    "scheduled_for": "2026-12-07T13:35:00Z",
+    "observed_at": "2026-12-07T13:34:08Z",
+    "status": "shared_pages_blockers_exactly_identified_admin_backup_regression",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-07/35b03705-5a08-8322-902e-bbd78bbb58e2.json",
+    "slot": "2026-12-07T13",
+    "post_id": "1520426491146188_122118797649545268",
     "public_verification": false
   },
   "latest_tlvnet_ads_release_observation": {
