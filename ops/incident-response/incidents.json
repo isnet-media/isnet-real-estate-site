@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T17:09:35Z",
+  "updated_at": "2026-12-07T19:28:10.896Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -14672,6 +14672,38 @@
           "capacity_beyond_observed_sizes_not_certified": true
         },
         "known_gates_not_closed": true
+      },
+      "latest_release_capacity": {
+        "run_id": "9e9dfab4-298c-8322-92b3-2e3924707a90",
+        "runKey": "9e9dfab4-298c-8322-92b3-2e3924707a90",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-07T19:11:35.727547Z",
+        "scheduled_for": "2026-12-07T19:35:00Z",
+        "observed_at": "2026-12-07T19:28:10.896Z",
+        "policy_revision": 7,
+        "policy_version": "2026-11-15/1.2",
+        "status": "warning_not_blocker; no cap raised or backup removed",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/9e9dfab4-298c-8322-92b3-2e3924707a90.json",
+        "site_version": 889,
+        "local_archive": {
+          "expanded_archive_bytes": 263444480,
+          "expanded_cap_bytes": 268435456,
+          "expanded_headroom_bytes": 4990976,
+          "compressed_archive_bytes": 221946134,
+          "expanded_sha256": "6d442f2b10a0d658bb738e8ec4b891e39b73914587b6d5287e3fd8956293e778"
+        },
+        "native_archive": {
+          "archive_format": "tar",
+          "sediment_file_id": "file_000000005820821097f00b1f6c829a97",
+          "content_hash": "sha256:38706456740f59950fec211a919fa7f458739c0ee28d89183fc5cb622eb19840",
+          "size_bytes": 263342080,
+          "file_count": 2286
+        },
+        "gzip_bytes": 8294867,
+        "gzip_headroom_bytes": 93741,
+        "expanded_headroom_bytes": 5093376,
+        "warning_not_blocker": true,
+        "no_limit_raised_no_backup_removed": true
       }
     },
     {
@@ -16088,6 +16120,38 @@
           "capacity_beyond_observed_sizes_not_certified": true
         },
         "known_gates_not_closed": true
+      },
+      "latest_release_capacity": {
+        "run_id": "9e9dfab4-298c-8322-92b3-2e3924707a90",
+        "runKey": "9e9dfab4-298c-8322-92b3-2e3924707a90",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-07T19:11:35.727547Z",
+        "scheduled_for": "2026-12-07T19:35:00Z",
+        "observed_at": "2026-12-07T19:28:10.896Z",
+        "policy_revision": 7,
+        "policy_version": "2026-11-15/1.2",
+        "status": "warning_not_blocker; no cap raised or backup removed",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/9e9dfab4-298c-8322-92b3-2e3924707a90.json",
+        "site_version": 889,
+        "local_archive": {
+          "expanded_archive_bytes": 263444480,
+          "expanded_cap_bytes": 268435456,
+          "expanded_headroom_bytes": 4990976,
+          "compressed_archive_bytes": 221946134,
+          "expanded_sha256": "6d442f2b10a0d658bb738e8ec4b891e39b73914587b6d5287e3fd8956293e778"
+        },
+        "native_archive": {
+          "archive_format": "tar",
+          "sediment_file_id": "file_000000005820821097f00b1f6c829a97",
+          "content_hash": "sha256:38706456740f59950fec211a919fa7f458739c0ee28d89183fc5cb622eb19840",
+          "size_bytes": 263342080,
+          "file_count": 2286
+        },
+        "gzip_bytes": 8294867,
+        "gzip_headroom_bytes": 93741,
+        "expanded_headroom_bytes": 5093376,
+        "warning_not_blocker": true,
+        "no_limit_raised_no_backup_removed": true
       }
     },
     {
@@ -16160,14 +16224,14 @@
     },
     {
       "id": "tlvnet-night-ended-event-shown-as-upcoming",
-      "status": "mitigated",
+      "status": "fixed_verified",
       "first_seen_at": "2026-12-07T04:02:55.000Z",
-      "last_seen_at": "2026-12-07T09:37:35.286Z",
+      "last_seen_at": "2026-12-07T19:28:10.896Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-07/7ab41640-1c00-8325-972a-5b39534de9be.json",
       "inbox": "ops/incident-response/inbox/20261207-tlvnet-editorial-continuity-priority.json",
       "classification": "public_schedule_freshness",
-      "root_cause": "The public upcoming-category includes a prior-date event. Whether build or runtime filter is responsible is not yet verified.",
-      "next_action": "Original night/release owner apply on fresh source, run full generator/validator with dependencies, verify archive URLs, simulate failed feed on browser and verify home and tonight in same release; no competing release.",
+      "root_cause": "Generated fallback cards lacked absolute deadline attributes; fetch rejection path displayed them unchanged. Healthy feed already excluded begun events.",
+      "next_action": "Monitor normal future expiry within the existing cycle. Mobile visual review and a rendered feed-outage browser test remain separately unverified; do not reopen the old failure without changed evidence.",
       "public_proof": {
         "owner": "Automation_53543605ce188191ba90f3f1979203dc",
         "urls": [
@@ -16215,7 +16279,64 @@
           "archive_preserved": true
         },
         "why_no_production_release": "No expired card present in live sample; do not compete with next editorial release. Existing release owner may combine the code-only patch with its next safe authorized release after fresh merge, full build, recovery check and ownership verification."
-      }
+      },
+      "latest_fix": {
+        "run_id": "9e9dfab4-298c-8322-92b3-2e3924707a90",
+        "runKey": "9e9dfab4-298c-8322-92b3-2e3924707a90",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-07T19:11:35.727547Z",
+        "scheduled_for": "2026-12-07T19:35:00Z",
+        "observed_at": "2026-12-07T19:28:10.896Z",
+        "policy_revision": 7,
+        "policy_version": "2026-11-15/1.2",
+        "status": "night_fallback_expiry_released_public_surfaces_verified",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/9e9dfab4-298c-8322-92b3-2e3924707a90.json",
+        "source_commit": "f6f69262ab8f59532f82b07e909843011c6858b4",
+        "version": 889,
+        "deployment_id": "appgdep_6b1707d9e7d08191ad81b98c7f261a5e",
+        "deployment_status": "succeeded",
+        "change": [
+          "Keep event_start/expires_at on generated cards",
+          "Prune expired fallback before live fetch, at60second intervals and on tab visibility return",
+          "Preserve archive detail and original authored catalogs"
+        ],
+        "tests": {
+          "full_framework_build": "passed",
+          "night_feed": "passed_12_unique_current_records",
+          "fallback_home_tonight_vm": "passed_before_and_exact_start_expires_at_invalid_timestamp_timer_hidden_tab_visibility",
+          "photo_bank": "passed_266_files",
+          "image_presentation": "passed",
+          "homepage_lead": "3_passed",
+          "full_owner_source": "passed_owner_only_and_traversal_checks",
+          "source_roundtrip": {
+            "gzip_bytes": 8294867,
+            "gzip_headroom": 93741,
+            "restored_source_records": 2012,
+            "external_local_file_hashes_verified": 1296,
+            "fingerprint": "1085ef6fc3cb3e654fb054f11e000202f048aa502b3ac05bef8d26872d2ec11d",
+            "full_database_media_restore_tested": false
+          }
+        },
+        "public_readback": {
+          "native_deployment": "succeeded",
+          "desktop_cloud_browser_both_routes": true,
+          "expired_card_absent_both": true,
+          "next_event_id": "nigun-quartet-shablul-20261208",
+          "next_event_start": "2026-12-08T21:00:00+02:00",
+          "seven_day_future_events": 1,
+          "desktop_screenshots_viewed": true,
+          "mobile_visual_review": "pending",
+          "archive_body_unchanged_in_source": true,
+          "authored_news_night_and_bank_catalogs_byte_unchanged": true
+        },
+        "limitations": [
+          "Failed-feed branch was simulated against exact source in Node VM; no live browser request interception performed.",
+          "Post-release parallel HTTP readback returned403; not evidence of public outage. Cloud browser HTML surfaces loaded successfully.",
+          "Raw JS navigation was blocked by browser client. Subsequent tab action authority failed; no browser-policy workaround attempted.",
+          "Standalone legacy validate-night.py fails on existing missing source_names and an undated archive item. Night authored data unchanged, validator not weakened; existing required release pipeline and night feed tests passed."
+        ]
+      },
+      "preventive_regression": "tests/night-fallback-expiry.mjs: exact-start, expires_at, invalid deadline, interval and tab return on both routes."
     },
     {
       "id": "isnet-event-pages-rishon-unresolved-candidates",
@@ -16381,6 +16502,14 @@
           "same_feed_registry_overlay": true,
           "assertion_directly_confirmed": true,
           "evidence": "ops/tlvnet-stability/observations/2026-12-07/feaac5da-5a44-8322-8002-36b68ff90de4.json"
+        },
+        {
+          "run_id": 47857747785,
+          "job_id": 146763280953,
+          "created_at": "2026-12-07T15:44:27Z",
+          "failed_step": "Build compact event listings and canonical sitemap",
+          "log_signature": "rishon-lezion has unresolved candidates before release",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-07/9e9dfab4-298c-8322-92b3-2e3924707a90.json"
         }
       ],
       "latest_observation": {
@@ -16396,6 +16525,25 @@
         "status": "localized_candidate_passed_isolated_static_build_not_deployed",
         "evidence": "ops/tlvnet-stability/observations/2026-12-07/feaac5da-5a44-8322-8002-36b68ff90de4.json",
         "handoff": "ops/incident-response/inbox/20261207-rishon-pages-candidate-proof-47827372126.json"
+      },
+      "latest_metadata_reconciliation": {
+        "run_id": 47857747785,
+        "runKey": "9e9dfab4-298c-8322-92b3-2e3924707a90",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-07T19:11:35.727547Z",
+        "scheduled_for": "2026-12-07T19:35:00Z",
+        "observed_at": "2026-12-07T19:28:10.896Z",
+        "policy_revision": 7,
+        "policy_version": "2026-11-15/1.2",
+        "status": "known_root_no_retry_without_content_owner_decision",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/9e9dfab4-298c-8322-92b3-2e3924707a90.json",
+        "job_id": 146763280953,
+        "failed_step": "Build compact event listings and canonical sitemap",
+        "verified_log_signatures": [
+          "Ofek verified future snapshot is empty",
+          "rishon-lezion has unresolved candidates before release"
+        ],
+        "no_controller_retry": true
       }
     },
     {
@@ -16422,7 +16570,7 @@
       }
     }
   ],
-  "last_review_runKey": "66794473-1970-8322-bdd3-56cbf49fb661",
+  "last_review_runKey": "9e9dfab4-298c-8322-92b3-2e3924707a90",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
