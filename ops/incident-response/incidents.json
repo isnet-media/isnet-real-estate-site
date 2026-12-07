@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T03:24:48.000Z",
+  "updated_at": "2026-12-07T04:02:55.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -15581,7 +15581,7 @@
         "evidence": "ops/tlvnet-stability/observations/2026-12-06/d7a7bd42-a918-832a-821a-e7c3904600ec.json"
       },
       "next_action": "Retain original owner checkpoint. Verify exact prepared commit and immutable editorial/media approval before any release. Resolve archive size with tested lossless packaging and real headroom without weakening the cap; no replay of the known failing artifact.",
-      "last_seen_at": "2026-12-06T11:34:04.002Z",
+      "last_seen_at": "2026-12-07T04:02:55.000Z",
       "latest_exact_source_probe": {
         "exact_current_main": "7c21624f3da5e70d97a57d9d5dc9fac89ceaf665",
         "baseline_source_gzip_bytes": 8379300,
@@ -15599,6 +15599,14 @@
         "observed_at": "2026-12-06T19:45:22.488Z",
         "runKey": "9b4db94d-f8e8-832a-8842-609005b0ca9a",
         "evidence": "ops/tlvnet-stability/observations/2026-12-06/9b4db94d-f8e8-832a-8842-609005b0ca9a.json"
+      },
+      "latest_priority_handoff": {
+        "observed_at": "2026-12-07T04:02:55.000Z",
+        "runKey": "7ab41640-1c00-8325-972a-5b39534de9be",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/7ab41640-1c00-8325-972a-5b39534de9be.json",
+        "inbox": "ops/incident-response/inbox/20261207-tlvnet-editorial-continuity-priority.json",
+        "production_change": false,
+        "guide_prepared_occurrences": 416
       }
     },
     {
@@ -15622,9 +15630,81 @@
       },
       "evidence": "ops/tlvnet-stability/observations/2026-12-06/e9e14979-d704-832a-8af5-36215964fc41.json",
       "source_inbox": "ops/incident-response/inbox/20261206-ashdod-huun-huur-tu-shared-pages-gate.json"
+    },
+    {
+      "id": "tlvnet-home-hero-rotation-over48h",
+      "status": "open",
+      "first_seen_at": "2026-12-07T04:02:55.000Z",
+      "last_seen_at": "2026-12-07T04:02:55.000Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-07/7ab41640-1c00-8325-972a-5b39534de9be.json",
+      "inbox": "ops/incident-response/inbox/20261207-tlvnet-editorial-continuity-priority.json",
+      "classification": "editorial_continuity_with_selector_unverified",
+      "root_cause": "Same lead retained beyond 48 hours after deliberate placement. Current pin, expiry and fallback not yet verified.",
+      "next_action": "Read current private homepage selector and editor decision with timestamp. If no active pin, route only the existing owner-approved suitable live alternative through the supported selector, retaining the Rabin article and all links. Do not treat the owner's in-progress run or research as an update.",
+      "public_proof": {
+        "url": "https://tlvnet.com/",
+        "canonical": "https://tlvnet.com/news/rabin-square-street-access-20261202",
+        "section": "https://tlvnet.com/news/bli-heshbon",
+        "lead_article_published_local": "2026-12-02T14:40:00+02:00",
+        "last_known_home_placement_local": "2026-12-02T17:39:04+02:00",
+        "stale_over_48h": true,
+        "original_deliberate_placement_documented": true,
+        "current_pin_expiry_or_extension_not_verified": true,
+        "fallback_not_proved": true,
+        "owner": "Automation_c1b175347cc481918eaba3cbaf3582d2",
+        "eligible_alternative_for_hero_not_verified": true,
+        "latest_exact_completed_result_was_research_only": true,
+        "next": "Read current private homepage selector and editor decision with timestamp. If no active pin, route only the existing owner-approved suitable live alternative through the supported selector, retaining the Rabin article and all links. Do not treat the owner's in-progress run or research as an update."
+      }
+    },
+    {
+      "id": "tlvnet-night-ended-event-shown-as-upcoming",
+      "status": "open",
+      "first_seen_at": "2026-12-07T04:02:55.000Z",
+      "last_seen_at": "2026-12-07T04:02:55.000Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-07/7ab41640-1c00-8325-972a-5b39534de9be.json",
+      "inbox": "ops/incident-response/inbox/20261207-tlvnet-editorial-continuity-priority.json",
+      "classification": "public_schedule_freshness",
+      "root_cause": "The public upcoming-category includes a prior-date event. Whether build or runtime filter is responsible is not yet verified.",
+      "next_action": "Existing night/release owner verifies runtime eligibility on home and tonight surfaces against Asia/Jerusalem time, adds date-bound regression with an already-started card and future card, and preserves article in archive. Empty recommendations are preferable to an expired recommendation.",
+      "public_proof": {
+        "owner": "Automation_53543605ce188191ba90f3f1979203dc",
+        "urls": [
+          "https://tlvnet.com/night/",
+          "https://tlvnet.com/night/sections/tonight"
+        ],
+        "expired_feature_observed": true,
+        "expired_start_local": "2026-12-06T20:00:00+02:00",
+        "future_event_count_next_seven_days": 1,
+        "next_future_local": "2026-12-07T20:30:00+02:00",
+        "next": "Existing night/release owner verifies runtime eligibility on home and tonight surfaces against Asia/Jerusalem time, adds date-bound regression with an already-started card and future card, and preserves article in archive. Empty recommendations are preferable to an expired recommendation."
+      }
+    },
+    {
+      "id": "isnet-event-pages-rishon-unresolved-candidates",
+      "status": "open",
+      "first_seen_at": "2026-12-07T04:02:55.000Z",
+      "last_seen_at": "2026-12-07T04:02:55.000Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-07/7ab41640-1c00-8325-972a-5b39534de9be.json",
+      "inbox": "ops/incident-response/inbox/20261207-tlvnet-editorial-continuity-priority.json",
+      "classification": "event_integrity_gate",
+      "root_cause": "scripts/test-event-integrity.cjs:141: three unresolved Rishon-LeZion event candidates",
+      "evidence_inbox": "ops/incident-response/inbox/47742751709-1.json",
+      "next_action": "Existing city/event owner reclassifies the three individual candidates from exact evidence without disabling the gate, then verifies the terminal release.",
+      "workflow": {
+        "run_id": 47742751709,
+        "attempt": 1,
+        "job_id": 146377551070,
+        "source_commit": "059e22b1817f9ac5f261032d2492d810959badf1",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47742751709",
+        "blocking": "scripts/test-event-integrity.cjs:141: three unresolved Rishon-LeZion event candidates",
+        "other_nonblocking_warning": "Ofek verified future snapshot empty",
+        "public_deployment_verified": false,
+        "no_retry": true
+      }
     }
   ],
-  "last_review_runKey": "c9d5204f-1f14-8326-b9f1-134664600091",
+  "last_review_runKey": "7ab41640-1c00-8325-972a-5b39534de9be",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
