@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T04:02:55.000Z",
+  "updated_at": "2026-12-07T04:37:29.000Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -15416,7 +15416,7 @@
       "fingerprint": "tlvnet/administrative-state/private-snapshot-upsert/backup_write_failed",
       "status": "regression",
       "first_seen_at": "2026-12-06T07:48:51.579Z",
-      "last_seen_at": "2026-12-06T18:10:50.017Z",
+      "last_seen_at": "2026-12-07T04:37:29.000Z",
       "root_cause": "Database writes to the administrative snapshot exceeded PostgreSQL statement timeout (57014); underlying database wait not yet profiled.",
       "latest_observation": {
         "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
@@ -15527,7 +15527,39 @@
         "observed_at": "2026-12-06T19:45:22.488Z",
         "runKey": "9b4db94d-f8e8-832a-8842-609005b0ca9a",
         "evidence": "ops/tlvnet-stability/observations/2026-12-06/9b4db94d-f8e8-832a-8842-609005b0ca9a.json"
-      }
+      },
+      "latest_recurrence": {
+        "observed_at": "2026-12-07T04:37:29.000Z",
+        "runKey": "06ea0b24-6d44-8326-9d8b-5f0433daa169",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/06ea0b24-6d44-8326-9d8b-5f0433daa169.json",
+        "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
+        "status": "same_signature_recurred_after_last_success",
+        "d1_latest_attempt_at": "2026-12-07T04:24:13.342Z",
+        "d1_error": "backup_unreachable",
+        "last_confirmed_remote_created_at": "2026-12-06 19:23:27.081986+00",
+        "last_confirmed_remote_revision": 1796584999577,
+        "postgres_same_record_snapshot_timeout_57014": 1,
+        "postgres_timestamp_utc": "2026-12-07T04:24:18.916000",
+        "causal_join_without_request_id": false,
+        "full_restore_verified": false
+      },
+      "occurrences": [
+        {
+          "observed_at": "2026-12-07T04:37:29.000Z",
+          "runKey": "06ea0b24-6d44-8326-9d8b-5f0433daa169",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-07/06ea0b24-6d44-8326-9d8b-5f0433daa169.json",
+          "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
+          "status": "same_signature_recurred_after_last_success",
+          "d1_latest_attempt_at": "2026-12-07T04:24:13.342Z",
+          "d1_error": "backup_unreachable",
+          "last_confirmed_remote_created_at": "2026-12-06 19:23:27.081986+00",
+          "last_confirmed_remote_revision": 1796584999577,
+          "postgres_same_record_snapshot_timeout_57014": 1,
+          "postgres_timestamp_utc": "2026-12-07T04:24:18.916000",
+          "causal_join_without_request_id": false,
+          "full_restore_verified": false
+        }
+      ]
     },
     {
       "id": "tlvnet-full-source-recovery-gzip-limit-8388608",
@@ -15702,9 +15734,32 @@
         "public_deployment_verified": false,
         "no_retry": true
       }
+    },
+    {
+      "id": "tlvnet-investigation-draft-wrong-connector",
+      "status": "open",
+      "classification": "wrong_connector_for_authorized_site_path",
+      "root_cause": "Owner attempted ISNET Desk; private definition names TLVNET Sites. Read-only Desk lookup did not resolve TLVNET.",
+      "next_action": "Existing Bli Heshbon owner resumes the same retained draft via the already authorized TLVNET Sites source and release lane, after factual, rights and editorial checks. Do not create a substitute draft, expand ISNET Desk permissions, publish elsewhere, or move the homepage to an unverified candidate.",
+      "inbox": "ops/incident-response/inbox/20261207-tlvnet-investigation-draft-route.json",
+      "first_seen_at": "2026-12-07T04:37:29.000Z",
+      "last_seen_at": "2026-12-07T04:37:29.000Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-07/06ea0b24-6d44-8326-9d8b-5f0433daa169.json",
+      "latest_observation": {
+        "observed_at": "2026-12-07T04:37:29.000Z",
+        "runKey": "06ea0b24-6d44-8326-9d8b-5f0433daa169",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/06ea0b24-6d44-8326-9d8b-5f0433daa169.json",
+        "owner_saved_existing_research_file_reported": true,
+        "owner_desk_save_access_denied_reported": true,
+        "controller_read_only_desk_lookup_error": "INVALID_ARGUMENT / site not found for tlvnet",
+        "private_writer_definition_revision": 18,
+        "definition_names_existing_sites_route_and_bli_heshbon": true,
+        "live_version_unchanged": 879,
+        "publication_not_verified": true
+      }
     }
   ],
-  "last_review_runKey": "7ab41640-1c00-8325-972a-5b39534de9be",
+  "last_review_runKey": "06ea0b24-6d44-8326-9d8b-5f0433daa169",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
