@@ -11,5 +11,34 @@
   "error_code": "INVALID_ARGUMENT",
   "impact": "Desk media workflow unavailable for this site in the tested connector. Existing native TLVNET alert publication independently verified.",
   "follow_up": "Existing Desk administrator verifies the authorized service account site scope and grants only the approved access if needed. Recheck with site_info and a read-only media search after authorization changes.",
-  "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json"
+  "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json",
+  "latest_investigation_publication_blocker": {
+    "run_id": "66794473-1970-8322-bdd3-56cbf49fb661",
+    "runKey": "66794473-1970-8322-bdd3-56cbf49fb661",
+    "task_id": "Automation_9776808c73848191a9d748dd09315960",
+    "started_at": "2026-12-07T17:06:41.807671Z",
+    "scheduled_for": "2026-12-07T17:35:00Z",
+    "observed_at": "2026-12-07T17:09:35Z",
+    "policy_revision": 7,
+    "policy_version": "2026-11-15/1.2",
+    "policy_read_at": "2026-12-07 17:07:09.343079+00",
+    "status": "prepared_owner_held_explicit_queue_access_blocker",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-07/66794473-1970-8322-bdd3-56cbf49fb661.json",
+    "owner_run": "0c82f6d8-e784-832d-8b7d-41b811e5ae3e",
+    "owner_report": "Approval to publish without response and editorial photo validated by owner; private comparison queue unauthorized.",
+    "owner_feed_error": "403 האתר אינו משויך לחשבון זה",
+    "controller_site_info": {
+      "error": "אין הרשאה לאתר זה",
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "confirmed_public_section": {
+      "http": 200,
+      "first_story": "בכיכר רבין יודעים מתי נגמרת היציקה. על איזה תאריך התושבים עוד יכולים לסמוך?",
+      "link": "/news/rabin-square-street-access-20261202"
+    },
+    "full_private_duplicate_check_completed": false,
+    "scope_needed": "Existing Desk owner verifies and enables approved read-only Tel Aviv pending/feed access for the original writer, or supplies a verified same-story queue determination through current authorized process. Existing owner uses own release path; no duplicate or permission bypass.",
+    "related_incident": "tlvnet-desk-connector-site-scope-denied",
+    "handoff": "ops/incident-response/inbox/20261205-tlvnet-desk-connector-site-scope-denied.json"
+  }
 }
