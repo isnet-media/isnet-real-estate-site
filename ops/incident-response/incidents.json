@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T16:16:17Z",
+  "updated_at": "2026-12-07T17:09:35Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -15370,11 +15370,11 @@
       "classification": "permission",
       "signature": "isnet_desk/site_info/tel-aviv/INVALID_ARGUMENT/no-site-permission",
       "root_cause": "The tested Desk connector returned an explicit site-scope denial. The precise account assignment must be checked by the Desk administrator.",
-      "impact": "Desk media workflow unavailable for this site in the tested connector. Existing native TLVNET alert publication independently verified.",
+      "impact": "Confirmed permission denial blocks original owner's required comparison against private Desk queue for the approved Station investigation; separate native publications unaffected.",
       "next_action": "Existing Desk administrator verifies the authorized service account site scope and grants only the approved access if needed. Recheck with site_info and a read-only media search after authorization changes.",
       "inbox": "ops/incident-response/inbox/20261205-tlvnet-desk-connector-site-scope-denied.json",
       "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json",
-      "last_seen_at": "2026-12-05T09:41:02Z",
+      "last_seen_at": "2026-12-07T17:09:35Z",
       "latest_observation": {
         "id": "tlvnet-desk-connector-site-scope-denied",
         "classification": "permission",
@@ -15390,13 +15390,33 @@
         "next_action": "Existing Desk administrator verifies the authorized service account site scope and grants only the approved access if needed. Recheck with site_info and a read-only media search after authorization changes."
       },
       "latest_controller_recheck": {
-        "at": "2026-12-05T09:41:02Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-05/a7984139-f1b8-8322-80e6-379377ba6ea4.json",
-        "owner_run_id": "28929438-5d64-832e-b124-f2445db60f5d",
-        "owner_task_id": "Automation_c1b175347cc481918eaba3cbaf3582d2",
-        "signal": "אין הרשאה לאתר זה",
-        "no_flash90_download": true,
-        "bank_native_route_verified_separately": true
+        "run_id": "66794473-1970-8322-bdd3-56cbf49fb661",
+        "runKey": "66794473-1970-8322-bdd3-56cbf49fb661",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-07T17:06:41.807671Z",
+        "scheduled_for": "2026-12-07T17:35:00Z",
+        "observed_at": "2026-12-07T17:09:35Z",
+        "policy_revision": 7,
+        "policy_version": "2026-11-15/1.2",
+        "policy_read_at": "2026-12-07 17:07:09.343079+00",
+        "status": "prepared_owner_held_explicit_queue_access_blocker",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/66794473-1970-8322-bdd3-56cbf49fb661.json",
+        "owner_run": "0c82f6d8-e784-832d-8b7d-41b811e5ae3e",
+        "owner_report": "Approval to publish without response and editorial photo validated by owner; private comparison queue unauthorized.",
+        "owner_feed_error": "403 האתר אינו משויך לחשבון זה",
+        "controller_site_info": {
+          "error": "אין הרשאה לאתר זה",
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "confirmed_public_section": {
+          "http": 200,
+          "first_story": "בכיכר רבין יודעים מתי נגמרת היציקה. על איזה תאריך התושבים עוד יכולים לסמוך?",
+          "link": "/news/rabin-square-street-access-20261202"
+        },
+        "full_private_duplicate_check_completed": false,
+        "scope_needed": "Existing Desk owner verifies and enables approved read-only Tel Aviv pending/feed access for the original writer, or supplies a verified same-story queue determination through current authorized process. Existing owner uses own release path; no duplicate or permission bypass.",
+        "related_incident": "tlvnet-desk-connector-site-scope-denied",
+        "handoff": "ops/incident-response/inbox/20261205-tlvnet-desk-connector-site-scope-denied.json"
       }
     },
     {
@@ -16402,7 +16422,7 @@
       }
     }
   ],
-  "last_review_runKey": "feaac5da-5a44-8322-8002-36b68ff90de4",
+  "last_review_runKey": "66794473-1970-8322-bdd3-56cbf49fb661",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
