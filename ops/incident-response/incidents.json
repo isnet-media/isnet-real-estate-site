@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-07T08:31:45.895Z",
+  "updated_at": "2026-12-07T09:37:35.286Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -10377,7 +10377,7 @@
       "inbox": "ops/incident-response/inbox/20261125T0851Z-culture-image-transfer-c2452c1f.json",
       "evidence": "ops/tlvnet-stability/observations/2026-11-25/1824b0c6-51ac-8330-ab97-c01ee5fa2aec.json",
       "next_action": "Original owner to arrange an approved image intake with bytes and rights, plus verify local availability or qualify the timing in their editorial review. Keep the existing separate Herzliya local media-ID incident.",
-      "last_seen_at": "2026-11-26T08:59:30.611Z",
+      "last_seen_at": "2026-12-07T09:37:35.286Z",
       "latest_evidence": "ops/tlvnet-stability/observations/2026-11-26/7c89e4aa-a3ac-8328-962b-8dd272eb01d1.json",
       "latest_occurrence": {
         "inbox": "ops/incident-response/inbox/culture-night-20261126-04587b87-7f45-4c20-a946-0b95819cdc84-1.json",
@@ -10396,7 +10396,20 @@
           "inbox": "ops/incident-response/inbox/culture-night-20261126-04587b87-7f45-4c20-a946-0b95819cdc84-1.json",
           "evidence": "ops/tlvnet-stability/observations/2026-11-26/7c89e4aa-a3ac-8328-962b-8dd272eb01d1.json"
         }
-      ]
+      ],
+      "latest_culture_owner_occurrence": {
+        "run_id": "4ec1e95c-084c-8326-9062-0375f58bdf46",
+        "runKey": "4ec1e95c-084c-8326-9062-0375f58bdf46",
+        "observed_at": "2026-12-07T09:37:35.286Z",
+        "at": "2026-12-07T09:37:35.286Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/4ec1e95c-084c-8326-9062-0375f58bdf46.json",
+        "status": "isolated_night_fix_verified_and_culture_source_head_reachable",
+        "site": "Herzliya",
+        "step": "source open",
+        "owner_error": "Fresh credential and current helper exited1: Unable to prepare the Site.",
+        "next": "Existing Culture owner uses the supported source path and contract; exact locally imported approved media file ID is still missing. No direct CMS62 or parallel write.",
+        "owner_receipt": "ops/incident-response/inbox/20261207-culture-sdom-results-14499456.json"
+      }
     },
     {
       "id": "economy-tech-post-deploy-verification-unavailable-20261125-9f5e0ec5",
@@ -14042,7 +14055,7 @@
       ],
       "next_action": "With a changed repro, collect sanitized helper diagnostics for automatic checkout selection. No confirmed underlying provider cause.",
       "first_seen_at": "2026-12-01T15:01:40.165Z",
-      "last_seen_at": "2026-12-01T15:32:38Z",
+      "last_seen_at": "2026-12-07T09:37:35.286Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-01/c7747ad7-ed10-832a-b26c-d32ae39901f7.json",
       "occurrences": [
         {
@@ -14051,7 +14064,25 @@
           "inbox": "ops/incident-response/inbox/a5a112ac-12d7-4d76-bade-e5adbf3969c5-source-open.json",
           "evidence": "ops/tlvnet-stability/observations/2026-12-01/c7747ad7-ed10-832a-b26c-d32ae39901f7.json"
         }
-      ]
+      ],
+      "latest_culture_owner_occurrence": {
+        "run_id": "4ec1e95c-084c-8326-9062-0375f58bdf46",
+        "runKey": "4ec1e95c-084c-8326-9062-0375f58bdf46",
+        "observed_at": "2026-12-07T09:37:35.286Z",
+        "at": "2026-12-07T09:37:35.286Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/4ec1e95c-084c-8326-9062-0375f58bdf46.json",
+        "status": "isolated_night_fix_verified_and_culture_source_head_reachable",
+        "site": "TLVNET",
+        "step": "source open",
+        "owner_error": "Fresh credential and current helper source open did not complete within bounded attempt; interrupted own process. No current HEAD obtained.",
+        "read_probe": {
+          "status": "ok",
+          "canonical_head": "934bffa2130b2326637aab4769958cb1b6a8f60f",
+          "matches_existing_checkout": true
+        },
+        "next": "Original owner may reopen a matching isolated checkout with the supported Sites helper rather than performing a full fresh clone. The successful head lookup is a recovery signal, not evidence of write, deployment or publication.",
+        "owner_receipt": "ops/incident-response/inbox/20261207-culture-sdom-results-14499456.json"
+      }
     },
     {
       "id": "tlvnet-news-neighborhood-suspect-residence-inferred-as-event-location",
@@ -15527,7 +15558,7 @@
       "fingerprint": "tlvnet/administrative-state/private-snapshot-upsert/backup_write_failed",
       "status": "mitigated",
       "first_seen_at": "2026-12-06T07:48:51.579Z",
-      "last_seen_at": "2026-12-07T08:31:45.895Z",
+      "last_seen_at": "2026-12-07T09:37:35.286Z",
       "root_cause": "Database writes to the administrative snapshot exceeded PostgreSQL statement timeout (57014); underlying database wait not yet profiled.",
       "latest_observation": {
         "incident_id": "tlvnet-administrative-state-backup-write-failed-20261206",
@@ -15597,30 +15628,28 @@
       "reported_runKey": "cdb5ba01-eef4-832e-b6bf-4e30b2d64c15",
       "next_action": "Retain confirmed remote snapshots. Compare write timings in isolated stage with a representative payload and an end-to-end request correlation ID. Confirm retries over multiple generations; no timeout increase or wholesale backup fix claimed.",
       "latest_recovery": {
-        "at": "2026-12-07T08:31:45.895Z",
-        "observed_at": "2026-12-07T08:31:45.895Z",
-        "run_id": "eaaa7357-4a24-8326-9ed7-dd47f71628d9",
-        "runKey": "eaaa7357-4a24-8326-9ed7-dd47f71628d9",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-07/eaaa7357-4a24-8326-9ed7-dd47f71628d9.json",
-        "status": "one_new_administrative_generation_verified",
+        "run_id": "4ec1e95c-084c-8326-9062-0375f58bdf46",
+        "runKey": "4ec1e95c-084c-8326-9062-0375f58bdf46",
+        "observed_at": "2026-12-07T09:37:35.286Z",
+        "at": "2026-12-07T09:37:35.286Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/4ec1e95c-084c-8326-9062-0375f58bdf46.json",
+        "status": "new_admin_generation_verified_second_consecutive_hourly_observation",
         "runtime": {
           "id": "administrative-state",
-          "checksum": "93b949e297dcec6dc6000a226705b415a1da442b3ac2de24332199990008da91",
-          "backup_id": "f9c4eaf7-5f47-4229-920d-34df262b83eb",
-          "updated_at": "2026-12-07T08:23:37.717Z",
+          "checksum": "2a6267d9b26bb4717dbcb772a94e0b7f35ecabe3821c54720d815351532c783c",
+          "backup_id": "ff16c1da-52d4-452d-b7f6-b151bdd180da",
+          "updated_at": "2026-12-07T09:23:37.128Z",
           "error": null
         },
         "remote": {
-          "id": "f9c4eaf7-5f47-4229-920d-34df262b83eb",
+          "id": "ff16c1da-52d4-452d-b7f6-b151bdd180da",
           "kind": "editorial-state",
-          "revision": 1796631798934,
-          "checksum": "93b949e297dcec6dc6000a226705b415a1da442b3ac2de24332199990008da91",
-          "created_at": "2026-12-07 08:23:27.402271+00"
+          "revision": 1796635400049,
+          "checksum": "2a6267d9b26bb4717dbcb772a94e0b7f35ecabe3821c54720d815351532c783c",
+          "created_at": "2026-12-07 09:23:27.716691+00"
         },
         "id_and_checksum_match": true,
-        "full_restore_verified": false,
-        "full_backup_gate_passed": false,
-        "repeatability_or_full_restore_proven": false
+        "full_restore_verified": false
       },
       "latest_runtime_readback": {
         "remote": {
@@ -15963,7 +15992,7 @@
       "id": "tlvnet-night-ended-event-shown-as-upcoming",
       "status": "mitigated",
       "first_seen_at": "2026-12-07T04:02:55.000Z",
-      "last_seen_at": "2026-12-07T04:02:55.000Z",
+      "last_seen_at": "2026-12-07T09:37:35.286Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-07/7ab41640-1c00-8325-972a-5b39534de9be.json",
       "inbox": "ops/incident-response/inbox/20261207-tlvnet-editorial-continuity-priority.json",
       "classification": "public_schedule_freshness",
@@ -15996,6 +16025,26 @@
         "expired_prior_recommendation_absent": true,
         "stale_feed_fallback_live_fix": false,
         "stale_feed_patch": "Existing isolated patch applies cleanly to exact v882. Full generator in minimal checkout did not complete, first missing photo-bank JPEG then missing guide asset referenced by image review registry. Existing v881 behavioral tests retained. No production change."
+      },
+      "latest_regression_test": {
+        "run_id": "4ec1e95c-084c-8326-9062-0375f58bdf46",
+        "runKey": "4ec1e95c-084c-8326-9062-0375f58bdf46",
+        "observed_at": "2026-12-07T09:37:35.286Z",
+        "at": "2026-12-07T09:37:35.286Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-07/4ec1e95c-084c-8326-9062-0375f58bdf46.json",
+        "status": "isolated_full_night_generator_and_runtime_regression_passed_not_deployed",
+        "source_commit": "a515230d47c99a42ca90f65b88191a0723cdc339",
+        "patch_sha256": "4601351731aa3d44de2850563cf3008ab1e818f1c27e7d11f36da1d2fc45c3cd",
+        "patch_location": "ops/tlvnet-stability/observations/2026-12-07/6a53f96a-0d18-8326-ace2-d7b1b7982ff8.json#tlvnet.night.candidate.patch",
+        "review_assets_hash_verified": 175,
+        "generated_story_pages": 54,
+        "night_home_and_tonight_test": {
+          "rejected_live_feed": true,
+          "before_and_exact_expiry": true,
+          "visibility_and_timer": true,
+          "archive_preserved": true
+        },
+        "why_no_production_release": "No expired card present in live sample; do not compete with next editorial release. Existing release owner may combine the code-only patch with its next safe authorized release after fresh merge, full build, recovery check and ownership verification."
       }
     },
     {
@@ -16045,7 +16094,7 @@
       }
     }
   ],
-  "last_review_runKey": "eaaa7357-4a24-8326-9ed7-dd47f71628d9",
+  "last_review_runKey": "4ec1e95c-084c-8326-9062-0375f58bdf46",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
