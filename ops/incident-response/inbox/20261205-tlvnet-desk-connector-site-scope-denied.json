@@ -10,7 +10,7 @@
   "error": "אין הרשאה לאתר זה",
   "error_code": "INVALID_ARGUMENT",
   "impact": "Desk media workflow unavailable for this site in the tested connector. Existing native TLVNET alert publication independently verified.",
-  "follow_up": "Existing Desk administrator verifies the authorized service account site scope and grants only the approved access if needed. Recheck with site_info and a read-only media search after authorization changes.",
+  "follow_up": "Now that the production release is evidenced, the existing Desk/ChatGPT automation owners should apply/verify the centralized roster and return identity-specific runtime receipts as detailed in roster_release_acceptance_20261208. The controller connector still denies tel-aviv after release.",
   "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json",
   "latest_investigation_publication_blocker": {
     "run_id": "66794473-1970-8322-bdd3-56cbf49fb661",
@@ -75,7 +75,7 @@
         "owner_run_id": "d876e0a2-b72c-8331-93e2-2a66efe51424",
         "owner_result_at": "2026-12-08T08:53:38.953416Z",
         "article": "פעם קראו לזה להזדנגף. היום צריך בשביל זה אירוע של העירייה",
-        "approval": "Draft for publisher review only. Do not publish as part of acceptance.",
+        "approval": "Publisher has separately approved independent publishing and homepage placement under the usual rules. This acceptance remains draft-only, and the existing draft was not verified saved or published.",
         "evidence": "Owner delivered draft content for review but reports actual Desk draft save failed with site permission denial and bank/search/import were not verified.",
         "service_box": "Optional; omit conflicting Friday 11 Dec time until verified against source, do not block draft for optional service item, do not carry stale arrival instructions."
       }
@@ -88,5 +88,54 @@
     ],
     "before_after": "Receipt and successful preview from each original account still required. Keep the existing root ticket open.",
     "no_actor_or_schedule_changes": true
+  },
+  "roster_release_acceptance_20261208": {
+    "recorded_at": "2026-12-08T10:12:14Z",
+    "controller_run_id": "a09b30d8-f420-832e-9368-de5bb4391e65",
+    "policy_revision": 12,
+    "evidence": "ops/tlvnet-stability/observations/2026-12-08/a09b30d8-f420-832e-9368-de5bb4391e65.json",
+    "status": "deployed_roster_import_and_writer_runtime_unverified",
+    "source_release": {
+      "develop_pr": "https://github.com/isnet-media/isnet-desk/pull/390",
+      "develop_merge_at": "2026-12-08T10:01:15Z",
+      "production_pr": "https://github.com/isnet-media/isnet-desk/pull/391",
+      "production_merge_at": "2026-12-08T10:07:25Z",
+      "commit": "14c51423afa54c85be77b7013b58f015f9999fba",
+      "production_provider_status": {
+        "status": "success",
+        "observed_via": "Vercel integration commit status in GitHub",
+        "at": "2026-12-08T10:08:45Z",
+        "url": "https://vercel.com/isnet-media/isnet-desk-production/HURb2dgfz4yhqpszWv1RHR4GfEMW"
+      },
+      "direct_vercel_list_http": 403
+    },
+    "controller_runtime": {
+      "site_slug": "tel-aviv",
+      "site_info": {
+        "error": "אין הרשאה לאתר זה",
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "flash90_search_exposed": false,
+      "flash90_import_exposed": false,
+      "search_verified": false,
+      "licensed_import_verified": false,
+      "paid_test": false,
+      "writer_identities_retested_by_controller": false
+    },
+    "existing_owners": [
+      "ISNET Desk infrastructure owner",
+      "ChatGPT automation owner"
+    ],
+    "required_readback": [
+      "Authorized owner confirms the roster import was actually applied in production: 11 content roles plus one controller, original stable IDs and current central instructions. Pending submit_agent_roster is not import; the legacy repair button is not import.",
+      "Reconcile one record and one actual running executor per active stable ID; for existing desk-mode link only and preserve mode and activation, verify no parallel original runner and a connected service account; keep paused tasks paused.",
+      "Resolve exact account name אייל חיים; העיר מבפנים is a section/description. Prove same account identity before association; no scope leakage.",
+      "Run the already-routed writer acceptance in order under the writers’ identities: אבי אור then אייל חיים. Read central instructions, prove approved TLV-only scope, check duplicates, confirm authorized photo operation and the same draft saved and previewable; no paid controller import.",
+      "Publication is verified independently only after genuine authorized publication with correct byline, article, section, photo credit and homepage desktop/mobile when intended. General publishing permission for אייל חיים does not prove the existing draft was published."
+    ],
+    "target_accounts_checked": 0,
+    "roster_import_verified": false,
+    "dual_runners_verified_absent": false,
+    "live_writer_publication_verified": false
   }
 }
