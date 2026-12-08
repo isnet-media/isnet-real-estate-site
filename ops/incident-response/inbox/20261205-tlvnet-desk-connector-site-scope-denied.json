@@ -10,7 +10,7 @@
   "error": "אין הרשאה לאתר זה",
   "error_code": "INVALID_ARGUMENT",
   "impact": "Desk media workflow unavailable for this site in the tested connector. Existing native TLVNET alert publication independently verified.",
-  "follow_up": "Now that the production release is evidenced, the existing Desk/ChatGPT automation owners should apply/verify the centralized roster and return identity-specific runtime receipts as detailed in roster_release_acceptance_20261208. The controller connector still denies tel-aviv after release.",
+  "follow_up": "The dedicated Ayal Haim connector can read tel-aviv/site metadata and search Flash 90. Keep shared case open: Ayal Desk record is shadow and returns image policy only; the stable source task ID and schedule were not returned and the central exact task-ID lookup returned no definition. Bind/import full instructions on the existing account and verify actual roster plus writer receipts in the prescribed order. No controller publishing, paid import, account changes or parallel runner.",
   "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json",
   "latest_investigation_publication_blocker": {
     "run_id": "66794473-1970-8322-bdd3-56cbf49fb661",
@@ -137,5 +137,62 @@
     "roster_import_verified": false,
     "dual_runners_verified_absent": false,
     "live_writer_publication_verified": false
+  },
+  "roster_instructions_readback_20261208": {
+    "observed_at": "2026-12-08T11:58:01Z",
+    "controller_run_id": "668d1357-d0f4-832e-9b88-8d20b0836415",
+    "policy_revision": 14,
+    "status": "ayal_dedicated_read_and_flash_search_verified_full_writer_instructions_missing",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-08/668d1357-d0f4-832e-9b88-8d20b0836415.json",
+    "deployment": {
+      "pr": "https://github.com/isnet-media/isnet-desk/pull/395",
+      "sha": "692b37f0206eddcd68771607ed4bfe0d2df3a9ae",
+      "merged_at": "2026-12-08T10:54:15Z",
+      "production_status": "success",
+      "production_status_at": "2026-12-08T10:55:59Z"
+    },
+    "dedicated_connector": {
+      "site": "tel-aviv",
+      "writer": "אייל חיים",
+      "writer_key": "eyal-haim",
+      "section": "העיר מבפנים",
+      "account_readback": [
+        {
+          "record_id": 11,
+          "name": "אייל חיים",
+          "mode": "shadow",
+          "sites": [
+            "tel-aviv"
+          ],
+          "returned_characters": 860,
+          "image_policy_only": true
+        }
+      ],
+      "stable_task_id_exposed": false,
+      "schedule_exposed": false,
+      "expected_original_task_id": "Automation_1476bc8b43988191b9f8ddb244c25088",
+      "central_exact_id_rows": 0,
+      "central_placeholder_rows": 0,
+      "publish_route_reported": "דרך תור",
+      "existing_bank_matches": 3,
+      "existing_bank_flash90_matches": 1,
+      "flash90_search": {
+        "q": "Dizengoff Square",
+        "http": 200,
+        "result_count": 24,
+        "actual_controller_read_only_probe": true,
+        "writer_run_receipt": false
+      },
+      "new_import_verified": false,
+      "paid_import_attempted": false,
+      "desk_recent_visible_rows": 0,
+      "existing_named_draft_saved_or_previewed": false,
+      "real_writer_publication_verified": false
+    },
+    "checks_remaining": [
+      "Desk owner links the existing account record to the original task without creating a second one; verify 11 content roles and one controller, first-party current full writing instructions and actual schedule/sole executor independently.",
+      "Return an actual ordered pair of writer runtime receipts (אבי אור first then אייל חיים), including draft save and preview, then actual licensed import if legitimately needed and independent public check for any authorized publication.",
+      "Economy and community cite old shared connector denial in their own runs; the dedicated Ayal readback is not evidence that their accounts or Avi Or’s account now work."
+    ]
   }
 }
