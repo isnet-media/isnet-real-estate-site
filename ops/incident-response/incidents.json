@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T14:44:48Z",
+  "updated_at": "2026-12-08T16:06:01Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -287,7 +287,7 @@
         "verified_alias": "lets-not-talk-yael-guy-2026"
       },
       "prevention": "Add exact primary-source-reviewed alias and regression check; weekly maintenance and source-change publication instead of repeated timer retries.",
-      "last_seen_at": "2026-12-08T14:44:48Z",
+      "last_seen_at": "2026-12-08T16:06:01Z",
       "latest_observation": {
         "incident_id": "rishon-reviewed-duplicate-blocks-pages",
         "status": "regression",
@@ -475,6 +475,31 @@
         "confirmed_live_files_matching_new_source": 0,
         "owner_next": "Existing Rishon event data owner reviews the three flagged candidates. Existing shared Pages owner verifies approved data and deployment, then confirms the 3 Ashdod transport datasets plus the two urgent guides. Do not bypass validation, apply broad deduplication, or retry unchanged.",
         "no_retry": true
+      },
+      "latest_unresolved_release_confirmation": {
+        "run_id": "d6fe8b24-0e98-832e-937d-2524506f3643",
+        "runKey": "d6fe8b24-0e98-832e-937d-2524506f3643",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-08T16:01:48.787647Z",
+        "scheduled_for": "2026-12-08T15:35:00Z",
+        "observed_at": "2026-12-08T16:06:01Z",
+        "policy_revision": 17,
+        "policy_checksum": "1b6470124a3b6d400d8cc8de25bc29cfd45ec286b3f821990a8998982c4918f5",
+        "policy_read_at": "2026-12-08 16:02:56.967842+00",
+        "policy_version": "central-desk-20261208 + consolidation-20261208",
+        "status": "ayal_queued_avi_draft_flash90_import_failed",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-08/d6fe8b24-0e98-832e-937d-2524506f3643.json",
+        "run": 48098300509,
+        "job": 147590353247,
+        "reason": "same blocking Rishon 3 != 0; log also shows separate Ofek future snapshot QA assertion",
+        "file": "ops/incident-response/inbox/48098300509-1.json",
+        "public_marker": {
+          "k": "marker",
+          "url": "https://isnet.co.il/deployment-version.json",
+          "http": 200,
+          "date": "Tue, 08 Dec 2026 16:03:52 GMT",
+          "marker": "47660618191"
+        }
       }
     },
     {
@@ -15524,10 +15549,10 @@
       "signature": "isnet_desk/site_info/tel-aviv/INVALID_ARGUMENT/no-site-permission",
       "root_cause": "The tested Desk connector returned an explicit site-scope denial. The precise account assignment must be checked by the Desk administrator.",
       "impact": "Confirmed permission denial blocks original owner's required comparison against private Desk queue for the approved Station investigation; separate native publications unaffected.",
-      "next_action": "Desk owner synchronizes against the private current definitions, verifies actual per-writer connector identity and receives genuine Ayal delivery first when ready, without gating him on the other seven and without changing existing schedules/rights. No retired guide registration or shadow account should be restored.",
+      "next_action": "TLVNET handoff owner traces existing queued #145 and verifies live delivery. Desk/Flash90 owner addresses 502 on existing #144 and real-estate photo import, without duplicate draft or paid test.",
       "inbox": "ops/incident-response/inbox/20261205-tlvnet-desk-connector-site-scope-denied.json",
       "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json",
-      "last_seen_at": "2026-12-08T14:44:48Z",
+      "last_seen_at": "2026-12-08T16:06:01Z",
       "latest_observation": {
         "id": "tlvnet-desk-connector-site-scope-denied",
         "classification": "permission",
@@ -15732,6 +15757,28 @@
         "central_controller_read_verified": true,
         "central_controller_current_policy_present": false,
         "writers_end_to_end_verified": false
+      },
+      "latest_central_delivery_readback": {
+        "run_id": "d6fe8b24-0e98-832e-937d-2524506f3643",
+        "runKey": "d6fe8b24-0e98-832e-937d-2524506f3643",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-08T16:01:48.787647Z",
+        "scheduled_for": "2026-12-08T15:35:00Z",
+        "observed_at": "2026-12-08T16:06:01Z",
+        "policy_revision": 17,
+        "policy_checksum": "1b6470124a3b6d400d8cc8de25bc29cfd45ec286b3f821990a8998982c4918f5",
+        "policy_read_at": "2026-12-08 16:02:56.967842+00",
+        "policy_version": "central-desk-20261208 + consolidation-20261208",
+        "status": "ayal_queued_avi_draft_flash90_import_failed",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-08/d6fe8b24-0e98-832e-937d-2524506f3643.json",
+        "case_commit": "2d309ab56e3f0a69669a6ab78f08c1c3832866eb",
+        "ayal_record": 145,
+        "ayal_handoff_status": "queued",
+        "ayal_live_verified": false,
+        "avi_record": 144,
+        "avi_image_missing": true,
+        "flash90_provider_http": 502,
+        "confirmed_paid_import": false
       }
     },
     {
@@ -17016,7 +17063,7 @@
       ]
     }
   ],
-  "last_review_runKey": "3ec77425-e1a0-832e-a045-243bc51f2322",
+  "last_review_runKey": "d6fe8b24-0e98-832e-937d-2524506f3643",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
