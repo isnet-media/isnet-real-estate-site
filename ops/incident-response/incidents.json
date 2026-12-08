@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T18:34:37Z",
+  "updated_at": "2026-12-08T19:22:24Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -8811,7 +8811,7 @@
     {
       "id": "tlvnet-social-source-alias-run-failed",
       "status": "mitigated",
-      "updated_at": "2026-11-20T10:15:04.731Z",
+      "updated_at": "2026-12-08T19:22:24Z",
       "root_cause": "Candidate union treated source-backed D1 mirror /articles/<id> as a separate candidate from /news/<id>; exact exception inside generic run_failed remains unobserved.",
       "occurrences": [
         {
@@ -8864,6 +8864,32 @@
         "execution": "normal next slot after targeted manual release; distinct URL and post ID",
         "observed_at": "2026-11-22T18:25:42.437Z",
         "evidence": "ops/tlvnet-stability/observations/2026-11-22/0b05f5fe-9108-8330-a13e-015fcbacccf4.json"
+      },
+      "latest_needs_review_without_post_receipt": {
+        "run_id": "bb8c5278-72a8-832e-ae59-3cdd3570a284",
+        "runKey": "bb8c5278-72a8-832e-ae59-3cdd3570a284",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-08T19:17:32.159978Z",
+        "scheduled_for": "2026-12-08T19:35:00Z",
+        "observed_at": "2026-12-08T19:22:24Z",
+        "policy_revision": 20,
+        "policy_checksum": "73ba003563325ebbc2942535a65fba7d313d4ea44afcb0f4d9e9acda233c0ac5",
+        "policy_read_at": "2026-12-08 19:18:28.118189+00",
+        "policy_version": "central-desk-20261208 + consolidation-20261208",
+        "status": "needs_review",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-08/bb8c5278-72a8-832e-ae59-3cdd3570a284.json",
+        "article_id": 144,
+        "article_url": "https://tlvnet.com/news/tel-aviv-tlvnet-bli-heshbon-central-station-20261208-20261208/",
+        "slot_utc": "2026-12-08T19",
+        "observed_slot_israel": "2026-12-08T21:00:00+02:00",
+        "run_at": "2026-12-08T19:00:02Z",
+        "detail": "run_failed",
+        "post_id": null,
+        "public_post_independently_verified": false,
+        "root_cause_verified": false,
+        "next": "Existing social owner traces the failing step and checks for any corresponding live post before considering recovery. No controller retry or resend.",
+        "scope": "Facebook only",
+        "no_retry": true
       }
     },
     {
@@ -9965,9 +9991,31 @@
           "workflow_run": 47979731585,
           "assertion": "Ofek verified future snapshot is empty; refresh the source evidence",
           "deployment_not_blocked_by_this_warning": true
+        },
+        {
+          "run_id": 48136974347,
+          "completed_at": "2026-12-08T19:00:44Z",
+          "attempt": 1,
+          "workflow": "Publish priceboard",
+          "step": "Build compact event listings and canonical sitemap",
+          "inbox": "ops/incident-response/inbox/48136974347-1.json",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/48136974347",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-08/bb8c5278-72a8-832e-ae59-3cdd3570a284.json",
+          "assertion": "Ofek verified future snapshot is empty; refresh the source evidence"
+        },
+        {
+          "run_id": 48137176385,
+          "completed_at": "2026-12-08T19:01:43Z",
+          "attempt": 1,
+          "workflow": "Publish priceboard",
+          "step": "Build compact event listings and canonical sitemap",
+          "inbox": "ops/incident-response/inbox/48137176385-1.json",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/48137176385",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-08/bb8c5278-72a8-832e-ae59-3cdd3570a284.json",
+          "assertion": "Ofek verified future snapshot is empty; refresh the source evidence"
         }
       ],
-      "last_seen_at": "2026-12-08T03:34:06Z",
+      "last_seen_at": "2026-12-08T19:01:43Z",
       "last_occurrence_evidence": "ops/tlvnet-stability/observations/2026-11-26/12e4fc1e-4994-8328-b563-ea4eb1f1ac1b.json",
       "snapshot_path_corrected": {
         "path": "events-preview/admin/data/ashdod-local-snapshot.json",
@@ -9975,18 +10023,15 @@
         "contents_readback": "Unavailable from connector; failure log establishes empty filtered set, underlying source intake cause still unverified."
       },
       "latest_occurrence": {
-        "run_id": "35b03705-5a08-8322-902e-bbd78bbb58e2",
-        "runKey": "35b03705-5a08-8322-902e-bbd78bbb58e2",
-        "task_id": "Automation_9776808c73848191a9d748dd09315960",
-        "policy_revision": 7,
-        "policy_version": "2026-11-15/1.2",
-        "policy_read_at": "2026-12-07 13:27:14.103479+00",
-        "started_at": "2026-12-07T13:26:44.111667Z",
-        "scheduled_for": "2026-12-07T13:35:00Z",
-        "observed_at": "2026-12-07T13:34:08Z",
-        "status": "nonblocking_known_warning",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-07/35b03705-5a08-8322-902e-bbd78bbb58e2.json",
-        "workflow_run": 47827372126
+        "run_id": 48137176385,
+        "completed_at": "2026-12-08T19:01:43Z",
+        "attempt": 1,
+        "workflow": "Publish priceboard",
+        "step": "Build compact event listings and canonical sitemap",
+        "inbox": "ops/incident-response/inbox/48137176385-1.json",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/48137176385",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-08/bb8c5278-72a8-832e-ae59-3cdd3570a284.json",
+        "assertion": "Ofek verified future snapshot is empty; refresh the source evidence"
       },
       "latest_observation": {
         "controller_run": "b095554f-99f4-8320-823c-fb52af806a25",
@@ -9997,29 +10042,19 @@
       },
       "updated_at": "2026-12-01T04:39:28.523Z",
       "latest_delta_observation": {
-        "run_id": "f4ddc2bb-5668-8332-ae8e-46bdcf7e93f1",
-        "runKey": "f4ddc2bb-5668-8332-ae8e-46bdcf7e93f1",
+        "run_id": "bb8c5278-72a8-832e-ae59-3cdd3570a284",
+        "runKey": "bb8c5278-72a8-832e-ae59-3cdd3570a284",
         "task_id": "Automation_9776808c73848191a9d748dd09315960",
-        "started_at": "2026-12-08T04:14:01.442141Z",
-        "scheduled_for": "2026-12-08T04:35:00Z",
-        "observed_at": "2026-12-08T04:16:56Z",
-        "policy_version": "2026-11-15/1.2",
-        "policy_revision": 7,
-        "policy_checksum": "0b73812ae2d82e6473695b92a3a0fdd14d5d113a9f481826d186ab5e6ff3a842",
-        "policy_read_at": "2026-12-08T04:14:35.412347Z",
+        "started_at": "2026-12-08T19:17:32.159978Z",
+        "scheduled_for": "2026-12-08T19:35:00Z",
+        "observed_at": "2026-12-08T19:22:24Z",
+        "policy_revision": 20,
+        "policy_checksum": "73ba003563325ebbc2942535a65fba7d313d4ea44afcb0f4d9e9acda233c0ac5",
+        "policy_read_at": "2026-12-08 19:18:28.118189+00",
+        "policy_version": "central-desk-20261208 + consolidation-20261208",
         "status": "known_signature_recurred_no_unchanged_retry",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-08/f4ddc2bb-5668-8332-ae8e-46bdcf7e93f1.json",
-        "public_marker": {
-          "url": "https://isnet.co.il/deployment-version.json",
-          "http": 200,
-          "elapsed_ms": 4810,
-          "date": "Tue, 08 Dec 2026 04:15:28 GMT",
-          "marker": {
-            "source_commit": "90f385def8ec79c10059c383faee9e0567aca990",
-            "run_id": "47660618191",
-            "run_attempt": "1"
-          }
-        }
+        "evidence": "ops/tlvnet-stability/observations/2026-12-08/bb8c5278-72a8-832e-ae59-3cdd3570a284.json",
+        "public_marker_http": 403
       }
     },
     {
@@ -15554,18 +15589,18 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json",
       "last_seen_at": "2026-12-08T18:34:37Z",
       "latest_observation": {
-        "id": "tlvnet-desk-connector-site-scope-denied",
-        "classification": "permission",
-        "status": "awaiting_external_action",
-        "target": "tel-aviv",
-        "observed_at": "2026-12-05T06:12:23Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json",
-        "signature": "isnet_desk/site_info/tel-aviv/INVALID_ARGUMENT/no-site-permission",
-        "error": "אין הרשאה לאתר זה",
-        "error_code": "INVALID_ARGUMENT",
-        "owner_run_id": "e523ed39-7ce4-832e-b81c-895d1826f891",
-        "impact": "Desk media workflow unavailable for this site in the tested connector. Existing native TLVNET alert publication independently verified.",
-        "next_action": "Existing Desk administrator verifies the authorized service account site scope and grants only the approved access if needed. Recheck with site_info and a read-only media search after authorization changes."
+        "run_id": "bb8c5278-72a8-832e-ae59-3cdd3570a284",
+        "runKey": "bb8c5278-72a8-832e-ae59-3cdd3570a284",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-08T19:17:32.159978Z",
+        "scheduled_for": "2026-12-08T19:35:00Z",
+        "observed_at": "2026-12-08T19:22:24Z",
+        "policy_revision": 20,
+        "policy_checksum": "73ba003563325ebbc2942535a65fba7d313d4ea44afcb0f4d9e9acda233c0ac5",
+        "policy_read_at": "2026-12-08 19:18:28.118189+00",
+        "policy_version": "central-desk-20261208 + consolidation-20261208",
+        "status": "desk_144_live_verified_sports_waiting_social_failure",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-08/bb8c5278-72a8-832e-ae59-3cdd3570a284.json"
       },
       "latest_controller_recheck": {
         "run_id": "41bb663b-0178-8332-ad41-c664c49342d1",
@@ -15852,6 +15887,33 @@
         "central_policy_rev20_complete": false,
         "delivery_status": "fixed_verified_for_145_and_146",
         "parent_incident_status_unchanged_due_to_other_acceptance_gaps": true
+      },
+      "latest_evening_delivery_readback_20261208": {
+        "run_id": "bb8c5278-72a8-832e-ae59-3cdd3570a284",
+        "runKey": "bb8c5278-72a8-832e-ae59-3cdd3570a284",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-08T19:17:32.159978Z",
+        "scheduled_for": "2026-12-08T19:35:00Z",
+        "observed_at": "2026-12-08T19:22:24Z",
+        "policy_revision": 20,
+        "policy_checksum": "73ba003563325ebbc2942535a65fba7d313d4ea44afcb0f4d9e9acda233c0ac5",
+        "policy_read_at": "2026-12-08 19:18:28.118189+00",
+        "policy_version": "central-desk-20261208 + consolidation-20261208",
+        "status": "desk_144_live_verified_sports_waiting_social_failure",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-08/bb8c5278-72a8-832e-ae59-3cdd3570a284.json",
+        "avi_144_public_live": true,
+        "avi_144_url": "https://tlvnet.com/news/tel-aviv-tlvnet-bli-heshbon-central-station-20261208-20261208/",
+        "avi_144_media_id": 558,
+        "avi_144_flash90_credit_verified": true,
+        "avi_144_missing_hero": false,
+        "sports_pending_ids": [
+          148,
+          149,
+          150
+        ],
+        "social_144_needs_review": true,
+        "full_fallback_modes_verification": false,
+        "central_policy_rev20_complete": false
       }
     },
     {
@@ -16743,7 +16805,7 @@
       "id": "isnet-event-pages-rishon-unresolved-candidates",
       "status": "open",
       "first_seen_at": "2026-12-07T04:02:55.000Z",
-      "last_seen_at": "2026-12-08T03:34:06Z",
+      "last_seen_at": "2026-12-08T19:01:43Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-07/7ab41640-1c00-8325-972a-5b39534de9be.json",
       "inbox": "ops/incident-response/inbox/20261207-tlvnet-editorial-continuity-priority.json",
       "classification": "event_integrity_gate",
@@ -16762,30 +16824,15 @@
         "no_retry": true
       },
       "latest_occurrence": {
-        "run_id": 47827372126,
-        "runKey": "35b03705-5a08-8322-902e-bbd78bbb58e2",
-        "task_id": "Automation_9776808c73848191a9d748dd09315960",
-        "policy_revision": 7,
-        "policy_version": "2026-11-15/1.2",
-        "policy_read_at": "2026-12-07 13:27:14.103479+00",
-        "started_at": "2026-12-07T13:26:44.111667Z",
-        "scheduled_for": "2026-12-07T13:35:00Z",
-        "observed_at": "2026-12-07T13:34:08Z",
-        "status": "recurrence_exact_candidate_ids_verified",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-07/35b03705-5a08-8322-902e-bbd78bbb58e2.json",
-        "job_id": 146657063354,
+        "run_id": 48137176385,
+        "completed_at": "2026-12-08T19:01:43Z",
         "attempt": 1,
-        "source_commit": "27cc4cd40a37049e67b8eef861d1a65bc80b1869",
-        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47827372126",
-        "inbox": "ops/incident-response/inbox/47827372126-1.json",
-        "handoff": "ops/incident-response/inbox/20261207-rishon-pages-candidate-proof-47827372126.json",
-        "public_marker": {
-          "url": "https://isnet.co.il/deployment-version.json",
-          "http": 200,
-          "run_id": "47660618191",
-          "source_commit": "90f385def8ec79c10059c383faee9e0567aca990"
-        },
-        "proposed_candidate_rejected_in_isolated_regression": true
+        "workflow": "Publish priceboard",
+        "step": "Build compact event listings and canonical sitemap",
+        "inbox": "ops/incident-response/inbox/48137176385-1.json",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/48137176385",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-08/bb8c5278-72a8-832e-ae59-3cdd3570a284.json",
+        "assertion": "rishon-lezion has unresolved candidates before release"
       },
       "occurrences": [
         {
@@ -16951,6 +16998,28 @@
           "assertion": "rishon-lezion has unresolved candidates before release",
           "unresolved": 3,
           "blocked_new_surface": "https://isnet.co.il/astrology/"
+        },
+        {
+          "run_id": 48136974347,
+          "completed_at": "2026-12-08T19:00:44Z",
+          "attempt": 1,
+          "workflow": "Publish priceboard",
+          "step": "Build compact event listings and canonical sitemap",
+          "inbox": "ops/incident-response/inbox/48136974347-1.json",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/48136974347",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-08/bb8c5278-72a8-832e-ae59-3cdd3570a284.json",
+          "assertion": "rishon-lezion has unresolved candidates before release"
+        },
+        {
+          "run_id": 48137176385,
+          "completed_at": "2026-12-08T19:01:43Z",
+          "attempt": 1,
+          "workflow": "Publish priceboard",
+          "step": "Build compact event listings and canonical sitemap",
+          "inbox": "ops/incident-response/inbox/48137176385-1.json",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/48137176385",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-08/bb8c5278-72a8-832e-ae59-3cdd3570a284.json",
+          "assertion": "rishon-lezion has unresolved candidates before release"
         }
       ],
       "latest_observation": {
@@ -16987,29 +17056,19 @@
         "no_controller_retry": true
       },
       "latest_delta_observation": {
-        "run_id": "f4ddc2bb-5668-8332-ae8e-46bdcf7e93f1",
-        "runKey": "f4ddc2bb-5668-8332-ae8e-46bdcf7e93f1",
+        "run_id": "bb8c5278-72a8-832e-ae59-3cdd3570a284",
+        "runKey": "bb8c5278-72a8-832e-ae59-3cdd3570a284",
         "task_id": "Automation_9776808c73848191a9d748dd09315960",
-        "started_at": "2026-12-08T04:14:01.442141Z",
-        "scheduled_for": "2026-12-08T04:35:00Z",
-        "observed_at": "2026-12-08T04:16:56Z",
-        "policy_version": "2026-11-15/1.2",
-        "policy_revision": 7,
-        "policy_checksum": "0b73812ae2d82e6473695b92a3a0fdd14d5d113a9f481826d186ab5e6ff3a842",
-        "policy_read_at": "2026-12-08T04:14:35.412347Z",
+        "started_at": "2026-12-08T19:17:32.159978Z",
+        "scheduled_for": "2026-12-08T19:35:00Z",
+        "observed_at": "2026-12-08T19:22:24Z",
+        "policy_revision": 20,
+        "policy_checksum": "73ba003563325ebbc2942535a65fba7d313d4ea44afcb0f4d9e9acda233c0ac5",
+        "policy_read_at": "2026-12-08 19:18:28.118189+00",
+        "policy_version": "central-desk-20261208 + consolidation-20261208",
         "status": "known_signature_recurred_no_unchanged_retry",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-08/f4ddc2bb-5668-8332-ae8e-46bdcf7e93f1.json",
-        "public_marker": {
-          "url": "https://isnet.co.il/deployment-version.json",
-          "http": 200,
-          "elapsed_ms": 4810,
-          "date": "Tue, 08 Dec 2026 04:15:28 GMT",
-          "marker": {
-            "source_commit": "90f385def8ec79c10059c383faee9e0567aca990",
-            "run_id": "47660618191",
-            "run_attempt": "1"
-          }
-        }
+        "evidence": "ops/tlvnet-stability/observations/2026-12-08/bb8c5278-72a8-832e-ae59-3cdd3570a284.json",
+        "public_marker_http": 403
       },
       "latest_observed_impact": {
         "expected_edition": "2026-12-08",
@@ -17136,7 +17195,7 @@
       ]
     }
   ],
-  "last_review_runKey": "7ad84eca-4870-832e-99c4-cd7e714b13a2",
+  "last_review_runKey": "bb8c5278-72a8-832e-ae59-3cdd3570a284",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
