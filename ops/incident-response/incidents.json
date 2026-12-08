@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T16:06:01Z",
+  "updated_at": "2026-12-08T16:49:32Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -15549,10 +15549,10 @@
       "signature": "isnet_desk/site_info/tel-aviv/INVALID_ARGUMENT/no-site-permission",
       "root_cause": "The tested Desk connector returned an explicit site-scope denial. The precise account assignment must be checked by the Desk administrator.",
       "impact": "Confirmed permission denial blocks original owner's required comparison against private Desk queue for the approved Station investigation; separate native publications unaffected.",
-      "next_action": "TLVNET handoff owner traces existing queued #145 and verifies live delivery. Desk/Flash90 owner addresses 502 on existing #144 and real-estate photo import, without duplicate draft or paid test.",
+      "next_action": "TLVNET site consumer owner trace and acknowledge existing #145 outbox article, verify actual public route and media. Existing #144 remains held for suitable photo; independent successful #555 does not close that draft. Keep code and credentials unchanged in controller.",
       "inbox": "ops/incident-response/inbox/20261205-tlvnet-desk-connector-site-scope-denied.json",
       "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json",
-      "last_seen_at": "2026-12-08T16:06:01Z",
+      "last_seen_at": "2026-12-08T16:49:32Z",
       "latest_observation": {
         "id": "tlvnet-desk-connector-site-scope-denied",
         "classification": "permission",
@@ -15779,6 +15779,27 @@
         "avi_image_missing": true,
         "flash90_provider_http": 502,
         "confirmed_paid_import": false
+      },
+      "latest_post_release_delivery_and_photo": {
+        "run_id": "a8bb3660-2650-832e-af48-61fb3d57646f",
+        "runKey": "a8bb3660-2650-832e-af48-61fb3d57646f",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-08T16:45:06.722207Z",
+        "scheduled_for": "2026-12-08T16:35:00Z",
+        "observed_at": "2026-12-08T16:49:32Z",
+        "policy_revision": 18,
+        "policy_checksum": "ff6fdf981959b92512e8882d89a187d941e8277ec7de52ce3b2044985f35de09",
+        "policy_read_at": "2026-12-08 16:46:41.870925+00",
+        "policy_version": "central-desk-20261208 + consolidation-20261208",
+        "status": "verified_new_flash90_credit_distinct_from_pending_ayal_delivery",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-08/a8bb3660-2650-832e-af48-61fb3d57646f.json",
+        "case_commit": "24256306c0f15b8bfe170684e26b0ef49341b3b4",
+        "ayal_145_public_live": false,
+        "ayal_145_outbox_version": 1,
+        "ayal_retry_count": 1,
+        "avi_144_missing_hero": true,
+        "flash90_asset_555_credit_verified": true,
+        "no_published_image_verified": true
       }
     },
     {
@@ -17063,7 +17084,7 @@
       ]
     }
   ],
-  "last_review_runKey": "d6fe8b24-0e98-832e-937d-2524506f3643",
+  "last_review_runKey": "a8bb3660-2650-832e-af48-61fb3d57646f",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
