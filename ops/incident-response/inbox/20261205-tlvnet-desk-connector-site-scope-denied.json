@@ -10,7 +10,7 @@
   "error": "אין הרשאה לאתר זה",
   "error_code": "INVALID_ARGUMENT",
   "impact": "Desk media workflow unavailable for this site in the tested connector. Existing native TLVNET alert publication independently verified.",
-  "follow_up": "Desk owner synchronizes against the private current definitions, verifies actual per-writer connector identity and receives genuine Ayal delivery first when ready, without gating him on the other seven and without changing existing schedules/rights. No retired guide registration or shadow account should be restored.",
+  "follow_up": "Trace existing Ayal queue item #145 first; no duplicate. Fix the Flash 90 import session shown by Avi and real-estate (502), separately from Ayal’s live handoff. Respect the approved alternative route and validate the live article before closing either gate.",
   "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json",
   "latest_investigation_publication_blocker": {
     "run_id": "66794473-1970-8322-bdd3-56cbf49fb661",
@@ -770,5 +770,159 @@
       "separate_from_urgent_existing_feed_owner_repairs": true
     },
     "remaining": "Desk owner synchronizes against the private current definitions, verifies actual per-writer connector identity and receives genuine Ayal delivery first when ready, without gating him on the other seven and without changing existing schedules/rights. No retired guide registration or shadow account should be restored."
+  },
+  "central_delivery_and_flash90_20261208": {
+    "observed_at": "2026-12-08T16:05:35Z",
+    "policy_revision": 17,
+    "run_id": "d6fe8b24-0e98-832e-937d-2524506f3643",
+    "observation": "ops/tlvnet-stability/observations/2026-12-08/d6fe8b24-0e98-832e-937d-2524506f3643.json",
+    "status": "two_distinct_publication_stages_blocked",
+    "connector_own_id_only": true,
+    "source_gap": {
+      "full": false,
+      "central_transition": false,
+      "latest_directive": false,
+      "first_matching_chars": 27842
+    },
+    "ayal": {
+      "article_id": 145,
+      "rows": [
+        {
+          "id": 145,
+          "title": "פעם קראו לזה להזדנגף. היום צריך בשביל זה אירוע של העירייה",
+          "slug": "dizengoff-walking-hanukkah-20261208",
+          "handoff_status": "queued",
+          "updated_at": "2026-12-08 15:46:55.229+00",
+          "cms_status": "published",
+          "hero_media_id": "486",
+          "handoff_error": null,
+          "byline": null,
+          "site": "tel-aviv"
+        }
+      ],
+      "central_article_status": {
+        "id": 145,
+        "title": "פעם קראו לזה להזדנגף. היום צריך בשביל זה אירוע של העירייה",
+        "status": "published",
+        "liveURL": null,
+        "decision": "published",
+        "blocking": [],
+        "reasons": [],
+        "claims": [],
+        "claimClosed": false,
+        "myActiveClaims": []
+      },
+      "handoff_delivery_mode": "handoff-pull",
+      "public_probes": [
+        {
+          "k": "ayal",
+          "url": "https://tlvnet.com/news/dizengoff-walking-hanukkah-20261208",
+          "http": 404
+        },
+        {
+          "k": "ayal_alt",
+          "url": "https://tlvnet.com/inside/dizengoff-walking-hanukkah-20261208",
+          "http": 404
+        },
+        {
+          "k": "inside",
+          "url": "https://tlvnet.com/inside",
+          "http": 404
+        }
+      ],
+      "existing_licensed_bank_item": {
+        "id": 486,
+        "source": "flash90",
+        "credit": "מרים אלסטר/פלאש 90",
+        "created_at": "2026-12-04T18:24:27.159+00:00"
+      },
+      "real_new_import_verified": false,
+      "owner_run_latest": "d876e0a2-b72c-8331-93e2-2a66efe51424",
+      "next": "Existing TLVNET handoff owner traces the dequeue/consumer result and closes out the existing queued article #145 only; ensure the live route, byline, city-inside section, photo credit and homepage if intended. Do not resubmit."
+    },
+    "avi": {
+      "article_id": 144,
+      "db": {
+        "id": 144,
+        "title": "הגשר בדרך לפירוק. מי דואג לשירותים בתחנה המרכזית עד אז?",
+        "slug": "central-station-restrooms-20261208",
+        "handoff_status": "none",
+        "updated_at": "2026-12-08 15:05:15.908+00",
+        "cms_status": "draft",
+        "hero_media_id": null,
+        "handoff_error": null,
+        "byline": null,
+        "site": "tel-aviv"
+      },
+      "central_article_status": {
+        "id": 144,
+        "title": "הגשר בדרך לפירוק. מי דואג לשירותים בתחנה המרכזית עד אז?",
+        "status": "draft",
+        "liveURL": null,
+        "decision": "held",
+        "blocking": [
+          "אין מדיה ראשית"
+        ],
+        "reasons": [
+          "בדיקות העריכה לא עברו",
+          "נשמר כטיוטה לבקשת הסוכן"
+        ],
+        "claims": [],
+        "claimClosed": false,
+        "myActiveClaims": []
+      },
+      "public_probe": "404 https://tlvnet.com/news/central-station-restrooms-20261208",
+      "owner_recovery_run": "43f173a0-cad0-832b-875c-18c39dbba4ac",
+      "duplicate_check_passed_owner_report": true,
+      "flash90_search_found_owner_report": true,
+      "flash90_import_failures": 2,
+      "flash90_http_status": 502,
+      "charged_owner_report": false,
+      "actual_preview_not_independently_observed": true,
+      "next": "Do not rerun the writer or duplicate the draft. Desk/Flash 90 owner heals the import/session path. Existing owner may attach a verified rights-cleared alternative if available and publisher policy permits, or attach the approved photo after restoration, all on #144."
+    },
+    "real_estate": {
+      "existing_inbox": "ops/incident-response/inbox/real-estate-central-claim-20261208.json",
+      "owner_run": "eba33ad3-30e0-8331-88e0-d1a16541be3d",
+      "flash90_http_status": 502,
+      "charged_owner_report": false,
+      "live_article": {
+        "k": "real",
+        "url": "https://tlvnet.com/news/ashtrom-rental-partnership-migdal-clal-20261208",
+        "http": 200,
+        "date": "Tue, 08 Dec 2026 16:03:50 GMT",
+        "title": "מגדל וכלל הצטרפו לשותפות שמחזיקה 546 דירות להשכרה בתל אביב | TLVNET",
+        "h1": "מגדל וכלל הצטרפו לשותפות שמחזיקה 546 דירות להשכרה בתל אביב",
+        "hits": {
+          "real": 13
+        },
+        "body_paragraphs": 6,
+        "hero": true,
+        "credit_real": true,
+        "credit_ayal_photo": false,
+        "archive": true,
+        "flash90": true,
+        "ayal_byline": false
+      },
+      "live_section": {
+        "k": "real_section",
+        "url": "https://tlvnet.com/news/real-estate",
+        "http": 200,
+        "date": "Tue, 08 Dec 2026 16:03:50 GMT",
+        "title": "נדל״ן בתל אביב | TLVNET, המקומון של תל אביב",
+        "h1": "נדל״ן בתל אביב",
+        "hits": {
+          "real": 6
+        }
+      },
+      "archive_photo_reuse_verified": true,
+      "central_publication_not_verified": true,
+      "distinct_claim_root": "check_story free versus claim_story already-live with a category title, existing case only"
+    },
+    "prod_reconciliation_recent": {
+      "status": "succeeded",
+      "start_time": "2026-12-08T16:00:00.082985+00:00",
+      "end_time": "2026-12-08T16:00:00.099959+00:00"
+    }
   }
 }
