@@ -1,0 +1,31 @@
+{
+  "task_id": "Automation_82add5edecd8819197814e83bac85a75",
+  "runKey": "real-estate-20261208-1796741308000",
+  "recorded_at": "2026-12-08 14:49:50 UTC",
+  "status": "open",
+  "subsystem": "isnet-desk-central",
+  "signature": "tel-aviv-check-free-claim-already-live-category-title",
+  "evidence": {
+    "site_info": "Authorized own real-estate agent21, publish mode, tel-aviv",
+    "sourceURL": "https://www.ice.co.il/realestate/news/article/1140484",
+    "check_story_before_and_after": {
+      "free": true,
+      "identifiedBy": "source",
+      "conflicts": []
+    },
+    "claim_story": {
+      "granted": false,
+      "reason": "already-live",
+      "title": "נדל״ן בתל אביב"
+    },
+    "source_archive_check": "Fresh Sites commit b5c08e5248e58413e978d23f63268fbec6f618c9 has no matching article across sections, public real-estate index also no matching story.",
+    "flash90_import": {
+      "assetId": "817071.259486",
+      "httpStatus": 502,
+      "charged": false,
+      "error": "ההורדה נכשלה: פלאש 90: החיבור נותק גם אחרי התחברות מחדש"
+    }
+  },
+  "impact": "Central connector cannot claim this researched story despite no exact duplicate evidence. No claim bypass or repeated imports. Original authorized Sites release path retained.",
+  "next_action": "Controller inspect claim_story already-live category-page matching and free-check consistency; compare subject/article metadata before treating category as matching article. Inspect Flash90 session loss separately. No experimental publication."
+}
