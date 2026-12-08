@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "kind": "maintenance_followup",
+  "task_id": "Automation_fa808d30470c8191b3eb981f197bbb1d",
+  "recorded_at": "2026-12-08T06:09:06.461692+00:00",
+  "incident_id": "supermarket-weekly-collection-github-dispatch-after-window",
+  "signature": "supermarket/weekly-late-dispatch/2026-12-01",
+  "status": "awaiting_existing_controller_review",
+  "evidence": {
+    "workflow_run": 46780018669,
+    "job_id": 143115429430,
+    "actual_run_at": "2026-12-02T00:34:20Z",
+    "collect_step": "skipped",
+    "guard_log": "No collection: outside Tuesday 08:00-11:00 Israel or already attempted today",
+    "public_release": {
+      "source_commit": "621b7cc6333082c94b340f3a38c2fefe064c7077"
+    },
+    "branch_count": 121,
+    "current_source_dates": {
+      "ASHDOD": {
+        "2026-11-10": 4,
+        "2026-11-12": 16
+      },
+      "YAVNE": {
+        "2026-11-12": 4,
+        "2026-11-10": 3
+      },
+      "KGAT": {
+        "2026-11-22": 7,
+        "2026-11-10": 2
+      },
+      "RISHON": {
+        "2026-11-12": 17,
+        "2026-11-09": 7
+      },
+      "HOLON": {
+        "2026-11-12": 16,
+        "2026-11-10": 7
+      },
+      "BATYAM": {
+        "2026-11-12": 15,
+        "2026-11-10": 4
+      },
+      "TLV": {
+        "2026-11-09": 19
+      }
+    }
+  },
+  "impact": "All145 registered branch observations remain old. Current Dec8 window is still open; no assertion that current window was missed. No new claim yet observed.",
+  "execution_blocker": "No workflow_dispatch tool in current GitHub connection; gh has no authenticated host. Existing workflow concurrency and durable claims retained; no second collector started.",
+  "next_action": "Existing authorized collector can claim and run inside current Tuesday08:00–10:59 window. Reconcile actual claim, collection step and public source dates; investigate previous late scheduled event delivery without weakening time guard.",
+  "no_new_agent": true,
+  "no_deployment": true
+}
