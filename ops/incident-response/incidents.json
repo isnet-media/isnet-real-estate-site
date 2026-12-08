@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T04:16:56Z",
+  "updated_at": "2026-12-08T08:41:10Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -15491,10 +15491,10 @@
       "signature": "isnet_desk/site_info/tel-aviv/INVALID_ARGUMENT/no-site-permission",
       "root_cause": "The tested Desk connector returned an explicit site-scope denial. The precise account assignment must be checked by the Desk administrator.",
       "impact": "Confirmed permission denial blocks original owner's required comparison against private Desk queue for the approved Station investigation; separate native publications unaffected.",
-      "next_action": "Existing Desk administrator verifies the authorized service account site scope and grants only the approved access if needed. Recheck with site_info and a read-only media search after authorization changes.",
+      "next_action": "Authorized Desk owner verifies site assignment for existing TLV content accounts and current connector tool registry; gather the next genuine writer search and licensed import receipt with media ID and credit, no extra paid test and no controller permission expansion.",
       "inbox": "ops/incident-response/inbox/20261205-tlvnet-desk-connector-site-scope-denied.json",
       "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json",
-      "last_seen_at": "2026-12-07T17:09:35Z",
+      "last_seen_at": "2026-12-08T08:41:10Z",
       "latest_observation": {
         "id": "tlvnet-desk-connector-site-scope-denied",
         "classification": "permission",
@@ -15510,33 +15510,61 @@
         "next_action": "Existing Desk administrator verifies the authorized service account site scope and grants only the approved access if needed. Recheck with site_info and a read-only media search after authorization changes."
       },
       "latest_controller_recheck": {
-        "run_id": "66794473-1970-8322-bdd3-56cbf49fb661",
-        "runKey": "66794473-1970-8322-bdd3-56cbf49fb661",
+        "run_id": "41bb663b-0178-8332-ad41-c664c49342d1",
+        "runKey": "41bb663b-0178-8332-ad41-c664c49342d1",
         "task_id": "Automation_9776808c73848191a9d748dd09315960",
-        "started_at": "2026-12-07T17:06:41.807671Z",
-        "scheduled_for": "2026-12-07T17:35:00Z",
-        "observed_at": "2026-12-07T17:09:35Z",
-        "policy_revision": 7,
-        "policy_version": "2026-11-15/1.2",
-        "policy_read_at": "2026-12-07 17:07:09.343079+00",
-        "status": "prepared_owner_held_explicit_queue_access_blocker",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-07/66794473-1970-8322-bdd3-56cbf49fb661.json",
-        "owner_run": "0c82f6d8-e784-832d-8b7d-41b811e5ae3e",
-        "owner_report": "Approval to publish without response and editorial photo validated by owner; private comparison queue unauthorized.",
-        "owner_feed_error": "403 האתר אינו משויך לחשבון זה",
-        "controller_site_info": {
+        "started_at": "2026-12-08T08:35:54.894409Z",
+        "scheduled_for": "2026-12-08T08:35:00Z",
+        "observed_at": "2026-12-08T08:41:10Z",
+        "policy_version": "2026-11-15/1.2 + consolidation-20261208",
+        "policy_revision": 10,
+        "policy_checksum": "9d54bda598d3b2fb36d5f0da2cc761c5cbcc0c8aa93c50704816c82f7256ceb0",
+        "policy_read_at": "2026-12-08 08:37:28.26917+00",
+        "status": "existing_scope_blocker_reproduced_in_controller_and_original_writer",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-08/41bb663b-0178-8332-ad41-c664c49342d1.json",
+        "incident_id": "tlvnet-desk-connector-site-scope-denied",
+        "site": "tel-aviv",
+        "site_info": {
           "error": "אין הרשאה לאתר זה",
           "error_code": "INVALID_ARGUMENT"
         },
-        "confirmed_public_section": {
-          "http": 200,
-          "first_story": "בכיכר רבין יודעים מתי נגמרת היציקה. על איזה תאריך התושבים עוד יכולים לסמוך?",
-          "link": "/news/rabin-square-street-access-20261202"
+        "search_tool_exposed": false,
+        "import_tool_exposed": false,
+        "quota_tool_exposed": false,
+        "new_search_verified": false,
+        "new_import_verified": false,
+        "download_or_test_article": false,
+        "writer_evidence": {
+          "owner": "Automation_c1b175347cc481918eaba3cbaf3582d2",
+          "run": "650b1835-033c-832a-995c-20800a5cf853",
+          "reason": "site_info permission denied and private Desk duplicate-check queue HTTP 403 for Central Station investigation; returned by matching original writer run.",
+          "previously_licensed_photo_present": true
         },
-        "full_private_duplicate_check_completed": false,
-        "scope_needed": "Existing Desk owner verifies and enables approved read-only Tel Aviv pending/feed access for the original writer, or supplies a verified same-story queue determination through current authorized process. Existing owner uses own release path; no duplicate or permission bypass.",
-        "related_incident": "tlvnet-desk-connector-site-scope-denied",
-        "handoff": "ops/incident-response/inbox/20261205-tlvnet-desk-connector-site-scope-denied.json"
+        "culture_evidence": {
+          "owner": "Automation_46f4cacaaa288191aad7b49de5a04ae7",
+          "run": "23cdaf77-8418-832e-bd45-6635e3ec093e",
+          "flash90_tools": "not_exposed_in_current_registry",
+          "receipt": "ops/incident-response/inbox/20261208-culture-consolidation-results-aef49f42.json"
+        },
+        "desk_source_configuration": {
+          "commit": "cb0c7fa4b21e8483029771e1876417264e2551de",
+          "note": "Code and guide declare availability to licensed TLV content agents. Source changes are not runtime evidence. 1000 is documented as internal monitoring threshold, not contract; actual contract not measured."
+        },
+        "existing_bank_public_proof": {
+          "u": "https://tlvnet.com/news/rabin-square-street-access-20261202",
+          "http": 200,
+          "date": "Tue, 08 Dec 2026 08:39:25 GMT",
+          "final": "https://tlvnet.com/news/rabin-square-street-access-20261202",
+          "h1": [
+            "בכיכר רבין יודעים מתי נגמרת היציקה. על איזה תאריך התושבים עוד יכולים לסמוך?"
+          ],
+          "paragraph_count": 17,
+          "credits": 1,
+          "flash90_hits": 1,
+          "article_times": [],
+          "has_101": true
+        },
+        "next": "Authorized Desk owner verifies site assignment for existing TLV content accounts and current connector tool registry; gather the next genuine writer search and licensed import receipt with media ID and credit, no extra paid test and no controller permission expansion."
       }
     },
     {
@@ -16759,9 +16787,69 @@
         "live_version_unchanged": 879,
         "publication_not_verified": true
       }
+    },
+    {
+      "id": "ashdod-diyona-20261211-smarticket-17685-stale-duplicate",
+      "classification": "event_feed/stale_source_identity",
+      "root_cause": "The older guide entry still displays Cinderella at Diyona on Dec 11 11:00 while its municipal occurrence 17685 now describes Back to the Light. The compact feed exposes multiple candidates at that slot.",
+      "impact": "Two kids listing rows can mislead families about what is playing and which ticket page and price apply.",
+      "next_action": "Verify occurrence against municipal ticket 17685. Show one correct event in kids and other applicable listings, retain IDs via normal exact aliases, validate correct title/date/price/source on public card and detail. Do not touch independent Cinderella on 17 Dec or create a generalized rule.",
+      "inbox": "ops/incident-response/inbox/20261208-city-guide-hanukkah-ashdod-beer-sheva.json",
+      "owner": "Ashdod city guide feed and authorized ISNET shared Pages owner",
+      "status": "open",
+      "first_seen_at": "2026-12-08T08:41:10Z",
+      "last_seen_at": "2026-12-08T08:41:10Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-08/41bb663b-0178-8332-ad41-c664c49342d1.json",
+      "occurrences": [
+        {
+          "run_id": "41bb663b-0178-8332-ad41-c664c49342d1",
+          "observed_at": "2026-12-08T08:41:10Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-08/41bb663b-0178-8332-ad41-c664c49342d1.json"
+        }
+      ]
+    },
+    {
+      "id": "beer-sheva-sofrim-park-20261209-missing-separate-lighting",
+      "classification": "event_feed/missing_distinct_occurrence",
+      "root_cause": "The compact guide feed includes a generic 16:30 row but not the separate 18:00 listing documented by the organizer's exact ticket ID. Workshop availability is not represented.",
+      "impact": "Families can overlook the free candle lighting and see the sold-out workshop without its status.",
+      "next_action": "Retain two exact occurrences with correct booking status and venue; 17:40 parade belongs to programme, not a third bookable event. Recheck organizer weather notice and verify public card/detail before marking resolved.",
+      "inbox": "ops/incident-response/inbox/20261208-city-guide-hanukkah-ashdod-beer-sheva.json",
+      "owner": "Beer Sheva city guide feed and authorized ISNET shared Pages owner",
+      "status": "open",
+      "first_seen_at": "2026-12-08T08:41:10Z",
+      "last_seen_at": "2026-12-08T08:41:10Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-08/41bb663b-0178-8332-ad41-c664c49342d1.json",
+      "occurrences": [
+        {
+          "run_id": "41bb663b-0178-8332-ad41-c664c49342d1",
+          "observed_at": "2026-12-08T08:41:10Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-08/41bb663b-0178-8332-ad41-c664c49342d1.json"
+        }
+      ]
+    },
+    {
+      "id": "tlvnet-consolidated-culture-literature-spec-wrong-domain",
+      "classification": "configuration/source_definition_scope",
+      "root_cause": "The currently referenced 'Writers' definition is labeled literature but contains the supermarket workflow and its operations path. Verified in the central row and the consolidated culture owner's report.",
+      "impact": "The consolidated culture owner cannot execute the intended literature coverage using this specification. Existing local culture and nightlife releases are separate.",
+      "next_action": "Central definition owner restores accurate full literature specifications through expected-revision save; leave paused reference task paused. Retain consolidated scope.",
+      "inbox": "ops/incident-response/inbox/20261208-culture-consolidation-results-aef49f42.json",
+      "owner": "Authorized central publisher definition owner / operations Desk",
+      "status": "open",
+      "first_seen_at": "2026-12-08T08:41:10Z",
+      "last_seen_at": "2026-12-08T08:41:10Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-08/41bb663b-0178-8332-ad41-c664c49342d1.json",
+      "occurrences": [
+        {
+          "run_id": "41bb663b-0178-8332-ad41-c664c49342d1",
+          "observed_at": "2026-12-08T08:41:10Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-08/41bb663b-0178-8332-ad41-c664c49342d1.json"
+        }
+      ]
     }
   ],
-  "last_review_runKey": "f4ddc2bb-5668-8332-ae8e-46bdcf7e93f1",
+  "last_review_runKey": "41bb663b-0178-8332-ad41-c664c49342d1",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
