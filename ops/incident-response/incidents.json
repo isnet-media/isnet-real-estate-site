@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T17:13:21Z",
+  "updated_at": "2026-12-08T18:34:37Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -15549,10 +15549,10 @@
       "signature": "isnet_desk/site_info/tel-aviv/INVALID_ARGUMENT/no-site-permission",
       "root_cause": "The tested Desk connector returned an explicit site-scope denial. The precise account assignment must be checked by the Desk administrator.",
       "impact": "Confirmed permission denial blocks original owner's required comparison against private Desk queue for the approved Station investigation; separate native publications unaffected.",
-      "next_action": "Existing TLVNET site-consumer owner trace version-1 outbox delivery, consumption and acknowledgement for 145 and 146, then provide canonical URLs and verifiable article/assignment receipts. No resubmission, new import, configuration or parallel deployment. Reconcile full current policy in central readback separately.",
+      "next_action": "Record recovery for both existing articles and the selected homepage lead. Implementation owner independently demonstrates manual and direct routes under simulated outage and replay; reconcile instruction sync and expired unlinked claims separately. Keep #144 assigned to its existing owner and do not retry the known photo failure without change.",
       "inbox": "ops/incident-response/inbox/20261205-tlvnet-desk-connector-site-scope-denied.json",
       "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json",
-      "last_seen_at": "2026-12-08T17:13:21Z",
+      "last_seen_at": "2026-12-08T18:34:37Z",
       "latest_observation": {
         "id": "tlvnet-desk-connector-site-scope-denied",
         "classification": "permission",
@@ -15824,6 +15824,34 @@
         "avi_144_missing_hero": true,
         "private_policy_full_match_with_central": false,
         "next": "Existing TLVNET site-consumer owner trace version-1 outbox delivery, consumption and acknowledgement for 145 and 146, then provide canonical URLs and verifiable article/assignment receipts. No resubmission, new import, configuration or parallel deployment. Reconcile full current policy in central readback separately."
+      },
+      "latest_public_delivery_recovery_20261208": {
+        "run_id": "7ad84eca-4870-832e-99c4-cd7e714b13a2",
+        "runKey": "7ad84eca-4870-832e-99c4-cd7e714b13a2",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-08T18:31:38.037902Z",
+        "scheduled_for": "2026-12-08T18:35:00Z",
+        "observed_at": "2026-12-08T18:34:37Z",
+        "policy_revision": 20,
+        "policy_checksum": "73ba003563325ebbc2942535a65fba7d313d4ea44afcb0f4d9e9acda233c0ac5",
+        "policy_read_at": "2026-12-08 18:32:35.186569+00",
+        "policy_version": "central-desk-20261208 + consolidation-20261208",
+        "status": "desk_handoff_145_146_public_and_home_lead_verified",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-08/7ad84eca-4870-832e-99c4-cd7e714b13a2.json",
+        "case_commit": "17b91e001237af5899fbb2161169f825eee67cbb",
+        "observation_commit": "10617946b65b52bc2c5186bd84ae8fc299191645",
+        "ayal_145_public_live": true,
+        "ayal_145_url": "https://tlvnet.com/inside/tel-aviv-dizengoff-walking-hanukkah-20261208-20261208/",
+        "ayal_145_homepage_lead": true,
+        "news_146_public_live": true,
+        "news_146_url": "https://tlvnet.com/news/tel-aviv-hevra-hadasha-water-sewer-works-dec13-20261208-20261208/",
+        "news_146_flash90_media_id": 556,
+        "news_146_flash90_credit_verified": true,
+        "avi_144_missing_hero": true,
+        "full_fallback_modes_verification": false,
+        "central_policy_rev20_complete": false,
+        "delivery_status": "fixed_verified_for_145_and_146",
+        "parent_incident_status_unchanged_due_to_other_acceptance_gaps": true
       }
     },
     {
@@ -17108,7 +17136,7 @@
       ]
     }
   ],
-  "last_review_runKey": "d05d5d7e-50d0-832e-a2a0-31a397f09a09",
+  "last_review_runKey": "7ad84eca-4870-832e-99c4-cd7e714b13a2",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
