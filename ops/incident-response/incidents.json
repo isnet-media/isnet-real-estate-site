@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T12:26:13Z",
+  "updated_at": "2026-12-08T14:44:48Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -287,7 +287,7 @@
         "verified_alias": "lets-not-talk-yael-guy-2026"
       },
       "prevention": "Add exact primary-source-reviewed alias and regression check; weekly maintenance and source-change publication instead of repeated timer retries.",
-      "last_seen_at": "2026-12-06T18:10:50.017Z",
+      "last_seen_at": "2026-12-08T14:44:48Z",
       "latest_observation": {
         "incident_id": "rishon-reviewed-duplicate-blocks-pages",
         "status": "regression",
@@ -412,36 +412,69 @@
         "runKey": "8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172",
         "evidence": "ops/tlvnet-stability/observations/2026-12-06/8bf82b5b-ff9c-832a-9e3b-3b98d7fb8172.json"
       },
-      "next_action": "Check the current owner source, apply only these exact IDs and regenerate the six cache references, then run the full all-city integrity suite and verify the shared deployment publicly. Resolve the separate Ofek QA independently; do not bypass either check.",
+      "next_action": "Existing Rishon event data owner reviews the three flagged candidates. Existing shared Pages owner verifies approved data and deployment, then confirms the 3 Ashdod transport datasets plus the two urgent guides. Do not bypass validation, apply broad deduplication, or retry unchanged.",
       "latest_runtime_readback": {
-        "run_id": 47682439695,
-        "job_id": 146186387855,
-        "source_commit": "d5c12247fe96576e5ae9edf987e424cc5e3c058a",
-        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/47682439695",
-        "completed_at": "2026-12-06T18:00:17Z",
-        "status": "known_root_fresh_public_parity_impact",
-        "rishon_unresolved_pairs": 3,
-        "exact_ids_match_prior_incident": true,
-        "provider_report": [
+        "run_id": "3ec77425-e1a0-832e-a045-243bc51f2322",
+        "runKey": "3ec77425-e1a0-832e-a045-243bc51f2322",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-08T14:40:25.569807Z",
+        "scheduled_for": "2026-12-08T14:35:00Z",
+        "observed_at": "2026-12-08T14:44:48Z",
+        "policy_version": "2026-11-15/1.2 + consolidation-20261208",
+        "policy_revision": 16,
+        "policy_checksum": "d69188f258b5dc354ddff93f7517af9371cb438a71d6519b3f80b59c0faa287a",
+        "policy_read_at": "2026-12-08 14:41:05.852115+00",
+        "status": "regression",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-08/3ec77425-e1a0-832e-a045-243bc51f2322.json",
+        "id": "rishon-reviewed-duplicate-blocks-pages",
+        "failed_run_id": 48079403512,
+        "job_id": 147523005735,
+        "source_commit": "ed981954c8e8eefdc2ee0c6810377507970facd8",
+        "failed_step": "Build compact event listings and canonical sitemap",
+        "message": "rishon-lezion has unresolved candidates before release (3 != 0)",
+        "repo_guard": "scripts/test-event-integrity.cjs:141",
+        "run_url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/48079403512/job/147523005735",
+        "immutable_inbox": "ops/incident-response/inbox/48079403512-1.json",
+        "public_marker": {
+          "k": "marker",
+          "url": "https://isnet.co.il/deployment-version.json",
+          "http": 200,
+          "date": "Tue, 08 Dec 2026 14:42:37 GMT",
+          "run_id": "47660618191"
+        },
+        "bus_source_files": [
           {
-            "city": "ashdod",
-            "http_status": 200,
-            "missing_public_ids": 27,
-            "extra_public_ids": 4
+            "path": "bus/ashdod/data/ashdod-streets.json",
+            "url": "https://isnet.co.il/bus/ashdod/data/ashdod-streets.json",
+            "http": 200,
+            "live_sha": "7afbfba3b4e1bebfce6db00e7fa1c946d1f88e0f",
+            "expected_sha": "236ef0d23f883b3bb6d878c05b5dd84de5635721",
+            "meta": {}
           },
           {
-            "city": "rishon-lezion",
-            "http_status": 200,
-            "missing_public_ids": 74,
-            "extra_public_ids": 0
+            "path": "bus/ashdod/data/network.json",
+            "url": "https://isnet.co.il/bus/ashdod/data/network.json",
+            "http": 200,
+            "live_sha": "3e3cfa64442143d1b4e8ee8773824bf595b1cd98",
+            "expected_sha": "3c45a1998a10b607ef201130e687f8097a209cbe",
+            "meta": {
+              "generated_at": "2026-12-06T13:45:35.902421+02:00"
+            }
+          },
+          {
+            "path": "bus/ashdod/data/rail.json",
+            "url": "https://isnet.co.il/bus/ashdod/data/rail.json",
+            "http": 200,
+            "live_sha": "eb112f3d8cc9423392610ff1dabe2dd8b3a2cf1f",
+            "expected_sha": "e8743e614ef8c1d6f287df0056fbba35f1fd80e9",
+            "meta": {
+              "generated_at": "2026-12-06T11:46:04.788044+00:00"
+            }
           }
         ],
-        "public_outage_claimed": false,
-        "latest_deployment_marker_independently_read": false,
-        "patch_retried": false,
-        "observed_at": "2026-12-06T18:10:50.017Z",
-        "runKey": "7a4eb7c9-3634-832a-9546-ea5058291aba",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-06/7a4eb7c9-3634-832a-9546-ea5058291aba.json"
+        "confirmed_live_files_matching_new_source": 0,
+        "owner_next": "Existing Rishon event data owner reviews the three flagged candidates. Existing shared Pages owner verifies approved data and deployment, then confirms the 3 Ashdod transport datasets plus the two urgent guides. Do not bypass validation, apply broad deduplication, or retry unchanged.",
+        "no_retry": true
       }
     },
     {
@@ -15491,10 +15524,10 @@
       "signature": "isnet_desk/site_info/tel-aviv/INVALID_ARGUMENT/no-site-permission",
       "root_cause": "The tested Desk connector returned an explicit site-scope denial. The precise account assignment must be checked by the Desk administrator.",
       "impact": "Confirmed permission denial blocks original owner's required comparison against private Desk queue for the approved Station investigation; separate native publications unaffected.",
-      "next_action": "Keep the existing writers' runtimes. Desk owner reconciles current full canonical instructions for news, community and control, validates Ayal central definition placement, and reconciles the dormant restaurant scheduling copy against the active task before any changeover. Existing writer identities only for ordered draft/preview and real publication. No re-submit, test article or controller write to Desk.",
+      "next_action": "Desk owner synchronizes against the private current definitions, verifies actual per-writer connector identity and receives genuine Ayal delivery first when ready, without gating him on the other seven and without changing existing schedules/rights. No retired guide registration or shadow account should be restored.",
       "inbox": "ops/incident-response/inbox/20261205-tlvnet-desk-connector-site-scope-denied.json",
       "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json",
-      "last_seen_at": "2026-12-08T12:26:13Z",
+      "last_seen_at": "2026-12-08T14:44:48Z",
       "latest_observation": {
         "id": "tlvnet-desk-connector-site-scope-denied",
         "classification": "permission",
@@ -15678,6 +15711,27 @@
         ],
         "eyal_account_preserved": true,
         "eyal_writer_publication_verified": false
+      },
+      "latest_scope_and_central_connector_readback": {
+        "run_id": "3ec77425-e1a0-832e-a045-243bc51f2322",
+        "runKey": "3ec77425-e1a0-832e-a045-243bc51f2322",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-08T14:40:25.569807Z",
+        "scheduled_for": "2026-12-08T14:35:00Z",
+        "observed_at": "2026-12-08T14:44:48Z",
+        "policy_version": "2026-11-15/1.2 + consolidation-20261208",
+        "policy_revision": 16,
+        "policy_checksum": "d69188f258b5dc354ddff93f7517af9371cb438a71d6519b3f80b59c0faa287a",
+        "policy_read_at": "2026-12-08 14:41:05.852115+00",
+        "status": "local_desk_scope_verified_shared_pages_failure_reproduced",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-08/3ec77425-e1a0-832e-a045-243bc51f2322.json",
+        "case_commit": "b77accd841977fcd8f6c985af020e744d1cd0591",
+        "registered_local_content": 8,
+        "registered_controller": 1,
+        "retired_guide_rows": 3,
+        "central_controller_read_verified": true,
+        "central_controller_current_policy_present": false,
+        "writers_end_to_end_verified": false
       }
     },
     {
@@ -16962,7 +17016,7 @@
       ]
     }
   ],
-  "last_review_runKey": "c235a0d5-95a0-832e-ab14-ab437043d728",
+  "last_review_runKey": "3ec77425-e1a0-832e-a045-243bc51f2322",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
