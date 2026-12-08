@@ -1102,5 +1102,108 @@
       "new_asset_not_attached_to_145": true,
       "no_new_import_or_download_by_controller": true
     }
+  },
+  "central_delivery_second_item_20261208": {
+    "run_id": "d05d5d7e-50d0-832e-a2a0-31a397f09a09",
+    "runKey": "d05d5d7e-50d0-832e-a2a0-31a397f09a09",
+    "task_id": "Automation_9776808c73848191a9d748dd09315960",
+    "started_at": "2026-12-08T17:08:46.088811Z",
+    "scheduled_for": "2026-12-08T17:35:00Z",
+    "observed_at": "2026-12-08T17:13:21Z",
+    "policy_revision": 18,
+    "policy_checksum": "ff6fdf981959b92512e8882d89a187d941e8277ec7de52ce3b2044985f35de09",
+    "policy_read_at": "2026-12-08 17:10:49.901982+00",
+    "policy_version": "central-desk-20261208 + consolidation-20261208",
+    "status": "confirmed_second_pending_desk_delivery_and_new_flash90_asset_not_live",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-08/d05d5d7e-50d0-832e-a2a0-31a397f09a09.json",
+    "controller_desk": {
+      "identity": "Automation_9776808c73848191a9d748dd09315960",
+      "site": "tel-aviv",
+      "mode": "review",
+      "matching_complete_private_revision": false,
+      "private_suffix_missing_in_central": true
+    },
+    "owner_146_run": "7c2bc2ef-c1d0-8326-8b84-dc7ad4bd3c62",
+    "owner_146_checkpoint": "ops/incident-response/inbox/tlv-central-article-146-20261208.json",
+    "owner_146_checkpoint_commit": "54b02957b6e7890c42ab0944c3bb150d42902cf7",
+    "article_145": {
+      "id": 145,
+      "title": "פעם קראו לזה להזדנגף. היום צריך בשביל זה אירוע של העירייה",
+      "handoff_status": "queued",
+      "updated_at": "2026-12-08T15:46:55.229+00:00",
+      "slug": "dizengoff-walking-hanukkah-20261208",
+      "cms_status": "published",
+      "hero": "486",
+      "live_u_r_l": null,
+      "desk": {
+        "state": "waiting-for-site",
+        "live": false,
+        "minutesWaiting": 84,
+        "note": "הכתבה בתור המסירה לאתר. הדסק מאמת את האתר החי אוטומטית ומנסה שוב כשצריך — אין להגיש אותה מחדש."
+      },
+      "stuck": {
+        "retries": 2,
+        "article_id": 145,
+        "last_check": "not-published-yet",
+        "resolved_at": null,
+        "queued_since": "2026-12-08T15:46:55.229+00:00",
+        "last_retry_at": "2026-12-08T17:00:40.943+00:00"
+      },
+      "production_public_check": "not-published-yet",
+      "http": 404,
+      "direct_url": "https://tlvnet.com/news/dizengoff-walking-hanukkah-20261208",
+      "alternate_inside_http": 404,
+      "card_on_home_or_news": false,
+      "assignment_22_closure_verified": false
+    },
+    "article_146": {
+      "id": 146,
+      "handoff_status": "queued",
+      "updated_at": "2026-12-08 17:02:22.139+00",
+      "slug": "hevra-hadasha-water-sewer-works-dec13-20261208",
+      "live_u_r_l": null,
+      "hero_media_id": 556,
+      "source": "flash90",
+      "credit": "צילום: Yossi Aloni / פלאש 90",
+      "photographer": "Yossi Aloni",
+      "media_created_at": "2026-12-08 17:02:01.549+00",
+      "outbox": [
+        {
+          "action": "publish",
+          "version": 1
+        }
+      ],
+      "checks": [
+        "not-published-yet"
+      ],
+      "desk": {
+        "state": "waiting-for-site",
+        "live": false,
+        "minutesWaiting": 9,
+        "note": "הכתבה בתור המסירה לאתר. הדסק מאמת את האתר החי אוטומטית ומנסה שוב כשצריך — אין להגיש אותה מחדש."
+      },
+      "requested_slug_http": 404,
+      "writer_candidate_url": "https://tlvnet.com/news/tel-aviv-hevra-hadasha-water-sewer-works-dec13-20261208-20261208",
+      "writer_candidate_http": 404,
+      "card_on_home_or_news": false,
+      "asset_public_display_verified": false
+    },
+    "article_144": {
+      "id": 144,
+      "title": "הגשר בדרך לפירוק. מי דואג לשירותים בתחנה המרכזית עד אז?",
+      "handoff_status": "none",
+      "updated_at": "2026-12-08T15:05:15.908+00:00",
+      "slug": "central-station-restrooms-20261208",
+      "cms_status": "draft",
+      "hero": null,
+      "live_u_r_l": null,
+      "blocking": [
+        "אין מדיה ראשית"
+      ],
+      "http": 404,
+      "prior_502_retried_by_controller": false
+    },
+    "findings": "145 still waiting for site after automated retry 2 at 19:00 Israel. 146 independently accepted and awaiting delivery, recorded as a second affected item to trace jointly, not a separately diagnosed failure. Its Flash90 asset 556 and credit are confirmed in production media, not public rendering or billing. 144 stays draft without hero and is not a delivery incident.",
+    "next": "Existing TLVNET site-consumer owner trace version-1 outbox delivery, consumption and acknowledgement for 145 and 146, then provide canonical URLs and verifiable article/assignment receipts. No resubmission, new import, configuration or parallel deployment. Reconcile full current policy in central readback separately."
   }
 }
