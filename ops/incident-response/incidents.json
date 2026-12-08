@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T10:12:56Z",
+  "updated_at": "2026-12-08T11:58:54Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -15491,10 +15491,10 @@
       "signature": "isnet_desk/site_info/tel-aviv/INVALID_ARGUMENT/no-site-permission",
       "root_cause": "The tested Desk connector returned an explicit site-scope denial. The precise account assignment must be checked by the Desk administrator.",
       "impact": "Confirmed permission denial blocks original owner's required comparison against private Desk queue for the approved Station investigation; separate native publications unaffected.",
-      "next_action": "Desk infrastructure and ChatGPT automation owners verify actual centralized roster application (11 content roles + 1 controller), stable IDs and one executor, service account and site scope, then complete the two per-writer acceptance checks. Production deployment is evidenced but the tested connector still denies tel-aviv, with no verified search, import, or writer publication.",
+      "next_action": "Existing Desk owner verifies full instructions from the private source, original task ID, existing account linkage, applied roster and sole executor. Ayal's dedicated connector reads tel-aviv and returned 24 Flash 90 search results; the writer’s full directions, draft, import and genuine live publication remain unverified. Retry original per-writer acceptance in order only via the existing owners.",
       "inbox": "ops/incident-response/inbox/20261205-tlvnet-desk-connector-site-scope-denied.json",
       "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json",
-      "last_seen_at": "2026-12-08T10:12:56Z",
+      "last_seen_at": "2026-12-08T11:58:54Z",
       "latest_observation": {
         "id": "tlvnet-desk-connector-site-scope-denied",
         "classification": "permission",
@@ -15628,6 +15628,31 @@
           "error_code": "INVALID_ARGUMENT"
         },
         "writer_acceptance_verified": 0
+      },
+      "latest_dedicated_connector_readback": {
+        "run_id": "668d1357-d0f4-832e-9b88-8d20b0836415",
+        "runKey": "668d1357-d0f4-832e-9b88-8d20b0836415",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-08T11:52:54.253938Z",
+        "scheduled_for": "2026-12-08T11:35:00Z",
+        "observed_at": "2026-12-08T11:58:54Z",
+        "policy_version": "2026-11-15/1.2 + consolidation-20261208",
+        "policy_revision": 14,
+        "policy_checksum": "02c75f567deaf8c8b9954c8d607d58f33f066664c6dccf4b31b480abed09c907",
+        "policy_read_at": "2026-12-08 11:55:11.751251+00",
+        "status": "ayal_read_only_and_flash_search_verified_full_instructions_missing",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-08/668d1357-d0f4-832e-9b88-8d20b0836415.json",
+        "case_commit": "23fb9304aba36480e210f14649d33549d73251d5",
+        "production_at": "2026-12-08T10:55:59Z",
+        "source_task": "Automation_1476bc8b43988191b9f8ddb244c25088",
+        "site_info_ok": true,
+        "writer_mode": "shadow",
+        "my_instructions_image_policy_only": true,
+        "flash90_search_results": 24,
+        "paid_import_test": false,
+        "import_verified": false,
+        "roster_verified": false,
+        "city_inside_desk_path_http": 404
       }
     },
     {
@@ -16912,7 +16937,7 @@
       ]
     }
   ],
-  "last_review_runKey": "a09b30d8-f420-832e-9368-de5bb4391e65",
+  "last_review_runKey": "668d1357-d0f4-832e-9b88-8d20b0836415",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
