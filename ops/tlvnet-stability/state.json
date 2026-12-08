@@ -17,7 +17,7 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-08T20:42:06Z",
+  "last_observation_at": "2026-12-08T21:55:25Z",
   "last_daily_summary_at": "2026-12-08T18:34:37Z",
   "observations": [
     {
@@ -2416,20 +2416,20 @@
     ]
   },
   "last_observation": {
-    "run_id": "26900cb1-ce50-832a-8903-edfc35f1b876",
-    "runKey": "26900cb1-ce50-832a-8903-edfc35f1b876",
+    "run_id": "37550e7d-4288-832a-907c-7e21d06d38b4",
+    "runKey": "37550e7d-4288-832a-907c-7e21d06d38b4",
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "started_at": "2026-12-08T20:38:20.525553Z",
-    "scheduled_for": "2026-12-08T20:35:00Z",
-    "observed_at": "2026-12-08T20:42:06Z",
+    "started_at": "2026-12-08T21:52:58.239542Z",
+    "scheduled_for": "2026-12-08T21:35:00Z",
+    "observed_at": "2026-12-08T21:55:25Z",
     "policy_revision": 20,
     "policy_checksum": "73ba003563325ebbc2942535a65fba7d313d4ea44afcb0f4d9e9acda233c0ac5",
-    "policy_read_at": "2026-12-08 20:39:07.884845+00",
+    "policy_read_at": "2026-12-08 21:53:46.509733+00",
     "policy_version": "central-desk-20261208 + consolidation-20261208",
-    "status": "sports_production_delivery_still_waiting_after_89_minutes",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-08/26900cb1-ce50-832a-8903-edfc35f1b876.json"
+    "status": "sports_delivery_site_path_rejection_independently_verified_not_fixed",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-08/37550e7d-4288-832a-907c-7e21d06d38b4.json"
   },
-  "updated_at": "2026-12-08T20:42:06Z",
+  "updated_at": "2026-12-08T21:55:25Z",
   "latest_daily_summary": {
     "run_id": "7ad84eca-4870-832e-99c4-cd7e714b13a2",
     "runKey": "7ad84eca-4870-832e-99c4-cd7e714b13a2",
@@ -5237,18 +5237,18 @@
     "no_retry": true
   },
   "latest_tlvnet_sports_delivery_regression": {
-    "run_id": "26900cb1-ce50-832a-8903-edfc35f1b876",
-    "runKey": "26900cb1-ce50-832a-8903-edfc35f1b876",
+    "run_id": "37550e7d-4288-832a-907c-7e21d06d38b4",
+    "runKey": "37550e7d-4288-832a-907c-7e21d06d38b4",
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "started_at": "2026-12-08T20:38:20.525553Z",
-    "scheduled_for": "2026-12-08T20:35:00Z",
-    "observed_at": "2026-12-08T20:42:06Z",
+    "started_at": "2026-12-08T21:52:58.239542Z",
+    "scheduled_for": "2026-12-08T21:35:00Z",
+    "observed_at": "2026-12-08T21:55:25Z",
     "policy_revision": 20,
     "policy_checksum": "73ba003563325ebbc2942535a65fba7d313d4ea44afcb0f4d9e9acda233c0ac5",
-    "policy_read_at": "2026-12-08 20:39:07.884845+00",
+    "policy_read_at": "2026-12-08 21:53:46.509733+00",
     "policy_version": "central-desk-20261208 + consolidation-20261208",
-    "status": "sports_production_delivery_still_waiting_after_89_minutes",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-08/26900cb1-ce50-832a-8903-edfc35f1b876.json",
+    "status": "sports_delivery_site_path_rejection_independently_verified_not_fixed",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-08/37550e7d-4288-832a-907c-7e21d06d38b4.json",
     "ids": [
       148,
       149,
@@ -5306,10 +5306,17 @@
       }
     ],
     "root_cause_verified": false,
-    "existing_issue_comment": "https://github.com/isnet-media/isnet-desk/issues/404#issuecomment-7530642596",
+    "existing_issue_comment": "https://github.com/isnet-media/isnet-desk/issues/404#issuecomment-7532483526",
     "owner_handoff_verified": true,
     "owner": "Existing Sites TLV delivery owner with Desk infrastructure owner",
-    "next_action": "Trace the original v1 outbox records through the site consumer to public delivery, using the same IDs. Verify actual live article markers, section and media and then acknowledgments. Do not submit or generate duplicate articles.",
-    "publication_or_retry_performed_by_controller": false
+    "next_action": "Existing site owner implements bounded /news/sports/<slug> support and verifies repeated-attempt guard; existing delivery process handles the same v1 records once. Verify all public article URLs, credit and section, plus Desk acknowledgement. No resubmit.",
+    "publication_or_retry_performed_by_controller": false,
+    "matching_v1_records": true,
+    "root_cause": "Production TLVNET site rejects valid /news/sports/<slug> nested delivery paths before receipt; site attempt store independently confirms invalid-path error for all three. Owner separately reproduced in deployed code.",
+    "owner_diagnosis": "https://github.com/isnet-media/isnet-desk/issues/404#issuecomment-7531214776",
+    "still_live_404": true,
+    "site_attempts_per_item": 33,
+    "desk_retry_counter_per_item": 0,
+    "production_fix_verified": false
   }
 }
