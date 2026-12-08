@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T19:22:24Z",
+  "updated_at": "2026-12-08T20:42:06Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -15587,20 +15587,20 @@
       "next_action": "Record recovery for both existing articles and the selected homepage lead. Implementation owner independently demonstrates manual and direct routes under simulated outage and replay; reconcile instruction sync and expired unlinked claims separately. Keep #144 assigned to its existing owner and do not retry the known photo failure without change.",
       "inbox": "ops/incident-response/inbox/20261205-tlvnet-desk-connector-site-scope-denied.json",
       "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json",
-      "last_seen_at": "2026-12-08T18:34:37Z",
+      "last_seen_at": "2026-12-08T20:42:06Z",
       "latest_observation": {
-        "run_id": "bb8c5278-72a8-832e-ae59-3cdd3570a284",
-        "runKey": "bb8c5278-72a8-832e-ae59-3cdd3570a284",
+        "run_id": "26900cb1-ce50-832a-8903-edfc35f1b876",
+        "runKey": "26900cb1-ce50-832a-8903-edfc35f1b876",
         "task_id": "Automation_9776808c73848191a9d748dd09315960",
-        "started_at": "2026-12-08T19:17:32.159978Z",
-        "scheduled_for": "2026-12-08T19:35:00Z",
-        "observed_at": "2026-12-08T19:22:24Z",
+        "started_at": "2026-12-08T20:38:20.525553Z",
+        "scheduled_for": "2026-12-08T20:35:00Z",
+        "observed_at": "2026-12-08T20:42:06Z",
         "policy_revision": 20,
         "policy_checksum": "73ba003563325ebbc2942535a65fba7d313d4ea44afcb0f4d9e9acda233c0ac5",
-        "policy_read_at": "2026-12-08 19:18:28.118189+00",
+        "policy_read_at": "2026-12-08 20:39:07.884845+00",
         "policy_version": "central-desk-20261208 + consolidation-20261208",
-        "status": "desk_144_live_verified_sports_waiting_social_failure",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-08/bb8c5278-72a8-832e-ae59-3cdd3570a284.json"
+        "status": "sports_production_delivery_still_waiting_after_89_minutes",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-08/26900cb1-ce50-832a-8903-edfc35f1b876.json"
       },
       "latest_controller_recheck": {
         "run_id": "41bb663b-0178-8332-ad41-c664c49342d1",
@@ -15914,6 +15914,82 @@
         "social_144_needs_review": true,
         "full_fallback_modes_verification": false,
         "central_policy_rev20_complete": false
+      },
+      "latest_sports_delivery_regression": {
+        "run_id": "26900cb1-ce50-832a-8903-edfc35f1b876",
+        "runKey": "26900cb1-ce50-832a-8903-edfc35f1b876",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-08T20:38:20.525553Z",
+        "scheduled_for": "2026-12-08T20:35:00Z",
+        "observed_at": "2026-12-08T20:42:06Z",
+        "policy_revision": 20,
+        "policy_checksum": "73ba003563325ebbc2942535a65fba7d313d4ea44afcb0f4d9e9acda233c0ac5",
+        "policy_read_at": "2026-12-08 20:39:07.884845+00",
+        "policy_version": "central-desk-20261208 + consolidation-20261208",
+        "status": "sports_production_delivery_still_waiting_after_89_minutes",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-08/26900cb1-ce50-832a-8903-edfc35f1b876.json",
+        "ids": [
+          148,
+          149,
+          150
+        ],
+        "public_404": [
+          148,
+          149,
+          150
+        ],
+        "section": "https://tlvnet.com/news/sports/",
+        "observed_wait_minutes": 89,
+        "phase": "accepted v1 outbox; public consumer delivery not verified",
+        "checks": [
+          {
+            "article_id": 148,
+            "last_check_at": "2026-12-08 20:40:01.318312+00",
+            "last_result": "not-published-yet"
+          },
+          {
+            "article_id": 149,
+            "last_check_at": "2026-12-08 20:40:02.153587+00",
+            "last_result": "not-published-yet"
+          },
+          {
+            "article_id": 150,
+            "last_check_at": "2026-12-08 20:40:02.257884+00",
+            "last_result": "not-published-yet"
+          }
+        ],
+        "stuck": [
+          {
+            "article_id": 148,
+            "queued_since": "2026-12-08T19:11:12.319+00:00",
+            "retries": 0,
+            "last_retry_at": null,
+            "last_check": "throttled",
+            "resolved_at": null
+          },
+          {
+            "article_id": 149,
+            "queued_since": "2026-12-08T19:11:14.485+00:00",
+            "retries": 0,
+            "last_retry_at": null,
+            "last_check": "throttled",
+            "resolved_at": null
+          },
+          {
+            "article_id": 150,
+            "queued_since": "2026-12-08T19:11:17.3+00:00",
+            "retries": 0,
+            "last_retry_at": null,
+            "last_check": "throttled",
+            "resolved_at": null
+          }
+        ],
+        "root_cause_verified": false,
+        "existing_issue_comment": "https://github.com/isnet-media/isnet-desk/issues/404#issuecomment-7530642596",
+        "owner_handoff_verified": true,
+        "owner": "Existing Sites TLV delivery owner with Desk infrastructure owner",
+        "next_action": "Trace the original v1 outbox records through the site consumer to public delivery, using the same IDs. Verify actual live article markers, section and media and then acknowledgments. Do not submit or generate duplicate articles.",
+        "publication_or_retry_performed_by_controller": false
       }
     },
     {
@@ -17195,7 +17271,7 @@
       ]
     }
   ],
-  "last_review_runKey": "bb8c5278-72a8-832e-ae59-3cdd3570a284",
+  "last_review_runKey": "26900cb1-ce50-832a-8903-edfc35f1b876",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
