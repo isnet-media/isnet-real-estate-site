@@ -1205,5 +1205,320 @@
     },
     "findings": "145 still waiting for site after automated retry 2 at 19:00 Israel. 146 independently accepted and awaiting delivery, recorded as a second affected item to trace jointly, not a separately diagnosed failure. Its Flash90 asset 556 and credit are confirmed in production media, not public rendering or billing. 144 stays draft without hero and is not a delivery incident.",
     "next": "Existing TLVNET site-consumer owner trace version-1 outbox delivery, consumption and acknowledgement for 145 and 146, then provide canonical URLs and verifiable article/assignment receipts. No resubmission, new import, configuration or parallel deployment. Reconcile full current policy in central readback separately."
+  },
+  "central_145_146_public_recovery_20261208": {
+    "run_id": "7ad84eca-4870-832e-99c4-cd7e714b13a2",
+    "runKey": "7ad84eca-4870-832e-99c4-cd7e714b13a2",
+    "task_id": "Automation_9776808c73848191a9d748dd09315960",
+    "started_at": "2026-12-08T18:31:38.037902Z",
+    "scheduled_for": "2026-12-08T18:35:00Z",
+    "observed_at": "2026-12-08T18:34:37Z",
+    "policy_revision": 20,
+    "policy_checksum": "73ba003563325ebbc2942535a65fba7d313d4ea44afcb0f4d9e9acda233c0ac5",
+    "policy_read_at": "2026-12-08 18:32:35.186569+00",
+    "policy_version": "central-desk-20261208 + consolidation-20261208",
+    "status": "desk_handoff_145_146_public_and_home_lead_verified",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-08/7ad84eca-4870-832e-99c4-cd7e714b13a2.json",
+    "issue": "https://github.com/isnet-media/isnet-desk/issues/404#issuecomment-7526726571",
+    "site_deployment": {
+      "version_number": 895,
+      "source_commit": "c4528f041d100c6993cae78d0fa33e3188573b16",
+      "deployment_id": "appgdep_6b184a979cbc8191a5bdae48bcab73c9",
+      "status": "succeeded",
+      "published_at": "2026-12-08T18:21:35.177123+00:00",
+      "archive_expanded_bytes": 264734720,
+      "expanded_headroom_bytes": 3700736
+    },
+    "policy_central_read": {
+      "agent_record_id": 13,
+      "mode": "review",
+      "site": "tel-aviv",
+      "matches_full_revision_20": false,
+      "three_path_clause_present": false
+    },
+    "production": {
+      "checked_at": "2026-12-08 18:32:45.260427+00",
+      "articles": [
+        {
+          "id": 144,
+          "title": "הגשר בדרך לפירוק. מי דואג לשירותים בתחנה המרכזית עד אז?",
+          "handoff_status": "none",
+          "updated_at": "2026-12-08T15:05:15.908+00:00",
+          "slug": "central-station-restrooms-20261208",
+          "cms_status": "draft",
+          "hero_media_id": null,
+          "live_u_r_l": null,
+          "source": null,
+          "credit": null,
+          "photographer": null
+        },
+        {
+          "id": 145,
+          "title": "פעם קראו לזה להזדנגף. היום צריך בשביל זה אירוע של העירייה",
+          "handoff_status": "acknowledged",
+          "updated_at": "2026-12-08T18:21:56.06+00:00",
+          "slug": "dizengoff-walking-hanukkah-20261208",
+          "cms_status": "published",
+          "hero_media_id": 486,
+          "live_u_r_l": "https://tlvnet.com/inside/tel-aviv-dizengoff-walking-hanukkah-20261208-20261208/",
+          "source": "flash90",
+          "credit": "מרים אלסטר/פלאש 90",
+          "photographer": "מרים אלסטר/פלאש 90"
+        },
+        {
+          "id": 146,
+          "title": "מיום ראשון: עבודות מים וביוב ברחוב חברה חדשה ליד כיכר המדינה",
+          "handoff_status": "acknowledged",
+          "updated_at": "2026-12-08T18:22:02.613+00:00",
+          "slug": "hevra-hadasha-water-sewer-works-dec13-20261208",
+          "cms_status": "published",
+          "hero_media_id": 556,
+          "live_u_r_l": "https://tlvnet.com/news/tel-aviv-hevra-hadasha-water-sewer-works-dec13-20261208-20261208/",
+          "source": "flash90",
+          "credit": "צילום: Yossi Aloni / פלאש 90",
+          "photographer": "Yossi Aloni"
+        }
+      ],
+      "stuck": [
+        {
+          "retries": 3,
+          "article_id": 145,
+          "last_check": "throttled",
+          "resolved_at": "2026-12-08T18:30:40.377638+00:00",
+          "queued_since": "2026-12-08T15:46:55.229+00:00",
+          "last_retry_at": "2026-12-08T17:30:41.284+00:00"
+        },
+        {
+          "retries": 1,
+          "article_id": 146,
+          "last_check": "throttled",
+          "resolved_at": "2026-12-08T18:30:40.377638+00:00",
+          "queued_since": "2026-12-08T17:02:22.139+00:00",
+          "last_retry_at": "2026-12-08T17:30:41.416+00:00"
+        }
+      ],
+      "checks": [
+        {
+          "article_id": 145,
+          "last_result": "acknowledged"
+        },
+        {
+          "article_id": 146,
+          "last_result": "acknowledged"
+        }
+      ],
+      "outbox": [
+        {
+          "action": "publish",
+          "version": 1,
+          "article_id": 145
+        },
+        {
+          "action": "publish",
+          "version": 1,
+          "article_id": 146
+        }
+      ]
+    },
+    "claims": [
+      {
+        "id": 22,
+        "status": "expired",
+        "article_id": null,
+        "live_u_r_l": null,
+        "updated_at": "2026-12-08 17:00:14.508+00"
+      },
+      {
+        "id": 23,
+        "status": "expired",
+        "article_id": null,
+        "live_u_r_l": null,
+        "updated_at": "2026-12-08 18:33:57.37+00"
+      }
+    ],
+    "claim_note": "22 and 23 are expired, with no article link on claim, not acknowledged closures. Site handoffs for both are acknowledged separately; don't reopen or resubmit.",
+    "verification_145": {
+      "desk": {
+        "state": "live",
+        "live": true
+      },
+      "public": {
+        "key": "145",
+        "http": 200,
+        "url": "https://tlvnet.com/inside/tel-aviv-dizengoff-walking-hanukkah-20261208-20261208/",
+        "ms": 6480,
+        "markers": [
+          "<meta name=\"isnet-desk\" content=\"isnet-desk:145:v1:20f77141bc018599\">"
+        ],
+        "body_proof": [
+          "אייל חיים",
+          "מרים אלסטר",
+          "פלאש 90",
+          "ארכיון"
+        ],
+        "paragraphs": 24,
+        "images": [
+          "/tlvnet-logo-clean.svg",
+          "/media/5cf51097-3a9e-44a1-a5c2-002fea8a2ddc.jpg"
+        ],
+        "links": [
+          "https://tlvnet.com/inside/tel-aviv-dizengoff-walking-hanukkah-20261208-20261208/"
+        ],
+        "lead_h2": []
+      },
+      "article": {
+        "k": "body145",
+        "http": 200,
+        "url": "https://tlvnet.com/inside/tel-aviv-dizengoff-walking-hanukkah-20261208-20261208/",
+        "content_type": "text/html; charset=utf-8",
+        "h1": [
+          "פעם קראו לזה להזדנגף. היום צריך בשביל זה אירוע של העירייה"
+        ],
+        "figcaptions": [
+          "מלון סינמה בכיכר דיזנגוף, צילום ארכיון משנת 2018 · מרים אלסטר/פלאש 90 · צילום ארכיון"
+        ],
+        "byline_context": [],
+        "paragraphs": 24,
+        "canonical": [
+          "https://tlvnet.com/inside/tel-aviv-dizengoff-walking-hanukkah-20261208-20261208/"
+        ]
+      },
+      "image_head": {
+        "k": "image145",
+        "http": 200,
+        "url": "https://tlvnet.com/media/5cf51097-3a9e-44a1-a5c2-002fea8a2ddc.jpg",
+        "content_type": "image/jpeg"
+      },
+      "section": {
+        "key": "inside",
+        "http": 200,
+        "url": "https://tlvnet.com/inside/",
+        "ms": 6341,
+        "markers": [],
+        "body_proof": [
+          "אייל חיים",
+          "ארכיון"
+        ],
+        "paragraphs": 3,
+        "images": [
+          "/tlvnet-logo-clean.svg",
+          "/media/5cf51097-3a9e-44a1-a5c2-002fea8a2ddc.jpg"
+        ],
+        "links": [
+          "https://tlvnet.com/inside/tel-aviv-dizengoff-walking-hanukkah-20261208-20261208/"
+        ],
+        "lead_h2": []
+      },
+      "headline_mobile": {
+        "k": "mobileLead",
+        "http": 200,
+        "url": "https://tlvnet.com/",
+        "content_type": "text/html; charset=utf-8",
+        "h1": [
+          "פעם קראו לזה להזדנגף. היום צריך בשביל זה אירוע של העירייה"
+        ],
+        "lead_marker": true,
+        "lead_hrefs": [
+          "<h1><a href=\"/inside/tel-aviv-dizengoff-walking-hanukkah-20261208-20261208/\">פעם קראו לזה להזדנגף. היום צריך בשביל זה אירוע של העירייה</a></h1>"
+        ]
+      },
+      "headline_desktop": {
+        "k": "desktopLead",
+        "http": 200,
+        "url": "https://tlvnet.com/",
+        "content_type": "text/html; charset=utf-8",
+        "h1": [
+          "פעם קראו לזה להזדנגף. היום צריך בשביל זה אירוע של העירייה"
+        ],
+        "lead_marker": true,
+        "lead_hrefs": [
+          "<h1><a href=\"/inside/tel-aviv-dizengoff-walking-hanukkah-20261208-20261208/\">פעם קראו לזה להזדנגף. היום צריך בשביל זה אירוע של העירייה</a></h1>"
+        ]
+      },
+      "visual_layout_browser_not_checked": true
+    },
+    "verification_146": {
+      "desk": {
+        "state": "live",
+        "live": true
+      },
+      "public": {
+        "key": "146",
+        "http": 200,
+        "url": "https://tlvnet.com/news/tel-aviv-hevra-hadasha-water-sewer-works-dec13-20261208-20261208/",
+        "ms": 5967,
+        "markers": [
+          "<meta name=\"isnet-desk\" content=\"isnet-desk:146:v1:202209f9c740676f\">"
+        ],
+        "body_proof": [
+          "Yossi Aloni",
+          "פלאש 90",
+          "ארכיון"
+        ],
+        "paragraphs": 5,
+        "images": [
+          "/tlvnet-logo-clean.svg",
+          "/media/3303c627-fb19-4aa4-af7f-55f3bcc6b5a0.jpg"
+        ],
+        "links": [
+          "https://tlvnet.com/news/tel-aviv-hevra-hadasha-water-sewer-works-dec13-20261208-20261208/"
+        ],
+        "lead_h2": []
+      },
+      "article": {
+        "k": "body146",
+        "http": 200,
+        "url": "https://tlvnet.com/news/tel-aviv-hevra-hadasha-water-sewer-works-dec13-20261208-20261208/",
+        "content_type": "text/html; charset=utf-8",
+        "h1": [
+          "מיום ראשון: עבודות מים וביוב ברחוב חברה חדשה ליד כיכר המדינה"
+        ],
+        "figcaptions": [
+          "כיכר המדינה וסביבתה, 8 באוקטובר 2026. צילום ארכיון, לא תיעוד העבודות ברחוב חברה חדשה. · צילום: Yossi Aloni / פלאש 90 · צילום ארכיון"
+        ],
+        "byline_context": [],
+        "paragraphs": 5,
+        "canonical": [
+          "https://tlvnet.com/news/tel-aviv-hevra-hadasha-water-sewer-works-dec13-20261208-20261208/"
+        ]
+      },
+      "image_head": {
+        "k": "image146",
+        "http": 200,
+        "url": "https://tlvnet.com/media/3303c627-fb19-4aa4-af7f-55f3bcc6b5a0.jpg",
+        "content_type": "image/jpeg"
+      },
+      "section": {
+        "key": "news",
+        "http": 200,
+        "url": "https://tlvnet.com/news/",
+        "ms": 6127,
+        "markers": [],
+        "body_proof": [
+          "Yossi Aloni",
+          "ארכיון"
+        ],
+        "paragraphs": 218,
+        "images": [
+          "/tlvnet-logo-clean.svg",
+          "/tlvnet-logo-approved.png",
+          "/tlvnet-logo-approved.png",
+          "/media/3303c627-fb19-4aa4-af7f-55f3bcc6b5a0.jpg"
+        ],
+        "links": [
+          "https://tlvnet.com/news/tel-aviv-hevra-hadasha-water-sewer-works-dec13-20261208-20261208/"
+        ],
+        "lead_h2": []
+      },
+      "home_link_observed": true
+    },
+    "independent_findings": {
+      "no_duplicate_observed_at_canonical_routes_and_one_publish_version_per_record": true,
+      "manual_and_direct_fallback_during_desk_outage_and_replay_regression_verified": false,
+      "flash90_556_public_credit_verified": true,
+      "avi_144_distinct_no_hero": true,
+      "new_import_controller": false
+    },
+    "next": "Record recovery for both existing articles and the selected homepage lead. Implementation owner independently demonstrates manual and direct routes under simulated outage and replay; reconcile instruction sync and expired unlinked claims separately. Keep #144 assigned to its existing owner and do not retry the known photo failure without change."
   }
 }
