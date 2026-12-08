@@ -10,7 +10,7 @@
   "error": "אין הרשאה לאתר זה",
   "error_code": "INVALID_ARGUMENT",
   "impact": "Desk media workflow unavailable for this site in the tested connector. Existing native TLVNET alert publication independently verified.",
-  "follow_up": "Trace existing Ayal queue item #145 first; no duplicate. Fix the Flash 90 import session shown by Avi and real-estate (502), separately from Ayal’s live handoff. Respect the approved alternative route and validate the live article before closing either gate.",
+  "follow_up": "The production delivery and photo updates are live, but receipt #145 remains in relay version 1 after one retry and has no public article. Verify TLVNET site consumer and acknowledgement on the same item. Flash 90 bank credit returned for new #555, not proof for #144’s particular asset or a live #145 image.",
   "evidence": "ops/tlvnet-stability/observations/2026-12-05/a048e2dc-5cfc-8322-aa94-212081a65eec.json",
   "latest_investigation_publication_blocker": {
     "run_id": "66794473-1970-8322-bdd3-56cbf49fb661",
@@ -923,6 +923,184 @@
       "status": "succeeded",
       "start_time": "2026-12-08T16:00:00.082985+00:00",
       "end_time": "2026-12-08T16:00:00.099959+00:00"
+    }
+  },
+  "central_post_release_receipt_20261208": {
+    "observed_at": "2026-12-08T16:49:07Z",
+    "run_id": "a8bb3660-2650-832e-af48-61fb3d57646f",
+    "policy_revision": 18,
+    "status": "flash90_new_bank_item_verified_tlvnet_consumer_still_pending",
+    "desk_connector": {
+      "my_identity_only": true,
+      "mode": "review",
+      "site": "tel-aviv",
+      "full_private_rev18_present": false
+    },
+    "releases": [
+      {
+        "n": 406,
+        "url": "https://github.com/isnet-media/isnet-desk/pull/406",
+        "sha": "5487fb1b5f2c0f6873ad9ad9501f58eb43e93c5a",
+        "production_deployed_at": "2026-12-08T16:15:52Z",
+        "production_status": "success"
+      },
+      {
+        "n": 408,
+        "url": "https://github.com/isnet-media/isnet-desk/pull/408",
+        "sha": "3dbf47f5ec0f793b5b6743967c4c69a05c89e86c",
+        "production_deployed_at": "2026-12-08T16:37:15Z",
+        "production_status": "success"
+      }
+    ],
+    "ayal": {
+      "central": {
+        "id": 145,
+        "title": "פעם קראו לזה להזדנגף. היום צריך בשביל זה אירוע של העירייה",
+        "status": "published",
+        "liveURL": null,
+        "published": false,
+        "delivery": {
+          "state": "waiting-for-site",
+          "live": false,
+          "minutesWaiting": 60,
+          "note": "הכתבה בתור המסירה לאתר. הדסק מאמת את האתר החי אוטומטית ומנסה שוב כשצריך — אין להגיש אותה מחדש."
+        },
+        "decision": "accepted-pending-delivery",
+        "blocking": [],
+        "reasons": [],
+        "claims": [],
+        "claimClosed": false,
+        "myActiveClaims": []
+      },
+      "prod": {
+        "id": 145,
+        "title": "פעם קראו לזה להזדנגף. היום צריך בשביל זה אירוע של העירייה",
+        "handoff_status": "queued",
+        "updated_at": "2026-12-08T15:46:55.229+00:00",
+        "slug": "dizengoff-walking-hanukkah-20261208",
+        "cms_status": "published",
+        "hero": "486"
+      },
+      "delivery": {
+        "outbox": [
+          {
+            "action": "publish",
+            "version": 1,
+            "article_id": 145
+          }
+        ],
+        "public_check": [
+          {
+            "article_id": 145,
+            "last_result": "not-published-yet"
+          }
+        ],
+        "stuck": [
+          {
+            "retries": 1,
+            "article_id": 145,
+            "last_check": "not-published-yet",
+            "resolved_at": null,
+            "queued_since": "2026-12-08T15:46:55.229+00:00",
+            "last_retry_at": "2026-12-08T16:20:42.726+00:00"
+          }
+        ]
+      },
+      "public_paths": [
+        {
+          "k": "ayal",
+          "url": "https://tlvnet.com/news/dizengoff-walking-hanukkah-20261208",
+          "http": 404
+        },
+        {
+          "k": "ayal-html",
+          "url": "https://tlvnet.com/news/dizengoff-walking-hanukkah-20261208.html",
+          "http": 404
+        },
+        {
+          "k": "ayal-inside",
+          "url": "https://tlvnet.com/inside/dizengoff-walking-hanukkah-20261208",
+          "http": 404
+        },
+        {
+          "k": "inside",
+          "url": "https://tlvnet.com/inside",
+          "http": 404
+        }
+      ],
+      "homepage_link_present": false,
+      "assignment_22_closure_verified": false,
+      "rendered_image_and_byline_verified": false,
+      "next": "TLVNET consumer owner traces the existing relay item version 1 through consumption and acknowledgement. Do not submit again or replace photo solely because live delivery is blocked."
+    },
+    "avi": {
+      "central": {
+        "id": 144,
+        "title": "הגשר בדרך לפירוק. מי דואג לשירותים בתחנה המרכזית עד אז?",
+        "status": "draft",
+        "liveURL": null,
+        "published": false,
+        "delivery": {
+          "state": "none",
+          "live": false
+        },
+        "decision": "held",
+        "blocking": [
+          "אין מדיה ראשית"
+        ],
+        "reasons": [
+          "בדיקות העריכה לא עברו",
+          "נשמר כטיוטה לבקשת הסוכן"
+        ],
+        "claims": [],
+        "claimClosed": false,
+        "myActiveClaims": []
+      },
+      "prod": {
+        "id": 144,
+        "title": "הגשר בדרך לפירוק. מי דואג לשירותים בתחנה המרכזית עד אז?",
+        "handoff_status": "none",
+        "updated_at": "2026-12-08T15:05:15.908+00:00",
+        "slug": "central-station-restrooms-20261208",
+        "cms_status": "draft",
+        "hero": null
+      },
+      "public": {
+        "k": "avi",
+        "url": "https://tlvnet.com/news/central-station-restrooms-20261208",
+        "http": 404
+      },
+      "previous_502_distinct_from_ayal": true,
+      "current_asset_specific_import_not_verified": true,
+      "next": "Only the existing authorized writer may use the approved photo after proving access/rights or use an appropriate licensed alternative on the same draft 144. Do not rerun or create a duplicate."
+    },
+    "flash90": {
+      "new_bank_item": {
+        "id": 555,
+        "source": "flash90",
+        "credit": "צילום: Moshe Shai / פלאש 90",
+        "photographer": "Moshe Shai",
+        "created_at": "2026-12-08T16:18:50.214+00:00",
+        "updated_at": "2026-12-08T16:40:41.258+00:00",
+        "provider_asset_id": "767915.259486",
+        "has_license_id": false,
+        "archive": true
+      },
+      "older_ayal_selected_photo": {
+        "id": 486,
+        "source": "flash90",
+        "credit": "מרים אלסטר/פלאש 90",
+        "photographer": "מרים אלסטר/פלאש 90",
+        "created_at": "2026-12-04T18:24:27.159+00:00",
+        "updated_at": "2026-12-04T18:24:28.085+00:00",
+        "provider_asset_id": "flash90-F181104MA08",
+        "has_license_id": false,
+        "archive": false
+      },
+      "new_asset_row_and_credit_verified_from_production": true,
+      "billing_not_independently_proven": true,
+      "new_asset_not_attached_to_145": true,
+      "no_new_import_or_download_by_controller": true
     }
   }
 }
