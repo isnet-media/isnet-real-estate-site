@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "run_id": "d05d5d7e-50d0-832e-a2a0-31a397f09a09",
+  "runKey": "d05d5d7e-50d0-832e-a2a0-31a397f09a09",
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "started_at": "2026-12-08T17:08:46.088811Z",
+  "scheduled_for": "2026-12-08T17:35:00Z",
+  "observed_at": "2026-12-08T17:13:21Z",
+  "policy_revision": 18,
+  "policy_checksum": "ff6fdf981959b92512e8882d89a187d941e8277ec7de52ce3b2044985f35de09",
+  "policy_read_at": "2026-12-08 17:10:49.901982+00",
+  "policy_version": "central-desk-20261208 + consolidation-20261208",
+  "status": "confirmed_second_pending_desk_delivery_and_new_flash90_asset_not_live",
+  "evidence": "ops/tlvnet-stability/observations/2026-12-08/d05d5d7e-50d0-832e-a2a0-31a397f09a09.json",
+  "incident_case": "ops/incident-response/inbox/20261205-tlvnet-desk-connector-site-scope-denied.json",
+  "incident_case_commit": "06cf50602aa09ebfcc88fa0eb77fd7a23eb4887e",
+  "summary": "Public TLVNET remains reachable. Article 145 awaits consumer after second automated retry; new article 146 acknowledged into the same handoff path and not public at sample time. New matching Flash90 credit observed on 146 in production database; no live article/hero on either. Article 144 remains draft with no hero, separate from handoff.",
+  "tlvnet": {
+    "current_site_version": 894,
+    "source_commit": "267d00538f4a22f09aeb7a0e39ead8f93881c197",
+    "deployment_id": "appgdep_6b181a757dd48191b29755130f20f598",
+    "deployment_status": "succeeded",
+    "deployment_at": "2026-12-08T14:56:09.145725+00:00",
+    "expanded_archive_bytes": 264632320,
+    "headroom_against_256_mib_bytes": 3803136,
+    "capacity_status": "known_nonblocking_warning_compressed_not_remeasured",
+    "public_single_sample": {
+      "homepage_http": 200,
+      "news_http": 200,
+      "cinema_http": 200,
+      "night_home_http": 200,
+      "night_section_http": 200,
+      "inside_http": 404,
+      "status_covers_only_sample": true
+    },
+    "desk": {
+      "run_id": "d05d5d7e-50d0-832e-a2a0-31a397f09a09",
+      "runKey": "d05d5d7e-50d0-832e-a2a0-31a397f09a09",
+      "task_id": "Automation_9776808c73848191a9d748dd09315960",
+      "started_at": "2026-12-08T17:08:46.088811Z",
+      "scheduled_for": "2026-12-08T17:35:00Z",
+      "observed_at": "2026-12-08T17:13:21Z",
+      "policy_revision": 18,
+      "policy_checksum": "ff6fdf981959b92512e8882d89a187d941e8277ec7de52ce3b2044985f35de09",
+      "policy_read_at": "2026-12-08 17:10:49.901982+00",
+      "policy_version": "central-desk-20261208 + consolidation-20261208",
+      "status": "confirmed_second_pending_desk_delivery_and_new_flash90_asset_not_live",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-08/d05d5d7e-50d0-832e-a2a0-31a397f09a09.json",
+      "controller_desk": {
+        "identity": "Automation_9776808c73848191a9d748dd09315960",
+        "site": "tel-aviv",
+        "mode": "review",
+        "matching_complete_private_revision": false,
+        "private_suffix_missing_in_central": true
+      },
+      "owner_146_run": "7c2bc2ef-c1d0-8326-8b84-dc7ad4bd3c62",
+      "owner_146_checkpoint": "ops/incident-response/inbox/tlv-central-article-146-20261208.json",
+      "owner_146_checkpoint_commit": "54b02957b6e7890c42ab0944c3bb150d42902cf7",
+      "article_145": {
+        "id": 145,
+        "title": "פעם קראו לזה להזדנגף. היום צריך בשביל זה אירוע של העירייה",
+        "handoff_status": "queued",
+        "updated_at": "2026-12-08T15:46:55.229+00:00",
+        "slug": "dizengoff-walking-hanukkah-20261208",
+        "cms_status": "published",
+        "hero": "486",
+        "live_u_r_l": null,
+        "desk": {
+          "state": "waiting-for-site",
+          "live": false,
+          "minutesWaiting": 84,
+          "note": "הכתבה בתור המסירה לאתר. הדסק מאמת את האתר החי אוטומטית ומנסה שוב כשצריך — אין להגיש אותה מחדש."
+        },
+        "stuck": {
+          "retries": 2,
+          "article_id": 145,
+          "last_check": "not-published-yet",
+          "resolved_at": null,
+          "queued_since": "2026-12-08T15:46:55.229+00:00",
+          "last_retry_at": "2026-12-08T17:00:40.943+00:00"
+        },
+        "production_public_check": "not-published-yet",
+        "http": 404,
+        "direct_url": "https://tlvnet.com/news/dizengoff-walking-hanukkah-20261208",
+        "alternate_inside_http": 404,
+        "card_on_home_or_news": false,
+        "assignment_22_closure_verified": false
+      },
+      "article_146": {
+        "id": 146,
+        "handoff_status": "queued",
+        "updated_at": "2026-12-08 17:02:22.139+00",
+        "slug": "hevra-hadasha-water-sewer-works-dec13-20261208",
+        "live_u_r_l": null,
+        "hero_media_id": 556,
+        "source": "flash90",
+        "credit": "צילום: Yossi Aloni / פלאש 90",
+        "photographer": "Yossi Aloni",
+        "media_created_at": "2026-12-08 17:02:01.549+00",
+        "outbox": [
+          {
+            "action": "publish",
+            "version": 1
+          }
+        ],
+        "checks": [
+          "not-published-yet"
+        ],
+        "desk": {
+          "state": "waiting-for-site",
+          "live": false,
+          "minutesWaiting": 9,
+          "note": "הכתבה בתור המסירה לאתר. הדסק מאמת את האתר החי אוטומטית ומנסה שוב כשצריך — אין להגיש אותה מחדש."
+        },
+        "requested_slug_http": 404,
+        "writer_candidate_url": "https://tlvnet.com/news/tel-aviv-hevra-hadasha-water-sewer-works-dec13-20261208-20261208",
+        "writer_candidate_http": 404,
+        "card_on_home_or_news": false,
+        "asset_public_display_verified": false
+      },
+      "article_144": {
+        "id": 144,
+        "title": "הגשר בדרך לפירוק. מי דואג לשירותים בתחנה המרכזית עד אז?",
+        "handoff_status": "none",
+        "updated_at": "2026-12-08T15:05:15.908+00:00",
+        "slug": "central-station-restrooms-20261208",
+        "cms_status": "draft",
+        "hero": null,
+        "live_u_r_l": null,
+        "blocking": [
+          "אין מדיה ראשית"
+        ],
+        "http": 404,
+        "prior_502_retried_by_controller": false
+      },
+      "findings": "145 still waiting for site after automated retry 2 at 19:00 Israel. 146 independently accepted and awaiting delivery, recorded as a second affected item to trace jointly, not a separately diagnosed failure. Its Flash90 asset 556 and credit are confirmed in production media, not public rendering or billing. 144 stays draft without hero and is not a delivery incident.",
+      "next": "Existing TLVNET site-consumer owner trace version-1 outbox delivery, consumption and acknowledgement for 145 and 146, then provide canonical URLs and verifiable article/assignment receipts. No resubmission, new import, configuration or parallel deployment. Reconcile full current policy in central readback separately."
+    },
+    "night": {
+      "owner_task": "Automation_46f4cacaaa288191aad7b49de5a04ae7",
+      "owner_run": "23cdaf77-8418-832e-bd45-6635e3ec093e",
+      "future_count_7d": 3,
+      "days_after_today_count": 2,
+      "starts_local": [
+        "2026-12-08T21:00:00+02:00",
+        "2026-12-09T20:30:00+02:00",
+        "2026-12-11T20:30:00+02:00"
+      ],
+      "new_publication_in_owner_result": false
+    },
+    "social": {
+      "slot": "2026-12-08T17",
+      "status": "published",
+      "article_url": "https://tlvnet.com/news/autotel-discounted-rides-20261207.html",
+      "post_id": "1520426491146188_122119279929545268",
+      "detail": null,
+      "started_at": "2026-12-08T17:00:01.949Z",
+      "finished_at": "2026-12-08T17:00:12.624Z",
+      "post_url": "https://www.facebook.com/61596358055015/posts/122119279929545268",
+      "post_url_http": 200,
+      "post_id_in_response": true,
+      "article_url_http": 200,
+      "exact_post_body_and_image_not_verified": true
+    },
+    "backup_snapshot": [
+      {
+        "id": "administrative-state",
+        "updated_at": "2026-12-07T14:16:41.361Z",
+        "error": null
+      },
+      {
+        "id": "recent-news",
+        "updated_at": "2026-12-08T15:23:19.267Z",
+        "error": null
+      },
+      {
+        "id": "source-configuration",
+        "updated_at": "2026-12-08T15:23:20.977Z",
+        "error": null
+      }
+    ],
+    "qualification_started_at": null,
+    "gates": {
+      "automated_full_offsite_backup": "not_verified",
+      "full_production_data_restore": "actual_d1_r2_data_restored_running_site_not_verified",
+      "isolated_capacity_test": "offline_application_handlers_passed_hosted_capacity_not_measured",
+      "scheduled_publication_reconciliation": "partial"
+    },
+    "mobile_desktop_visual": "pending for stories with no live pages",
+    "daily_summary_due": false
+  },
+  "network": {
+    "actions_from": "2026-12-08T16:42:39Z",
+    "actions_overlap_boundary_seen": true,
+    "actions_new": [
+      {
+        "id": 48114124116,
+        "created_at": "2026-12-08T17:06:01Z",
+        "name": "Record operation failures",
+        "conclusion": "skipped",
+        "status": "completed",
+        "attempt": 1,
+        "commit": "ee6f9f1fe83b8000474cd82694ae87822e795083",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/48114124116"
+      },
+      {
+        "id": 48114001053,
+        "created_at": "2026-12-08T17:05:25Z",
+        "name": "Audit event illustration coverage",
+        "conclusion": "success",
+        "status": "completed",
+        "attempt": 1,
+        "commit": "08ab3c2522354ac2c44caaf9ef1f238fdbd1d8af",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/48114001053"
+      }
+    ],
+    "pending_action_ids": [],
+    "new_terminal_failures": [],
+    "inbox_noncontroller_commit_checkpoints": [
+      {
+        "commit": "54b02957b6e7890c42ab0944c3bb150d42902cf7",
+        "path": "ops/incident-response/inbox/tlv-central-article-146-20261208.json",
+        "status": "existing_writer_checkpoint_reconciled_in_desk_case"
+      },
+      {
+        "commit": "ee6f9f1fe83b8000474cd82694ae87822e795083",
+        "path": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
+        "status": "existing_unchanged_media_path_blocker_owner_evening_readback_no_retry"
+      }
+    ],
+    "desk_staging": {
+      "checked_at": "2026-12-08 17:10:57.456729+00",
+      "health": {
+        "last_backup_at": "2026-12-08T01:15:00.085693+00:00",
+        "hours_since_backup": 15.932603065555556,
+        "failed_backups_7d": 0,
+        "handoff_stuck_over_2h": 0,
+        "handoff_failed": 3,
+        "autopublish_enabled": false,
+        "last_migration": "20261207_140000_wire_topics"
+      },
+      "backups": [
+        {
+          "kind": "db",
+          "ok": true,
+          "created_at": "2026-12-08T02:41:06.993515+00:00"
+        },
+        {
+          "kind": "media",
+          "ok": true,
+          "created_at": "2026-12-08T03:10:29.286594+00:00"
+        }
+      ],
+      "reconciliation": {
+        "runid": 1810,
+        "status": "succeeded",
+        "start_time": "2026-12-08T17:10:00.030948+00:00",
+        "end_time": "2026-12-08T17:10:00.039843+00:00"
+      },
+      "herzliya_queue": {
+        "count": 0,
+        "oldest": null
+      }
+    },
+    "other_existing_followups": "No reactivation or repetition where evidence unchanged. Previous guide and Gan Yavne handoffs are not characterized as fixed."
+  },
+  "no_publication_or_media_download_by_controller": true
+}
