@@ -40,5 +40,53 @@
     "scope_needed": "Existing Desk owner verifies and enables approved read-only Tel Aviv pending/feed access for the original writer, or supplies a verified same-story queue determination through current authorized process. Existing owner uses own release path; no duplicate or permission bypass.",
     "related_incident": "tlvnet-desk-connector-site-scope-denied",
     "handoff": "ops/incident-response/inbox/20261205-tlvnet-desk-connector-site-scope-denied.json"
+  },
+  "acceptance_20261208": {
+    "directive": "tlv-desk-two-writer-acceptance-20261208",
+    "run_id": "3424133f-2730-8332-8230-2ccc314aaacc",
+    "runKey": "3424133f-2730-8332-8230-2ccc314aaacc",
+    "task_id": "Automation_9776808c73848191a9d748dd09315960",
+    "started_at": "2026-12-08T09:08:47.281359Z",
+    "scheduled_for": "2026-12-08T09:35:00Z",
+    "observed_at": "2026-12-08T09:14:27Z",
+    "policy_version": "2026-11-15/1.2 + consolidation-20261208",
+    "policy_revision": 11,
+    "policy_checksum": "4da92c85804079565fe603470eba9a388d745f39df8bb7a50c27783bf4c058bb",
+    "policy_read_at": "2026-12-08 09:13:56.382044+00",
+    "status": "awaiting_existing_desk_owner",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-08/3424133f-2730-8332-8230-2ccc314aaacc.json",
+    "assignee_role": "Existing ISNET Desk infrastructure owner (Claude/Desk)",
+    "scope": "Tel Aviv site access for each existing writer account under that writer’s current assignment, not global access. Controller reported denial previously; two writers report separately. No conclusion about unrelated connectors or Sites.",
+    "ordered_checks": [
+      {
+        "order": 1,
+        "writer": "אבי אור",
+        "owner_task_id": "Automation_c1b175347cc481918eaba3cbaf3582d2",
+        "owner_run_id": "650b1835-033c-832a-995c-20800a5cf853",
+        "owner_result_at": "2026-12-08T08:14:53.074068Z",
+        "article": "תחקיר התחנה המרכזית",
+        "approval": "Already authorized investigation, subject to normal verification. No publication or draft action by controller.",
+        "evidence": "Owner reports existing full draft and licensed Matanya Tausig / Flash90 photo. Desk site_info denied site permission and private duplication queue returned HTTP 403; actual Desk search/import, duplicate clearance, save and preview not verified."
+      },
+      {
+        "order": 2,
+        "writer": "אייל חיים",
+        "owner_task_id": "Automation_1476bc8b43988191b9f8ddb244c25088",
+        "owner_run_id": "d876e0a2-b72c-8331-93e2-2a66efe51424",
+        "owner_result_at": "2026-12-08T08:53:38.953416Z",
+        "article": "פעם קראו לזה להזדנגף. היום צריך בשביל זה אירוע של העירייה",
+        "approval": "Draft for publisher review only. Do not publish as part of acceptance.",
+        "evidence": "Owner delivered draft content for review but reports actual Desk draft save failed with site permission denial and bank/search/import were not verified.",
+        "service_box": "Optional; omit conflicting Friday 11 Dec time until verified against source, do not block draft for optional service item, do not carry stale arrival instructions."
+      }
+    ],
+    "method": [
+      "From each original writer identity confirm tel-aviv site_info under existing grant and no supported scope expansion.",
+      "Verify existing-item duplicate check, then save/update the same draft with authorized recorded media, and check actual preview. Return per-writer evidence separately. No copies or test news.",
+      "If a real eligible asset is needed, record Flash90 on regular writer work only, including site grant, search and import result or exact blocker, mediaId, visible photographer credit, and reuse. No unnecessary download.",
+      "Only separately count explicitly authorized production publication if exact article URL and section contain full result with image and credit. Ayal Haim draft is excluded."
+    ],
+    "before_after": "Receipt and successful preview from each original account still required. Keep the existing root ticket open.",
+    "no_actor_or_schedule_changes": true
   }
 }
