@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T16:38:10Z",
+  "updated_at": "2026-12-09T17:37:43Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -287,7 +287,7 @@
         "verified_alias": "lets-not-talk-yael-guy-2026"
       },
       "prevention": "Add exact primary-source-reviewed alias and regression check; weekly maintenance and source-change publication instead of repeated timer retries.",
-      "last_seen_at": "2026-12-09T16:38:10Z",
+      "last_seen_at": "2026-12-09T17:37:43Z",
       "latest_observation": {
         "incident_id": "rishon-reviewed-duplicate-blocks-pages",
         "status": "regression",
@@ -524,6 +524,37 @@
         "replay_attempted": false,
         "observed_at": "2026-12-09T16:38:10Z",
         "evidence": "ops/tlvnet-stability/observations/2026-12-09/c6711795-d7b0-8326-9f3d-37e27e2bfb43.json"
+      },
+      "latest_release_recurrence_20261209_evening": {
+        "incident_id": "rishon-reviewed-duplicate-blocks-pages",
+        "confirmed_runs": [
+          {
+            "id": 48357463551,
+            "source_commit": "2c52507283d2abbb0c9a8bdb0f220695cc1011a3",
+            "state": "failure",
+            "deploy_skipped": true,
+            "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/48357463551",
+            "inbox": "ops/incident-response/inbox/48357463551-1.json",
+            "failed_step": "Build compact event listings and canonical sitemap",
+            "full_log_read": false
+          },
+          {
+            "id": 48361127043,
+            "source_commit": "05d6b0b74fea516d20a7191b3857dff7825a5c89",
+            "state": "failure",
+            "deploy_skipped": true,
+            "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/48361127043",
+            "inbox": "ops/incident-response/inbox/48361127043-1.json",
+            "failed_step": "Build compact event listings and canonical sitemap",
+            "full_log_read": true
+          }
+        ],
+        "latest_log_count": 3,
+        "blocking_assertion": "rishon-lezion has unresolved candidates before release",
+        "separate_ofek_qa": true,
+        "no_replay": true,
+        "observed_at": "2026-12-09T17:37:43Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-09/ab92e057-fdac-8326-8359-8eed55bc1e24.json"
       }
     },
     {
@@ -17394,7 +17425,7 @@
       ]
     }
   ],
-  "last_review_runKey": "c6711795-d7b0-8326-9f3d-37e27e2bfb43",
+  "last_review_runKey": "ab92e057-fdac-8326-8359-8eed55bc1e24",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
