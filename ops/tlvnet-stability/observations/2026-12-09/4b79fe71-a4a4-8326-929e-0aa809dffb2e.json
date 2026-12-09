@@ -1,0 +1,79 @@
+{
+  "run_id": "4b79fe71-a4a4-8326-929e-0aa809dffb2e",
+  "runKey": "4b79fe71-a4a4-8326-929e-0aa809dffb2e",
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "started_at": "2026-12-09T15:35:55.116064Z",
+  "scheduled_for": "2026-12-09T15:35:00Z",
+  "observed_at": "2026-12-09T15:37:40Z",
+  "policy_revision": 20,
+  "policy_checksum": "73ba003563325ebbc2942535a65fba7d313d4ea44afcb0f4d9e9acda233c0ac5",
+  "policy_read_at": "2026-12-09 15:36:45.879281+00",
+  "policy_version": "central-desk-20261208 + consolidation-20261208",
+  "status": "no_new_desk_delivery_and_social_receipt_gap_routed",
+  "evidence": "ops/tlvnet-stability/observations/2026-12-09/4b79fe71-a4a4-8326-929e-0aa809dffb2e.json",
+  "central": {
+    "record": 13,
+    "site": "tel-aviv",
+    "role": "review",
+    "private_sources_read": true
+  },
+  "deployment": {
+    "id": "appgdep_6b191d2476888191ab43241f5b48fc4c",
+    "version": 899,
+    "source_commit": "e544287e3eec3f8fde02b06259e551d8552f43e9",
+    "terminal_status": "succeeded",
+    "terminal_at": "2026-12-09T09:19:57.604627+00:00",
+    "expanded_bytes": 264499200
+  },
+  "site": {
+    "homepage_retrieved": true,
+    "desk_receipt_rows": 12,
+    "new_receipts": 0,
+    "desk_latest_id": 164
+  },
+  "incidents": {
+    "claim_case_last_comment_id": 7551304822,
+    "delivery_and_mapping_case_last_comment_id": 7554554825,
+    "no_changed_handoff_in_compared_source": true
+  },
+  "social": {
+    "detected_at": "2026-12-09T15:37:23Z",
+    "controller_task_id": "Automation_9776808c73848191a9d748dd09315960",
+    "run_id": "4b79fe71-a4a4-8326-929e-0aa809dffb2e",
+    "status": "requires_owner_check_missing_receipts_not_confirmed_failed_posts",
+    "expected_window_local": "2026-12-09 09:00 through 17:00 inclusive",
+    "rows_today_at_table_tail": 0,
+    "latest_stored_slot_local": "2026-12-08 21:00",
+    "latest_stored_status": "needs_review",
+    "latest_stored_reason": "run_failed",
+    "facebook_public_confirmation": "Public page not retrievable in the read-only collection path. Actual send state unknown.",
+    "previous_worker_log_sample": "No matching social error, incomplete coverage",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-09/4b79fe71-a4a4-8326-929e-0aa809dffb2e.json",
+    "next_action": "Existing Facebook owner: compare scheduled invocation/receipt logs with platform-side post history and determine whether scheduling, auth, or only a missing receipt is involved. Preserve claims and do not resend the prior ambiguous slot. Validate the next ordinary slot once the cause is known.",
+    "internal_handoff": "https://github.com/isnet-media/isnet-real-estate-site/blob/main/ops/incident-response/inbox/f69ddfba-d18c-8330-b2a9-977150c124ec-tlvnet-social-source-alias.json",
+    "handoff_verified": true
+  },
+  "staging": {
+    "checked_at": "2026-12-09 15:36:51.061762+00",
+    "reconcile": {
+      "runid": 1946,
+      "status": "succeeded",
+      "end_time": "2026-12-09T15:30:00.123129+00:00",
+      "start_time": "2026-12-09T15:30:00.115116+00:00"
+    },
+    "backups": [
+      {
+        "ok": true,
+        "kind": "db",
+        "created_at": "2026-12-09T02:41:07.926302+00:00"
+      },
+      {
+        "ok": true,
+        "kind": "media",
+        "created_at": "2026-12-09T03:10:22.190054+00:00"
+      }
+    ],
+    "queued_herzliya": 0
+  },
+  "ops_only": true
+}
