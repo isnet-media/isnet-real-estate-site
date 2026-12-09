@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
+  "run_id": "f1013a40-20c8-8324-ab86-d3055508dff3",
+  "observed_at": "2026-12-09T07:03:30Z",
+  "subsystem": "isnet-desk-central",
+  "signature": "check_story_free_but_claim_story_false_already_live_unrelated_sports_title",
+  "status": "awaiting_owner_diagnosis",
+  "site": "tel-aviv",
+  "evidence": {
+    "first_primary_checks": [
+      {
+        "free": false,
+        "reason": "unverified-sources",
+        "detail": "אף אחת מכתובות המקור לא נקראה או אומתה בשרת"
+      },
+      {
+        "free": false,
+        "reason": "unverified-sources",
+        "detail": "אף אחת מכתובות המקור לא נקראה או אומתה בשרת"
+      }
+    ],
+    "alternative_sources": [
+      "https://sports.walla.co.il/item/3878617",
+      "https://www.one.co.il/Article/541013.html"
+    ],
+    "check_story": {
+      "free": true,
+      "storyId": "site:tel-aviv:78a1ff33ccf3e5b352cf705c0aab56c73f3fb010377deb670d7cbe28130d9d75",
+      "identifiedBy": "source",
+      "conflicts": []
+    },
+    "claim_story": {
+      "granted": false,
+      "reason": "already-live",
+      "title": "ארבעה שערים לפני ההפסקה: נוער מכבי עם ניצחון 15 ברציפות"
+    }
+  },
+  "impact": "Verified local National League results cannot be reserved; claim reports an unrelated already-live Maccabi youth article after check_story returned free.",
+  "safe_action": "No claim bypass, no submission, no Flash90 import for the blocked story. Full draft retained in existing sports release checkpoint.",
+  "pending_delivery": {
+    "existing_ids": [
+      148,
+      149,
+      150
+    ],
+    "new_id": 155,
+    "published_verified": 0
+  },
+  "requested_action": "Existing Desk owner should reconcile source-based and title-based duplicate matching; preserve real duplicate protection and existing queue. Do not relabel the unrelated article as coverage of these fixtures."
+}
