@@ -1,0 +1,139 @@
+{
+  "task_id": "Automation_a32c48a7ae848191a5769078a5c74a09",
+  "runKey": "economy-consumer-20261209-midday",
+  "recorded_at": "2026-12-09T10:21:35Z",
+  "status": "partial_draft_saved_blocked_publication",
+  "policy_reads": {
+    "host": {
+      "revision": 11,
+      "checksum": "8ed718171a73fd8477a37fd9df506cd89c3e91fd398d43666437641090408c77"
+    },
+    "consumer_spec": {
+      "revision": 11,
+      "checksum": "48d3ed4f8c516d6cadbf274bee3a670b207383865d3102556bc077134e7b4679"
+    },
+    "acknowledged": true
+  },
+  "central_agent_id": "Automation_a32c48a7ae848191a5769078a5c74a09",
+  "source_head": "Sites main read-only checkout, v899 at open",
+  "newly_published": 0,
+  "updated": 0,
+  "drafted": 1,
+  "blocked_real": 3,
+  "related_incident": "ops/incident-response/inbox/tlv-news-claim-category-match-20261209.json",
+  "evidence": [
+    {
+      "candidate": "othello-seed-total-20261208",
+      "title": "אותלו, שמפעילה מרכז פיתוח בתל אביב, השלימה סבב סיד של 10 מיליון דולר",
+      "sources": [
+        "https://www.othello.ai/",
+        "https://www.othello.ai/careers",
+        "https://www.bizportal.co.il/BizTech/news/article/20052122"
+      ],
+      "full_text_read": true,
+      "facts": "Company official product/careers read; Tel Aviv present in careers. Bizportal full report 8Dec 15:18: 10m total seed after earlier8m announcement,not an additional10m. Reported expansion plan, no confirmed city job count. Performance claims are company claims.",
+      "check_story": {
+        "free": true,
+        "storyId": "site:tel-aviv:70582f8ae92cddd3072924b972eb62a552d5ccd2202fdc06e27a43480d4e841d",
+        "conflicts": []
+      },
+      "claim_story": {
+        "granted": false,
+        "reason": "already-live",
+        "title": "נדל״ן בתל אביב"
+      },
+      "status": "blocked_claim_no_matching_story_identified",
+      "next_action": "Controller should reconcile exact story matching; no alternate source identity or publishing bypass."
+    },
+    {
+      "candidate": "ninja-coffee-azrieli-20261215",
+      "title": "קפה ב־10 שקלים בעזריאלי תל אביב: מתחם זמני יפעל ב־15–17 בדצמבר",
+      "sources": [
+        "https://www.ice.co.il/advertising-marketing/news/article/1140794",
+        "https://passportnews.co.il/article/213233"
+      ],
+      "full_text_read": "Passport full original read; ICE search text, actual open unavailable",
+      "facts": "Shared promotional announcement one source family, not independent corroboration. Reported dates15-17Dec11:00-19:00,ground floor,10NIS per drink,donation claim attributed. No firsthand visit, independent product evaluation or machine discount claim.",
+      "check_story": {
+        "free": true,
+        "conflicts": []
+      },
+      "claim_story": {
+        "granted": false,
+        "reason": "already-live",
+        "title": "15 שקלים למפגש: ארבעה מעגלי הורים בתל אביב בדצמבר"
+      },
+      "status": "blocked_claim",
+      "next_action": "Reconcile false match; obtain current organizer confirmation before future-dated release."
+    },
+    {
+      "candidate": "azrieli-tlv-careline-coupon-dec09-20261202",
+      "article_id": 162,
+      "idempotencyKey": "econ-consumer-careline-56875-20261209-v1",
+      "status": "draft",
+      "published": false,
+      "liveURL": null,
+      "source": "https://www.azrielimalls.co.il/malls/tel-aviv/coupons/56875",
+      "full_text_read": true,
+      "facts": "Exact coupon recovered:29.90 vs advertised61,only participatingproducts,appcode no screenshots,no stacking,onebenefit per customer/purchase,expires9Dec or stockearlier;120 is listed allotment not remainingstock.",
+      "claim_granted": true,
+      "claim_id": 35,
+      "heroMediaId": 572,
+      "assetId": "849731.259486",
+      "credit": "צילום: Nati Shohat / פלאש 90",
+      "archive": "10Nov2026,Super-Pharm Glilot RamatHasharon,not targetbranch",
+      "flash90_import": {
+        "httpStatus": 201,
+        "charged": true
+      },
+      "media_public_read": "HTTP403 via direct reader; browser JSON אין לך הרשאה לבצע פעולה זו. No visual image approval fabricated.",
+      "reason": "Agent-requested draft pending actual asset inspection; Desk itself reports no content blockers.",
+      "next_action": "Urgent same-day media-access inspection and exact-source recheck,then release same idempotency key if stillvalid. After9Dec do not release expired coupon unless independently extended."
+    }
+  ],
+  "local_coverage": {
+    "policy_version": "2026-11-15/1.0",
+    "checked_at": "2026-12-09T10:21:35Z",
+    "sources": [
+      {
+        "source_url": "https://tlvonline.co.il/",
+        "category": "https://tlvonline.co.il/category/עסקים",
+        "status": "read",
+        "watermark": "2026-12-09",
+        "latest_source_published_at": "2026-12-09",
+        "discovered_count": 0,
+        "next_action": "Next daily with24hoverlap."
+      },
+      {
+        "source_url": "https://telavivi.news/",
+        "category": "https://telavivi.news/category/real-estate-economics-business/",
+        "status": "read",
+        "latest_source_published_at": null,
+        "discovered_count": 0,
+        "next_action": "Next daily with24hoverlap."
+      }
+    ],
+    "decisions": [
+      "Autotel already published8Dec; no repeat",
+      "ShukHaCarmel story161 and KalmanMagen156 already covered by other owners",
+      "Other old offers and out-of-scope realestate not republished",
+      "Nono branch index now lists Atidim without visiblecomingsoon,but exact opening/hours not available in read; pending",
+      "Careline fullterms nowread and draft162 saved"
+    ],
+    "unchanged_pending": "All other economy/consumer unresolved handoffs from8Dec retained; no unchanged blocker retries."
+  },
+  "publication_verification": {
+    "article162": "read_article and article_status agree draft/held/liveURLnull/deliverynone",
+    "public_live_verified": false
+  },
+  "technical": {
+    "central_my_instructions": "success",
+    "site_info": "authorized tel-aviv queue",
+    "writer_file": "INVALID_ARGUMENT לחשבון הזה אין תיק כותב",
+    "flash90_search": "success",
+    "imports": 1,
+    "site_redeploy": false,
+    "automatic_task_changes": false
+  },
+  "next_action": "Controller reconcile claim matches and protectedmedia access; preserve draft162, source facts and oldqueues. Do not disable recurringwriter for item-level failures."
+}
