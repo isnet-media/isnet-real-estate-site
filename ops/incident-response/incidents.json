@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T03:38:43Z",
+  "updated_at": "2026-12-09T06:40:34Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -17322,9 +17322,31 @@
           "evidence": "ops/tlvnet-stability/observations/2026-12-08/41bb663b-0178-8332-ad41-c664c49342d1.json"
         }
       ]
+    },
+    {
+      "id": "tlvnet-desk-claim-category-match",
+      "status": "awaiting_external_action",
+      "classification": "publishing_claim_identity",
+      "signature": "tel-aviv-check-free-claim-already-live-category-title",
+      "root_cause": "Suspected category-page match in claim_story. Exact matching code and duplicate article identity not yet verified.",
+      "impact": "Two news candidates in the current run and one earlier real-estate candidate refused allocation. No bypass.",
+      "first_seen_at": "2026-12-08 14:49:50 UTC",
+      "last_seen_at": "2026-12-09T06:40:34Z",
+      "occurrences": [
+        {
+          "case": "ops/incident-response/inbox/tlv-news-claim-category-match-20261209.json",
+          "related_case": "ops/incident-response/inbox/real-estate-central-claim-20261208.json",
+          "source_run_id": "ed04228e-5184-8322-8210-cd40aa94fcaf",
+          "observed_at": "2026-12-09T06:40:34Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-09/3d32af63-ca80-832a-a4c5-7bb631f1dbbb.json"
+        }
+      ],
+      "owner_issue": "https://github.com/isnet-media/isnet-desk/issues/413",
+      "next_action": "Compare check and claim against actual published article identity and URL, exclude nav/section pages, preserve real duplicate protection, verify against existing evidence or a non-publishing regression test.",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-09/3d32af63-ca80-832a-a4c5-7bb631f1dbbb.json"
     }
   ],
-  "last_review_runKey": "ad215869-23b4-832a-acfb-329d99a3b581",
+  "last_review_runKey": "3d32af63-ca80-832a-a4c5-7bb631f1dbbb",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
