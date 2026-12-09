@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T18:37:40Z",
+  "updated_at": "2026-12-09T19:42:26Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -17437,7 +17437,7 @@
       "root_cause": "Suspected category-page match in claim_story. Exact matching code and duplicate article identity not yet verified.",
       "impact": "Two news candidates in the current run and one earlier real-estate candidate refused allocation. No bypass.",
       "first_seen_at": "2026-12-08 14:49:50 UTC",
-      "last_seen_at": "2026-12-09T06:40:34Z",
+      "last_seen_at": "2026-12-09T19:42:26Z",
       "occurrences": [
         {
           "case": "ops/incident-response/inbox/tlv-news-claim-category-match-20261209.json",
@@ -17449,7 +17449,19 @@
       ],
       "owner_issue": "https://github.com/isnet-media/isnet-desk/issues/413",
       "next_action": "Compare check and claim against actual published article identity and URL, exclude nav/section pages, preserve real duplicate protection, verify against existing evidence or a non-publishing regression test.",
-      "evidence": "ops/tlvnet-stability/observations/2026-12-09/3d32af63-ca80-832a-a4c5-7bb631f1dbbb.json"
+      "evidence": "ops/tlvnet-stability/observations/2026-12-09/3d32af63-ca80-832a-a4c5-7bb631f1dbbb.json",
+      "latest_case": {
+        "candidate": "maccabi-youth-sheriff-20261209",
+        "run_id": "b8a03b4d-5080-8320-bbc9-151d7325c4bf",
+        "claim_response": {
+          "granted": false,
+          "reason": "already-live",
+          "title": "הכתבות האחרונות"
+        },
+        "source_inbox": "ops/incident-response/inbox/2026-12-09-sports-youth-false-live-b8a03b4d.json",
+        "handoff": "https://github.com/isnet-media/isnet-desk/issues/413#issuecomment-7563528321",
+        "controller_evidence": "ops/tlvnet-stability/observations/2026-12-09/4fb14516-9dc8-8326-a1ea-3ef1d413f768.json"
+      }
     },
     {
       "id": "tlvnet-legacy-community-central-desk-update-path-20261209",
