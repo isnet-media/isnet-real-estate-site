@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T11:42:36Z",
+  "updated_at": "2026-12-09T14:38:30Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -17353,18 +17353,24 @@
       "root_cause": "Unconfirmed. Owner reported no numeric Desk record found for an existing native canonical article and a source-validation denial. These observations do not prove absence of a mapping or a permission fault.",
       "impact": "Owner could not safely update the original existing community item via Central Desk. Remaining event details in the primary listing conflict. No duplicate, retry, or alternate publication.",
       "first_seen_at": "2026-12-09T11:42:36Z",
-      "last_seen_at": "2026-12-09T11:42:36Z",
-      "occurrences": 1,
+      "last_seen_at": "2026-12-09T14:38:30Z",
+      "occurrences": 2,
       "owner_issue": "https://github.com/isnet-media/isnet-desk/issues/404#issuecomment-7549832361",
-      "next_action": "Confirm a supported update mapping; independently verify remaining program before changing the original. No duplicate or parallel replay.",
+      "next_action": "Owner verifies supported mapping for native TLVNET content in both desks. Writer verifies current facts before existing article update. Never create a duplicate.",
       "evidence": [
         "ops/tlvnet-stability/observations/2026-12-09/2e30980d-62f8-8326-9271-d54ff0c0b8b8.json",
         "ops/incident-response/inbox/20261209-community-central-draft163-992830.json",
-        "https://www.namal.co.il/events/hanuka/"
+        "https://www.namal.co.il/events/hanuka/",
+        "ops/tlvnet-stability/observations/2026-12-09/3006a3a4-8608-8326-ae8d-fd150fb7764e.json"
+      ],
+      "related_case_followup": "https://github.com/isnet-media/isnet-desk/issues/404#issuecomment-7554554825",
+      "verified_scope": [
+        "community owner reported",
+        "real estate old article confirmed live; same-address owner update path not found"
       ]
     }
   ],
-  "last_review_runKey": "2e30980d-62f8-8326-9271-d54ff0c0b8b8",
+  "last_review_runKey": "3006a3a4-8608-8326-ae8d-fd150fb7764e",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
