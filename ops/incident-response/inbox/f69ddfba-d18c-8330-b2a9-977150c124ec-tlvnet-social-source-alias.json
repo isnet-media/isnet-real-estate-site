@@ -52,5 +52,20 @@
     "next": "Existing social owner traces the failing step and checks for any corresponding live post before considering recovery. No controller retry or resend.",
     "scope": "Facebook only",
     "no_retry": true
+  },
+  "receipt_gap_20261209": {
+    "detected_at": "2026-12-09T15:37:23Z",
+    "controller_task_id": "Automation_9776808c73848191a9d748dd09315960",
+    "run_id": "4b79fe71-a4a4-8326-929e-0aa809dffb2e",
+    "status": "requires_owner_check_missing_receipts_not_confirmed_failed_posts",
+    "expected_window_local": "2026-12-09 09:00 through 17:00 inclusive",
+    "rows_today_at_table_tail": 0,
+    "latest_stored_slot_local": "2026-12-08 21:00",
+    "latest_stored_status": "needs_review",
+    "latest_stored_reason": "run_failed",
+    "facebook_public_confirmation": "Public page not retrievable in the read-only collection path. Actual send state unknown.",
+    "previous_worker_log_sample": "No matching social error, incomplete coverage",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-09/4b79fe71-a4a4-8326-929e-0aa809dffb2e.json",
+    "next_action": "Existing Facebook owner: compare scheduled invocation/receipt logs with platform-side post history and determine whether scheduling, auth, or only a missing receipt is involved. Preserve claims and do not resend the prior ambiguous slot. Validate the next ordinary slot once the cause is known."
   }
 }
