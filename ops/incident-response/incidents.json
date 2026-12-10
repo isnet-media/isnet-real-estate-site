@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T22:39:23Z",
+  "updated_at": "2026-12-10T06:37:33Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -17585,12 +17585,24 @@
       "handoff": "ops/incident-response/inbox/tlvnet-sports-editorial-latest-list-stale-desk167-20261210.json",
       "source_inbox": "ops/incident-response/inbox/tlvnet-sports-editorial-latest-list-stale-desk167-20261210.json",
       "first_seen_at": "2026-12-09T22:39:23Z",
-      "last_seen_at": "2026-12-09T22:39:23Z",
+      "last_seen_at": "2026-12-10T06:37:33Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-09/edd823a2-af44-8322-b634-bd58941d4144.json",
-      "root_cause": "Not established. Two independently displayed article lists on the same public page differ in freshness."
+      "root_cause": "Not established. Two independently displayed article lists on the same public page differ in freshness.",
+      "latest_scope_expansion": {
+        "observed_at": "2026-12-10T06:37:33Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-10/3bdced02-13d4-8328-849a-b504c00fd297.json",
+        "additional_surface": "https://tlvnet.com/news/",
+        "desk_id": 169,
+        "article_url": "https://tlvnet.com/news/%D7%9E13-%D7%91%D7%93%D7%A6%D7%9E%D7%91%D7%A8-%D7%A7%D7%95-5-%D7%9C%D7%A1%D7%91%D7%99%D7%93%D7%95%D7%A8-%D7%99%D7%A2%D7%A6%D7%95%D7%A8-%D7%91%D7%93%D7%A8%D7%9A-%D7%A9%D7%9C%D7%9E%D7%94-%D7%91%D7%9E%D7%A7%D7%95%D7%9D-%D7%91%D7%9C%D7%95%D7%99%D7%A0%D7%A1%D7%A7%D7%99-169/",
+        "upper_recent_cards_has_item": true,
+        "main_recent_updates_first_visible": "08.12 16:49",
+        "sports_latest_visible_unchanged": "06.12 09:11",
+        "interpretation": "Similar display discrepancy independently observed in news and sports; shared code/root cause not established.",
+        "next_action": "Check both sports and news templates/feed inputs in the existing render follow-up; verify article ordering, no duplicates, and distinguish expected editorial curation from lists labelled recent. No article replay."
+      }
     }
   ],
-  "last_review_runKey": "edd823a2-af44-8322-b634-bd58941d4144",
+  "last_review_runKey": "3bdced02-13d4-8328-849a-b504c00fd297",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
