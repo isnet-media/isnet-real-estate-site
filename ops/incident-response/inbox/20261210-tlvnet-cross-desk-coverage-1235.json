@@ -140,8 +140,8 @@
     }
   ],
   "contact": "No mail or external referral. Existing internal owner routes only.",
-  "last_observed_at": "2026-12-10T17:38:46Z",
-  "last_evidence": "ops/tlvnet-stability/observations/2026-12-10/b41ae088-e064-8324-b34f-dc486c45437e.json",
+  "last_observed_at": "2026-12-10T18:43:39Z",
+  "last_evidence": "ops/tlvnet-stability/observations/2026-12-10/836eb8f7-0ad8-8324-aa76-8defc49c09a7.json",
   "followup": [
     {
       "item": "Separate overnight 13-line service change",
@@ -427,7 +427,7 @@
     {
       "item_key": "four-locations-transit-8545-8581-197",
       "item": "Four distinct night-work sites Dec 13-16, with two verified service additions to article 197",
-      "status": "main_coverage_live_service_details_verified_pending_existing_article_update",
+      "status": "main_coverage_live_additional_line_171_update_http_409",
       "owner": "חדשות תל אביב — סריקה שעתית",
       "owner_task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
       "owner_run_id": "86651012-accc-8330-b50a-d01394fcf6c8",
@@ -440,7 +440,7 @@
         8545,
         8581
       ],
-      "last_observed_at": "2026-12-10T16:39:02Z",
+      "last_observed_at": "2026-12-10T18:43:39Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-10/82aeb3c2-56d4-8324-b6bf-42333537f65e.json",
       "missing": [
         {
@@ -462,11 +462,32 @@
           ],
           "description": "Operator lists diversions, cancelled and replacement stops both directions. Use operator source to check which direction before publishing reader-facing mapping. Distinct from Dec 13 Einstein-Brodetsky line 633 already in story.",
           "source": "https://www.kavim-t.com/passenger-information/traffic-updates/hadera-netanya-updates/update_14720804432"
+        },
+        {
+          "location": "Einstein/Brodetsky, Ramat Aviv",
+          "line": 171,
+          "from_local": "2026-12-13T22:00:00+02:00",
+          "until_local": "2026-12-14T05:00:00+02:00",
+          "toward_tlv": [
+            21460,
+            21385
+          ],
+          "toward_holon": [
+            21497,
+            21423
+          ],
+          "official_source": "https://www.superbus.co.il/inner.asp?page=news",
+          "source_ref": "turn717934846search2",
+          "original_publication_at": null,
+          "exact_desk_intake_at": null,
+          "writer_verified_by_local": "2026-12-10T20:05:29+02:00",
+          "blocker": "Existing update attempted by writer returned HTTP 409; production remains acknowledged v1, no queued edit. This is an existing-article edit block, not dispatch failure.",
+          "article_readback": "Current news card visible; writer verified missing detail in body. Independent canonical body fetch not returned by web tool in this cycle."
         }
       ],
-      "next_action": "News owner to add both verified service details to same article 197 and validate same live URL afterward. No new article or outbound notice.",
-      "latest_readback_evidence": "ops/tlvnet-stability/observations/2026-12-10/b7a88fbd-ca00-8324-80d9-7a8020a59a72.json",
-      "latest_writer_run_id": "7ad6d79b-780c-8330-b5a7-c2c9b0180aff",
+      "next_action": "News and existing Desk/platform owner should recover the authorized edit on article 197 and verify new body/photo in the same URL before Dec 13. Do not create a duplicate. Keep the dates and directions distinct from article 188 and previously logged Kavim items.",
+      "latest_readback_evidence": "ops/tlvnet-stability/observations/2026-12-10/836eb8f7-0ad8-8324-aa76-8defc49c09a7.json",
+      "latest_writer_run_id": "36863fa2-1c88-8330-ac03-3cd4b0fc9480",
       "owner_evidence_visibility": "The 18:00 writer summary still reports missing operator confirmation. Operator source URLs are stored in this existing entry; no receipt of the evidence by the owner confirmed. No new article or repeat alert."
     },
     {
@@ -475,15 +496,15 @@
       "recorded_local_date": "2026-12-10",
       "owner": "ISNET Desk intake operations",
       "status": "single_source_degraded_fallback_succeeded",
-      "last_observed_at": "2026-12-10T17:38:46Z",
+      "last_observed_at": "2026-12-10T18:43:39Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-10/7668f167-5948-8324-83b7-84b258617b9f.json",
       "last_success_local": "16:05:42",
-      "last_failure_local": "19:35:42",
+      "last_failure_local": "20:42:19",
       "http_status": 503,
-      "elapsed_at_failure_minutes": 210,
-      "scope": "Same isolated archive 503; municipal fallback and two local feeds returned 200 in same check.",
+      "elapsed_at_failure_minutes": 277,
+      "scope": "Previously reported 503 on direct archive. Dedicated municipal fallback and both local feeds returned 200 at 20:42:19. No broader gap confirmed.",
       "next_action": "Existing intake owner to recheck archive health and retain fallbacks. No bypass, code, schedule or permission change.",
-      "latest_readback_evidence": "ops/tlvnet-stability/observations/2026-12-10/b41ae088-e064-8324-b34f-dc486c45437e.json"
+      "latest_readback_evidence": "ops/tlvnet-stability/observations/2026-12-10/836eb8f7-0ad8-8324-aa76-8defc49c09a7.json"
     },
     {
       "item_key": "solidarity-cinematheque-9037",
@@ -559,7 +580,9 @@
       "blocker": "19:00 writer logged proposed update in Desk notes 13–14, but the NTA direct link could not be verified in writer's tool and no authorized existing record for editing this direct-route URL was identified. Controller got dated full official indexed text, direct web fetch was unavailable.",
       "writer_run_id": "ba087d1f-5c64-8330-88eb-4b0d28b998c0",
       "evidence": "ops/tlvnet-stability/observations/2026-12-10/b41ae088-e064-8324-b34f-dc486c45437e.json",
-      "next_action": "Existing news/site editor to update the same public URL before Friday morning and verify public readback. Put exact operator-backed details in service context. No competing duplicate or controller publication."
+      "next_action": "Existing news/site editor to update the same public URL before Friday morning and verify public readback. Put exact operator-backed details in service context. No competing duplicate or controller publication.",
+      "latest_readback_evidence": "ops/tlvnet-stability/observations/2026-12-10/836eb8f7-0ad8-8324-aa76-8defc49c09a7.json",
+      "last_observed_at": "2026-12-10T18:43:39Z"
     },
     {
       "item_key": "weekly-rain-summary-9608",
@@ -570,7 +593,33 @@
       "feed_report_local": "2026-12-10T19:33:02+02:00",
       "first_seen_local": "2026-12-10T19:35:42.453+02:00",
       "evidence": "ops/tlvnet-stability/observations/2026-12-10/b41ae088-e064-8324-b34f-dc486c45437e.json",
-      "next_action": "Confirm source and time window for any rainfall count and active or resolved locations with the city/Mei Avivim. Do not treat past interventions as current closures or an alert without a verified location and current status."
+      "next_action": "Confirm source and time window for any rainfall count and active or resolved locations with the city/Mei Avivim. Do not treat past interventions as current closures or an alert without a verified location and current status.",
+      "latest_readback_evidence": "ops/tlvnet-stability/observations/2026-12-10/836eb8f7-0ad8-8324-aa76-8defc49c09a7.json",
+      "last_observed_at": "2026-12-10T18:43:39Z"
+    },
+    {
+      "item_key": "levinsky-chelnov-superbus-dec10-dec13",
+      "status": "operator_confirmed_coverage_update_waiting_existing_editor",
+      "owner": "חדשות תל אביב — סריקה שעתית",
+      "owner_task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+      "recorded_local_date": "2026-12-10",
+      "last_observed_at": "2026-12-10T18:43:39Z",
+      "live": "https://tlvnet.com/news/levinsky-chelnov-savidor-night-works-20261206",
+      "sources": [
+        "https://www.superbus.co.il/inner.asp?page=news",
+        "https://bus.instasite.space/tel-aviv/stop/20102"
+      ],
+      "source_refs": [
+        "turn845235870search0",
+        "turn179988565search2",
+        "turn331808676view7"
+      ],
+      "first_publication_at": null,
+      "exact_desk_intake_at": null,
+      "writer_verified_by_local": "2026-12-10T20:05:29+02:00",
+      "delta": "Chlenov 22:00–05:00 on Dec 10: diversion on line 163 into Tel Aviv. Dec 13–17 second period: operator notice for lines 163 and 19; keep separate from the Allenby alert with its different line 19 direction and from La Guardia.",
+      "next_action": "News owner to check for an existing approved update and fill recurring nights and exact stops in the existing coverage; no second article or unsourced combined directions.",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-10/836eb8f7-0ad8-8324-aa76-8defc49c09a7.json"
     }
   ]
 }
