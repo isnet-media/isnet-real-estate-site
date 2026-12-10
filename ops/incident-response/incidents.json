@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T09:41:31Z",
+  "updated_at": "2026-12-10T10:42:56Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -17720,9 +17720,9 @@
     },
     {
       "id": "tlvnet-urgent-coverage-hamakpetza-poisoning-20261210",
-      "status": "open",
+      "status": "fixed_verified",
       "first_seen_at": "2026-12-10T09:41:31Z",
-      "last_seen_at": "2026-12-10T09:41:31Z",
+      "last_seen_at": "2026-12-10T10:42:56Z",
       "source_inbox": "ops/incident-response/inbox/20261210-tlvnet-park-hamakpetza-wire7260.json",
       "evidence": "ops/tlvnet-stability/observations/2026-12-10/b1972631-6d84-8328-9d5f-4ee80424b9fb.json",
       "owner": "Existing TLVNET news editor / אלדה נתנאל",
@@ -17732,7 +17732,11 @@
         7327
       ],
       "alert_sent": true,
-      "next_action": "Existing TLVNET news owner to document editorial decision and independently confirm current status with official source, avoid alarm or presenting suspected poisoning as proven. Close on matching canonical live coverage or documented valid rejection, not on queue acceptance."
+      "next_action": "No new alert for same wires unless a material development is verified.",
+      "resolved_at": "2026-12-10T10:42:56Z",
+      "resolution_evidence": "ops/tlvnet-stability/observations/2026-12-10/76ad17cc-9250-8324-9a88-1ae58e5db9ab.json",
+      "desk_article_id": 184,
+      "live_url": "https://tlvnet.com/news/%D7%97%D7%A9%D7%93-%D7%9C%D7%94%D7%A8%D7%A2%D7%9C%D7%AA-%D7%91%D7%A2%D7%9C%D7%99-%D7%97%D7%99%D7%99%D7%9D-%D7%91%D7%A4%D7%90%D7%A8%D7%A7-%D7%94%D7%9E%D7%A7%D7%A4%D7%A6%D7%94-%D7%94%D7%A2%D7%99%D7%A8%D7%99%D7%99%D7%94-%D7%A0%D7%99%D7%A7%D7%AA%D7%94-%D7%90%D7%AA-%D7%94%D7%A9%D7%98%D7%97-%D7%94%D7%91%D7%93%D7%99%D7%A7%D7%94-%D7%A0%D7%9E%D7%A9%D7%9B%D7%AA-184/"
     },
     {
       "id": "tlvnet-editorial-hero-variety-police-156-164",
@@ -17743,9 +17747,25 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-10/b1972631-6d84-8328-9d5f-4ee80424b9fb.json",
       "owner": "Existing TLVNET news editor",
       "publication_block": false
+    },
+    {
+      "id": "tlvnet-news-live-editorial-freshness-and-duplicate-20261210",
+      "status": "open",
+      "first_seen_at": "2026-12-10T10:42:56Z",
+      "last_seen_at": "2026-12-10T10:42:56Z",
+      "source_inbox": "ops/incident-response/inbox/20261210-tlvnet-news-183-185-editorial-readback.json",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-10/76ad17cc-9250-8324-9a88-1ae58e5db9ab.json",
+      "owner": "Existing TLVNET news editor",
+      "owner_task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+      "article_ids": [
+        183,
+        185
+      ],
+      "root_cause": "Verified editorial symptoms; failure location undetermined. 183 repeats 164 with stale relative dates, 185 was published after the earliest verified report from the previous afternoon with no new development in the live text.",
+      "next_action": "Owner verify event-key matching, timestamps and editorial handling. No change to publication state or schedule by controller."
     }
   ],
-  "last_review_runKey": "b1972631-6d84-8328-9d5f-4ee80424b9fb",
+  "last_review_runKey": "76ad17cc-9250-8324-9a88-1ae58e5db9ab",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
