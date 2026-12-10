@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T07:52:51Z",
+  "updated_at": "2026-12-10T08:40:29Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -17511,7 +17511,7 @@
     },
     {
       "id": "tlvnet-desk-claim-category-match",
-      "status": "awaiting_external_action",
+      "status": "mitigated",
       "classification": "publishing_claim_identity",
       "signature": "tel-aviv-check-free-claim-already-live-category-title",
       "root_cause": "Suspected category-page match in claim_story. Exact matching code and duplicate article identity not yet verified.",
@@ -17528,7 +17528,7 @@
         }
       ],
       "owner_issue": "https://github.com/isnet-media/isnet-desk/issues/413",
-      "next_action": "Compare check and claim against actual published article identity and URL, exclude nav/section pages, preserve real duplicate protection, verify against existing evidence or a non-publishing regression test.",
+      "next_action": "Original affected writers revalidate the pending work during their ordinary runs and capture the same-candidate check and claim results. Do not submit a replay or disable true duplicate protection.",
       "evidence": "ops/tlvnet-stability/observations/2026-12-09/3d32af63-ca80-832a-a4c5-7bb631f1dbbb.json",
       "latest_case": {
         "candidate": "maccabi-youth-sheriff-20261209",
@@ -17541,6 +17541,33 @@
         "source_inbox": "ops/incident-response/inbox/2026-12-09-sports-youth-false-live-b8a03b4d.json",
         "handoff": "https://github.com/isnet-media/isnet-desk/issues/413#issuecomment-7563528321",
         "controller_evidence": "ops/tlvnet-stability/observations/2026-12-09/4fb14516-9dc8-8326-a1ea-3ef1d413f768.json"
+      },
+      "latest_release_observation": {
+        "run_id": "a11f3bf4-51d8-8328-8475-b97841d76a52",
+        "runKey": "a11f3bf4-51d8-8328-8475-b97841d76a52",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-10T08:35:54.680322Z",
+        "scheduled_for": "2026-12-10T08:35:00Z",
+        "observed_at": "2026-12-10T08:40:29Z",
+        "policy_revision": 21,
+        "policy_checksum": "1b774826afe63157a6559d888243834b908a66368ae6065a15b8ae813670bee8",
+        "policy_read_at": "2026-12-10 08:36:32.179502+00",
+        "policy_version": "consolidation-20261208 + tlv-live-publication-20261210-v1",
+        "status": "verified_latest_updates_repair_and_current_publications_existing_173_and_culture_open",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-10/a11f3bf4-51d8-8328-8475-b97841d76a52.json",
+        "state": "release_reported_targeted_issue_open",
+        "release_pr": "https://github.com/isnet-media/isnet-desk/pull/441",
+        "commit": "d68f1daff02bf10175c8ff95df21251e1abbdf48",
+        "owner_release_evidence": "https://github.com/isnet-media/isnet-desk/issues/413#issuecomment-7579285248",
+        "reported_tests_passed": 385,
+        "successful_natural_postrelease_claim": {
+          "article": 180,
+          "claim_id": 44,
+          "claim_completed": true
+        },
+        "previously_affected_article_now_public": 181,
+        "independent_same_claim_pair_not_seen": true,
+        "do_not_close_before_affected_original_writer_readback": true
       }
     },
     {
@@ -17647,10 +17674,52 @@
         "readers": "169, 167 and 161 opened with body, loaded hero image and caption; existing articles were not republished.",
         "verification_scope": "Fresh public desktop browser plus server HTML and isolated end-to-end Worker. The browser viewport override did not apply; mobile visual verification remains separate."
       },
-      "prevention": "Retain build-time regression coverage and the hourly controller's revision 21 cross-check of scheduled run, Desk delivery and public presentation."
+      "prevention": "Retain build-time regression coverage and the hourly controller's revision 21 cross-check of scheduled run, Desk delivery and public presentation.",
+      "controller_independent_followup": {
+        "run_id": "a11f3bf4-51d8-8328-8475-b97841d76a52",
+        "runKey": "a11f3bf4-51d8-8328-8475-b97841d76a52",
+        "task_id": "Automation_9776808c73848191a9d748dd09315960",
+        "started_at": "2026-12-10T08:35:54.680322Z",
+        "scheduled_for": "2026-12-10T08:35:00Z",
+        "observed_at": "2026-12-10T08:40:29Z",
+        "policy_revision": 21,
+        "policy_checksum": "1b774826afe63157a6559d888243834b908a66368ae6065a15b8ae813670bee8",
+        "policy_read_at": "2026-12-10 08:36:32.179502+00",
+        "policy_version": "consolidation-20261208 + tlv-live-publication-20261210-v1",
+        "status": "verified_latest_updates_repair_and_current_publications_existing_173_and_culture_open",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-10/a11f3bf4-51d8-8328-8475-b97841d76a52.json",
+        "existing_incident": "tlvnet-sports-editorial-latest-list-stale-desk167-20261210",
+        "already_marked_fixed_verified_by_release_owner": true,
+        "independent_browser_observation": true,
+        "news_recent_ids": [
+          179,
+          169,
+          167
+        ],
+        "sports_recent_includes_167": true,
+        "bli_heshbon_recent_ids": [
+          179,
+          161,
+          144
+        ],
+        "homepage_lead_sample_id": 179,
+        "cache_limit": "Search renderer shows an older snapshot than live browser; observations here reflect browser.",
+        "mobile_not_checked": true
+      }
+    },
+    {
+      "id": "tlvnet-desk-credit-doubled-181-20261210",
+      "status": "open",
+      "root_cause": "Not established. Public caption duplicates the same photographer credit.",
+      "first_seen_at": "2026-12-10T08:40:29Z",
+      "last_seen_at": "2026-12-10T08:40:29Z",
+      "source_inbox": "ops/incident-response/inbox/20261210-tlvnet-desk181-duplicate-flash90-credit.json",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-10/a11f3bf4-51d8-8328-8475-b97841d76a52.json",
+      "owner": "Existing TLVNET display and article owner",
+      "public_url": "https://tlvnet.com/inside/%D7%91%D7%AA%D7%9C-%D7%90%D7%91%D7%99%D7%91-%D7%A9%D7%9C-%D7%94%D7%9E%D7%92%D7%93%D7%9C%D7%99%D7%9D-%D7%94%D7%A2%D7%AA%D7%99%D7%93-%D7%9E%D7%AA%D7%97%D7%99%D7%9C-%D7%93%D7%95%D7%95%D7%A7%D7%90-%D7%91%D7%A1%D7%A4%D7%97-%D7%A9%D7%9C-%D7%AA%D7%A2%D7%95%D7%93%D7%AA-%D7%94%D7%96%D7%94%D7%95%D7%AA-181/"
     }
   ],
-  "last_review_runKey": "67b103b3-e524-8328-91eb-b06864fcd0c6",
+  "last_review_runKey": "a11f3bf4-51d8-8328-8475-b97841d76a52",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
