@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T07:39:36Z",
+  "updated_at": "2026-12-10T07:52:51Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -17569,7 +17569,7 @@
     },
     {
       "id": "tlvnet-sports-editorial-latest-list-stale-desk167-20261210",
-      "status": "open",
+      "status": "fixed_verified",
       "surface": "https://tlvnet.com/news/sports",
       "article_url": "https://tlvnet.com/news/sports/%D7%94%D7%A4%D7%95%D7%A2%D7%9C-%D7%97%D7%95%D7%96%D7%A8%D7%AA-%D7%9C%D7%99%D7%95%D7%A8%D7%95%D7%9C%D7%99%D7%92-%D7%91%D7%A1%D7%95%D7%A4%D7%99%D7%94-%D7%95%D7%99%D7%9C%D7%A8%D7%91%D7%90%D7%9F-%D7%9E%D7%97%D7%9B%D7%94-%D7%90%D7%97%D7%A8%D7%99-%D7%94%D7%94%D7%A4%D7%A1%D7%93-%D7%91%D7%90%D7%99%D7%9C%D7%AA-167",
       "desk_id": 167,
@@ -17581,13 +17581,13 @@
       "section_recent_updates_has_desk_167": false,
       "scope": "Public HTML inspection. Main section's explicit recent-updates list has older entries although upper recent cards and the canonical article are available. Current source for each list, whether separation is intentional, and viewport-specific rendering not established.",
       "owner": "Existing TLVNET site/section render owner",
-      "next_action": "Existing TLVNET site owner: reconcile the latest-updates display separately from upper cards across news, sport and Bli Heshbon. Check the Bli Heshbon home block separately, preserving editorial pins/overrides. Verify canonical identity, order, deduplication, and displayed results in desktop and mobile. Do not replay any live article. Shared root not yet verified.",
+      "next_action": "No republish needed. Existing controller must alert on recurrence only, confirm live list order and compare mobile layout at an actual narrow viewport.",
       "handoff": "ops/incident-response/inbox/tlvnet-sports-editorial-latest-list-stale-desk167-20261210.json",
       "source_inbox": "ops/incident-response/inbox/tlvnet-sports-editorial-latest-list-stale-desk167-20261210.json",
       "first_seen_at": "2026-12-09T22:39:23Z",
       "last_seen_at": "2026-12-10T07:39:36Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-09/edd823a2-af44-8322-b634-bd58941d4144.json",
-      "root_cause": "Not established. Two independently displayed article lists on the same public page differ in freshness.",
+      "root_cause": "The main latest-updates timeline was static and did not merge confirmed live Desk articles. The home lead rejected encoded Hebrew story paths, and the investigations archive did not read live Desk stories.",
       "latest_scope_expansion": {
         "observed_at": "2026-12-10T06:37:33Z",
         "evidence": "ops/tlvnet-stability/observations/2026-12-10/3bdced02-13d4-8328-849a-b504c00fd297.json",
@@ -17615,7 +17615,39 @@
           "home_section_sample_161_and_144_absent": true,
           "scope_limit": "HTML sample; no editorial pin intent established; no desktop/mobile visual verification."
         }
-      }
+      },
+      "fixed_verified_at": "2026-12-10T07:52:51Z",
+      "change": "Version 901 merges live and source articles in the timelines with canonical URL deduplication, recognizes encoded Hebrew paths, and refreshes the investigation archive without overriding the existing manual lead policy.",
+      "regression": [
+        "Full Sites build and foundation release checks passed",
+        "Publication discovery, home lead policy and home publication ordering tests passed",
+        "Built Worker smoke passed with disposable D1 data, covering Desk and direct articles together, encoded Hebrew routes, no duplicate home lead and valid reader body and image reference"
+      ],
+      "public_proof": {
+        "deployment_id": "appgdep_6b1a598c226c81919bffaaeccbfe1338",
+        "source_commit": "e7219d69bbc326f4a01742a8a3ca399209576486",
+        "version": 901,
+        "news_timeline": {
+          "url": "https://tlvnet.com/news/",
+          "first_desk_id": 169
+        },
+        "sports_timeline": {
+          "url": "https://tlvnet.com/news/sports",
+          "first_desk_id": 167
+        },
+        "investigations_timeline": {
+          "url": "https://tlvnet.com/news/bli-heshbon",
+          "first_desk_id": 161
+        },
+        "home": {
+          "url": "https://tlvnet.com/",
+          "lead_desk_id": 161,
+          "archive_contains_desk_id": 144
+        },
+        "readers": "169, 167 and 161 opened with body, loaded hero image and caption; existing articles were not republished.",
+        "verification_scope": "Fresh public desktop browser plus server HTML and isolated end-to-end Worker. The browser viewport override did not apply; mobile visual verification remains separate."
+      },
+      "prevention": "Retain build-time regression coverage and the hourly controller's revision 21 cross-check of scheduled run, Desk delivery and public presentation."
     }
   ],
   "last_review_runKey": "67b103b3-e524-8328-91eb-b06864fcd0c6",
