@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T06:37:33Z",
+  "updated_at": "2026-12-10T07:39:36Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -17581,11 +17581,11 @@
       "section_recent_updates_has_desk_167": false,
       "scope": "Public HTML inspection. Main section's explicit recent-updates list has older entries although upper recent cards and the canonical article are available. Current source for each list, whether separation is intentional, and viewport-specific rendering not established.",
       "owner": "Existing TLVNET site/section render owner",
-      "next_action": "Trace the section recent-updates list separately from upper recent cards. Verify whether it intentionally excludes Desk items. If not, reconcile the existing feeds by canonical article identity and verify order and duplicates on desktop and mobile; do not replay article 167 or alter editorial leads as a test.",
+      "next_action": "Existing TLVNET site owner: reconcile the latest-updates display separately from upper cards across news, sport and Bli Heshbon. Check the Bli Heshbon home block separately, preserving editorial pins/overrides. Verify canonical identity, order, deduplication, and displayed results in desktop and mobile. Do not replay any live article. Shared root not yet verified.",
       "handoff": "ops/incident-response/inbox/tlvnet-sports-editorial-latest-list-stale-desk167-20261210.json",
       "source_inbox": "ops/incident-response/inbox/tlvnet-sports-editorial-latest-list-stale-desk167-20261210.json",
       "first_seen_at": "2026-12-09T22:39:23Z",
-      "last_seen_at": "2026-12-10T06:37:33Z",
+      "last_seen_at": "2026-12-10T07:39:36Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-09/edd823a2-af44-8322-b634-bd58941d4144.json",
       "root_cause": "Not established. Two independently displayed article lists on the same public page differ in freshness.",
       "latest_scope_expansion": {
@@ -17599,10 +17599,26 @@
         "sports_latest_visible_unchanged": "06.12 09:11",
         "interpretation": "Similar display discrepancy independently observed in news and sports; shared code/root cause not established.",
         "next_action": "Check both sports and news templates/feed inputs in the existing render follow-up; verify article ordering, no duplicates, and distinguish expected editorial curation from lists labelled recent. No article replay."
+      },
+      "additional_verified_surfaces": {
+        "bli_heshbon": {
+          "observed_at": "2026-12-10T07:39:36Z",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-10/67b103b3-e524-8328-91eb-b06864fcd0c6.json",
+          "url": "https://tlvnet.com/news/bli-heshbon",
+          "article_id": 161,
+          "article_url": "https://tlvnet.com/news/%D7%9E%D7%94-%D7%99%D7%A7%D7%A8%D7%94-%D7%9C%D7%93%D7%95%D7%9B%D7%9F-%D7%9B%D7%A9%D7%94%D7%A8%D7%97%D7%95%D7%91-%D7%99%D7%99%D7%A1%D7%92%D7%A8-%D7%A9%D7%95%D7%A7-%D7%94%D7%9B%D7%A8%D7%9E%D7%9C-%D7%A2%D7%93%D7%99%D7%99%D7%9F-%D7%9E%D7%AA%D7%A0%D7%94%D7%9C-%D7%91%D7%A9%D7%A0%D7%99-%D7%9C%D7%95%D7%97%D7%95%D7%AA-%D7%96%D7%9E%D7%A0%D7%99%D7%9D-161/",
+          "owner_run_id": "35c191e1-a91c-8322-a5fc-401a1d1a19b6",
+          "public_title_body_hero_markup_and_credit": true,
+          "upper_cards_161_and_144": true,
+          "recent_updates_first_visible": "02.12 · 14:40",
+          "recent_updates_includes_161": false,
+          "home_section_sample_161_and_144_absent": true,
+          "scope_limit": "HTML sample; no editorial pin intent established; no desktop/mobile visual verification."
+        }
       }
     }
   ],
-  "last_review_runKey": "3bdced02-13d4-8328-849a-b504c00fd297",
+  "last_review_runKey": "67b103b3-e524-8328-91eb-b06864fcd0c6",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
