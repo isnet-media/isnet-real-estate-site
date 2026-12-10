@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 
 JAFFA_URL='https://www.jaffacinema.com/'
 
-def collect_jaffa(html=None, now=None):
+def collect_jaffa(html=None, now=None, screening_titles=None):
     now=now or datetime.datetime.now(ZoneInfo('Asia/Jerusalem'))
     stamp=now.isoformat()
     if html is None:
@@ -22,9 +22,21 @@ def collect_jaffa(html=None, now=None):
         if not title:continue
         sessions=[];schedule={};src=None
         for a in card.select('a.jaffa-movie-card__screening[href]'):
-            u=a['href'];dm=re.search(r'/calendar/(\d{2})-(\d{2})-(\d{4})-(\d{2})(\d{2})-',u)
+            u=a['href']
+            # Calendar slugs are retained after rescheduling and new bookings
+            # also use numeric URLs. Read the actual dated page title.
+            if screening_titles is None:
+                detail=requests.get(u,timeout=20);detail.raise_for_status()
+                page=BeautifulSoup(detail.text,'html.parser')
+                dated_title=page.title.get_text(' ',strip=True) if page.title else ''
+            else:
+                dated_title=screening_titles.get(u,'')
+            dm=re.search(r'(\d{2})/(\d{2})/(\d{4})\s+(\d{2}):(\d{2})',dated_title)
             if not dm:continue
             day=f'{dm[3]}-{dm[2]}-{dm[1]}';time=f'{dm[4]}:{dm[5]}'
+            label=re.search(r'(\d{1,2})/(\d{1,2}).*?(\d{2}):(\d{2})',a.get_text(' ',strip=True))
+            if label and tuple(map(int,label.groups())) != tuple(map(int,(dm[1],dm[2],dm[4],dm[5]))):
+                continue
             when=datetime.datetime.fromisoformat(day+'T'+time).replace(tzinfo=ZoneInfo('Asia/Jerusalem'))
             if when<=now:continue
             src=src or u;schedule.setdefault(day,[]).append(time)
