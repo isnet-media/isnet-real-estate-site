@@ -140,8 +140,8 @@
     }
   ],
   "contact": "No mail or external referral. Existing internal owner routes only.",
-  "last_observed_at": "2026-12-10T15:39:53Z",
-  "last_evidence": "ops/tlvnet-stability/observations/2026-12-10/7668f167-5948-8324-83b7-84b258617b9f.json",
+  "last_observed_at": "2026-12-10T16:39:02Z",
+  "last_evidence": "ops/tlvnet-stability/observations/2026-12-10/b7a88fbd-ca00-8324-80d9-7a8020a59a72.json",
   "followup": [
     {
       "item": "Separate overnight 13-line service change",
@@ -154,7 +154,7 @@
         "feed_published_at": "2026-12-10 08:19:54+00"
       },
       "owner_task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
-      "last_observed_at": "2026-12-10T15:39:53Z",
+      "last_observed_at": "2026-12-10T16:39:02Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-10/7668f167-5948-8324-83b7-84b258617b9f.json",
       "owner": "חדשות תל אביב — סריקה שעתית",
       "owner_run_id": "b19b32ae-9760-8330-a5de-e22658347324",
@@ -178,7 +178,11 @@
       },
       "public_readback": "Article body/800×533 hero and news listing confirmed; line 171 absent. Related existing line 126 has some of the same stops but does not cover line 171.",
       "blocker": "Writer reports HTTP 409 on direct edit of existing article. No new version in production and no evidence of queued version; edit-path blockage, not failed delivery or missing base story.",
-      "next_action": "Existing news owner and Desk/platform owner should make one authorized update to article 188 before 22:00 and verify v2 on the same URL. If blocked, retain evidence in this same item; no duplicate article or controller retry."
+      "next_action": "Existing news owner and Desk/platform owner should make one authorized update to article 188 before 22:00 and verify v2 on the same URL. If blocked, retain evidence in this same item; no duplicate article or controller retry.",
+      "latest_readback_evidence": "ops/tlvnet-stability/observations/2026-12-10/b7a88fbd-ca00-8324-80d9-7a8020a59a72.json",
+      "latest_writer_run_id": "7ad6d79b-780c-8330-b5a7-c2c9b0180aff",
+      "readback": "Article 188 public body and 800px hero present. No 171 and version remains 1; the latest writer reported the same 409, with no update-version queue evidence.",
+      "writer_journal": "ops/incident-response/inbox/20261210-tlv-news-1800-coverage.json"
     },
     {
       "item": "Carlebach segregated cycle link opening",
@@ -436,7 +440,7 @@
         8545,
         8581
       ],
-      "last_observed_at": "2026-12-10T14:41:44Z",
+      "last_observed_at": "2026-12-10T16:39:02Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-10/82aeb3c2-56d4-8324-b6bf-42333537f65e.json",
       "missing": [
         {
@@ -460,7 +464,10 @@
           "source": "https://www.kavim-t.com/passenger-information/traffic-updates/hadera-netanya-updates/update_14720804432"
         }
       ],
-      "next_action": "News owner to add both verified service details to same article 197 and validate same live URL afterward. No new article or outbound notice."
+      "next_action": "News owner to add both verified service details to same article 197 and validate same live URL afterward. No new article or outbound notice.",
+      "latest_readback_evidence": "ops/tlvnet-stability/observations/2026-12-10/b7a88fbd-ca00-8324-80d9-7a8020a59a72.json",
+      "latest_writer_run_id": "7ad6d79b-780c-8330-b5a7-c2c9b0180aff",
+      "owner_evidence_visibility": "The 18:00 writer summary still reports missing operator confirmation. Operator source URLs are stored in this existing entry; no receipt of the evidence by the owner confirmed. No new article or repeat alert."
     },
     {
       "item_key": "municipal-source-56-direct-archive",
@@ -468,14 +475,15 @@
       "recorded_local_date": "2026-12-10",
       "owner": "ISNET Desk intake operations",
       "status": "single_source_degraded_fallback_succeeded",
-      "last_observed_at": "2026-12-10T15:39:53Z",
+      "last_observed_at": "2026-12-10T16:39:02Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-10/7668f167-5948-8324-83b7-84b258617b9f.json",
       "last_success_local": "16:05:42",
-      "last_failure_local": "17:35:42",
+      "last_failure_local": "18:35:42",
       "http_status": 503,
-      "elapsed_at_failure_minutes": 90,
-      "scope": "Direct city archive only; alternative municipal discovery #47 and local #55/#58 succeeded at 17:35:42. No site-wide intake gap. Independent official public city announcements channel used.",
-      "next_action": "Existing intake owner to recheck archive health and retain fallbacks. No bypass, code, schedule or permission change."
+      "elapsed_at_failure_minutes": 150,
+      "scope": "Same single archive source failing HTTP 503; municipal fallback #47 and local #55/#58 returned 200 at 18:35:42; no broader outage.",
+      "next_action": "Existing intake owner to recheck archive health and retain fallbacks. No bypass, code, schedule or permission change.",
+      "latest_readback_evidence": "ops/tlvnet-stability/observations/2026-12-10/b7a88fbd-ca00-8324-80d9-7a8020a59a72.json"
     },
     {
       "item_key": "solidarity-cinematheque-9037",
@@ -490,7 +498,10 @@
       "dates_local": "2026-12-10 to 2026-12-19",
       "first_report_qualification": "Festival publicly announced weeks before Dec 10; this afternoon's wire is a reminder, not new announcement.",
       "evidence": "ops/tlvnet-stability/observations/2026-12-10/7668f167-5948-8324-83b7-84b258617b9f.json",
-      "next_action": "Owner already in ordinary run. Check live festival/individual event cards first; sampled guide front and site search did not find exact festival, not proof no card exists. Add only genuinely missing future service details via same guide route; no parallel news. Recheck practical dates and tickets."
+      "next_action": "Owner already in ordinary run. Check live festival/individual event cards first; sampled guide front and site search did not find exact festival, not proof no card exists. Add only genuinely missing future service details via same guide route; no parallel news. Recheck practical dates and tickets.",
+      "latest_readback_evidence": "ops/tlvnet-stability/observations/2026-12-10/b7a88fbd-ca00-8324-80d9-7a8020a59a72.json",
+      "last_observed_at": "2026-12-10T16:39:02Z",
+      "owner_scope": "Ordinary guide run completed with four specific event leads; festival was not listed as handled. No matching exact card in sample; owner to cross-check future screening cards without re-adding covered ones."
     },
     {
       "item_key": "bnei-yehuda-tribute-8987",
@@ -515,6 +526,20 @@
       "live": "https://tlvnet.com/inside/%D7%91%D7%AA%D7%9C-%D7%90%D7%91%D7%99%D7%91-%D7%A9%D7%9C-%D7%94%D7%9E%D7%92%D7%93%D7%9C%D7%99%D7%9D-%D7%94%D7%A2%D7%AA%D7%99%D7%93-%D7%9E%D7%AA%D7%97%D7%99%D7%9C-%D7%93%D7%95%D7%95%D7%A7%D7%90-%D7%91%D7%A1%D7%A4%D7%97-%D7%A9%D7%9C-%D7%AA%D7%A2%D7%95%D7%93%D7%AA-%D7%94%D7%96%D7%94%D7%95%D7%AA-181/",
       "evidence": "ops/tlvnet-stability/observations/2026-12-10/7668f167-5948-8324-83b7-84b258617b9f.json",
       "verified": "Public body confirms opening 13 December, close 14 January and eligibility desk details; hero 800px wide; home lead link. Keep same coverage and no duplicate."
+    },
+    {
+      "item_key": "solstars-snakes-9348",
+      "wire": 9348,
+      "owner": "חדשות תל אביב — סריקה שעתית",
+      "recorded_local_date": "2026-12-10",
+      "event_local": "2026-12-09, backstage; exact minute unknown",
+      "first_full_report_observed_local": "2026-12-09T20:24:00+02:00 (mako; prior short date known, exact minute not verified)",
+      "feed_copy_local": "2026-12-10T12:15:54+02:00",
+      "first_desk_seen_local": "2026-12-10T18:22:19+02:00",
+      "status": "not_for_breaking_no_ongoing_hazard_or_new_development",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-10/b7a88fbd-ca00-8324-80d9-7a8020a59a72.json",
+      "source": "https://www.mako.co.il/makoz-news/Article-0f539cad40c52a1026.htm",
+      "reason": "Show producer says all three already recovered by catcher on Dec 9. Today's local repost does not establish new incident, safety warning or actual ongoing interruption."
     }
   ]
 }
