@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T11:41:21Z",
+  "updated_at": "2026-12-10T12:39:27Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -17752,7 +17752,7 @@
       "id": "tlvnet-news-live-editorial-freshness-and-duplicate-20261210",
       "status": "open",
       "first_seen_at": "2026-12-10T10:42:56Z",
-      "last_seen_at": "2026-12-10T11:41:21Z",
+      "last_seen_at": "2026-12-10T12:39:27Z",
       "source_inbox": "ops/incident-response/inbox/20261210-tlvnet-news-183-185-editorial-readback.json",
       "evidence": "ops/tlvnet-stability/observations/2026-12-10/76ad17cc-9250-8324-9a88-1ae58e5db9ab.json",
       "owner": "Existing TLVNET news editor",
@@ -17764,11 +17764,18 @@
       ],
       "root_cause": "Verified editorial symptoms; failure location undetermined. 183 repeats 164 with stale relative dates, 185 was published after the earliest verified report from the previous afternoon with no new development in the live text.",
       "next_action": "Owner verify event-key matching, timestamps and editorial handling. No change to publication state or schedule by controller.",
-      "last_evidence": "ops/tlvnet-stability/observations/2026-12-10/1d736e0b-ee34-8324-8cd9-1a2f86f5ddc5.json",
-      "latest_finding": "Article 190 dates the same Dec 9 rescue as Dec 10. Confirmed prior dated texts match the street, 07:32 dispatch, receiving hospital and situation. Delivery ACK and independent full public readback verified. Correct in the existing record, no duplicate."
+      "last_evidence": "ops/tlvnet-stability/observations/2026-12-10/48236a4e-6a2c-8324-98fb-70fe27cc1de1.json",
+      "latest_finding": "Article 190 correction verified in public body and editorial notice, same live URL; 183 and 185 are unchanged open findings.",
+      "resolved_article_ids": [
+        190
+      ],
+      "remaining_open_article_ids": [
+        183,
+        185
+      ]
     }
   ],
-  "last_review_runKey": "1d736e0b-ee34-8324-8cd9-1a2f86f5ddc5",
+  "last_review_runKey": "48236a4e-6a2c-8324-98fb-70fe27cc1de1",
   "external_source_checkpoints": [
     {
       "signature": "classes/source-detail-read/web-retrieval-unavailable",
