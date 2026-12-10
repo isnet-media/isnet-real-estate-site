@@ -140,12 +140,12 @@
     }
   ],
   "contact": "No mail or external referral. Existing internal owner routes only.",
-  "last_observed_at": "2026-12-10T14:41:44Z",
-  "last_evidence": "ops/tlvnet-stability/observations/2026-12-10/82aeb3c2-56d4-8324-b6bf-42333537f65e.json",
+  "last_observed_at": "2026-12-10T15:39:53Z",
+  "last_evidence": "ops/tlvnet-stability/observations/2026-12-10/7668f167-5948-8324-83b7-84b258617b9f.json",
   "followup": [
     {
       "item": "Separate overnight 13-line service change",
-      "status": "published_verified",
+      "status": "base_article_live_time_sensitive_line_171_update_blocked",
       "live": "https://tlvnet.com/news/%D7%94%D7%9C%D7%99%D7%9C%D7%94-%D7%AA%D7%97%D7%A0%D7%95%D7%AA-%D7%90%D7%95%D7%98%D7%95%D7%91%D7%95%D7%A1-%D7%99%D7%95%D7%A2%D7%AA%D7%A7%D7%95-%D7%91%D7%A8%D7%9E%D7%AA-%D7%90%D7%91%D7%99%D7%91-%D7%95%D7%91%D7%91%D7%9F-%D7%99%D7%94%D7%95%D7%93%D7%94-188/",
       "desk_incident": 4,
       "source_record": {
@@ -153,7 +153,32 @@
         "first_seen_at": "2026-12-10 08:35:42.247+00",
         "feed_published_at": "2026-12-10 08:19:54+00"
       },
-      "owner_task_id": "Automation_b3345c399b988191a1ba9848e3e3668b"
+      "owner_task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+      "last_observed_at": "2026-12-10T15:39:53Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-10/7668f167-5948-8324-83b7-84b258617b9f.json",
+      "owner": "חדשות תל אביב — סריקה שעתית",
+      "owner_run_id": "b19b32ae-9760-8330-a5de-e22658347324",
+      "existing_article_version": 1,
+      "new_service": {
+        "line": 171,
+        "site": "Einstein/Brodetsky, Ramat Aviv",
+        "starts_local": "2026-12-10T22:00:00+02:00",
+        "ends_local": "2026-12-11T05:00:00+02:00",
+        "source": "https://superbus.co.il/inner.asp?item=6007&page=news",
+        "towards_tel_aviv": [
+          21460,
+          21385
+        ],
+        "towards_holon": [
+          21497,
+          21423
+        ],
+        "first_original_report_minute": null,
+        "writer_had_notice_by_local": "2026-12-10T17:03:14+02:00"
+      },
+      "public_readback": "Article body/800×533 hero and news listing confirmed; line 171 absent. Related existing line 126 has some of the same stops but does not cover line 171.",
+      "blocker": "Writer reports HTTP 409 on direct edit of existing article. No new version in production and no evidence of queued version; edit-path blockage, not failed delivery or missing base story.",
+      "next_action": "Existing news owner and Desk/platform owner should make one authorized update to article 188 before 22:00 and verify v2 on the same URL. If blocked, retain evidence in this same item; no duplicate article or controller retry."
     },
     {
       "item": "Carlebach segregated cycle link opening",
@@ -359,7 +384,7 @@
         }
       ],
       "next_action": "Coverage complete; no new alert that coverage is missing. Desk operations owner: reconcile same incident #5 with article 199 and existing source verdicts, verify closure without rewriting classifications. No Desk changes made by controller.",
-      "last_observed_at": "2026-12-10T14:41:44Z",
+      "last_observed_at": "2026-12-10T15:39:53Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-10/82aeb3c2-56d4-8324-b6bf-42333537f65e.json",
       "desk_incident": {
         "id": 5,
@@ -377,7 +402,8 @@
       "live": "https://tlvnet.com/news/real-estate/544-%D7%93%D7%99%D7%A8%D7%95%D7%AA-%D7%97%D7%93%D7%A9%D7%95%D7%AA-%D7%A0%D7%9E%D7%9B%D7%A8%D7%95-%D7%91%D7%AA%D7%9C-%D7%90%D7%91%D7%99%D7%91-%D7%91%D7%A9%D7%9C%D7%95%D7%A9%D7%94-%D7%97%D7%95%D7%93%D7%A9%D7%99%D7%9D-%D7%99%D7%A8%D7%99%D7%93%D7%94-%D7%A9%D7%9C-55-4-199/",
       "published_at": "2026-12-10 14:20:58.508+00",
       "owner_run_id": "7eda0e5d-573c-8327-969f-6c8aea720a6b",
-      "coverage_decision": "Publish verified by property owner and independent live readback. Exact matching source reports corroborate city not district, and comparing Aug-Oct with May-Jul. Raw 8250/8401/8528 have duplicate verdict linking 199 while site-3 monitor incident 5 still open and resolution null."
+      "coverage_decision": "Publish verified by property owner and independent live readback. Exact matching source reports corroborate city not district, and comparing Aug-Oct with May-Jul. Raw 8250/8401/8528 have duplicate verdict linking 199 while site-3 monitor incident 5 still open and resolution null.",
+      "monitor_recheck": "Incident 5 unchanged and open although coverage independently verified earlier. No repeat alert."
     },
     {
       "item_key": "teddy-rail-8418",
@@ -435,6 +461,60 @@
         }
       ],
       "next_action": "News owner to add both verified service details to same article 197 and validate same live URL afterward. No new article or outbound notice."
+    },
+    {
+      "item_key": "municipal-source-56-direct-archive",
+      "site": "tel-aviv",
+      "recorded_local_date": "2026-12-10",
+      "owner": "ISNET Desk intake operations",
+      "status": "single_source_degraded_fallback_succeeded",
+      "last_observed_at": "2026-12-10T15:39:53Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-10/7668f167-5948-8324-83b7-84b258617b9f.json",
+      "last_success_local": "16:05:42",
+      "last_failure_local": "17:35:42",
+      "http_status": 503,
+      "elapsed_at_failure_minutes": 90,
+      "scope": "Direct city archive only; alternative municipal discovery #47 and local #55/#58 succeeded at 17:35:42. No site-wide intake gap. Independent official public city announcements channel used.",
+      "next_action": "Existing intake owner to recheck archive health and retain fallbacks. No bypass, code, schedule or permission change."
+    },
+    {
+      "item_key": "solidarity-cinematheque-9037",
+      "recorded_local_date": "2026-12-10",
+      "wire": 9037,
+      "feed_report_at": "2026-12-10 15:00:32+00",
+      "desk_ingested_at": "2026-12-10 15:05:42.305+00",
+      "owner": "מה עושים בעיר — מדריכי הרשת",
+      "owner_task_id": "Automation_f54c7428b898819199ebd8595d71aa14",
+      "status": "upcoming_service_verified_existing_guide_check_pending",
+      "source": "https://www.cinema.co.il/solidarity2026/",
+      "dates_local": "2026-12-10 to 2026-12-19",
+      "first_report_qualification": "Festival publicly announced weeks before Dec 10; this afternoon's wire is a reminder, not new announcement.",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-10/7668f167-5948-8324-83b7-84b258617b9f.json",
+      "next_action": "Owner already in ordinary run. Check live festival/individual event cards first; sampled guide front and site search did not find exact festival, not proof no card exists. Add only genuinely missing future service details via same guide route; no parallel news. Recheck practical dates and tickets."
+    },
+    {
+      "item_key": "bnei-yehuda-tribute-8987",
+      "recorded_local_date": "2026-12-10",
+      "wire": 8987,
+      "feed_report_at": "2026-12-10 14:36:49+00",
+      "desk_ingested_at": "2026-12-10 14:42:19.307+00",
+      "owner": "ספורט — תל אביב",
+      "owner_task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
+      "status": "match_verified_tribute_still_unconfirmed",
+      "source": "https://bneiyehuda.co.il/",
+      "event_local": "2026-12-14T19:00:00+02:00",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-10/7668f167-5948-8324-83b7-84b258617b9f.json",
+      "next_action": "Official club confirms match/date/venue, not tribute on inspected page. Sports to verify ceremony and existing coverage only."
+    },
+    {
+      "item_key": "neighborhood-scholarship-4236-181",
+      "owner": "חדשות תל אביב — סריקה שעתית / existing City Inside publisher",
+      "wire": 4236,
+      "status": "already_covered_live_no_parallel_draft",
+      "article_id": 181,
+      "live": "https://tlvnet.com/inside/%D7%91%D7%AA%D7%9C-%D7%90%D7%91%D7%99%D7%91-%D7%A9%D7%9C-%D7%94%D7%9E%D7%92%D7%93%D7%9C%D7%99%D7%9D-%D7%94%D7%A2%D7%AA%D7%99%D7%93-%D7%9E%D7%AA%D7%97%D7%99%D7%9C-%D7%93%D7%95%D7%95%D7%A7%D7%90-%D7%91%D7%A1%D7%A4%D7%97-%D7%A9%D7%9C-%D7%AA%D7%A2%D7%95%D7%93%D7%AA-%D7%94%D7%96%D7%94%D7%95%D7%AA-181/",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-10/7668f167-5948-8324-83b7-84b258617b9f.json",
+      "verified": "Public body confirms opening 13 December, close 14 January and eligibility desk details; hero 800px wide; home lead link. Keep same coverage and no duplicate."
     }
   ]
 }
