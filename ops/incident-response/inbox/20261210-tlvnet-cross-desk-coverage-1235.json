@@ -140,8 +140,8 @@
     }
   ],
   "contact": "No mail or external referral. Existing internal owner routes only.",
-  "last_observed_at": "2026-12-10T16:39:02Z",
-  "last_evidence": "ops/tlvnet-stability/observations/2026-12-10/b7a88fbd-ca00-8324-80d9-7a8020a59a72.json",
+  "last_observed_at": "2026-12-10T17:38:46Z",
+  "last_evidence": "ops/tlvnet-stability/observations/2026-12-10/b41ae088-e064-8324-b34f-dc486c45437e.json",
   "followup": [
     {
       "item": "Separate overnight 13-line service change",
@@ -154,7 +154,7 @@
         "feed_published_at": "2026-12-10 08:19:54+00"
       },
       "owner_task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
-      "last_observed_at": "2026-12-10T16:39:02Z",
+      "last_observed_at": "2026-12-10T17:38:46Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-10/7668f167-5948-8324-83b7-84b258617b9f.json",
       "owner": "חדשות תל אביב — סריקה שעתית",
       "owner_run_id": "b19b32ae-9760-8330-a5de-e22658347324",
@@ -179,9 +179,9 @@
       "public_readback": "Article body/800×533 hero and news listing confirmed; line 171 absent. Related existing line 126 has some of the same stops but does not cover line 171.",
       "blocker": "Writer reports HTTP 409 on direct edit of existing article. No new version in production and no evidence of queued version; edit-path blockage, not failed delivery or missing base story.",
       "next_action": "Existing news owner and Desk/platform owner should make one authorized update to article 188 before 22:00 and verify v2 on the same URL. If blocked, retain evidence in this same item; no duplicate article or controller retry.",
-      "latest_readback_evidence": "ops/tlvnet-stability/observations/2026-12-10/b7a88fbd-ca00-8324-80d9-7a8020a59a72.json",
-      "latest_writer_run_id": "7ad6d79b-780c-8330-b5a7-c2c9b0180aff",
-      "readback": "Article 188 public body and 800px hero present. No 171 and version remains 1; the latest writer reported the same 409, with no update-version queue evidence.",
+      "latest_readback_evidence": "ops/tlvnet-stability/observations/2026-12-10/b41ae088-e064-8324-b34f-dc486c45437e.json",
+      "latest_writer_run_id": "ba087d1f-5c64-8330-88eb-4b0d28b998c0",
+      "readback": "Same published v1 and prior HTTP409. No queued v2. Latest writer did not report a changed blocker or verified public update, no duplicate escalation.",
       "writer_journal": "ops/incident-response/inbox/20261210-tlv-news-1800-coverage.json"
     },
     {
@@ -475,15 +475,15 @@
       "recorded_local_date": "2026-12-10",
       "owner": "ISNET Desk intake operations",
       "status": "single_source_degraded_fallback_succeeded",
-      "last_observed_at": "2026-12-10T16:39:02Z",
+      "last_observed_at": "2026-12-10T17:38:46Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-10/7668f167-5948-8324-83b7-84b258617b9f.json",
       "last_success_local": "16:05:42",
-      "last_failure_local": "18:35:42",
+      "last_failure_local": "19:35:42",
       "http_status": 503,
-      "elapsed_at_failure_minutes": 150,
-      "scope": "Same single archive source failing HTTP 503; municipal fallback #47 and local #55/#58 returned 200 at 18:35:42; no broader outage.",
+      "elapsed_at_failure_minutes": 210,
+      "scope": "Same isolated archive 503; municipal fallback and two local feeds returned 200 in same check.",
       "next_action": "Existing intake owner to recheck archive health and retain fallbacks. No bypass, code, schedule or permission change.",
-      "latest_readback_evidence": "ops/tlvnet-stability/observations/2026-12-10/b7a88fbd-ca00-8324-80d9-7a8020a59a72.json"
+      "latest_readback_evidence": "ops/tlvnet-stability/observations/2026-12-10/b41ae088-e064-8324-b34f-dc486c45437e.json"
     },
     {
       "item_key": "solidarity-cinematheque-9037",
@@ -540,6 +540,37 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-10/b7a88fbd-ca00-8324-80d9-7a8020a59a72.json",
       "source": "https://www.mako.co.il/makoz-news/Article-0f539cad40c52a1026.htm",
       "reason": "Show producer says all three already recovered by catcher on Dec 9. Today's local repost does not establish new incident, safety warning or actual ongoing interruption."
+    },
+    {
+      "item_key": "ibn-gabirol-pinkas-nta-reopening-20261211",
+      "owner": "חדשות תל אביב — סריקה שעתית / בעל עריכת הכתבה הקיימת",
+      "owner_task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+      "recorded_local_date": "2026-12-10",
+      "status": "verified_new_service_detail_stale_live_article_edit_owner_mapping_missing",
+      "live": "https://tlvnet.com/news/dan-line9-pinkas-stop-relocation-20261202",
+      "source": "https://www.nta.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%94%D7%A1%D7%93%D7%A8-%D7%AA%D7%A0%D7%95%D7%A2%D7%94-%D7%97%D7%93%D7%A9-%D7%91%D7%90%D7%91%D7%9F-%D7%92%D7%91%D7%99%D7%A8%D7%95%D7%9C-101226/",
+      "date_first_verified_source_local": "2026-12-10 (operator date; no publication time shown)",
+      "exact_desk_intake": null,
+      "source_intake_qualification": "Writer found this independently by 19:17 and logged it; no exact raw record established in scanned window/title/URL checks. Do not label missing system intake solely from that.",
+      "effective_local": "2026-12-11, planned and weather-dependent",
+      "delta": "Bike path from Prof. Moshe Shor to Pinkas reopens. Left-turn access returns toward Nordau for arrivals from the south and toward Pinkas for arrivals from the north. A bus stop is planned near Ibn Gabirol 157; no operator route or stop ID assumed. Different project segment from 196 at Shoshana Persitz.",
+      "direction_clarification": "From south toward north, left toward Nordau; from north toward south, left toward Pinkas.",
+      "live_evidence": "Body and archive photo present in full public page. December 1 article still projects closure for about one month. Homepage flash reports only overnight road works 22:00–05:00, not the Friday reopening.",
+      "blocker": "19:00 writer logged proposed update in Desk notes 13–14, but the NTA direct link could not be verified in writer's tool and no authorized existing record for editing this direct-route URL was identified. Controller got dated full official indexed text, direct web fetch was unavailable.",
+      "writer_run_id": "ba087d1f-5c64-8330-88eb-4b0d28b998c0",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-10/b41ae088-e064-8324-b34f-dc486c45437e.json",
+      "next_action": "Existing news/site editor to update the same public URL before Friday morning and verify public readback. Put exact operator-backed details in service context. No competing duplicate or controller publication."
+    },
+    {
+      "item_key": "weekly-rain-summary-9608",
+      "wire": 9608,
+      "owner": "חדשות תל אביב — שירות לתושב",
+      "recorded_local_date": "2026-12-10",
+      "status": "pending_original_city_source_newly_ingested_not_verified_active_emergency",
+      "feed_report_local": "2026-12-10T19:33:02+02:00",
+      "first_seen_local": "2026-12-10T19:35:42.453+02:00",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-10/b41ae088-e064-8324-b34f-dc486c45437e.json",
+      "next_action": "Confirm source and time window for any rainfall count and active or resolved locations with the city/Mei Avivim. Do not treat past interventions as current closures or an alert without a verified location and current status."
     }
   ]
 }
