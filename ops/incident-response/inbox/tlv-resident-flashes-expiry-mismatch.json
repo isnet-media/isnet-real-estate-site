@@ -37,5 +37,76 @@
   "impact": "A safety recall and scheduled service notices disappear from the public strip before their Desk expiry. No replacement or duplicate flash issued.",
   "next_action": "Existing TLVNET/Desk delivery owner: use the authorized expiry of the same active record, and test before, at and after expiry in feed and home. Verify that withdrawn or truly expired alerts do not reappear and that configured display limits still apply.",
   "secrets_stored": false,
-  "controller_activated": false
+  "controller_activated": false,
+  "latest_controller_readback": {
+    "item_key": "tlv-resident-flashes-expiry-mismatch",
+    "observed_at": "2026-12-11T15:39:38Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-11/db96d692-cb18-8330-a94c-2173a0b8ef7d.json",
+    "case_path": "ops/incident-response/inbox/tlv-resident-flashes-expiry-mismatch.json",
+    "recorded_local_date": "2026-12-11",
+    "status": "confirmed_public_delivery_expiry_mismatch_open",
+    "scope": "public resident flash delivery",
+    "owner": "תפעול תל אביב נט / ISNET Desk — מסירת מבזקים",
+    "finding": "בפיד הציבורי ובפס המבזקים לאחר טעינת הדף מופיעים רק 6 ו־7. מבזקים 2–5 עדיין בתוך חלון התוקף בדסק, אך חסרים בשני המשטחים. מס׳ 1 מוחרג כי תוקפו האמיתי הסתיים ב־10:00. הפער של 6 מאומת. בשני המבזקים שהוחזרו, פער newsAt–expiresAt הוא 6 שעות בדיוק. זו ראיה לדפוס, לא הוכחת שורש בקוד.",
+    "affected": [
+      {
+        "id": 5,
+        "title": "ריקול לאלרגיים לחלב: עוגת גזר דודו אוטמזגין, 500 גרם, בתאריכי תפוגה עד 25.12.26 כולל",
+        "desk_ends_at": "2026-12-13T18:00:00.000Z"
+      },
+      {
+        "id": 4,
+        "title": "מוצאי שבת במרכז תל אביב: התכנסויות בכיכר החטופים ובקפלן",
+        "desk_ends_at": "2026-12-12T18:00:00.000Z"
+      },
+      {
+        "id": 3,
+        "title": "מ־11 בדצמבר: סופרבוס מפעילה את קווים 19 ו־38 במקום דן",
+        "desk_ends_at": "2026-12-12T21:59:00.000Z"
+      },
+      {
+        "id": 2,
+        "title": "שבת בסינמטק: שתי הקרנות מדובבות בפסטיבל סרטי הילדים",
+        "desk_ends_at": "2026-12-12T15:00:00.000Z"
+      }
+    ],
+    "samples": [
+      {
+        "id": 7,
+        "desk_ends_at": "2026-12-11T18:11:00.000Z",
+        "public_expires_at": "2026-12-11T18:11:00.000Z",
+        "minutes_after_public_news_at": 360
+      },
+      {
+        "id": 6,
+        "desk_ends_at": "2026-12-14T21:59:00.000Z",
+        "public_expires_at": "2026-12-11T16:11:43.121Z",
+        "minutes_after_public_news_at": 360
+      }
+    ],
+    "public_ids": [
+      6,
+      7
+    ],
+    "desk_active_ids": [
+      7,
+      6,
+      5,
+      4,
+      3,
+      2
+    ],
+    "feed": "https://tlvnet.com/api/public-resident-flashes",
+    "home": "https://tlvnet.com/",
+    "recall_independent_source": "https://www.mako.co.il/health-news/Article-b12a768e31462a1032.htm",
+    "recall_source_published_local": "2026-12-11T09:52:00+02:00",
+    "recall_article": {
+      "id": 214,
+      "version": 1,
+      "handoff": "queued; still no live URL in Desk",
+      "last_owner_public_probe": "404"
+    },
+    "next_action": "בעל המסירה יבדוק היכן אובד תוקף הדסק ויאמת את הפיד ואת עמוד הבית לפני, במועד ואחרי פקיעה. אין לשדר מחדש או ליצור מבזק עותק. כתבה 214 נשארת במסלול המסירה המורשה שלה, בנפרד מתצוגת המבזק."
+  },
+  "owner": "תפעול תל אביב נט / ISNET Desk — מסירת מבזקים"
 }
