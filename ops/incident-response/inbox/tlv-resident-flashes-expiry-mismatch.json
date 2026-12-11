@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+  "runKey": "tlv-news-20261211T1500Z",
+  "recorded_at": "2026-12-11T15:13:00Z",
+  "subsystem": "TLVNET public resident flash delivery",
+  "root_signature": "tlv-public-flash-expiry-desk-duration-not-preserved",
+  "status": "open",
+  "evidence": {
+    "home": "https://tlvnet.com/",
+    "feed": "https://tlvnet.com/api/public-resident-flashes",
+    "http_status": 200,
+    "observed_public_ids": [
+      6,
+      7
+    ],
+    "desk_active_missing": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "sample": [
+      {
+        "id": 6,
+        "desk_ends_at": "2026-12-14T21:59:00Z",
+        "public_expires_at": "2026-12-11T16:11:43.121Z"
+      },
+      {
+        "id": 5,
+        "desk_ends_at": "2026-12-13T18:00:00Z",
+        "public": "missing; visible in previous scan"
+      }
+    ],
+    "inference": "Both public items have expiresAt exactly six hours after newsAt. Missing active items started more than six hours ago. Inspect expiry mapping before treating this as a confirmed root cause."
+  },
+  "impact": "A safety recall and scheduled service notices disappear from the public strip before their Desk expiry. No replacement or duplicate flash issued.",
+  "next_action": "Existing TLVNET/Desk delivery owner: use the authorized expiry of the same active record, and test before, at and after expiry in feed and home. Verify that withdrawn or truly expired alerts do not reappear and that configured display limits still apply.",
+  "secrets_stored": false,
+  "controller_activated": false
+}
