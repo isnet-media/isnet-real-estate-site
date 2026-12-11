@@ -140,8 +140,8 @@
     }
   ],
   "contact": "No mail or external referral. Existing internal owner routes only.",
-  "last_observed_at": "2026-12-11T14:39:49Z",
-  "last_evidence": "ops/tlvnet-stability/observations/2026-12-11/e58ca7f4-8440-8330-9f33-cf26212dbddc.json",
+  "last_observed_at": "2026-12-11T15:39:38Z",
+  "last_evidence": "ops/tlvnet-stability/observations/2026-12-11/db96d692-cb18-8330-a94c-2173a0b8ef7d.json",
   "followup": [
     {
       "item": "Separate overnight 13-line service change",
@@ -1343,7 +1343,7 @@
       "item": "ריקול לעוגת גזר של דודו אוטמזגין: רכיבי חלב לא סומנו על האריזה",
       "article_id": 214,
       "article_version": 1,
-      "status": "accepted_pending_delivery_public_404_alert_bulletin_visible",
+      "status": "accepted_pending_delivery_public_404_alert_disappeared_early_separate_incident",
       "article_queued_at": "2026-12-11T09:06:08.811Z",
       "article_queue_local": "2026-12-11 11:06:08",
       "desk_delivery": {
@@ -1362,7 +1362,7 @@
         "found_in_news": false
       },
       "alert_flash_id": 5,
-      "alert_live": true,
+      "alert_live": false,
       "alert_home": "https://tlvnet.com/",
       "alert_home_local_time": "11:05",
       "source_url": "https://www.mako.co.il/news-lifestyle/2026_q4/Article-b12a768e31462a1032.htm",
@@ -1371,13 +1371,20 @@
       "source_limitation": "דיווח N12 המזוהה בהערת המקור לא נטען בבדיקת האינטרנט. עמוד הסניפים הרשמי נגיש, ותצוגת האזהרה עצמה אומתה בדפדפן. 11:05 היא שעת המבזק באתר, לא שעת דיווח ראשון.",
       "owner_run_id": "c41dffc4-756c-832c-ad9c-6755e817f8f8",
       "active_lease_found": false,
-      "next_action": "בדיקת מסירת גרסה 1 אצל תפעול הדסק במסלול הניסיון החוזר הקיים בלבד. אין להגיש שוב ואין לסגור לפני כתובת קנונית עם גוף, תמונה וקרדיט במדור. המבזק עצמו אינו תקלה.",
+      "next_action": "כתבה 214 במעקב מסירת גרסה 1 בלבד. למבזק 5 יש פער תוקף נפרד בתיק הקיים. אין הגשה חוזרת או כפילות.",
       "contact": "אין פנייה לאלדה. בעל החדשות לא זיהה שרשור אדמין מורשה שניתן להשיב בו.",
       "latest_readback": {
         "observed_at": "2026-12-11T10:39:48Z",
         "evidence": "ops/tlvnet-stability/observations/2026-12-11/7427b2a1-0c90-8330-a2ca-e6024b90e60f.json",
         "state": "waiting-for-site",
         "minutes_waiting": 91
+      },
+      "latest_public_alert_readback": {
+        "observed_at": "2026-12-11T15:39:38Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-11/db96d692-cb18-8330-a94c-2173a0b8ef7d.json",
+        "visible": false,
+        "desk_active": true,
+        "incident": "ops/incident-response/inbox/tlv-resident-flashes-expiry-mismatch.json"
       }
     },
     {
@@ -1607,6 +1614,76 @@
       "desk_record_at_utc": "2026-12-11T14:02:29.532Z",
       "source": "https://www.ice.co.il/local-news/news/article/1141105",
       "finding": "אומת בדפדפן בפס הבית, כפריט טקסט בפס המבזקים. מזהה 7 הוא מבזק, לא תיק השרפה. הבעלים דיווח שקישור נפרד שניסה החזיר 404; לא נמצא בפס קישור שמוצג לגולש. אין פער תצוגה או הוכחה לצורך בכתבת עותק. תוקף המבזק אינו תחזית למועד תיקון מערך הניטור."
+    },
+    {
+      "item_key": "tlv-resident-flashes-expiry-mismatch",
+      "observed_at": "2026-12-11T15:39:38Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-11/db96d692-cb18-8330-a94c-2173a0b8ef7d.json",
+      "case_path": "ops/incident-response/inbox/tlv-resident-flashes-expiry-mismatch.json",
+      "recorded_local_date": "2026-12-11",
+      "status": "confirmed_public_delivery_expiry_mismatch_open",
+      "scope": "public resident flash delivery",
+      "owner": "תפעול תל אביב נט / ISNET Desk — מסירת מבזקים",
+      "finding": "בפיד הציבורי ובפס המבזקים לאחר טעינת הדף מופיעים רק 6 ו־7. מבזקים 2–5 עדיין בתוך חלון התוקף בדסק, אך חסרים בשני המשטחים. מס׳ 1 מוחרג כי תוקפו האמיתי הסתיים ב־10:00. הפער של 6 מאומת. בשני המבזקים שהוחזרו, פער newsAt–expiresAt הוא 6 שעות בדיוק. זו ראיה לדפוס, לא הוכחת שורש בקוד.",
+      "affected": [
+        {
+          "id": 5,
+          "title": "ריקול לאלרגיים לחלב: עוגת גזר דודו אוטמזגין, 500 גרם, בתאריכי תפוגה עד 25.12.26 כולל",
+          "desk_ends_at": "2026-12-13T18:00:00.000Z"
+        },
+        {
+          "id": 4,
+          "title": "מוצאי שבת במרכז תל אביב: התכנסויות בכיכר החטופים ובקפלן",
+          "desk_ends_at": "2026-12-12T18:00:00.000Z"
+        },
+        {
+          "id": 3,
+          "title": "מ־11 בדצמבר: סופרבוס מפעילה את קווים 19 ו־38 במקום דן",
+          "desk_ends_at": "2026-12-12T21:59:00.000Z"
+        },
+        {
+          "id": 2,
+          "title": "שבת בסינמטק: שתי הקרנות מדובבות בפסטיבל סרטי הילדים",
+          "desk_ends_at": "2026-12-12T15:00:00.000Z"
+        }
+      ],
+      "samples": [
+        {
+          "id": 7,
+          "desk_ends_at": "2026-12-11T18:11:00.000Z",
+          "public_expires_at": "2026-12-11T18:11:00.000Z",
+          "minutes_after_public_news_at": 360
+        },
+        {
+          "id": 6,
+          "desk_ends_at": "2026-12-14T21:59:00.000Z",
+          "public_expires_at": "2026-12-11T16:11:43.121Z",
+          "minutes_after_public_news_at": 360
+        }
+      ],
+      "public_ids": [
+        6,
+        7
+      ],
+      "desk_active_ids": [
+        7,
+        6,
+        5,
+        4,
+        3,
+        2
+      ],
+      "feed": "https://tlvnet.com/api/public-resident-flashes",
+      "home": "https://tlvnet.com/",
+      "recall_independent_source": "https://www.mako.co.il/health-news/Article-b12a768e31462a1032.htm",
+      "recall_source_published_local": "2026-12-11T09:52:00+02:00",
+      "recall_article": {
+        "id": 214,
+        "version": 1,
+        "handoff": "queued; still no live URL in Desk",
+        "last_owner_public_probe": "404"
+      },
+      "next_action": "בעל המסירה יבדוק היכן אובד תוקף הדסק ויאמת את הפיד ואת עמוד הבית לפני, במועד ואחרי פקיעה. אין לשדר מחדש או ליצור מבזק עותק. כתבה 214 נשארת במסלול המסירה המורשה שלה, בנפרד מתצוגת המבזק."
     }
   ],
   "last_sports_owner_observation": {
@@ -1618,36 +1695,32 @@
     "preview202": "accepted_pending_delivery"
   },
   "last_controller_scan": {
-    "run_id": "e58ca7f4-8440-8330-9f33-cf26212dbddc",
-    "runKey": "e58ca7f4-8440-8330-9f33-cf26212dbddc",
+    "run_id": "db96d692-cb18-8330-a94c-2173a0b8ef7d",
+    "runKey": "db96d692-cb18-8330-a94c-2173a0b8ef7d",
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
+    "scheduled_for": "2026-12-11T15:35:00Z",
+    "started_at": "2026-12-11T15:35:55.158178Z",
+    "observed_at": "2026-12-11T15:39:38Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-11/db96d692-cb18-8330-a94c-2173a0b8ef7d.json",
     "policy_revision": 29,
     "policy_checksum": "1c1660ff8dd98befd0e7a0da12f3779c6db2194977438968b1436ecd01068138",
-    "policy_read_at": "2026-12-11 14:36:57.45665+00",
+    "policy_read_at": "2026-12-11 15:37:13.073087+00",
     "policy_version": "tlv-coverage-enforcement-20261210 + consolidation-20261208",
-    "observed_at": "2026-12-11T14:39:49Z",
-    "started_at": "2026-12-11T14:35:54.661497Z",
-    "scheduled_for": "2026-12-11T14:35:00Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-11/e58ca7f4-8440-8330-9f33-cf26212dbddc.json",
-    "owner_routing": "ops/incident-response/inbox/20261210-tlvnet-cross-desk-coverage-1235.json",
-    "window_start": "2026-12-11T06:35:00Z",
-    "last_successful_raw_window_end": "2026-12-11T14:36:00Z",
-    "raw_unique": 55,
-    "news_owner_run_id": "729c0b7f-f914-8328-a4c9-f3a5a08db83b",
+    "window_start": "2026-12-11T07:35:00Z",
+    "last_successful_raw_window_end": "2026-12-11T15:36:00Z",
+    "raw_unique": 51,
+    "news_owner_run_id": "03ec9ebc-ac30-8328-99bb-701d54c00695",
     "monitor_open_ids": [
       8,
       9,
       10,
       7
     ],
-    "status": "flash_verified_bloomfield_partial_no_new_confirmed_alert",
+    "owner_routing": "ops/incident-response/inbox/20261210-tlvnet-cross-desk-coverage-1235.json",
+    "status": "confirmed_premature_flash_expiry_no_new_urgent_event",
     "material_deltas": [
-      "tlv-air-quality-data-flash-7-20261211",
-      "bloomfield_official_match_display_only"
+      "tlv-resident-flashes-expiry-mismatch"
     ],
-    "remaining_monitor_keys": [
-      "tlv-transit-bloomfield-12dec-access-20261211"
-    ],
-    "no_new_confirmed_gap": true
+    "technical_gap": "tlv-resident-flashes-expiry-mismatch"
   }
 }
