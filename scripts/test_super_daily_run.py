@@ -11,10 +11,11 @@ def now(s):return datetime.fromisoformat(s).astimezone(TZ)
 for stamp in ['2026-11-15T07:59:59+02:00','2026-11-15T11:00:00+02:00',
               '2026-11-15T17:00:00+02:00','2026-11-16T08:30:00+02:00',
               '2026-11-18T08:30:00+02:00','2026-11-20T08:30:00+02:00',
-              '2026-11-21T08:30:00+02:00','2026-07-07T09:00:00+00:00']:
+              '2026-11-21T08:30:00+02:00','2026-11-17T07:59:59+02:00','2026-12-09T00:00:00+02:00']:
  assert not d.allowed(now(stamp),{},{}),stamp
 for stamp in ['2026-11-17T10:59:59+02:00',
-              '2026-07-07T05:00:00+00:00',
+              '2026-07-07T05:00:00+00:00','2026-07-07T09:00:00+00:00',
+              '2026-12-08T20:48:00+02:00','2026-12-08T23:59:59+02:00',
               '2026-11-24T06:00:00+00:00']:
  assert d.allowed(now(stamp),{},{}),stamp
 for record in [{'started_at':'2026-11-17T08:00:00+02:00','status':'failed'},
@@ -22,6 +23,15 @@ for record in [{'started_at':'2026-11-17T08:00:00+02:00','status':'failed'},
  assert not d.allowed(now('2026-11-17T09:00:00+02:00'),record,{})
 assert not d.allowed(now('2026-11-17T09:00:00+02:00'),{}, {'checked_at':'2026-11-17T08:00:00+02:00'})
 assert d.allowed(now('2026-11-24T08:00:00+02:00'),{'started_at':'2026-11-17T08:00:00+02:00'}, {})
+# The publisher-approved recovery is manual, local-date scoped, and still idempotent.
+recovery=now('2026-12-11T18:00:00+02:00')
+assert d.allowed(recovery,{},{},event_name='workflow_dispatch')
+assert not d.allowed(recovery,{},{},event_name='schedule')
+assert not d.allowed(recovery,{},{},event_name='push')
+assert not d.allowed(recovery,{'started_at':'2026-12-11T16:00:00+02:00'},{},event_name='workflow_dispatch')
+assert not d.allowed(recovery,{}, {'checked_at':'2026-12-11T16:00:00+02:00'},event_name='workflow_dispatch')
+assert not d.allowed(now('2026-12-12T00:00:00+02:00'),{},{},event_name='workflow_dispatch')
+assert not d.allowed(now('2026-12-18T18:00:00+02:00'),{},{},event_name='workflow_dispatch')
 # A non-overlapping push race is retried without replacing another city's data.
 calls=[]
 def git(*args):
@@ -46,4 +56,4 @@ for name,p in workflows.items():
  assert len(crons)==1 and crons[0].split()==[str(expected_minutes[name]),'6','*','*','2'],p
  if p.name!='super-prices.yml':assert '--deployment-only' in t,p
  assert '  refresh:' in t and '    steps:' in t,p
-print('Passed: DST, delayed runners, once-daily failed/successful attempts, concurrent publication retry and seven Tuesday-only morning workflow guards')
+print('Passed: DST, delayed runners, once-daily failed/successful attempts, concurrent publication retry and seven weekly wake-ups, Tuesday catch-up and one-time manual recovery')

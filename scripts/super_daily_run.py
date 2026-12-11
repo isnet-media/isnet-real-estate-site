@@ -1,18 +1,22 @@
 """Durable once-per-Israel-day claims and conflict-safe supermarket publication."""
 import argparse,json,os,subprocess,time
 from pathlib import Path
-from datetime import datetime
+from datetime import date,datetime
 from zoneinfo import ZoneInfo
-from super_schedule import in_window
+from super_schedule import COLLECTION_DAYS
 ROOT=Path(__file__).resolve().parents[1]
+ONE_TIME_RECOVERY_DAY=date(2026,12,11)
 CITIES={'ASHDOD','YAVNE','KGAT','RISHON','HOLON','BATYAM','TLV'}
 def git(*args):
  return subprocess.run(['git',*args],cwd=ROOT,check=True,text=True,capture_output=True).stdout.strip()
-def allowed(now,claim,report):
+def allowed(now,claim,report,*,event_name=''):
  # Check actual execution time, not the scheduled event timestamp.
  now=now.astimezone(ZoneInfo('Asia/Jerusalem'))
- if not in_window(now):return False
  today=now.date()
+ # Scheduled runners can arrive late. A Tuesday catch-up is still weekly.
+ weekly=now.weekday() in COLLECTION_DAYS and now.hour>=8
+ recovery=event_name=='workflow_dispatch' and today==ONE_TIME_RECOVERY_DAY
+ if not (weekly or recovery):return False
  for record,key in ((claim,'started_at'),(report,'checked_at')):
   value=record.get(key)
   if value and datetime.fromisoformat(value).astimezone(ZoneInfo('Asia/Jerusalem')).date()>=today:return False
@@ -37,12 +41,12 @@ def main():
  if a.action=='claim':
   # Every caller has per-city workflow concurrency; refresh remote before reading the durable claim.
   git('pull','--rebase','origin','main')
-  collect=allowed(now,read(ledger),read(report))
+  collect=allowed(now,read(ledger),read(report),event_name=os.environ.get('GITHUB_EVENT_NAME',''))
   if collect:
    ledger.parent.mkdir(exist_ok=True);ledger.write_text(json.dumps({'city':a.city,'started_at':now.isoformat(),'status':'started','run_id':os.environ.get('GITHUB_RUN_ID')},indent=2)+'\n')
    publish([str(ledger.relative_to(ROOT))],f'Claim daily {a.city} supermarket collection {now.date()}')
   with open(os.environ['GITHUB_OUTPUT'],'a') as out:out.write('collect='+str(collect).lower()+'\n')
-  print('Daily collection claimed' if collect else 'No collection: outside Tuesday 08:00-11:00 Israel or already attempted today')
+  print('Daily collection claimed' if collect else 'No collection: outside the authorized Israel collection day/window or already attempted today')
  else:
   claim=read(ledger);claim.update(status='completed' if a.action=='publish' else 'failed',finished_at=now.isoformat())
   if a.action=='publish':claim['result']=read(report).get('updated_count')
