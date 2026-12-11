@@ -140,8 +140,8 @@
     }
   ],
   "contact": "No mail or external referral. Existing internal owner routes only.",
-  "last_observed_at": "2026-12-11T15:39:38Z",
-  "last_evidence": "ops/tlvnet-stability/observations/2026-12-11/db96d692-cb18-8330-a94c-2173a0b8ef7d.json",
+  "last_observed_at": "2026-12-11T16:40:12Z",
+  "last_evidence": "ops/tlvnet-stability/observations/2026-12-11/8b98067f-e510-8330-9f48-a1cc7f212bf2.json",
   "followup": [
     {
       "item": "Separate overnight 13-line service change",
@@ -1617,15 +1617,20 @@
     },
     {
       "item_key": "tlv-resident-flashes-expiry-mismatch",
-      "observed_at": "2026-12-11T15:39:38Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-12-11/db96d692-cb18-8330-a94c-2173a0b8ef7d.json",
+      "observed_at": "2026-12-11T16:40:12Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-11/8b98067f-e510-8330-9f48-a1cc7f212bf2.json",
       "case_path": "ops/incident-response/inbox/tlv-resident-flashes-expiry-mismatch.json",
       "recorded_local_date": "2026-12-11",
-      "status": "confirmed_public_delivery_expiry_mismatch_open",
+      "status": "confirmed_public_delivery_expiry_mismatch_open_line_16_now_missing",
       "scope": "public resident flash delivery",
       "owner": "תפעול תל אביב נט / ISNET Desk — מסירת מבזקים",
-      "finding": "בפיד הציבורי ובפס המבזקים לאחר טעינת הדף מופיעים רק 6 ו־7. מבזקים 2–5 עדיין בתוך חלון התוקף בדסק, אך חסרים בשני המשטחים. מס׳ 1 מוחרג כי תוקפו האמיתי הסתיים ב־10:00. הפער של 6 מאומת. בשני המבזקים שהוחזרו, פער newsAt–expiresAt הוא 6 שעות בדיוק. זו ראיה לדפוס, לא הוכחת שורש בקוד.",
+      "finding": "התממש פער התוקף מסבב 17:35: לאחר 18:11, מבזק 6 לא נמצא עוד בפיד או בפס. תוקפו בדסק עד 14.12 בשעה 23:59. עכשיו חסרים חמישה מבזקים פעילים. רק 7 נותר, עם תפוגה תואמת בדסק ב־20:11. מבזק 1 פג בפועל ולא נספר. פער מספר 6 בין בדיקת לפני ובדיקת אחרי, לא קביעה של שניית ההסרה המדויקת.",
       "affected": [
+        {
+          "id": 6,
+          "title": "מ־13 בדצמבר: קו 16 לכרמלית יעצור ליד רכבת ההגנה",
+          "desk_ends_at": "2026-12-14T21:59:00.000Z"
+        },
         {
           "id": 5,
           "title": "ריקול לאלרגיים לחלב: עוגת גזר דודו אוטמזגין, 500 גרם, בתאריכי תפוגה עד 25.12.26 כולל",
@@ -1662,16 +1667,15 @@
         }
       ],
       "public_ids": [
-        6,
         7
       ],
       "desk_active_ids": [
-        7,
-        6,
-        5,
-        4,
+        2,
         3,
-        2
+        4,
+        5,
+        6,
+        7
       ],
       "feed": "https://tlvnet.com/api/public-resident-flashes",
       "home": "https://tlvnet.com/",
@@ -1683,7 +1687,37 @@
         "handoff": "queued; still no live URL in Desk",
         "last_owner_public_probe": "404"
       },
-      "next_action": "בעל המסירה יבדוק היכן אובד תוקף הדסק ויאמת את הפיד ואת עמוד הבית לפני, במועד ואחרי פקיעה. אין לשדר מחדש או ליצור מבזק עותק. כתבה 214 נשארת במסלול המסירה המורשה שלה, בנפרד מתצוגת המבזק."
+      "next_action": "בדיקת מסלול המסירה ושימור תוקף המקור אצל בעל התשתית, ללא פרסום עותק. לתקן ולאמת גם שהסתיימו או שבוטלו לא חוזרים.",
+      "previous_public_expiry_utc": "2026-12-11T16:11:43.121Z"
+    },
+    {
+      "observed_at": "2026-12-11T16:40:12Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-11/8b98067f-e510-8330-9f48-a1cc7f212bf2.json",
+      "recorded_local_date": "2026-12-11",
+      "item_key": "tlv-desk-misclassified-repeat-nta-closures-20261213",
+      "case_path": "ops/incident-response/inbox/tlv-desk-misclassified-repeat-nta-closures-20261213.json",
+      "status": "verified_distinct_transport_window_blocked_as_duplicate_not_sent",
+      "owner": "חדשות תל אביב — סריקה שעתית / בעל מנגנון התאמת הכפילויות בדסק",
+      "owner_task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+      "owner_run_id": "706686d7-cae4-8328-bc26-f52ed419b5b6",
+      "first_public_report_date_local": "2026-12-10, תאריך הודעות נת״ע",
+      "first_public_report_time_local": null,
+      "first_desk_intake_time_local": null,
+      "service_window_local": "13–17 בדצמבר 2026 בלילה, מותנה בהודעת המקטע והכיוון",
+      "previous_live": "https://tlvnet.com/news/ben-yehuda-hagana-purple-line-night-closures-20261206",
+      "sources": [
+        "https://www.nta.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%A2%D7%91%D7%95%D7%93%D7%95%D7%AA-%D7%AA%D7%A9%D7%AA%D7%99%D7%AA-%D7%9C%D7%94%D7%A0%D7%97%D7%AA-%D7%9E%D7%A1%D7%99%D7%9C%D7%95%D7%AA-%D7%94%D7%A8%D7%9B%D7%91%D7%AA-%D7%91%D7%A8%D7%97%D7%95%D7%91-%D7%91%D7%9F-%D7%99%D7%94%D7%95%D7%93%D7%94-%D7%95%D7%A9%D7%93%D7%A8%D7%95%D7%AA-%D7%91%D7%9F-%D7%92%D7%95%D7%A8%D7%99%D7%95%D7%9F-4/",
+        "https://www.nta.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%A2%D7%91%D7%95%D7%93%D7%95%D7%AA-%D7%AA%D7%A9%D7%AA%D7%99%D7%AA-%D7%9C%D7%94%D7%A0%D7%97%D7%AA-%D7%9E%D7%A1%D7%99%D7%9C%D7%95%D7%AA-%D7%94%D7%A8%D7%9B%D7%91%D7%AA-%D7%91%D7%93%D7%A8%D7%9A-%D7%94%D7%94%D7%92%D7%A0%D7%94-27/",
+        "https://www.nta.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%A2%D7%91%D7%95%D7%93%D7%95%D7%AA-%D7%AA%D7%A9%D7%AA%D7%99%D7%AA-%D7%9C%D7%94%D7%A0%D7%97%D7%AA-%D7%9E%D7%A1%D7%99%D7%9C%D7%95%D7%AA-%D7%94%D7%A8%D7%9B%D7%91%D7%AA-%D7%91%D7%A8%D7%97%D7%95%D7%91-%D7%90%D7%A8%D7%9C%D7%95%D7%96%D7%95%D7%A8%D7%95%D7%91-13/",
+        "https://superbus.co.il/inner.asp?page=news"
+      ],
+      "source_scope": [
+        "אלנבי בין יהודה הלוי לדרך יפו, כולל הודעת מסלול נפרדת של המפעיל",
+        "דרך ההגנה לפי כיוון ולילה",
+        "ארלוזורוב ובן יהודה לפי מקטע ולילה"
+      ],
+      "finding": "הכתבה החיה הישנה מכסה 6–10.12 בלבד. הודעות נת״ע והודעת המפעיל, שנקראו בטקסטים המאונדקסים ובדוח המאומת, מכסות חלון אחר. לא אותרה כתבה חיה המכסה את הכל כמכלול או גרסה חדשה שנמסרה. 197 מכסה שינויי תחנות ואינה תחליף לכל סגירות הכביש. לפי דוח דסק החדשות החסם הוא סיווג ככפילות, לא המתנה לאישור מסירה. אין לפתוח כפילות לתיק.",
+      "next_action": "להפריד התאמה לפי תאריך, מקטע, כיוון וקו בתור הקיים. רק בעל החדשות יבחר את צורת העדכון. לא לשנות היסטוריית הכתבה או לשדר גרסה מקבילה."
     }
   ],
   "last_sports_owner_observation": {
@@ -1695,32 +1729,33 @@
     "preview202": "accepted_pending_delivery"
   },
   "last_controller_scan": {
-    "run_id": "db96d692-cb18-8330-a94c-2173a0b8ef7d",
-    "runKey": "db96d692-cb18-8330-a94c-2173a0b8ef7d",
+    "observed_at": "2026-12-11T16:40:12Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-11/8b98067f-e510-8330-9f48-a1cc7f212bf2.json",
+    "recorded_local_date": "2026-12-11",
+    "run_id": "8b98067f-e510-8330-9f48-a1cc7f212bf2",
+    "runKey": "8b98067f-e510-8330-9f48-a1cc7f212bf2",
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "scheduled_for": "2026-12-11T15:35:00Z",
-    "started_at": "2026-12-11T15:35:55.158178Z",
-    "observed_at": "2026-12-11T15:39:38Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-11/db96d692-cb18-8330-a94c-2173a0b8ef7d.json",
+    "started_at": "2026-12-11T16:35:55.075689Z",
+    "scheduled_for": "2026-12-11T16:35:00Z",
     "policy_revision": 29,
     "policy_checksum": "1c1660ff8dd98befd0e7a0da12f3779c6db2194977438968b1436ecd01068138",
-    "policy_read_at": "2026-12-11 15:37:13.073087+00",
+    "policy_read_at": "2026-12-11 16:37:19.830329+00",
     "policy_version": "tlv-coverage-enforcement-20261210 + consolidation-20261208",
-    "window_start": "2026-12-11T07:35:00Z",
-    "last_successful_raw_window_end": "2026-12-11T15:36:00Z",
-    "raw_unique": 51,
-    "news_owner_run_id": "03ec9ebc-ac30-8328-99bb-701d54c00695",
+    "window_start": "2026-12-11T08:35:00Z",
+    "last_successful_raw_window_end": "2026-12-11T16:36:00Z",
+    "raw_unique": 46,
+    "owner_routing": "ops/incident-response/inbox/20261210-tlvnet-cross-desk-coverage-1235.json",
+    "news_owner_run_id": "706686d7-cae4-8328-bc26-f52ed419b5b6",
     "monitor_open_ids": [
       8,
       9,
       10,
       7
     ],
-    "owner_routing": "ops/incident-response/inbox/20261210-tlvnet-cross-desk-coverage-1235.json",
-    "status": "confirmed_premature_flash_expiry_no_new_urgent_event",
+    "status": "line16_expired_early_and_distinct_transport_window_blocked",
     "material_deltas": [
-      "tlv-resident-flashes-expiry-mismatch"
-    ],
-    "technical_gap": "tlv-resident-flashes-expiry-mismatch"
+      "tlv-resident-flashes-expiry-mismatch",
+      "tlv-desk-misclassified-repeat-nta-closures-20261213"
+    ]
   }
 }
