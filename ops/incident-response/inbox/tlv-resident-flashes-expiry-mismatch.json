@@ -39,6 +39,70 @@
   "secrets_stored": false,
   "controller_activated": false,
   "latest_controller_readback": {
+    "observed_at": "2026-12-11T18:40:26Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-11/1f6247e3-aca4-8330-a70c-30a7f26a808a.json",
+    "recorded_local_date": "2026-12-11",
+    "item_key": "tlv-resident-flashes-expiry-mismatch",
+    "case_path": "ops/incident-response/inbox/tlv-resident-flashes-expiry-mismatch.json",
+    "status": "live_feed_empty_after_normal_expiry_of_last_visible_flash",
+    "owner": "תפעול תל אביב נט / ISNET Desk — מסירת מבזקים",
+    "home": "https://tlvnet.com/",
+    "feed": "https://tlvnet.com/api/public-resident-flashes",
+    "public_ids": [],
+    "prior_public_ids": [
+      7
+    ],
+    "normal_expiry_id": 7,
+    "normal_expiry_local": "2026-12-11T20:11:00+02:00",
+    "desk_active_ids": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "affected": [
+      {
+        "id": 2,
+        "title": "שבת בסינמטק: שתי הקרנות מדובבות בפסטיבל סרטי הילדים",
+        "desk_ends_at": "2026-12-12T15:00:00.000Z",
+        "desk_updated_at": "2026-12-11T07:19:58.118Z",
+        "article_id": null
+      },
+      {
+        "id": 3,
+        "title": "מ־11 בדצמבר: סופרבוס מפעילה את קווים 19 ו־38 במקום דן",
+        "desk_ends_at": "2026-12-12T21:59:00.000Z",
+        "desk_updated_at": "2026-12-11T13:28:29.964Z",
+        "article_id": 189
+      },
+      {
+        "id": 4,
+        "title": "שבת מ־17:30: חסימות בקפלן, בגין ובדרך השלום",
+        "desk_ends_at": "2026-12-12T18:00:00.000Z",
+        "desk_updated_at": "2026-12-11T17:02:01.107Z",
+        "article_id": 210
+      },
+      {
+        "id": 5,
+        "title": "ריקול לאלרגיים לחלב: עוגת גזר דודו אוטמזגין, 500 גרם, בתאריכי תפוגה עד 25.12.26 כולל",
+        "desk_ends_at": "2026-12-13T18:00:00.000Z",
+        "desk_updated_at": "2026-12-11T09:07:32.131Z",
+        "article_id": null
+      },
+      {
+        "id": 6,
+        "title": "מ־13 בדצמבר: קו 16 לכרמלית יעצור ליד רכבת ההגנה",
+        "desk_ends_at": "2026-12-14T21:59:00.000Z",
+        "desk_updated_at": "2026-12-11T10:11:43.123Z",
+        "article_id": null
+      }
+    ],
+    "finding": "Fresh browser readback after 20:35 Israel: feed successfully returned tlvnet-live-flashes/v1 with flashes:[] and homepage had no flash strip. Previously present #7 expired at 20:11 according to both systems, correctly. Existing five still active in Desk did not reappear, so the residual missing subset now leaves the entire public strip empty. This is an escalation in public reach of the same case, not a separate incident or a fault on #7.",
+    "next_action": "Owner to use the existing delivery/renewal path, then verify current active #2–6 both in feed and visible homepage strip. Do not reinstate expired #7 and do not create duplicate records."
+  },
+  "owner": "תפעול תל אביב נט / ISNET Desk — מסירת מבזקים",
+  "previous_controller_readback": {
     "observed_at": "2026-12-11T17:40:26Z",
     "evidence": "ops/tlvnet-stability/observations/2026-12-11/bb9613e0-a928-8330-93d9-776046237e2c.json",
     "recorded_local_date": "2026-12-11",
@@ -70,6 +134,5 @@
     ],
     "finding": "The existing service flash #4 was updated in Desk with substantive police road closures at 19:02 Israel and remained active until 12 Dec 20:00 Israel. It was absent both on the live homepage flash strip and from the public feed (desk-7 only). The live article #210 had body/image but still had the old copy. No successful article delivery is claimed: writer reported edit 409.",
     "next_action": "Existing delivery/renewal path only via owner; verify actual public feed and homepage after correction without a new flash or article."
-  },
-  "owner": "תפעול תל אביב נט / ISNET Desk — מסירת מבזקים"
+  }
 }
