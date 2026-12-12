@@ -179,8 +179,8 @@
     }
   ],
   "contact": "No mail or external referral. Existing internal owner routes only.",
-  "last_observed_at": "2026-12-12T13:44:30Z",
-  "last_evidence": "ops/tlvnet-stability/observations/2026-12-12/ba833841-e6f4-8328-8c5e-674c8b2dfe75.json",
+  "last_observed_at": "2026-12-12T14:45:00Z",
+  "last_evidence": "ops/tlvnet-stability/observations/2026-12-12/79002fe9-c954-8328-b1d0-0bf95f23e25f.json",
   "followup": [
     {
       "item": "Separate overnight 13-line service change",
@@ -1853,32 +1853,37 @@
       "next_action": "בדיקת מסלול המסירה ושימור תוקף המקור אצל בעל התשתית, ללא פרסום עותק. לתקן ולאמת גם שהסתיימו או שבוטלו לא חוזרים.",
       "previous_public_expiry_utc": "2026-12-11T16:11:43.121Z",
       "latest_targeted_control_observation": {
-        "case": "tlv-resident-flashes-expiry-mismatch",
+        "item_key": "tlv-resident-flashes-expiry-mismatch",
         "case_path": "ops/incident-response/inbox/tlv-resident-flashes-expiry-mismatch.json",
-        "status": "new_live_flash9_public_expiry_precedes_first_service_window",
-        "kind": "delivery_expiry_mismatch_not_ingest_or_editorial_miss",
+        "status": "new_revision_flash4_absent_from_public_feed_over_10m",
+        "type": "delivery_gap_after_update_same_existing_pending_case",
         "owner": "תפעול תל אביב נט / ISNET Desk — מסירת מבזקים",
         "editorial_owner": "חדשות תל אביב — סריקה שעתית",
-        "first_public_display_local": "2026-12-12T14:05:50.707+02:00",
-        "desk_ingest_time_of_original_operator_notices": null,
-        "operator_publication_time": null,
-        "source": "https://www.superbus.co.il/inner.asp?page=news",
-        "public_home": "https://tlvnet.com/",
+        "flash_id": 4,
+        "article_id": 210,
+        "desk_updated_at": "2026-12-12T14:31:16.806Z",
+        "desk_active_until": "2026-12-12T18:00:00.000Z",
+        "service_start_local": "2026-12-12T17:30:00+02:00",
+        "service_source_first_report_local": "2026-12-11T16:01:00+02:00",
+        "bus_update_original_publication_time": null,
         "public_feed": "https://tlvnet.com/api/public-resident-flashes",
-        "flash_id": 9,
-        "desk_expires_at": "2026-12-18T03:00:00.000Z",
-        "public_expires_at": "2026-12-12T18:05:50.707Z",
-        "first_service_start_local": "2026-12-13T22:00:00+02:00",
-        "public_active_ids": [
+        "public_feed_http_result": "rendered JSON contract tlvnet-live-flashes/v1",
+        "public_ids": [
           9,
           8
         ],
-        "flash4_active_in_desk_absent_public": true,
-        "flash8_both_expires_at": "2026-12-12T17:00:00.000Z",
-        "finding": "Flash #9 displayed in homepage and public feed, whose actual expiresAt is exactly six hours after newsAt and 25h54m before the first scheduled detour. The Desk end time is Fri Dec 18 05:00 Israel. No new dispatch, no duplicate. Yesterday's #4 remains missing in the refreshed live feed; #8 public and Desk expiry agree, site is not generally unreachable.",
-        "next": "Use the existing delivery/renewal path for flash #9 only and confirm matching dates in public feed and homepage before the first service window. Keep Allenby/Chlenov service directions distinct, and keep the separate La Guardia change out of this flash. Flash #4 remains tracked independently in the same existing technical case.",
-        "observed_at": "2026-12-12T13:05:03Z",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-12/2d306c9b-9f40-8328-a5f9-4c1b0237d35f.json"
+        "public_flash9_unchanged_expiry_at": "2026-12-12T18:05:50.707Z",
+        "desk_flash9_expires_at": "2026-12-18T03:00:00.000Z",
+        "evidence_refs": [
+          "turn227565415view5",
+          "turn128828364view3",
+          "turn128828364view4",
+          "turn324370270view2",
+          "turn128828364view0"
+        ],
+        "next_action": "תפעול להשתמש במסלול החידוש/הניסיון החוזר הקיים למבזק 4 ולוודא זמן ושינויי קווים בפיד הציבורי ובשער. אין מבזק או כתבה נוספים. נוסח הכתבה 210 נותר ללא הפרטים המאומתים; דוח הבעלים מציין 409 לפני מסירה.",
+        "observed_at": "2026-12-12T14:45:00Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-12/79002fe9-c954-8328-b1d0-0bf95f23e25f.json"
       }
     },
     {
@@ -2215,27 +2220,45 @@
       "item_key": "tlv-real-estate-avner-yashar-18738-20261212",
       "item": "אבנר ישר — דיווח על מותו והזיקה לתכנון תל אביב",
       "recorded_local_date": "2026-12-12",
-      "status": "verified_new_local_candidate_waiting_owner_within_30min_review_window",
+      "status": "published_verified_closed_same_event",
       "gap": null,
       "owner": "נדל״ן — יומי",
       "owner_task_id": "Automation_82add5edecd8819197814e83bac85a75",
       "source_id": 18738,
-      "first_public_report_local": "2026-12-12T15:15:00+02:00",
+      "first_public_report_local": "2026-12-12T15:07:00+02:00",
       "first_seen_local": "2026-12-12T15:35:42.216+02:00",
       "event_time_local": null,
       "last_material_development_local": null,
       "treatment_review_threshold_local": "2026-12-12T16:05:42.216+02:00",
       "source": "https://www.globes.co.il/news/article.aspx?did=1001567151",
       "source_refs": [
-        "turn217921843view0",
-        "turn401047961view0"
+        "turn324370270view1",
+        "turn128828364view1"
       ],
       "verification": "כתבה מלאה מאת נבו שפיר, כולל התייחסות מבנו של ישר. זיקה מובהקת לתל אביב (ToHa, לנדמרק, השוק הסיטונאי ופארק צמרת). לא אומתה שעת הפטירה או סיבת מוות. בגוף הכתבה המקורית יש סתירה במספר ילדיו, אין להשתמש בפרט ללא אימות. אין הרשאה להשתמש בתצלום המקור רק משום שהוא מופיע שם.",
       "public_comparison": "לא נמצא כיסוי בדגימת השער, חדשות ונדל״ן, ולא נמצאה כתבת דסק בכותרת תואמת; אין גרסה שנשלחה או פער מסירה.",
-      "next_action": "החלטת מדור נדל״ן בתור הקיים. לא ליצור עותק אם נבחר מסלול אחר. אם לא תועדה החלטה/התאמה חיה אחרי 16:05, בדוק פער טיפול לפני שיוך תקלה. הבקר אינו קובע החלטת פרסום.",
       "contact": "לא נדרשה החלטת אלדה ולא נשלחה פנייה",
-      "observed_at": "2026-12-12T13:44:30Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-12-12/ba833841-e6f4-8328-8c5e-674c8b2dfe75.json"
+      "observed_at": "2026-12-12T14:45:00Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-12/79002fe9-c954-8328-b1d0-0bf95f23e25f.json",
+      "article_id": 229,
+      "canonical_url": "https://tlvnet.com/news/real-estate/%D7%90%D7%91%D7%A0%D7%A8-%D7%99%D7%A9%D7%A8-%D7%9E%D7%90%D7%93%D7%A8%D7%99%D7%9B%D7%9C%D7%99-%D7%9E%D7%92%D7%93%D7%9C%D7%99-%D7%AA%D7%9C-%D7%90%D7%91%D7%99%D7%91-%D7%94%D7%9C%D7%9A-%D7%9C%D7%A2%D7%95%D7%9C%D7%9E%D7%95-%D7%91%D7%92%D7%99%D7%9C-70-229/",
+      "section_url": "https://tlvnet.com/news/real-estate/",
+      "first_public_source": "https://www.mako.co.il/news-entertainment/2026_q4/Article-79d283a425a62a1026.htm",
+      "globes_first_report_local": "2026-12-12T15:15:00+02:00",
+      "first_desk_seen_local": "2026-12-12T15:35:42.216+02:00",
+      "public_live_local": "2026-12-12T16:40:10.146+02:00",
+      "ack_local": "2026-12-12T16:40:14.587+02:00",
+      "source_ids": [
+        18738,
+        18859,
+        18860
+      ],
+      "media_id": 603,
+      "rights": "verified",
+      "photo": "ToHa 2019 archive, Gili Yaari / פלאש 90",
+      "independent_public_evidence": "Read actual public section card and updates list, opened same canonical article directly from card, observed title, multi-paragraph body, caption and rendered credited archive image. Owner confirms home too.",
+      "freshness": "Same-day story. First external report 15:07, earliest Desk intake 15:35:42, live 16:40:10, receipt roughly 4.4 seconds after Desk publication. Source-to-live lag and decision window are not a delivery failure. N12 page separates initial publication and update.",
+      "next_action": "לא להתריע או לפתוח עותק כל עוד הכתבה החיה מכסה את האירוע."
     }
   ],
   "last_sports_owner_observation": {
@@ -2354,19 +2377,19 @@
     "sports_owner_run_id": "38372cf3-d130-8326-9e95-ab44517b5ef0",
     "inside_owner_run_id": "d71d81e3-1b44-832b-b81a-2fa911279b1d",
     "culture_owner_run_id": "e7f118dd-4404-8328-9c79-62d9007b90cf",
-    "run_id": "ba833841-e6f4-8328-8c5e-674c8b2dfe75",
-    "runKey": "ba833841-e6f4-8328-8c5e-674c8b2dfe75",
-    "started_at": "2026-12-12T13:35:55.430063Z",
-    "scheduled_for": "2026-12-12T13:35:00Z",
-    "observed_at": "2026-12-12T13:44:30Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-12/ba833841-e6f4-8328-8c5e-674c8b2dfe75.json",
+    "run_id": "79002fe9-c954-8328-b1d0-0bf95f23e25f",
+    "runKey": "79002fe9-c954-8328-b1d0-0bf95f23e25f",
+    "started_at": "2026-12-12T14:35:54.727252Z",
+    "scheduled_for": "2026-12-12T14:35:00Z",
+    "observed_at": "2026-12-12T14:45:00Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-12/79002fe9-c954-8328-b1d0-0bf95f23e25f.json",
     "policy_revision": 29,
     "policy_checksum": "1c1660ff8dd98befd0e7a0da12f3779c6db2194977438968b1436ecd01068138",
-    "policy_read_at": "2026-12-12 13:41:56.549107+00",
-    "window_start": "2026-12-12T05:35:00Z",
-    "last_successful_raw_window_end": "2026-12-12T13:41:56Z",
-    "raw_unique": 25,
-    "news_owner_run_id": "52f02718-17a4-8320-a155-7b9e851fad27",
+    "policy_read_at": "2026-12-12 14:42:29.471194+00",
+    "window_start": "2026-12-12T06:35:00Z",
+    "last_successful_raw_window_end": "2026-12-12T14:42:27Z",
+    "raw_unique": 27,
+    "news_owner_run_id": "05032692-b8d0-8320-8c42-5a83fd816217",
     "community_owner_run_id": "2d5ced83-6b74-8322-9e27-56781449db6c",
     "monitor_open_ids": [
       8,
@@ -2374,15 +2397,29 @@
       9,
       7
     ],
-    "status": "new_avner_yashar_candidate_within_review_window_no_new_failure",
-    "material_deltas": [],
+    "status": "flash4_latest_revision_not_delivered_and_229_verified",
+    "material_deltas": [
+      {
+        "case": "tlv-resident-flashes-expiry-mismatch",
+        "flash_id": 4,
+        "status": "new_revision_flash4_absent_from_public_feed_over_10m",
+        "owner": "תפעול תל אביב נט / ISNET Desk — מסירת מבזקים"
+      },
+      {
+        "case": "tlv-real-estate-avner-yashar-18738-20261212",
+        "article_id": 229,
+        "status": "published_verified_closed_same_event",
+        "owner": "נדל״ן — יומי"
+      }
+    ],
     "candidate_updates": [
       {
         "source_id": 18738,
-        "status": "verified_new_local_candidate_waiting_owner_within_30min_review_window",
+        "status": "published_verified_closed_same_event",
         "owner": "נדל״ן — יומי"
       }
-    ]
+    ],
+    "real_estate_owner_run_id": "a236802e-e1ac-832b-8af7-d678c6c0939a"
   },
   "dot_readback_20261212_bloomfield": {
     "verified_at_utc": "2026-12-12T08:00:58.255Z",
