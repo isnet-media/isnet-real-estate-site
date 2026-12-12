@@ -138,6 +138,39 @@
   "latest_targeted_control_observation": {
     "item_key": "tlv-resident-flashes-expiry-mismatch",
     "case_path": "ops/incident-response/inbox/tlv-resident-flashes-expiry-mismatch.json",
+    "status": "flash4_absent_after_announced_closure_start",
+    "type": "delivery_gap_after_update_same_existing_pending_case",
+    "owner": "תפעול תל אביב נט / ISNET Desk — מסירת מבזקים",
+    "editorial_owner": "חדשות תל אביב — סריקה שעתית",
+    "flash_id": 4,
+    "article_id": 210,
+    "desk_updated_at": "2026-12-12T14:31:16.806Z",
+    "desk_active_until": "2026-12-12T18:00:00.000Z",
+    "service_start_local": "2026-12-12T17:30:00+02:00",
+    "service_source_first_report_local": "2026-12-11T16:01:00+02:00",
+    "bus_update_original_publication_time": null,
+    "public_feed": "https://tlvnet.com/api/public-resident-flashes",
+    "public_feed_http_result": "rendered JSON contract tlvnet-live-flashes/v1",
+    "public_ids": [
+      9,
+      8
+    ],
+    "public_flash9_unchanged_expiry_at": "2026-12-12T18:05:50.707Z",
+    "desk_flash9_expires_at": "2026-12-18T03:00:00.000Z",
+    "evidence_refs": [
+      "turn968942043view4",
+      "turn968942043view2",
+      "turn399504887view3"
+    ],
+    "next_action": "שחזור באותו מסלול בידי תפעול מסירה ובדיקת הפיד והשער. אם חלון השירות הסתיים, אין להחיות הודעה לא עדכנית. אין מבזק כפול.",
+    "observed_at": "2026-12-12T15:43:03Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-12/4cfba9df-ff24-8328-97cf-2fbf230d1314.json",
+    "public_checked_at_local": "2026-12-12T17:41:00+02:00",
+    "public_service_observation": "Direct public feed still contains desk-9 and desk-8 only after 17:30 scheduled start. Article 210 news card still says police notice not located; version remains 1. Police-announced start is verified, not an on-the-ground statement about each road."
+  },
+  "previous_targeted_control_observation": {
+    "item_key": "tlv-resident-flashes-expiry-mismatch",
+    "case_path": "ops/incident-response/inbox/tlv-resident-flashes-expiry-mismatch.json",
     "status": "new_revision_flash4_absent_from_public_feed_over_10m",
     "type": "delivery_gap_after_update_same_existing_pending_case",
     "owner": "תפעול תל אביב נט / ISNET Desk — מסירת מבזקים",
@@ -167,33 +200,5 @@
     "next_action": "תפעול להשתמש במסלול החידוש/הניסיון החוזר הקיים למבזק 4 ולוודא זמן ושינויי קווים בפיד הציבורי ובשער. אין מבזק או כתבה נוספים. נוסח הכתבה 210 נותר ללא הפרטים המאומתים; דוח הבעלים מציין 409 לפני מסירה.",
     "observed_at": "2026-12-12T14:45:00Z",
     "evidence": "ops/tlvnet-stability/observations/2026-12-12/79002fe9-c954-8328-b1d0-0bf95f23e25f.json"
-  },
-  "previous_targeted_control_observation": {
-    "case": "tlv-resident-flashes-expiry-mismatch",
-    "case_path": "ops/incident-response/inbox/tlv-resident-flashes-expiry-mismatch.json",
-    "status": "new_live_flash9_public_expiry_precedes_first_service_window",
-    "kind": "delivery_expiry_mismatch_not_ingest_or_editorial_miss",
-    "owner": "תפעול תל אביב נט / ISNET Desk — מסירת מבזקים",
-    "editorial_owner": "חדשות תל אביב — סריקה שעתית",
-    "first_public_display_local": "2026-12-12T14:05:50.707+02:00",
-    "desk_ingest_time_of_original_operator_notices": null,
-    "operator_publication_time": null,
-    "source": "https://www.superbus.co.il/inner.asp?page=news",
-    "public_home": "https://tlvnet.com/",
-    "public_feed": "https://tlvnet.com/api/public-resident-flashes",
-    "flash_id": 9,
-    "desk_expires_at": "2026-12-18T03:00:00.000Z",
-    "public_expires_at": "2026-12-12T18:05:50.707Z",
-    "first_service_start_local": "2026-12-13T22:00:00+02:00",
-    "public_active_ids": [
-      9,
-      8
-    ],
-    "flash4_active_in_desk_absent_public": true,
-    "flash8_both_expires_at": "2026-12-12T17:00:00.000Z",
-    "finding": "Flash #9 displayed in homepage and public feed, whose actual expiresAt is exactly six hours after newsAt and 25h54m before the first scheduled detour. The Desk end time is Fri Dec 18 05:00 Israel. No new dispatch, no duplicate. Yesterday's #4 remains missing in the refreshed live feed; #8 public and Desk expiry agree, site is not generally unreachable.",
-    "next": "Use the existing delivery/renewal path for flash #9 only and confirm matching dates in public feed and homepage before the first service window. Keep Allenby/Chlenov service directions distinct, and keep the separate La Guardia change out of this flash. Flash #4 remains tracked independently in the same existing technical case.",
-    "observed_at": "2026-12-12T13:05:03Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-12/2d306c9b-9f40-8328-a5f9-4c1b0237d35f.json"
   }
 }
