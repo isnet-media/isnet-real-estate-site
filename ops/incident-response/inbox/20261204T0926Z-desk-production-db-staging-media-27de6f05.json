@@ -87,5 +87,24 @@
       "missing_backup_key": true,
       "receipt_scope": "No successful database export in retained production records."
     }
+  },
+  "latest_production_backup_readback": {
+    "observed_at": "2026-12-12 08:43:27.196304+00",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-12/98c4fa4d-9504-832c-89d1-bdb146d78461.json",
+    "db": {
+      "kind": "db",
+      "ok": false,
+      "created_at": "2026-12-12 02:40:35.672078+00"
+    },
+    "successful_db_last_7d": 0,
+    "db_error_class": "backup-key error, known",
+    "media": {
+      "kind": "media",
+      "ok": true,
+      "created_at": "2026-12-11 03:11:55.5361+00"
+    },
+    "media_hours_since_last_success": 29.5,
+    "media_assessment": "Latest retained media success 11 Dec 05:11 Israel; no newer success or failure row seen. Shared production infrastructure owner to confirm whether Dec 12 task ran and verify next external media receipt. Do not infer failed media job from a missing row.",
+    "notes": "Separate from ops.health timestamp and from full TLVNET Sites offsite backup/standalone restoration."
   }
 }
