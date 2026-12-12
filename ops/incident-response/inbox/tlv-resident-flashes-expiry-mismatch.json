@@ -138,6 +138,49 @@
   "latest_targeted_control_observation": {
     "item_key": "tlv-resident-flashes-expiry-mismatch",
     "case_path": "ops/incident-response/inbox/tlv-resident-flashes-expiry-mismatch.json",
+    "status": "flash9_confirmed_absent_after_early_public_expiry_before_actual_service_start",
+    "type": "delivery_gap_existing_case_validity_window_failure",
+    "owner": "תפעול תל אביב נט / ISNET Desk — מסירת מבזקים",
+    "observed_at": "2026-12-12T18:40:41Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-12/d3da443d-9a04-8328-bb48-2208248511a7.json",
+    "flash_id": 9,
+    "public_feed": "https://tlvnet.com/api/public-resident-flashes",
+    "public_feed_contract": "tlvnet-live-flashes/v1",
+    "public_ids": [],
+    "active_in_desk": [
+      {
+        "id": 9,
+        "endsAt": "2026-12-18T03:00:00.000Z"
+      },
+      {
+        "id": 6,
+        "endsAt": "2026-12-14T21:59:00.000Z"
+      },
+      {
+        "id": 5,
+        "endsAt": "2026-12-13T18:00:00.000Z"
+      },
+      {
+        "id": 3,
+        "endsAt": "2026-12-12T21:59:00.000Z"
+      }
+    ],
+    "prior_public_expiry_local": "2026-12-12T20:05:50.707+02:00",
+    "desk_flash9_expires_at": "2026-12-18T03:00:00.000Z",
+    "service_start_local": "2026-12-13T22:00:00+02:00",
+    "service_end_local": "2026-12-18T05:00:00+02:00",
+    "scope_detail": "צ׳לנוב קווים 19 ו־163; אלנבי שינוי נפרד בקו 19",
+    "source_url": "https://www.superbus.co.il/inner.asp?page=news",
+    "source_refs": [
+      "turn157602719view0",
+      "turn157602719view3"
+    ],
+    "finding": "בסבב הקודם מבזק 9 עוד נראה. לאחר 20:05:50 בדיקה ישירה החזירה פיד תקין ושדה flashes ריק וגם בשער לא היה מבזק. הדסק עדיין מחזיר את מבזק 9 כפעיל עד 18.12 ב־05:00, וטרם החל חלון השירות. היעלמות בפועל, לא רק אי־התאמה צפויה בשדות. זה תיק קיים של מסירת מבזקים, לא פער קליטה. לא הוכחה סיבת מיפוי בקוד.",
+    "next_action": "בעל המסירה ישתמש במסלול הקיים לבדיקה/חידוש של מבזק 9 בלבד, ויאמת פיד ושער מול תוקף הדסק לפני תחילת העבודות. אין ליצור עותק, אין להחיות מבזק 4 שפג בלי הודעת שירות עדכנית."
+  },
+  "previous_targeted_control_observation": {
+    "item_key": "tlv-resident-flashes-expiry-mismatch",
+    "case_path": "ops/incident-response/inbox/tlv-resident-flashes-expiry-mismatch.json",
     "status": "flash4_absent_after_announced_closure_start",
     "type": "delivery_gap_after_update_same_existing_pending_case",
     "owner": "תפעול תל אביב נט / ISNET Desk — מסירת מבזקים",
@@ -168,37 +211,28 @@
     "public_checked_at_local": "2026-12-12T17:41:00+02:00",
     "public_service_observation": "Direct public feed still contains desk-9 and desk-8 only after 17:30 scheduled start. Article 210 news card still says police notice not located; version remains 1. Police-announced start is verified, not an on-the-ground statement about each road."
   },
-  "previous_targeted_control_observation": {
-    "item_key": "tlv-resident-flashes-expiry-mismatch",
-    "case_path": "ops/incident-response/inbox/tlv-resident-flashes-expiry-mismatch.json",
-    "status": "new_revision_flash4_absent_from_public_feed_over_10m",
-    "type": "delivery_gap_after_update_same_existing_pending_case",
-    "owner": "תפעול תל אביב נט / ISNET Desk — מסירת מבזקים",
-    "editorial_owner": "חדשות תל אביב — סריקה שעתית",
-    "flash_id": 4,
+  "latest_article_210_followup": {
+    "status": "verified_event_underway_existing_preview_update_pending_owner_decision_below_30m",
+    "type": "מעקב עריכתי באירוע הקיים, לא פער קליטה ולא פער מסירת כתבה",
     "article_id": 210,
-    "desk_updated_at": "2026-12-12T14:31:16.806Z",
-    "desk_active_until": "2026-12-12T18:00:00.000Z",
-    "service_start_local": "2026-12-12T17:30:00+02:00",
-    "service_source_first_report_local": "2026-12-11T16:01:00+02:00",
-    "bus_update_original_publication_time": null,
-    "public_feed": "https://tlvnet.com/api/public-resident-flashes",
-    "public_feed_http_result": "rendered JSON contract tlvnet-live-flashes/v1",
-    "public_ids": [
-      9,
-      8
+    "owner": "חדשות תל אביב — סריקה שעתית",
+    "owner_task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+    "sources": [
+      19366,
+      19364
     ],
-    "public_flash9_unchanged_expiry_at": "2026-12-12T18:05:50.707Z",
-    "desk_flash9_expires_at": "2026-12-18T03:00:00.000Z",
-    "evidence_refs": [
-      "turn227565415view5",
-      "turn128828364view3",
-      "turn128828364view4",
-      "turn324370270view2",
-      "turn128828364view0"
-    ],
-    "next_action": "תפעול להשתמש במסלול החידוש/הניסיון החוזר הקיים למבזק 4 ולוודא זמן ושינויי קווים בפיד הציבורי ובשער. אין מבזק או כתבה נוספים. נוסח הכתבה 210 נותר ללא הפרטים המאומתים; דוח הבעלים מציין 409 לפני מסירה.",
-    "observed_at": "2026-12-12T14:45:00Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-12/79002fe9-c954-8328-b1d0-0bf95f23e25f.json"
+    "first_verified_full_report_local": "2026-12-12T20:22:00+02:00",
+    "first_desk_intake_local": "2026-12-12T20:35:42.630+02:00",
+    "treatment_threshold_local": "2026-12-12T21:05:42.630+02:00",
+    "exact_event_time_local": null,
+    "latest_confirmed_development": "ynet תיעד נוכחות בשתי העצרות בפועל. לא אומתה פתיחה מחדש של כבישים. סטטוס new אינו החלטה.",
+    "primary_verified_url": "https://www.ynet.co.il/news/article/hkmoc11sexg",
+    "news_owner_log_before_candidate": 88,
+    "existing_public_article": "https://tlvnet.com/s/210",
+    "existing_article_readback": "גוף ותמונת ארכיון טעונים, קישור בשער, גרסה 1; נוסח הכנה בלבד ועדיין ללא מפת החסימות שאומתה, חסם 409 קודם בדוח הבעלים. לא אותרה גרסה חדשה שנשלחה.",
+    "disposition": "עריכת התפתחות בידי בעל החדשות באותה כתבה, אם יש ערך ועדכון טרי ובהתאם למסלול המורשה. לא לפתוח פער עריכתי לפני הסף ולא לחדש מבזק שפג על סמך שעת הפקיעה.",
+    "contact": "לא נשלחה פנייה. אין צורך בהחלטת אלדה בשלב זה ולא אומת שרשור תשובה.",
+    "observed_at": "2026-12-12T18:40:41Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-12/d3da443d-9a04-8328-bb48-2208248511a7.json"
   }
 }
