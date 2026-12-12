@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-12T06:39:06Z",
+  "updated_at": "2026-12-12T08:46:21.161Z",
   "controller_task_id": "Automation_9776808c73848191a9d748dd09315960",
   "last_processed_run_created_at": "2026-12-09T03:34:54Z",
   "initial_history": {
@@ -15223,34 +15223,49 @@
     "remaining": 218
   },
   "latest_daily_stability_summary": {
-    "run_id": "7ad84eca-4870-832e-99c4-cd7e714b13a2",
-    "runKey": "7ad84eca-4870-832e-99c4-cd7e714b13a2",
-    "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "started_at": "2026-12-08T18:31:38.037902Z",
-    "scheduled_for": "2026-12-08T18:35:00Z",
-    "observed_at": "2026-12-08T18:34:37Z",
-    "policy_revision": 20,
-    "policy_checksum": "73ba003563325ebbc2942535a65fba7d313d4ea44afcb0f4d9e9acda233c0ac5",
-    "policy_read_at": "2026-12-08 18:32:35.186569+00",
-    "policy_version": "central-desk-20261208 + consolidation-20261208",
-    "status": "desk_handoff_145_146_public_and_home_lead_verified",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-08/7ad84eca-4870-832e-99c4-cd7e714b13a2.json",
-    "due": true,
-    "gates": {
+    "observed_at": "2026-12-12T08:46:21.161Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-12/98c4fa4d-9504-832c-89d1-bdb146d78461.json",
+    "production_qualification_gates": {
       "automated_full_offsite_backup": "not_verified",
       "full_production_data_restore": "actual_d1_r2_data_restored_running_site_not_verified",
       "isolated_capacity_test": "offline_application_handlers_passed_hosted_capacity_not_measured",
       "scheduled_publication_reconciliation": "partial"
     },
-    "qualification_started_at": null,
-    "home_lead": {
-      "desk_id": 145,
-      "href": "https://tlvnet.com/inside/tel-aviv-dizengoff-walking-hanukkah-20261208-20261208/"
+    "recovery_qualification_started": false,
+    "confirmed_live": [
+      223
+    ],
+    "observed_deliveries_pending": [
+      222,
+      224
+    ],
+    "desk_external_backup": {
+      "db_latest": {
+        "kind": "db",
+        "ok": false,
+        "created_at": "2026-12-12 02:40:35.672078+00"
+      },
+      "db_last_7d_success_count": 0,
+      "db_issue": "Existing production external backup-key error",
+      "media_latest": {
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-11 03:11:55.5361+00"
+      },
+      "media_note": "No successful external media backup receipt since Dec 11 05:11 Israel (>29h at sampling); no failure row today seen. Next action: infrastructure owner checks producer/retention and verifies next successful export. This is Desk production evidence, not a complete backup of TLVNET Sites.",
+      "previous_general_health_metric": {
+        "last_backup_at": "2026-12-12 01:15:00.261129+00",
+        "hours_since_backup": "7.4578374338888889",
+        "failed_backups_7d": 0,
+        "handoff_stuck_over_2h": 3,
+        "handoff_failed": 0
+      },
+      "health_scope_caveat": "ops.health last backup timestamp is not proof of the specific external DB or media exports.",
+      "full_tlvnet_offsite_verified": false,
+      "full_running_restore_reverified": false,
+      "hosted_capacity_reverified": false
     },
-    "new_desk_articles_verified": 2,
-    "backup_restore_verified": false,
-    "administrative_snapshot": "2026-12-07T14:16:41.361Z",
-    "sustained_qualification_not_started": true
+    "conclusion": "No evidence for full TLVNET qualification. Separate active publication and source evidence from external Desk backup and media freshness."
   },
   "latest_sea_source_checkpoint": {
     "observed_at": "2026-11-17T18:45:50.646Z",
@@ -24764,38 +24779,47 @@
     "recent_updates_verified": true
   },
   "latest_urgent_coverage_observation": {
-    "observed_at": "2026-12-12T06:39:06Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-12/4e47e38a-64b8-832c-b024-d1484eb0981f.json",
-    "recorded_local_date": "2026-12-12",
-    "run_id": "4e47e38a-64b8-832c-b024-d1484eb0981f",
-    "runKey": "4e47e38a-64b8-832c-b024-d1484eb0981f",
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "started_at": "2026-12-12T06:35:55.302642Z",
-    "scheduled_for": "2026-12-12T06:35:00Z",
+    "run_id": "98c4fa4d-9504-832c-89d1-bdb146d78461",
+    "runKey": "98c4fa4d-9504-832c-89d1-bdb146d78461",
+    "scheduled_for": "2026-12-12T08:35:00Z",
+    "started_at": "2026-12-12T08:35:54.932406Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-12/98c4fa4d-9504-832c-89d1-bdb146d78461.json",
+    "recorded_local_date": "2026-12-12",
     "policy_revision": 29,
     "policy_checksum": "1c1660ff8dd98befd0e7a0da12f3779c6db2194977438968b1436ecd01068138",
-    "policy_read_at": "2026-12-12 06:36:37.266458+00",
+    "policy_read_at": "2026-12-12 08:37:46.798115+00",
     "policy_version": "tlv-coverage-enforcement-20261210 + consolidation-20261208",
-    "window_start": "2026-12-11T22:35:00.000Z",
-    "last_successful_raw_window_end": "2026-12-12T06:37:00.000Z",
-    "raw_unique": 15,
+    "window_start": "2026-12-12T00:35:00Z",
+    "last_successful_raw_window_end": "2026-12-12T08:38:08Z",
+    "raw_unique": 22,
     "owner_routing": "ops/incident-response/inbox/20261210-tlvnet-cross-desk-coverage-1235.json",
-    "news_owner_run_id": "6a30a569-4110-8324-bde9-7d1549fd1131",
-    "sports_owner_run_id": "ca60d595-24ac-832a-9168-78524f95c252",
+    "news_owner_run_id": "de70311a-4d4c-8324-9ee8-d844a369d590",
+    "sports_owner_run_id": "38372cf3-d130-8326-9e95-ab44517b5ef0",
+    "inside_owner_run_id": "d71d81e3-1b44-832b-b81a-2fa911279b1d",
+    "culture_owner_run_id": "e7f118dd-4404-8328-9c79-62d9007b90cf",
     "monitor_open_ids": [
       8,
-      9,
       10,
+      9,
       7
     ],
-    "status": "material_delta_berakhya_false_duplicate_reproduced",
+    "observed_at": "2026-12-12T08:46:21.161Z",
+    "status": "material_live_home_lead_223_verified_and_culture_224_delivery_sla",
     "material_deltas": [
       {
-        "case": "tlv-news-berechya-17252-17310-20261212",
-        "kind": "treatment",
-        "owner": "חדשות תל אביב / בעל מנגנון מניעת הכפילויות בדסק",
-        "case_path": "ops/incident-response/inbox/tlv-desk-berakhya-cross-event-collision-20261212.json",
-        "new": "The existing open candidate is held by a confirmed match to an unrelated published November 28 event."
+        "case": "tlv-inside-223-public-lead",
+        "kind": "verified_publication",
+        "owner": "אייל חיים — העיר מבפנים",
+        "article_id": 223,
+        "new": "The previously unverified home lead is now 223, with live canonical article, body, image and correct section."
+      },
+      {
+        "case": "ops/incident-response/inbox/20261211-culture-media-rights-source-capacity-5d540af6.json",
+        "kind": "delivery",
+        "owner": "תפעול הדסק ומנהל זכויות המדיה",
+        "article_id": 224,
+        "new": "v1 waiting over ten minutes with no verified URL. Hero599 pending. Accepted delivery is not publication."
       }
     ]
   },
@@ -24848,38 +24872,47 @@
     "herzliya_media_pending": true
   },
   "latest_cross_desk_coverage_observation": {
-    "observed_at": "2026-12-12T06:39:06Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-12/4e47e38a-64b8-832c-b024-d1484eb0981f.json",
-    "recorded_local_date": "2026-12-12",
-    "run_id": "4e47e38a-64b8-832c-b024-d1484eb0981f",
-    "runKey": "4e47e38a-64b8-832c-b024-d1484eb0981f",
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "started_at": "2026-12-12T06:35:55.302642Z",
-    "scheduled_for": "2026-12-12T06:35:00Z",
+    "run_id": "98c4fa4d-9504-832c-89d1-bdb146d78461",
+    "runKey": "98c4fa4d-9504-832c-89d1-bdb146d78461",
+    "scheduled_for": "2026-12-12T08:35:00Z",
+    "started_at": "2026-12-12T08:35:54.932406Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-12/98c4fa4d-9504-832c-89d1-bdb146d78461.json",
+    "recorded_local_date": "2026-12-12",
     "policy_revision": 29,
     "policy_checksum": "1c1660ff8dd98befd0e7a0da12f3779c6db2194977438968b1436ecd01068138",
-    "policy_read_at": "2026-12-12 06:36:37.266458+00",
+    "policy_read_at": "2026-12-12 08:37:46.798115+00",
     "policy_version": "tlv-coverage-enforcement-20261210 + consolidation-20261208",
-    "window_start": "2026-12-11T22:35:00.000Z",
-    "last_successful_raw_window_end": "2026-12-12T06:37:00.000Z",
-    "raw_unique": 15,
+    "window_start": "2026-12-12T00:35:00Z",
+    "last_successful_raw_window_end": "2026-12-12T08:38:08Z",
+    "raw_unique": 22,
     "owner_routing": "ops/incident-response/inbox/20261210-tlvnet-cross-desk-coverage-1235.json",
-    "news_owner_run_id": "6a30a569-4110-8324-bde9-7d1549fd1131",
-    "sports_owner_run_id": "ca60d595-24ac-832a-9168-78524f95c252",
+    "news_owner_run_id": "de70311a-4d4c-8324-9ee8-d844a369d590",
+    "sports_owner_run_id": "38372cf3-d130-8326-9e95-ab44517b5ef0",
+    "inside_owner_run_id": "d71d81e3-1b44-832b-b81a-2fa911279b1d",
+    "culture_owner_run_id": "e7f118dd-4404-8328-9c79-62d9007b90cf",
     "monitor_open_ids": [
       8,
-      9,
       10,
+      9,
       7
     ],
-    "status": "material_delta_berakhya_false_duplicate_reproduced",
+    "observed_at": "2026-12-12T08:46:21.161Z",
+    "status": "material_live_home_lead_223_verified_and_culture_224_delivery_sla",
     "material_deltas": [
       {
-        "case": "tlv-news-berechya-17252-17310-20261212",
-        "kind": "treatment",
-        "owner": "חדשות תל אביב / בעל מנגנון מניעת הכפילויות בדסק",
-        "case_path": "ops/incident-response/inbox/tlv-desk-berakhya-cross-event-collision-20261212.json",
-        "new": "The existing open candidate is held by a confirmed match to an unrelated published November 28 event."
+        "case": "tlv-inside-223-public-lead",
+        "kind": "verified_publication",
+        "owner": "אייל חיים — העיר מבפנים",
+        "article_id": 223,
+        "new": "The previously unverified home lead is now 223, with live canonical article, body, image and correct section."
+      },
+      {
+        "case": "ops/incident-response/inbox/20261211-culture-media-rights-source-capacity-5d540af6.json",
+        "kind": "delivery",
+        "owner": "תפעול הדסק ומנהל זכויות המדיה",
+        "article_id": 224,
+        "new": "v1 waiting over ten minutes with no verified URL. Hero599 pending. Accepted delivery is not publication."
       }
     ]
   },
