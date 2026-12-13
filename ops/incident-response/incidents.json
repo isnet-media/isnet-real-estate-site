@@ -5704,7 +5704,7 @@
       "checkpoint": "ops/incident-response/inbox/66f4eaea-b874-8326-9b23-1510b4bf3d77-sports-research-identity-checkpoint.json",
       "prevention": "Keep actual executor identity separate from intended owner; explicit active-role reconciliation before approval/CAS. Procedural mitigation only; no runtime fixed_verified claim.",
       "remaining": "Inspect scheduler/context isolation and result attribution for these exact two runs/conversations through the platform runtime; this connector exposes task prompt/result metadata but not execution routing logs or an isolation-repair operation. Do not replay/trigger tasks or change schedules to simulate repair.",
-      "last_observed_at": "2026-12-04T20:20:24Z",
+      "last_observed_at": "2026-12-13T06:38:07Z",
       "new_runtime_evidence": {
         "schema_version": 1,
         "kind": "automation_result_attribution_mismatch",
@@ -5779,7 +5779,7 @@
         "private_library_save": "failed before upload HTTP401; stopped; full non-policy content checkpoint preserved in existing authorized incident inbox",
         "safety": "Draft approvals reset to pending; locally generated published HTML never pushed"
       },
-      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-04/859776d2-a284-832a-b92a-9fe87c29ab6d.json",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-13/0136549b-fe6c-8324-8802-42c247a90692.json",
       "next_action": "Investigate matched task/run/result association in the platform. Existing sports owner retains full-text and image review. No replay or replacement task.",
       "latest_pending_run_observation": {
         "observed_at": "2026-11-19T20:50:22Z",
@@ -6030,6 +6030,51 @@
           ],
           "next_normal_slot": "2026-12-07T21:00:00+02:00",
           "action": "Original sports owner should use the existing handoff only while the items remain current; validate and publish only eligible items, otherwise close as expired. Investigate cross-task result attribution. No scheduling or ownership change."
+        },
+        {
+          "incident_id": "controller-active-scope-inherited-writer-approval",
+          "item_key": "tlv-news-result-attribution-20261213-0800",
+          "status": "verified_news_result_matches_distinct_consumer_run",
+          "kind": "technical_result_attribution_not_coverage_or_delivery",
+          "observed_at": "2026-12-13T06:38:07Z",
+          "recorded_local_date": "2026-12-13",
+          "controller_run_id": "0136549b-fe6c-8324-8802-42c247a90692",
+          "owner": "בעל תשתית הרצת המשימות ושיוך תוצאות",
+          "editorial_owner": "חדשות תל אביב",
+          "local_result_time": "2026-12-13 08:04",
+          "news": {
+            "task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+            "run_id": "dd064c51-ac30-8330-a934-8ee8607ad3d5",
+            "scheduled_for": "2026-12-13T06:00:00Z",
+            "completed_at": "2026-12-13T06:04:26.852814Z",
+            "result_id": "dd064c51-ac30-8330-a934-8ee8607ad3d5",
+            "created_at": "2026-12-13T06:04:26.653730Z",
+            "chat_ref": {
+              "type": "chatgpt",
+              "id": "6af5efa4-1a90-83eb-8acd-a8df4f02cd4c"
+            },
+            "non_truncated": true
+          },
+          "consumer": {
+            "task_id": "Automation_fa808d30470c8191b3eb981f197bbb1d",
+            "run_id": "79f25366-b548-832d-8846-0428c1c8364e",
+            "scheduled_for": "2026-12-13T06:00:00Z",
+            "completed_at": "2026-12-13T06:04:27.601687Z",
+            "result_id": "79f25366-b548-832d-8846-0428c1c8364e",
+            "created_at": "2026-12-13T06:04:27.250885Z",
+            "chat_ref": {
+              "type": "chatgpt",
+              "id": "6af95108-dafc-83ed-8de9-995aa29ba432"
+            },
+            "non_truncated": true
+          },
+          "exact_text_equal": true,
+          "distinct_chat_refs": true,
+          "scope_guard_updated_at": "2026-12-13T06:16:13.371158+00:00",
+          "scope_guard_comment": "Prompt update 08:16 Israel after the affected run. Effect on next owner run not yet observed.",
+          "impact": "An 08:00 completed News run and separate Consumer run returned identical out-of-scope Consumer text. This is verified as an observable result mismatch. It does not establish whether the actual news scan did or did not execute. No claim of repair.",
+          "next_action": "Runtime owner compares task/run/chat routing of these exact separate runs, then checks next ordinary News result for local source scan and preserved News identity. Do not replay either task or change the schedule. Independent editorial evidence is evaluated separately.",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-13/0136549b-fe6c-8324-8802-42c247a90692.json"
         }
       ],
       "impact": "29 November evening TLVNET sports result repeats the controller result. No owner-approved publication under revision 5 verified; three draft checkpoints retained, including an alternate draft of an already published match.",
@@ -6069,25 +6114,49 @@
       },
       "updated_at": "2026-12-04T08:16:07Z",
       "latest_result_attribution_observation": {
-        "at": "2026-12-07T08:31:45.895Z",
-        "observed_at": "2026-12-07T08:31:45.895Z",
-        "run_id": "9f5ccac8-c12c-8320-85dd-ff997fb42154",
-        "runKey": "eaaa7357-4a24-8326-9ed7-dd47f71628d9",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-07/eaaa7357-4a24-8326-9ed7-dd47f71628d9.json",
-        "status": "verified_culture_and_night_live_capacity_warning_sports_scope_mismatch",
-        "completed_at": "2026-12-07T07:22:06.547544Z",
-        "latest_result_exact_same_as_distinct_prior_controller_run": true,
-        "prior_controller_run_id": "0d1dc1ae-2400-8326-8ecb-7f511b56125a",
-        "scope_mismatch": true,
-        "source_ledger_latest": "sports-20261206-evening-e189c28a-acbc-8324-97c8-126c30642d96",
-        "handoff": "ops/incident-response/inbox/20261207-controller-sports-scope-handoff-0d1dc1ae.json",
-        "classification": "two time-sensitive drafts awaiting original owner review, not approved/ready or published",
-        "deadlines": [
-          "2026-12-07T19:00:00+02:00",
-          "2026-12-07T20:00:00+02:00"
-        ],
-        "next_normal_slot": "2026-12-07T21:00:00+02:00",
-        "action": "Original sports owner should use the existing handoff only while the items remain current; validate and publish only eligible items, otherwise close as expired. Investigate cross-task result attribution. No scheduling or ownership change."
+        "incident_id": "controller-active-scope-inherited-writer-approval",
+        "item_key": "tlv-news-result-attribution-20261213-0800",
+        "status": "verified_news_result_matches_distinct_consumer_run",
+        "kind": "technical_result_attribution_not_coverage_or_delivery",
+        "observed_at": "2026-12-13T06:38:07Z",
+        "recorded_local_date": "2026-12-13",
+        "controller_run_id": "0136549b-fe6c-8324-8802-42c247a90692",
+        "owner": "בעל תשתית הרצת המשימות ושיוך תוצאות",
+        "editorial_owner": "חדשות תל אביב",
+        "local_result_time": "2026-12-13 08:04",
+        "news": {
+          "task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+          "run_id": "dd064c51-ac30-8330-a934-8ee8607ad3d5",
+          "scheduled_for": "2026-12-13T06:00:00Z",
+          "completed_at": "2026-12-13T06:04:26.852814Z",
+          "result_id": "dd064c51-ac30-8330-a934-8ee8607ad3d5",
+          "created_at": "2026-12-13T06:04:26.653730Z",
+          "chat_ref": {
+            "type": "chatgpt",
+            "id": "6af5efa4-1a90-83eb-8acd-a8df4f02cd4c"
+          },
+          "non_truncated": true
+        },
+        "consumer": {
+          "task_id": "Automation_fa808d30470c8191b3eb981f197bbb1d",
+          "run_id": "79f25366-b548-832d-8846-0428c1c8364e",
+          "scheduled_for": "2026-12-13T06:00:00Z",
+          "completed_at": "2026-12-13T06:04:27.601687Z",
+          "result_id": "79f25366-b548-832d-8846-0428c1c8364e",
+          "created_at": "2026-12-13T06:04:27.250885Z",
+          "chat_ref": {
+            "type": "chatgpt",
+            "id": "6af95108-dafc-83ed-8de9-995aa29ba432"
+          },
+          "non_truncated": true
+        },
+        "exact_text_equal": true,
+        "distinct_chat_refs": true,
+        "scope_guard_updated_at": "2026-12-13T06:16:13.371158+00:00",
+        "scope_guard_comment": "Prompt update 08:16 Israel after the affected run. Effect on next owner run not yet observed.",
+        "impact": "An 08:00 completed News run and separate Consumer run returned identical out-of-scope Consumer text. This is verified as an observable result mismatch. It does not establish whether the actual news scan did or did not execute. No claim of repair.",
+        "next_action": "Runtime owner compares task/run/chat routing of these exact separate runs, then checks next ordinary News result for local source scan and preserved News identity. Do not replay either task or change the schedule. Independent editorial evidence is evaluated separately.",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-13/0136549b-fe6c-8324-8802-42c247a90692.json"
       },
       "latest_owner_recovery": {
         "at": "2026-12-03T07:43:46Z",
@@ -6099,32 +6168,9 @@
         "platform_cause_unverified": true
       },
       "latest_result_scope_followup": {
-        "run_id": "b379710e-743c-8330-92ab-8102a1a0eed8",
-        "runKey": "e87b9033-62d8-8332-abf6-4c8201e9bcc3",
-        "task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
-        "started_at": "2026-12-07T19:03:41.244907Z",
-        "scheduled_for": "2026-12-07T19:00:00Z",
-        "observed_at": "2026-12-07T20:34:26Z",
-        "policy_revision": 7,
-        "policy_version": "2026-11-15/1.2",
-        "policy_checksum": "0b73812ae2d82e6473695b92a3a0fdd14d5d113a9f481826d186ab5e6ff3a842",
-        "policy_read_at": "2026-12-07T20:30:06.273331Z",
-        "status": "known_pages_failures_reconciled_sports_result_scope_mismatch_home_rotation_verified",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-07/e87b9033-62d8-8332-abf6-4c8201e9bcc3.json",
-        "enabled": true,
-        "completed_at": "2026-12-07T19:30:08.851298Z",
-        "next_due_at": "2026-12-08T09:00:00+02:00",
-        "recorded_status": "completed",
-        "result_run_id": "b379710e-743c-8330-92ab-8102a1a0eed8",
-        "result_matches_attempt": true,
-        "result_truncated": false,
-        "classification": "completed_result_scope_mismatch_explicit_controller_takeover",
-        "result_describes": "Code-only controller nightlife change v889, not a sports editorial result.",
-        "new_sports_publication_verified": false,
-        "section_public_http": 200,
-        "section_lead": "maccabi-youth-fifteenth-win-raanana-five-goals-20261206",
-        "handoff": "ops/incident-response/inbox/20261207-controller-sports-research-handoff-9e9dfab4.json",
-        "note": "Prior explicit controller takeover; not proof of a scheduler routing defect. Do not rerun the past slot or publish expired previews. Keep original owner in next regular sports cycle."
+        "status": "pending_next_normal_news_result_after_scope_guard",
+        "scope_guard_updated_at": "2026-12-13T06:16:13.371158+00:00",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-13/0136549b-fe6c-8324-8802-42c247a90692.json"
       }
     },
     {
