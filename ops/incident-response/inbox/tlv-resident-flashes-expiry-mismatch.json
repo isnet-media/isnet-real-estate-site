@@ -264,17 +264,20 @@
       "https://t.me/Israel_Police_100/5846",
       "https://www.ynet.co.il/news/article/hyvtvvjxxx"
     ],
-    "public_readback": "בית HTTP 200, הטקסט החדש אינו בפס; הפיד הציבורי /api/public-resident-flashes מחזיר HTTP 200 ו-flashes:[] לאחר שהדסק קיבל את העדכון. טרם חלפו עשר דקות בבדיקה הראשונה.",
-    "next_action": "תפעול/דסק: בדיקת מסירה של אותו #4 ב־03:09:56 ישראל, לפני פקיעה 03:45. עריכת #210 באותו URL ובמדיה הקיימת רק כשיוסר חסם 409; לא לפתוח עותק.",
+    "public_readback": "ב־03:09:57 שעון ישראל (יותר מעשר דקות), הבית והפיד הציבורי החזירו 200, הפיד ריק והמבזק לא הופיע. קריאה חוזרת בדסק החזירה live=true ובתוקף עד 03:45. לא נפתח מבזק נוסף.",
+    "next_action": "תפעול: בדוק את פער המסירה של אותו #4 בין דסק לפיד הקיים, בלי שידור כפול ובלי חידוש אחרי תום התוקף. דסק חדשות: עריכת #210 באותו URL ובמדיה הקיימת רק כשיוסר חסם 409.",
     "previous_observed_at": "2026-12-12T23:05:56Z",
     "flash_4_delivery_check": {
       "id": 4,
-      "status": "initial_public_readback_missing",
+      "status": "public_delivery_missing_after_10_minutes",
       "updated": "2026-12-13T00:59:56.901Z",
       "expires": "2026-12-13T01:45:00.000Z",
       "ten_minute_check": "2026-12-13T01:09:56.901Z",
       "public_feed": "HTTP 200, flashes []",
-      "homepage": "absent"
+      "homepage": "absent",
+      "verified_at": "2026-12-13T01:09:57Z",
+      "desk_after_threshold": "live:true, updatedAt and end unchanged",
+      "evidence": "After 10 minutes both public feed and homepage returned 200; feed flashes [], home uses that endpoint, reopening absent."
     }
   },
   "latest_controller_kaplan_readback": {
