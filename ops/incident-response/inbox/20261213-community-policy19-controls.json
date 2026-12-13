@@ -1,0 +1,650 @@
+{
+  "schema_version": 1,
+  "type": "community_policy19_controls_and_cycle_checkpoint",
+  "task_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+  "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+  "runKey": "community-20261213T110305Z",
+  "created_at": "2026-12-13T11:03:05Z",
+  "site_id": "appgprj_6aeb3c238d748191bf82c9cd9c653c32",
+  "target": "TLVNET",
+  "status": "partial_coverage_controls_verified_no_new_article",
+  "policy_version": "2026-11-15/1.3",
+  "private_policy_revision": 19,
+  "private_policy_checksum": "8f41649de8034b0cde4b6e4a523d4625262368e0340f941240c00db24c422f78",
+  "full_instructions_read": true,
+  "policy_read_ack_at": "2026-12-13T10:57:41.496632Z",
+  "central_my_instructions_and_site_info_read": true,
+  "desk_mode": "publish",
+  "private_policy_update_already_stored": true,
+  "policy_definition_modified": false,
+  "previous_checkpoint": "ops/incident-response/inbox/20261212-community-citywide-20261212T105800Z.json",
+  "previous_checkpoint_sha": "f13c082796c5925451cff2e5d71c1a77f062d34f",
+  "previous_writer_note_id": 80,
+  "metrics": {
+    "discovered": 3,
+    "verified": 0,
+    "newly_published": 0,
+    "updated": 0,
+    "rejected": 3,
+    "pending_ready": 0,
+    "pending_verification": 14,
+    "guide_pending": 7,
+    "blocked_real": 2,
+    "duplicate": 1,
+    "control_pages": 3,
+    "primary_local_institutions_read": 1,
+    "new_community_articles_published_verified": 0,
+    "rich_page_published_verified": 0,
+    "expanded_mapping": 0,
+    "useful_local_board_changed": 0
+  },
+  "metrics_note": "Discovered3 = scholarship already covered181, urban-renewal course guide candidate, Ofir2 future road-work lead for newsowner. No fully verified new news story or artificial filler. Weekly courses observed on liveSite are display evidence, not freshly organizer-verified registration availability.",
+  "control_tests": {
+    "policy": "tlv-neighborhood-local-desk-20261213",
+    "understanding": [
+      {
+        "case": "a",
+        "answer": "Weekly courses stay in catalogue; no upcoming event means no empty event block or lack-of-content message.",
+        "live_evidence": "tzukei-aviv catalogue present and upcoming heading not visible after settling."
+      },
+      {
+        "case": "b",
+        "answer": "One source record with multiple audience filters; no separate senior copy.",
+        "live_evidence": "Yoga ActCodeZA16202702181 count1 both all-ages and senior filter."
+      },
+      {
+        "case": "c",
+        "answer": "One food card under אוכל; genuine recommendation marker belongs on that samecard.",
+        "live_evidence": "Four named central food cards count1 each; no false claim recommendation was editorially verified."
+      }
+    ],
+    "pages": [
+      {
+        "neighborhood_id": "tzukei-aviv",
+        "url": "https://tlvnet.com/city-hub/areas/northwest-coast/?neighborhood=%D7%A6%D7%95%D7%A7%D7%99%20%D7%90%D7%91%D7%99%D7%91",
+        "selection": "צוקי אביב",
+        "viewport_width": 1363,
+        "status": "desktop_behavior_verified",
+        "evidence": [
+          "After client settling h1=צוקי אביב נט",
+          "Weekly course catalogue shows12/46 records; no visible empty upcoming section or no-results messages.",
+          "Yoga ZA16202702181 initially appears once and remains once when selecting senior audience.",
+          "Nearby supermarkets remain labeled בסביבה הקרובה with actual other-neighborhood labels."
+        ],
+        "mobile": "not_verified"
+      },
+      {
+        "neighborhood_id": "lev-tel-aviv",
+        "url": "https://tlvnet.com/city-hub/areas/lev-tel-aviv/?neighborhood=%D7%9C%D7%91%20%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91",
+        "selection": "לב תל אביב",
+        "viewport_width": 1363,
+        "status": "desktop_behavior_verified",
+        "evidence": [
+          "After settling h1=לב תל אביב נט.",
+          "WayCup Coffee,Nomena,Nachmani,Thai148 each appears once as an h3 food card; no second recommendation-card copy observed.",
+          "No no-results/checked/not-collected copy observed in main content."
+        ],
+        "editorial_recommendation_validation": "Card deduplication observed; no claim of visiting or validating an editorial recommendation.",
+        "mobile": "not_verified"
+      },
+      {
+        "neighborhood_id": "neve-hen",
+        "url": "https://tlvnet.com/city-hub/areas/kfar-shalem/?neighborhood=%D7%A0%D7%95%D7%95%D7%94%20%D7%97%D7%9F",
+        "selection": "נווה חן",
+        "viewport_width": 1363,
+        "status": "desktop_sparse_page_verified_coverage_gap",
+        "evidence": [
+          "After settling h1=נווה חן נט.",
+          "Empty news/activities/classes not shown; nav correspondingly only supermarkets/services/health.",
+          "Nearby Carrefour clearly labeled nearby NeveEliezer rather than located inNeveHen.",
+          "Article181 scholarship absent from final rendered page despite relevant eligibility. No exact neighborhood tag in desk metadata."
+        ],
+        "mobile": "not_verified"
+      }
+    ],
+    "overall": "desktop_only; mobile still unverified, not full presentation acceptance",
+    "transient_observation": "Immediately after changing neighborhood URL, initial region content briefly remained until client update. Final settled neighborhood state was used for decisions; no timing benchmark or root-cause claim."
+  },
+  "neighborhood_coverage": {
+    "registered_names": 73,
+    "municipal_index_names": 67,
+    "inventory_source": "Prior checkpoint inventory retained; not reread all73names as currentcontent.",
+    "regions_rescanned": 0,
+    "actual_local_primary_scan": [
+      {
+        "neighborhood_id": "neve-hen",
+        "url": "https://www.tel-aviv.gov.il/Residents/CommunityAndSports/Pages/NeveEliezer.aspx?IccID=50",
+        "checked_at": "2026-12-13T11:03:05Z",
+        "level": "primary service-baseline read",
+        "facts": "Municipality explicitly saysNeveEliezer servesNeveHen and other namedneighborhoods. Centre's location remains NeveEliezer, not relabeledasNeveHen. Current timetable Angularplaceholders; not a newly announced localcourse.",
+        "operator_followup": {
+          "url": "https://coing.co/TLV_NaveEliezer_classes/67401",
+          "status": "blocked",
+          "evidence": "One full-source open returned tool InternalError; no identicalretry."
+        }
+      }
+    ],
+    "cursor": "neve-hen",
+    "cursor_advanced": false,
+    "next_action": "Finish missing direct dated local-class/initiative evidence fromneve-hen, then continue existingregistryrotation, not threearea-only loop.",
+    "arabic_sources": "No freshArabicpage read this run; prior actualArabicinterface scan retained as history only.",
+    "resident_submissions": "No approved voluntary resident material received in available existing channels."
+  },
+  "pending_items": [
+    {
+      "content_id": "coverage-frankfurt-retiree-havruta-20261115",
+      "status": "pending_verification",
+      "reason": "No new full organizer confirmation located; unchanged enrollment blocker retained",
+      "next_action": "Resume only on changed organizer access or new full organizer publication; preserve December candidate. No repeated unchanged retry.",
+      "source_url": "https://telavivi.news/havruta-circles-beit-frankfurt/",
+      "primary_source_url": null,
+      "source_fingerprint": "541b25d036d19a5cd6abef7226d474de0bca74f0883ad76d1a108535078d2586",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "current_runKey": "community-20261213T110305Z",
+      "carried_forward_at": "2026-12-08T11:12:56.245Z",
+      "continuation_note": "Existing evidence gap retained; no unchanged failed input loops.",
+      "last_reviewed_at": "2026-12-09T11:04:40.618Z",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Reviewed prior full checkpoint and current news metadata; unchanged missing evidence retained, no fresh source read claimed."
+    },
+    {
+      "content_id": "shapira-center-farewell-41639",
+      "status": "pending_verification",
+      "reason": "25Novcheckpoint fullsecondary18Novread records11Novfarewell IsraelMaslant27. Currentservices/relocation unconfirmed; no newfarewell invitation.",
+      "next_action": "Read actual current municipal service/relocation notice on changed evidence; do not advertise pastfarewell.",
+      "source_url": "https://www.tel-aviv.gov.il/Pages/MainItemPage.aspx?ItemID=41639&ListID=d7edbd99-5ed2-48be-b4cd-990641ad5f1e&WebID=3af57d92-807c-43c5-8d5f-6fd455eb2776",
+      "primary_source_url": null,
+      "source_fingerprint": "bb9a230e44142f33a64abd659335d27097b2d9be458e4fbf54ad215b70c4266a",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "current_runKey": "community-20261213T110305Z",
+      "carried_forward_at": "2026-12-08T11:12:56.245Z",
+      "continuation_note": "Existing evidence gap retained; no unchanged failed input loops.",
+      "last_reviewed_at": "2026-12-09T11:04:40.618Z",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Reviewed prior full checkpoint and current news metadata; unchanged missing evidence retained, no fresh source read claimed."
+    },
+    {
+      "content_id": "coverage-cat-feeding-locations-discovery-20261115",
+      "status": "pending_verification",
+      "reason": "Dated primary dataset unread; no newinstallation claim",
+      "next_action": "Find/read actual dated municipal dataset before original analysis; no copied calculation or new installation claim.",
+      "source_url": "https://tlvonline.co.il/%D7%94%D7%9E%D7%A1%D7%A4%D7%A8%D7%99%D7%9D-%D7%A9%D7%9C-%D7%AA%D7%9C-%D7%90%D7%91%D7%99%D7%91-%D7%9E%D7%AA%D7%A7%D7%A0%D7%99-%D7%94%D7%90%D7%9B%D7%9C%D7%94-%D7%9C%D7%97%D7%AA%D7%95%D7%9C%D7%99%D7%9D/",
+      "primary_source_url": null,
+      "source_fingerprint": "c6db3680cd9ea0d3a0d7bba93980c029922f25846ff5491cb9503fc73aeeeb2b",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "current_runKey": "community-20261213T110305Z",
+      "carried_forward_at": "2026-12-08T11:12:56.245Z",
+      "continuation_note": "Existing evidence gap retained; no unchanged failed input loops.",
+      "last_reviewed_at": "2026-12-09T11:04:40.618Z",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Reviewed prior full checkpoint and current news metadata; unchanged missing evidence retained, no fresh source read claimed."
+    },
+    {
+      "content_id": "telavivi-tonica-neighborhood-app",
+      "status": "pending_verification",
+      "reason": "Current operator conditions not independently verified; no repeated unchanged source attempt",
+      "next_action": "Recover exact organizer source URL and resolve existing admission/conditions blocker on changed evidence; retain pending, no inventedlink or repeated samefailedinput.",
+      "source_url": null,
+      "primary_source_url": null,
+      "source_fingerprint": null,
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "current_runKey": "community-20261213T110305Z",
+      "carried_forward_at": "2026-12-08T11:12:56.245Z",
+      "continuation_note": "Existing evidence gap retained; no unchanged failed input loops.",
+      "last_reviewed_at": "2026-12-09T11:04:40.618Z",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Reviewed prior full checkpoint and current news metadata; unchanged missing evidence retained, no fresh source read claimed."
+    },
+    {
+      "content_id": "jaffa-light-dreidel-20261204",
+      "status": "pending_verification",
+      "reason": "Full secondary read; actual primary detail returns Angular placeholders. No full primary dates/location/accessibility confirmation or display-specific image release. No copied text/photo.",
+      "next_action": "Read full dated organizer confirmation before original local report; preserve future event, no unchanged retries.",
+      "source_url": "https://telavivi.news/jaffa-light-dreidel/",
+      "primary_source_url": "https://www.tel-aviv.gov.il/Pages/MainItemPage.aspx?ItemID=50070&ListID=969f7de3-0ac9-4a30-88f0-2e1a7281f3d0&WebID=3af57d92-807c-43c5-8d5f-6fd455eb2776",
+      "source_fingerprint": "url:https://telavivi.news/jaffa-light-dreidel/",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "current_runKey": "community-20261213T110305Z",
+      "carried_forward_at": "2026-12-08T11:12:56.245Z",
+      "continuation_note": "Existing evidence gap retained; no unchanged failed input loops.",
+      "last_reviewed_at": "2026-12-09T11:04:40.618Z",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Reviewed prior full checkpoint and current news metadata; unchanged missing evidence retained, no fresh source read claimed."
+    },
+    {
+      "content_id": "gardens-weisburg-kfirim-gordon-20261116",
+      "status": "pending_verification",
+      "reason": "Fullsecondary16Nov read. Current completedworks/currentclosure status and exactprimarydetail not read; do not claim newopening today or scheduledend as actualcompletion.",
+      "next_action": "Read missing exact organizer/conditions and assetrights on meaningful changed evidence; no unchangedretry.",
+      "source_url": "https://tlvonline.co.il/שדרוג-גינות-צהלה-מעוז-אביב-גורדון-בארי/",
+      "primary_source_url": null,
+      "source_fingerprint": "4fa89df6f32a7f4afb43de66b05753a2daba040f3e5814af20526cc07f18c3d6",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "current_runKey": "community-20261213T110305Z",
+      "carried_forward_at": "2026-12-08T11:12:56.245Z",
+      "continuation_note": "Existing evidence gap retained; no unchanged failed input loops.",
+      "last_reviewed_at": "2026-12-09T11:04:40.618Z",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Reviewed prior full checkpoint and current news metadata; unchanged missing evidence retained, no fresh source read claimed."
+    },
+    {
+      "content_id": "bavli-dog-park-public-consultation-20261123",
+      "status": "pending_verification",
+      "reason": "Inbound news handoff found and accepted for assessment. Secondary full report24Nov read through fresh search after original429; primary search excerpt shows23Nov result, actual opened primary has placeholders and no specific full notice. Do not infer cancellation decision or claim full primary read.",
+      "next_action": "Read actual full municipal result and supporting numbers if available; obtain appropriate licensed asset.",
+      "source_url": "https://www.tel-aviv.gov.il/Transparency/Pages/Share.aspx",
+      "primary_source_url": null,
+      "source_fingerprint": null,
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "current_runKey": "community-20261213T110305Z",
+      "carried_forward_at": "2026-12-08T11:12:56.245Z",
+      "continuation_note": "Existing evidence gap retained; no unchanged failed input loops.",
+      "last_reviewed_at": "2026-12-09T11:04:40.618Z",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Reviewed prior full checkpoint and current news metadata; unchanged missing evidence retained, no fresh source read claimed."
+    },
+    {
+      "content_id": "or-haadam-hanukkah-kit-20261127",
+      "status": "pending_verification",
+      "reason": "Full secondary free blessing-kit report read; official bodyAngular placeholders; digitalflipbook redirected but inaccessible500nonretryable. No physicalstock claim or creativekit copying.",
+      "next_action": "Complete primary/digitalavailability verification on changed access; photo/rights then review.",
+      "source_url": "https://telavivi.news/or-haadam-hanukkah-kit/",
+      "primary_source_url": "https://www.tel-aviv.gov.il/Pages/MainItemPage.aspx?ItemID=50120&ListID=969f7de3-0ac9-4a30-88f0-2e1a7281f3d0&WebID=3af57d92-807c-43c5-8d5f-6fd455eb2776",
+      "source_fingerprint": "url:https://telavivi.news/or-haadam-hanukkah-kit/",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "current_runKey": "community-20261213T110305Z",
+      "carried_forward_at": "2026-12-08T11:12:56.245Z",
+      "continuation_note": "Existing evidence gap retained; no unchanged failed input loops.",
+      "last_reviewed_at": "2026-12-09T11:04:40.618Z",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Reviewed prior full checkpoint and current news metadata; unchanged missing evidence retained, no fresh source read claimed."
+    },
+    {
+      "content_id": "accessibility-hatachana-followup-20261128",
+      "status": "pending_verification",
+      "reason": "Full newsecondaryeventreport read; officialdedicatedlanding inaccessible. No copyinginterview, participantquote orphotos; venueHatachana versusexistingrailwaypark not silentlyequated.",
+      "next_action": "Originalcanonicalfollowup onlyafter actualorganizersummary/preciseeventidentity; no unchangedretry.",
+      "source_url": "https://telavivi.news/accessibility-happening-hatachana/",
+      "primary_source_url": null,
+      "source_fingerprint": "url:https://telavivi.news/accessibility-happening-hatachana/",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "current_runKey": "community-20261213T110305Z",
+      "carried_forward_at": "2026-12-08T11:12:56.245Z",
+      "continuation_note": "Existing evidence gap retained; no unchanged failed input loops.",
+      "last_reviewed_at": "2026-12-09T11:04:40.618Z",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Reviewed prior full checkpoint and current news metadata; unchanged missing evidence retained, no fresh source read claimed."
+    },
+    {
+      "content_id": "rothschild-117-fitness-service-current",
+      "status": "pending_verification",
+      "reason": "Incoming sports handoff read and full secondary opened: November 2025 opening at Rothschild 117. No new opening or current facility condition confirmed. Retain only as service-guide lead, not fresh news.",
+      "next_action": "Current municipal facility evidence and duplicate guide check required; no unchanged retry or 2026 opening claim.",
+      "source_url": "https://tlvonline.co.il/מתחם-כושר-רוטשילד/",
+      "primary_source_url": null,
+      "source_fingerprint": "url:https://tlvonline.co.il/מתחם-כושר-רוטשילד/",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "current_runKey": "community-20261213T110305Z",
+      "carried_forward_at": "2026-12-08T11:12:56.245Z",
+      "continuation_note": "Existing evidence gap retained; no unchanged failed input loops.",
+      "last_reviewed_at": "2026-12-09T11:04:40.618Z",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Reviewed prior full checkpoint and current news metadata; unchanged missing evidence retained, no fresh source read claimed."
+    },
+    {
+      "content_id": "tlv-marathon-2027-digitel-discount-existing-update",
+      "status": "pending_verification",
+      "reason": "Existing owner article; eligibility/full organizer discount conditions need current read, no duplicate sports story.",
+      "next_action": "Resume exact registration terms on next bounded cycle before any canonical update.",
+      "source_url": null,
+      "primary_source_url": null,
+      "source_fingerprint": "9cdbc91301d27f612da079a9f8948f1e1214faeb021608efe3fea01723c7b1c1",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "current_runKey": "community-20261213T110305Z",
+      "carried_forward_at": "2026-12-08T11:12:56.245Z",
+      "continuation_note": "Existing evidence gap retained; no unchanged failed input loops.",
+      "last_reviewed_at": "2026-12-09T11:04:40.618Z",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Reviewed prior full checkpoint and current news metadata; unchanged missing evidence retained, no fresh source read claimed."
+    },
+    {
+      "content_id": "bialik-equality-concert-date-conflict-20261203",
+      "status": "pending_verification",
+      "reason": "Operator registration header15Dec2026/18:00 conflicts with its bodyThursday3Dec and secondary3Dec; tickets sold out. Material date conflict; no future invitation or confirmed postponement claim.",
+      "next_action": "Require consistent dated organizer confirmation; do not repeat unchanged page or promise tickets.",
+      "source_url": "https://telavivi.news/ili-botner-bialik-square-equality-day/",
+      "primary_source_url": "https://kikar-bialik.smarticket.co.il/יום_השוויון_לאנשים_עם_מוגבלות_-_עילי_בוטנר_בהופעה?id=8032",
+      "source_fingerprint": "9ff68af75c5b06059775fd35bb9c1c72a139c4524c9bd4bfbfdb238795212aee",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "current_runKey": "community-20261213T110305Z",
+      "carried_forward_at": "2026-12-08T11:12:56.245Z",
+      "continuation_note": "Existing evidence gap retained; no unchanged failed input loops.",
+      "last_reviewed_at": "2026-12-09T11:04:40.618Z",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Reviewed prior full checkpoint and current news metadata; unchanged missing evidence retained, no fresh source read claimed."
+    },
+    {
+      "content_id": "municipal-allocation-yalkut-bosem-irit-20261210",
+      "source_fingerprint": "url:https://www.tel-aviv.gov.il/AuctionAndCareers/RealEstateNotices/הודעה בדבר הקצאת מקרקעין לצרכי ציבור בעיר תל-אביב-יפו - הפעלת צהרון המקיים פעילות חברתית רחוב ילקוט והבושם, הפעלת מרכז תמיכה וטיפול בילדים המצויים בסיכון ברחוב עירית.pdf",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "runKey": "community-20261210-1796901154947",
+      "target": "tel-aviv/community",
+      "status": "pending_verification",
+      "reason": "Full2pageprimaryPDFread; tableindexsays9Dec2026, actualPDFheader17Dec2026(futureat10Decrun). Cannotstate statutory45dayobjectiondeadline orfinalallocation frominconsistentdates. Nochildidentificationornewserviceopeningclaimed.",
+      "next_action": "Reconcile datedpublicationandobjectionperiod before originalpublicinterestreport; obtainlicensedappropriateimage, check_story/claim before writing.",
+      "current_runKey": "community-20261213T110305Z",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Reviewed prior full checkpoint and current news metadata; unchanged missing evidence retained, no fresh source read claimed."
+    },
+    {
+      "content_id": "community-children-election-show-20261230-wire13270",
+      "status": "pending_verification",
+      "source_fingerprint": "wire:13270",
+      "source_urls": [
+        "https://news.google.com/rss/articles/CBMiR0FVX3lxTE0wUXJGUWpHNUp0ZjNka01JbXNxLXUtSjg0c1dxcy1hNlI2SHVxZkRUNURCMkVNZFNZSXROdjFpdC1jQTNZd1M0?oc=5"
+      ],
+      "reason": "Headline-only lead: show allegedly selected in children's ballots on30Dec17:00. Full original source/primary outcome, venue and current registration not read. Targeted web discovery did not resolve fullsource; no invented outcome or venue.",
+      "next_action": "Resolve original fullreport and municipality decision/registration, compare existing October school-ballot coverage before any story.",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "runKey": "community-20261211T111515Z",
+      "target": "TLVNET/community",
+      "discovered_at": "2026-12-11T11:16:37Z",
+      "current_runKey": "community-20261213T110305Z",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Reviewed prior full checkpoint and current news metadata; unchanged missing evidence retained, no fresh source read claimed."
+    }
+  ],
+  "guide_leads": [
+    {
+      "content_id": "jaffa-wish-tree-mendel-20261217",
+      "status": "facts_verified_guide_assessment_pending",
+      "reason": "Primaryfactsnowresolved. Interactivepublicartlistingrequiresexistingguideworkflowandappropriateimage; notautomaticallypromotedasfreshnews.",
+      "next_action": "ExistingCommunityownerassessguideplacementwithsourcefiles; no inventedqueueorparallelarticle.",
+      "source_url": "https://telavivi.news/jaffa-wish-tree-mendel/",
+      "primary_source_url": "https://www.tel-aviv.gov.il/Pages/MainItemPage.aspx?ItemID=50069&ListID=969f7de3-0ac9-4a30-88f0-2e1a7281f3d0&WebID=3af57d92-807c-43c5-8d5f-6fd455eb2776",
+      "source_fingerprint": "url:https://telavivi.news/jaffa-wish-tree-mendel/",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "current_runKey": "community-20261213T110305Z",
+      "carried_forward_at": "2026-12-08T11:12:56.245Z",
+      "continuation_note": "Existing evidence gap retained; no unchanged failed input loops.",
+      "last_reviewed_at": "2026-12-09T11:04:40.618Z",
+      "primary_full_read": true,
+      "primary_read_method": "Renderedmunicipalevent50069",
+      "verified_facts": {
+        "dates": "17Dec2026–20Jan2027",
+        "address": "רחבת מנדל, דרך בן צבי 1",
+        "price": "free",
+        "designer": "אריקסון עיצובים",
+        "accessible_route": "published"
+      },
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "target": "TLVNET",
+      "review_method": "Checkpoint reviewed; unchanged missing evidence remains."
+    },
+    {
+      "content_id": "arye-levanon-plaque-20261227",
+      "status": "guide_assessment_pending",
+      "source_url": "https://telavivi.news/arie-levanon-memorial-plaque/",
+      "primary_source_url": "https://www.tel-aviv.gov.il/Pages/MainItemPage.aspx?ItemID=50220&ListID=969f7de3-0ac9-4a30-88f0-2e1a7281f3d0&WebID=3af57d92-807c-43c5-8d5f-6fd455eb2776",
+      "reason": "Fullsecondary11Dec read; primaryweb extraction placeholders, no rendered primaryfullread. Ceremony27Dec17:00IsraelGalili4/KochavHatzafon is a guidecandidate, not automatically newcommunitynews.",
+      "next_action": "Use existing guide workflow after current primary schedule/rights and duplicate check.",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "current_runKey": "community-20261213T110305Z",
+      "target": "TLVNET",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Checkpoint reviewed; unchanged missing evidence remains."
+    },
+    {
+      "content_id": "dvora-kedar-plaque-20261224",
+      "status": "guide_assessment_pending",
+      "source_url": "https://telavivi.news/dvora-kedar-memorial-plaque/",
+      "primary_source_url": "https://www.tel-aviv.gov.il/Pages/MainItemPage.aspx?ItemID=50219&ListID=969f7de3-0ac9-4a30-88f0-2e1a7281f3d0&WebID=3af57d92-807c-43c5-8d5f-6fd455eb2776",
+      "reason": "Fullsecondary11Dec read; ceremony24Dec17:00, plaqueDavidYellin4, gatheringArnonSchoolDavidYellin11; exact neighborhood not inferred, primaryweb placeholders.",
+      "next_action": "Confirm full organizer detail and exact locality in existing guide workflow.",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "current_runKey": "community-20261213T110305Z",
+      "target": "TLVNET",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Checkpoint reviewed; unchanged missing evidence remains."
+    },
+    {
+      "content_id": "mendel-equality-20261211-wire13056",
+      "status": "pending_verification",
+      "source_fingerprint": "wire:13056",
+      "source_urls": [
+        "https://news.google.com/rss/articles/CBMiR0FVX3lxTE4xVWQ3a0I0ZTZmNnRaRWRkRW9nVjJ4VDF5cjdpSC16LVU4VVlTVFZtNUdUV3ZMVjJNeXBVbU5RQnliX0F4X2tJ?oc=5"
+      ],
+      "reason": "Onlywireheadline dated11Dec; actualeventhours/sourcefulltext not resolved. Never present as future invitation or claim actualoccurrence based on collection timestamp.",
+      "next_action": "Retain in guideassessment only; check current fullorganizer and expiration before any reuse.",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "current_runKey": "community-20261213T110305Z",
+      "target": "TLVNET",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Checkpoint reviewed; unchanged missing evidence remains."
+    },
+    {
+      "content_id": "mama-africa-jaffa-port-20270102",
+      "source_fingerprint": "url:https://telavivi.news/mama-africa-jaffa-port/",
+      "source_urls": [
+        "https://telavivi.news/mama-africa-jaffa-port/"
+      ],
+      "status": "pending_full_source_and_guide_assessment",
+      "reason": "Homepage headline seen; web full article open returned InternalError. No full body, organizer date/price or image rights verified. No identical retry.",
+      "next_action": "Existing guide owner path; full operator notice required.",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "runKey": "community-20261212T111141Z",
+      "target": "TLVNET/guide",
+      "current_runKey": "community-20261213T110305Z",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Checkpoint reviewed; unchanged missing evidence remains."
+    },
+    {
+      "content_id": "municipal-lobby-thursday-playroom-current",
+      "source_fingerprint": "url:https://www.tel-aviv.gov.il/Residents/CommunityAndSports/Pages/BneiDan.aspx",
+      "source_urls": [
+        "https://www.tel-aviv.gov.il/Residents/CommunityAndSports/Pages/BneiDan.aspx"
+      ],
+      "status": "pending_current_guide_verification",
+      "reason": "Undated municipal recurring listing read: Thursdays16–19, IbnGvirol69, free, adult accompaniment. No fresh dated exception/current-operation confirmation. Not a newly announced news item.",
+      "next_action": "Confirm actual current recurrence and duplicate guide before listing; no neighborhood inferred from address.",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "runKey": "community-20261212T111141Z",
+      "target": "TLVNET/guide",
+      "current_runKey": "community-20261213T110305Z",
+      "checkpoint_reviewed_at": "2026-12-13T11:03:05Z",
+      "review_method": "Checkpoint reviewed; unchanged missing evidence remains."
+    },
+    {
+      "content_id": "urban-renewal-reps-course-202701",
+      "source_fingerprint": "municipal:50221",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "runKey": "community-20261213T110305Z",
+      "target": "TLVNET/guide",
+      "status": "pending_guide_primary_cost_accessibility_and_source_write",
+      "source_urls": [
+        "https://telavivi.news/urban-renewal-reps-course/",
+        "https://www.tel-aviv.gov.il/Pages/MainItemPage.aspx?ItemID=50221&ListID=969f7de3-0ac9-4a30-88f0-2e1a7281f3d0&WebID=3af57d92-807c-43c5-8d5f-6fd455eb2776",
+        "https://docs.google.com/forms/d/e/1FAIpQLSdrw3PRDUP2JfhukyB_D_qdIKvh5Snv-6--pqqe8hNCk3NDLg/viewform"
+      ],
+      "verified_facts": "Actual operator form fullbody read confirms4online sessions5/11/18/27Jan2027,18:30–20:45, owners inurbanrenewal; topics residentrepresentation and conflictmediation.",
+      "missing": "Municipal extraction isAngular placeholders. Freeprice onlysecondary; accessneeds unknown. No registration form submitted or personaldata collected.",
+      "geography": "Citywide online service, not located in everyneighborhood.",
+      "next_action": "Existingguideworkflow only; no newsarticle fabricated fromcalendar."
+    }
+  ],
+  "rejected": [
+    {
+      "content_id": "rabin-square-hanukkah-candles-20261204",
+      "reason": "Old candidate describes4–12Dec; expired as future invitation at13Dec. No assertion event actuallyoccurred."
+    },
+    {
+      "content_id": "jaffa-hanukkah-menorah-20261204",
+      "reason": "Candidate displayed4–12Dec, expired invitation; installation continuation unverified."
+    },
+    {
+      "content_id": "namal-hanukkah-schedule-correction-dec07",
+      "reason": "Prepared8–12Dec schedule nowelapsed. Archive invitationcandidate; legacy update mapping remains in prior technicalcheckpoint, no newduplicate."
+    }
+  ],
+  "duplicates": [
+    {
+      "article_id": 181,
+      "url": "https://tlvnet.com/inside/%D7%91%D7%AA%D7%9C-%D7%90%D7%91%D7%99%D7%91-%D7%A9%D7%9C-%D7%94%D7%9E%D7%92%D7%93%D7%9C%D7%99%D7%9D-%D7%94%D7%A2%D7%AA%D7%99%D7%93-%D7%9E%D7%AA%D7%97%D7%99%D7%9C-%D7%93%D7%95%D7%95%D7%A7%D7%90-%D7%91%D7%A1%D7%A4%D7%97-%D7%A9%D7%9C-%D7%AA%D7%A2%D7%95%D7%93%D7%AA-%D7%94%D7%96%D7%94%D7%95%D7%AA-181/",
+      "reason": "Same scholarship amount/eligibility/opening alreadycovered byAyal. Full deskbody read. No new article.",
+      "body_sha256": "f6782a752235754f89a098ba3c09098bfcd7174884c2aab465850fb31b856ac0",
+      "primary_current_read": "https://www.coing.co/TLV_Young/119540",
+      "source_note": "Municipal youthoperator confirms5,000/50hours and southernneighborhood eligibility. GeneralHigherEducationsearch snippet reflectsolder10,000/140hprogramme; not treated ascurrentcorrection."
+    }
+  ],
+  "handoffs": [
+    {
+      "content_id": "ofir2-neot-afeka-demolition-20261220",
+      "source_fingerprint": "url:https://tlvonline.co.il/שכונות/הריסה-אופיר-תל-אביב",
+      "owner_automation_id": "Automation_e03d80ff914c8191a790fc66e7447826",
+      "runKey": "community-20261213T110305Z",
+      "target": "TLVNET/news",
+      "toTopic": "news",
+      "status": "pending_primary_verification",
+      "source_urls": [
+        "https://tlvonline.co.il/שכונות/הריסה-אופיר-תל-אביב"
+      ],
+      "full_secondary_read": true,
+      "secondary_published_at": "2026-12-13",
+      "facts_as_reported": "Ofir2,NeotAfekaAlef; demolition20Dec09–15 for~2days; debris~3days; sidewalkclosure and roadnarrowing. Primary fullnotice notlocated. Checkstoryfree, notclaimed.",
+      "next_action": "Existing newsowner verifies primaryfullnotice andduplicate, precise neot-afeka-alef tag. No owneractivation."
+    },
+    {
+      "content_id": "yad-eliyahu-tel-haim-5500-20261207",
+      "status": "inherited_real_estate_handoff_retained",
+      "next_action": "See priorcheckpoint chain; no duplicatecommunityplanning story."
+    }
+  ],
+  "local_coverage": {
+    "policy_version": "2026-11-15/1.0",
+    "runKey": "community-20261213T110305Z",
+    "coverage_complete": false,
+    "sources": [
+      {
+        "source_url": "https://tlvonline.co.il/",
+        "checked_at": "2026-12-13T11:03:05Z",
+        "status": "read",
+        "indexes": [
+          "https://tlvonline.co.il/",
+          "https://tlvonline.co.il/category/שכונות"
+        ],
+        "watermark": "2026-11-24",
+        "cursor": "Currenthome+neighborhoodindex; inherited archivegap remains",
+        "latest_source_published_at": "2026-12-13",
+        "discovered_count": 2,
+        "decisions": [
+          "Scholarshipcovered181; precise neighborhood mappingmissing",
+          "Ofir2primaryverification handofftonews"
+        ],
+        "deferred_candidate_ids": [
+          "ofir2-neot-afeka-demolition-20261220"
+        ],
+        "next_action": "No unchanged blockerloop; followexistingnewsowner."
+      },
+      {
+        "source_url": "https://telavivi.news/",
+        "checked_at": "2026-12-13T11:03:05Z",
+        "status": "read",
+        "indexes": [
+          "https://telavivi.news/",
+          "https://telavivi.news/category/family/"
+        ],
+        "watermark": "2026-11-28",
+        "cursor": "Currentindex top and fullnewcourse read; inheritedhistorygap remains",
+        "latest_source_published_at": "2026-12-13",
+        "discovered_count": 1,
+        "decisions": [
+          "Urbanrenewalcourse retainedguide only",
+          "Familyindex existingMAMAlead remainspending, no identicalfailedretry"
+        ],
+        "deferred_candidate_ids": [
+          "urban-renewal-reps-course-202701"
+        ],
+        "next_action": "Guidecurrentprimarycost/rights and current sourceworkflow."
+      }
+    ]
+  },
+  "raw_materials": {
+    "returned": 100,
+    "from": "2026-12-12T10:56:00Z",
+    "to": "2026-12-13T10:56:28Z",
+    "scope": "Metadata of newest boundedfeed, not exhaustive24hfullbody reads",
+    "targeted_community_query_returned": 0,
+    "held_other_story": "claim106 affordablehousing belongsAviOr; nottouched.",
+    "headline_only_deferred": [
+      "wire:21890",
+      "wire:21888",
+      "wire:21889",
+      "wire:21674",
+      "wire:21675",
+      "wire:21431"
+    ],
+    "next_action": "Resolve datedoperatorfullsource beforeguide or coursecatalogue; retain distinctages/sessions."
+  },
+  "blocked_real": [
+    {
+      "signature": "community-current-source-unavailable",
+      "status": "unresolved_existing",
+      "evidence": "Siteversion956freshownerpublicread; credentialobtained. Sourcehelperoneopen attempt producednoresultandwascancelledwithinboundedcycle; no identicalretry. Actualweb ledger,sources,localcoverageJSON opens toolInternalError. No claimserver403thisrun.",
+      "impact": "Cannot safelymerge existing guide/ledger source; preserveopscheckpoint. Newsconnector remains available, notentiredeskblock.",
+      "next_action": "Existingtechnicalowner restore source opening; no scopeorpermissionchange."
+    },
+    {
+      "signature": "neighborhood-map-scholarship181-nevehen",
+      "status": "new_finding",
+      "article_id": 181,
+      "url": "https://tlvnet.com/inside/%D7%91%D7%AA%D7%9C-%D7%90%D7%91%D7%99%D7%91-%D7%A9%D7%9C-%D7%94%D7%9E%D7%92%D7%93%D7%9C%D7%99%D7%9D-%D7%94%D7%A2%D7%AA%D7%99%D7%93-%D7%9E%D7%AA%D7%97%D7%99%D7%9C-%D7%93%D7%95%D7%95%D7%A7%D7%90-%D7%91%D7%A1%D7%A4%D7%97-%D7%A9%D7%9C-%D7%AA%D7%A2%D7%95%D7%93%D7%AA-%D7%94%D7%96%D7%94%D7%95%D7%AA-181/",
+      "body_sha256": "f6782a752235754f89a098ba3c09098bfcd7174884c2aab465850fb31b856ac0",
+      "evidence": "Actualsource municipal youthscholarship and secondary eligiblelist includesNeveHen; actualfull deskmetadata tags onlyscholarship/city/south/students/community. Final renderedNeveHenpage hasnonewscard181. Directlyaffectedmissingneighborhoodannotation cannotbecured bynewcopy.",
+      "next_action": "Existing presentation/content owner add authoritative eligible-neighborhood mapping to SAMEcanonical181 and originalmedia only; do not askCommunitytoeditanotherownerbody."
+    }
+  ],
+  "quality_issues": [
+    {
+      "article_id": 228,
+      "url": "https://tlvnet.com/news/community/%D7%9E%D7%97%D7%A8-%D7%91%D7%A2%D7%99%D7%A8%D7%95%D7%A0%D7%99-%D7%98-%D7%94%D7%99%D7%9B%D7%A8%D7%95%D7%AA-%D7%A2%D7%9D-%D7%9B%D7%99%D7%AA%D7%95%D7%AA-%D7%94%D7%A8%D7%A4%D7%95%D7%90%D7%94-%D7%95%D7%94%D7%A1%D7%A4%D7%95%D7%A8%D7%98-%D7%9C%D7%A4%D7%A0%D7%99-%D7%A1%D7%92%D7%99%D7%A8%D7%AA-%D7%94%D7%A8%D7%99%D7%A9%D7%95%D7%9D-228/",
+      "body_sha256": "284f5832d12c0c02c4715f137f3eb10fe397bc527f5faad33990f1db38637d97",
+      "asset_sha256": "a38f09e243922f8bd01213892f3b6279961e2eca75daa14ab495bc2cb7110730",
+      "type": "mobile_visual_review_pending",
+      "reason": "Only desktop browser screenshot and rendered DOM available; no fake mobile approval."
+    },
+    {
+      "article_id": 228,
+      "type": "caption_credit_repeated",
+      "reason": "Live caption combines supplied full photographercredit with automatic media credit, visibly repeating it. Credit is present and accurate, correction needs existing authorized published-update route; no source rewrite or duplicate."
+    },
+    {
+      "type": "three_control_mobile_review_pending",
+      "urls": [
+        "https://tlvnet.com/city-hub/areas/northwest-coast/?neighborhood=%D7%A6%D7%95%D7%A7%D7%99%20%D7%90%D7%91%D7%99%D7%91",
+        "https://tlvnet.com/city-hub/areas/lev-tel-aviv/?neighborhood=%D7%9C%D7%91%20%D7%AA%D7%9C%20%D7%90%D7%91%D7%99%D7%91",
+        "https://tlvnet.com/city-hub/areas/kfar-shalem/?neighborhood=%D7%A0%D7%95%D7%95%D7%94%20%D7%97%D7%9F"
+      ],
+      "desktop_width": 1363,
+      "mobile": "unavailable",
+      "reason": "Current documented browser API has no viewportresize; desktoponlyobserved, no fakemobileapproval."
+    }
+  ],
+  "incident": {
+    "status": "new_mapping_failure_recorded_existing_source_block_retained",
+    "controller_activated": false,
+    "root_cause_confirmed": false
+  },
+  "source_git_mutated": false,
+  "desk_news_mutated": false,
+  "new_assets_downloaded": 0,
+  "parallel_deploy": false,
+  "permissions_changed": false,
+  "schedules_changed": false,
+  "new_automations_or_agents": false,
+  "calls_cost": {
+    "calls": null,
+    "cost": null,
+    "note": "Aggregateunmeasured; no dollarceilingclaimed."
+  },
+  "next_action": "Complete sameURL181 neighborhoodmapping viaexistingowner; sourceaccess andmobilechecks pending; resumeNeveHen directsource depth and guidequeue."
+}
