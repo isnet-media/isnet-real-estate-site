@@ -1,0 +1,27 @@
+name: Ashdod branch discovery (read-only)
+on:
+  push:
+    branches: [feat/ashdod-branch-discovery]
+    paths: [.github/workflows/ashdod-branch-discovery.yml]
+permissions:
+  contents: write
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5 beautifulsoup4==4.14.2
+      - run: python scripts/discover_tlv_branches.py "$RUNNER_TEMP/c.json" שופרסל "רמי לוי" יוחננוף "אושר עד" "טיב טעם" "קשת טעמים" פרשמרקט
+        env:
+          CITY_RE: '^אשדוד$|^70$'
+      - run: |
+          mkdir -p ops/super-ashdod
+          cp "$RUNNER_TEMP/c.json" ops/super-ashdod/branch-candidates.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ops/super-ashdod/branch-candidates.json
+          git commit -m "Ashdod official Stores candidates for review" && git push origin HEAD:feat/ashdod-branch-discovery

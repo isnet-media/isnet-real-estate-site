@@ -9,7 +9,9 @@ from bs4 import BeautifulSoup
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 import refresh_super_prices as c
 
-TLV=re.compile(r'תל[\s\-־]*אביב|^ת"?א$|^ת״א$|יפו|^5000$')
+import os
+CITY_RE=os.environ.get('CITY_RE',r'תל[\s\-־]*אביב|^ת"?א$|^ת״א$|יפו|^5000$')
+TLV=re.compile(CITY_RE)
 CHAINS={'שופרסל':'7290027600007','רמי לוי':'7290058140886','יוחננוף':'7290803800003','אושר עד':'7290103152017',
         'טיב טעם':'7290873255550','קשת טעמים':'7290785400000','פרשמרקט':'7290876100000'}
 
