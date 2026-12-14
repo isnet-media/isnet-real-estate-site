@@ -14,8 +14,12 @@ def reviewed():
 def collector():return load('refresh_super_prices','TLV')
 def validate(data):
  cat=json.loads((data/'catalog.json').read_text(encoding='utf-8'))
- expected={b['id'] for b in reviewed()}
- if cat.get('city') not in ('תל אביב','תל אביב-יפו') or {b['id'] for b in cat['branches']}!=expected:raise ValueError('Cross-city or unregistered branches')
+ registered={b['id'] for b in reviewed()}
+ state=data/'branch-state.json'
+ if state.exists() and {b['id'] for b in json.loads(state.read_text(encoding='utf-8'))['branches']}!=registered:raise ValueError('Branch state differs from the reviewed registry')
+ # The public catalog lists only branches with verified current prices; all others stay in branch-state.json.
+ expected={b['id'] for b in cat['branches']}
+ if cat.get('city') not in ('תל אביב','תל אביב-יפו') or not expected or not expected<=registered:raise ValueError('Cross-city or unregistered branches')
  if any(b.get('city') not in ('תל אביב','תל אביב-יפו') for b in cat['branches']):raise ValueError('Wrong branch locality')
  if len(cat['rows'])!=cat['product_count']:raise ValueError('Catalog count mismatch')
  seen=set();offers=0
@@ -62,8 +66,33 @@ def withhold_stale(data,today):
   for p in shard.values():p['offers']=[o for o in p['offers'] if o.get('branch_id') not in stale]
   f.write_text(json.dumps(shard,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
  return sorted(stale)
+STATE_FILE='branch-state.json'
+def restore_all_branches(data):
+ # Collection always covers every reviewed branch, including ones not shown publicly.
+ cat=json.loads((data/'catalog.json').read_text(encoding='utf-8'))
+ state=data/STATE_FILE
+ known={b['id']:b for b in (json.loads(state.read_text(encoding='utf-8'))['branches'] if state.exists() else [])}
+ known.update({b['id']:b for b in cat['branches']})
+ cat['branches']=[known.get(r['id']) or dict(r,city='תל אביב-יפו',product_count=0,files_applied=[]) for r in reviewed()]
+ (data/'catalog.json').write_text(json.dumps(cat,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+def publish_view(data):
+ # Keep the full branch state privately; publish only branches that have verified current offers.
+ cat=json.loads((data/'catalog.json').read_text(encoding='utf-8'))
+ (data/STATE_FILE).write_text(json.dumps({'branches':cat['branches']},ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+ priced=set()
+ for f in (data/'offers').glob('*.json'):
+  for p in json.loads(f.read_text(encoding='utf-8')).values():priced.update(o['branch_id'] for o in p['offers'])
+ public=[b for b in cat['branches'] if b['id'] in priced]
+ cat['branches']=public;cat['registered_branch_count']=len(reviewed())
+ (data/'catalog.json').write_text(json.dumps(cat,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+ prices=json.loads((data/'prices.json').read_text(encoding='utf-8'))
+ import collections
+ prices.update(branches=public,branch_count=len(public),chains=dict(collections.Counter(b['chain'] for b in public)),registered_branch_count=len(reviewed()))
+ (data/'prices.json').write_text(json.dumps(prices,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+ return len(public)
 def run(raw_dir):
  bootstrap();c=collector();deals=load('build_super_deals','TLV')
+ restore_all_branches(c.D)
  from datetime import datetime
  withheld=withhold_stale(c.D,datetime.now(c.TZ).date())
  import build_super_deals
@@ -78,7 +107,7 @@ def run(raw_dir):
  for name in ('catalog.json','prices.json'):
   value=json.loads((c.D/name).read_text(encoding='utf-8'));value['coverage_complete']=False;c.write(c.D/name,value)
  deals=json.loads((c.D/'deals.json').read_text(encoding='utf-8'));deals['city']='תל אביב-יפו';c.write(c.D/'deals.json',deals)
- c.write(c.D/'refresh-status.json',report);validate(c.D);return report
+ c.write(c.D/'refresh-status.json',report);report['published_branch_count']=publish_view(c.D);c.write(c.D/'refresh-status.json',report);validate(c.D);return report
 def require_fresh_collection(report):
  if report.get('updated_count',0) <= 0:
   raise SystemExit('TLV price refresh reached no branches; retaining the last verified public snapshot')

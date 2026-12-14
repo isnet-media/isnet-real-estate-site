@@ -3,7 +3,7 @@ import concurrent.futures,re,requests
 from datetime import datetime,date,timedelta
 from zoneinfo import ZoneInfo
 from super_schedule import in_window, expected_collection_day
-CITIES={'ASHDOD':22,'YAVNE':7,'KGAT':9,'RISHON':24,'HOLON':23,'BATYAM':19,'TLV':89}
+CITIES={'ASHDOD':22,'YAVNE':7,'KGAT':9,'RISHON':24,'HOLON':23,'BATYAM':19,'TLV':40}
 now=datetime.now(ZoneInfo('Asia/Jerusalem'))
 def collection_due(checked_at, current):
  expected=expected_collection_day(current)
