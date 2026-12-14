@@ -111,7 +111,121 @@ const reviewedTitleKeys=new Map(reviewedProductions.flatMap(p=>p.titles.map(t=>[
 // Verified primary venue occurrence: https://www.mishkan-ashdod.co.il/event.asp?event=5662
 // Another performance at 09:30 must remain separate. Match only the two reviewed source IDs.
 const naamanMishkanIds=new Set(['tickchak_as_3f58d78733a59e32e4','mevalim_as_135023']);
+// Primary organizer/venue cross-checks. Each pair is limited to these two IDs and this exact venue and slot.
+const rishonReviewedPairs=[
+ {
+  "key": "reviewed-rishon-0",
+  "day": "2027-01-06",
+  "time": "20:30",
+  "venue": "htrl",
+  "members": [
+   [
+    "rishon_makore_0513a3610e840cb115ac",
+    "קרוב לבית התזמורת האנדלוסית"
+   ],
+   [
+    "board_de2ec24e7b756c92cd",
+    "\"קרוב לבית\" – התזמורת האנדלוסית ושמעון בוסקילה"
+   ]
+  ],
+  "source": "https://andalusit.smarticket.co.il/שמעון_בוסקילה___קרוב_לבית?id=1847"
+ },
+ {
+  "key": "reviewed-rishon-1",
+  "day": "2027-01-26",
+  "time": "20:30",
+  "venue": "htrl",
+  "members": [
+   [
+    "board_6bb909814248333e75",
+    "Gennady Khazanov"
+   ],
+   [
+    "board_e507ed84cfda65ed7b",
+    "Gennady Khazanov | היכל התרבות ראשון לציון"
+   ]
+  ],
+  "source": "https://friends-hist.co.il/show/gennady-khazanov/"
+ },
+ {
+  "key": "reviewed-rishon-2",
+  "day": "2027-01-28",
+  "time": "21:30",
+  "venue": "htrl",
+  "members": [
+   [
+    "board_92076c57d007fc02e7",
+    "אורן זוזל במופע סטנד אפ – קומדי בר"
+   ],
+   [
+    "mevalim_ri_134387",
+    "אורן זוזל במופע סטנדאפ"
+   ],
+   ["board_6257a6324aef9bbd8e","אורן זוזל במופע סטנד אפ – קומדי בר"]
+  ],
+  "source": "https://htrl.smarticket.co.il/אורן_זוזל/?id=9358"
+ },
+ {
+  "key": "reviewed-rishon-3",
+  "day": "2027-02-11",
+  "time": "21:30",
+  "venue": "htrl",
+  "members": [
+   [
+    "auto_ri_ceda088d85593128364a",
+    "רוני ששון במופע סטנדאפ"
+   ],
+   [
+    "board_d05080796e4ade4fe3",
+    "רוני ששון במופע סטנד אפ"
+   ]
+  ],
+  "source": "https://htrl.smarticket.co.il/event/9364"
+ },
+ {
+  "key": "reviewed-rishon-4",
+  "day": "2027-02-20",
+  "time": "11:00",
+  "venue": "htrl",
+  "members": [
+   [
+    "rishon_makore_a2ed086cff30e40dc74c",
+    "פטר והזאב"
+   ],
+   [
+    "board_5d4ca7ace9ba6c425a",
+    "פטר והזאב - תיאטרון אורנה פורת"
+   ]
+  ],
+  "source": "https://porat-theater.smarticket.co.il/פטר_והזאב/?id=3916"
+ },
+ {
+  "key": "reviewed-rishon-5",
+  "day": "2027-03-11",
+  "time": "21:00",
+  "venue": "rishon_friends",
+  "members": [
+   [
+    "rishon_friends_355bbe6758fd3f649b90",
+    "דניאל סטיופין"
+   ],
+   [
+    "board_83203a24e9b9606ee4",
+    "דניאל סטיופין (\"קופה ראשית\") - מופע סטנדאפ"
+   ]
+  ],
+  "source": "https://tickets.friends-hist.co.il/דניאל_סטיופין_3400/?id=20433"
+ }
+];
+const rishonReviewedById=new Map(rishonReviewedPairs.flatMap(p=>p.members.map(([id,title])=>[id,{p,title}])));
+function rishonReviewedKey(e){
+ const row=rishonReviewedById.get(e.event_id);
+ if(!row)return '';
+ const {p,title}=row;
+ return e.start_date===p.day&&e.start_time===p.time&&venueKey(e)===p.venue&&norm(e.title)===norm(title)?'production:'+p.key:'';
+}
 function titleKey(e){
+ const rishon=rishonReviewedKey(e);if(rishon)return rishon;
  if(naamanMishkanIds.has(e.event_id)&&e.start_date==='2027-01-12'&&e.start_time==='11:30'&&venueKey(e)==='mishkan_ashdod'&&
     (norm(e.title)===norm('נאמן למקור')||norm(e.title)===norm("״נאמן למקור״ ג'קי לוי ועירן צנחני - במופע תנ״כי"))) return 'production:naaman-mishkan-20270112-1130';
  return ['theatre','music','kids','standup'].includes(e.category)&&reviewedTitleKeys.get(norm(e.title))||baseTitleKey(e)
@@ -129,6 +243,12 @@ function sanitize(e){let out={...e};
 // source correction; retain its raw record and purchase URL for editorial review.
 // Verified official: https://www.heichalbair.co.il/עידן_אלתרמן_-_סטנדאפ/?id=3116
 if(e.event_id==='herzliya-94323f69accb9675' && e.start_date==='2026-12-31' && e.start_time==='21:30' && e.title==='עידן אלתרמן ויעל לבנטל במופע משותף')out={...out,status:'hidden',publication_status:'hidden',source_conflict_review:'official_venue_solo_listing'};const fact=factRegistry[e.event_id];if(fact&&!e.human_manual_override&&Object.entries(fact.match).every(([k,v])=>e[k]===v)&&!Object.keys(fact.fields).some(k=>(e.locked_fields||[]).includes(k)||e[k+'_manual_override']))out={...out,...fact.fields,_verified_fact_repair:fact.source_url};delete out.duplicate_of;delete out._duplicate_ids;const repair=mediaRegistry[sourceKey(out.content_source_url||out.detail_source_url||out.source_url)];if(repair&&(!safeImage(out)||illustration(out.image_url))&&norm(repair.title)===norm(e.title)&&!e.image_manual_override&&!(e.locked_fields||[]).includes('image_url'))out={...out,...repair.fields};
+if(e.event_id==='board_5d4ca7ace9ba6c425a' && rishonReviewedKey(e)==='production:reviewed-rishon-4' &&
+   (out.purchase_url==='https://tickets.mevalim.co.il/event/J5ZnLJaOAqHrmkz'||out.ticket_url==='https://tickets.mevalim.co.il/event/J5ZnLJaOAqHrmkz')&&
+   !out.human_manual_override&&!out.purchase_url_manual_override&&!out.ticket_url_manual_override&&!(out.locked_fields||[]).some(k=>k==='purchase_url'||k==='ticket_url')){
+ const booking='https://porat-theater.smarticket.co.il/פטר_והזאב/?id=3916';
+ out={...out,purchase_url:booking,ticket_url:booking}; // The original record refers to a different Orna Porat show in its source URL.
+}
 if(BAD.test(String(out.image_url||''))){out.image_url=null;out.thumbnail_url=null;out.thumbnail_ready=false;out.image_verified=false;out.image_publishable=false;out.image_represents_event=false;out.source_image_kind='source_placeholder';}
 if(BAD.test(String(out.thumbnail_url||''))){out.thumbnail_url=null;out.thumbnail_ready=false}
 if(illustration(out.image_url)){out.image_represents_event=false;out.source_image_kind='illustration';out.image_credit='תמונת המחשה — לא צילום מהאירוע';}
