@@ -126,7 +126,7 @@ const rishonReviewedPairs=[
    [
     "board_de2ec24e7b756c92cd",
     "\"קרוב לבית\" – התזמורת האנדלוסית ושמעון בוסקילה"
-   ]
+   ],["auto_ri_70dedb798d17a8edcbe3","קרוב לבית התזמורת האנדלוסית"],["rishon_makore_f169e925789af6cc234a","שמעון בוסקילה – קרוב לבית"]
   ],
   "source": "https://andalusit.smarticket.co.il/שמעון_בוסקילה___קרוב_לבית?id=1847"
  },
@@ -195,7 +195,7 @@ const rishonReviewedPairs=[
    [
     "board_5d4ca7ace9ba6c425a",
     "פטר והזאב - תיאטרון אורנה פורת"
-   ]
+   ],["auto_ri_02ebffc6eafa01a5a110","פטר והזאב"]
   ],
   "source": "https://porat-theater.smarticket.co.il/פטר_והזאב/?id=3916"
  },
