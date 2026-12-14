@@ -50,3 +50,17 @@ with TemporaryDirectory() as td:
  assert t.withhold_stale(d,date(2026,12,14))==['old']
  assert [o['branch_id'] for o in json.loads((d/'offers/00.json').read_text())['1']['offers']]==['new']
 print('PASS: stale branch prices are withheld, never shown as current')
+
+# Public view lists only priced branches; the next collection restores every reviewed branch.
+with TemporaryDirectory() as td:
+ d=Path(td);(d/'offers').mkdir()
+ reg=t.reviewed();a,b=reg[0],reg[1]
+ (d/'catalog.json').write_text(json.dumps({'city':'תל אביב-יפו','branches':[dict(x,city='תל אביב-יפו') for x in reg]}),encoding='utf-8')
+ (d/'prices.json').write_text(json.dumps({}),encoding='utf-8')
+ (d/'offers/00.json').write_text(json.dumps({'1':{'offers':[{'branch_id':a['id']}]}}),encoding='utf-8')
+ assert t.publish_view(d)==1
+ assert [x['id'] for x in json.loads((d/'catalog.json').read_text())['branches']]==[a['id']]
+ assert json.loads((d/'prices.json').read_text())['branch_count']==1
+ t.restore_all_branches(d)
+ assert [x['id'] for x in json.loads((d/'catalog.json').read_text())['branches']]==[x['id'] for x in reg]
+print('PASS: public view hides unpriced branches; collection restores all reviewed branches')
