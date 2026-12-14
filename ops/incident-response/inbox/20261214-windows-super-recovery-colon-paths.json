@@ -1,0 +1,81 @@
+{
+  "runKey": "manual-ui-maintenance-20261214-windows-recovery-readiness",
+  "signature": "ISNET/supermarkets/local-windows-checkout/invalid-colon-offer-shards",
+  "status": "blocked",
+  "owner_task_id": "Automation_fa808d30470c8191b3eb981f197bbb1d",
+  "controller_handoff": true,
+  "related_handoff": "ops/incident-response/inbox/20261214-ui-super-recovery-access-followup.json",
+  "related_historical_incident": "historical-artifact-colon-path-rejection",
+  "source_commit": "04d7f1d0bd230d538fdb0cf9a7115ee5b95364f6",
+  "verified_by_this_task": {
+    "github_tree_complete": true,
+    "invalid_windows_paths": [
+      "SUPER.ASHDOD/data/offers/:2.json",
+      "SUPER.ASHDOD/data/offers/:3.json",
+      "SUPER.ASHDOD/data/offers/:4.json",
+      "SUPER.ASHDOD/data/offers/:6.json",
+      "SUPER.ASHDOD/data/offers/:7.json",
+      "SUPER.ASHDOD/data/offers/:8.json",
+      "SUPER.BATYAM/data/offers/:2.json",
+      "SUPER.HOLON/data/offers/:1.json",
+      "SUPER.HOLON/data/offers/:2.json",
+      "SUPER.HOLON/data/offers/:3.json",
+      "SUPER.HOLON/data/offers/:6.json",
+      "SUPER.HOLON/data/offers/:7.json",
+      "SUPER.HOLON/data/offers/:9.json",
+      "SUPER.KGAT/data/offers/:1.json",
+      "SUPER.KGAT/data/offers/:2.json",
+      "SUPER.KGAT/data/offers/:4.json",
+      "SUPER.KGAT/data/offers/:5.json",
+      "SUPER.KGAT/data/offers/:7.json",
+      "SUPER.KGAT/data/offers/:8.json",
+      "SUPER.KGAT/data/offers/:9.json",
+      "SUPER.RISHON/data/offers/:1.json",
+      "SUPER.RISHON/data/offers/:2.json",
+      "SUPER.RISHON/data/offers/:3.json",
+      "SUPER.RISHON/data/offers/:4.json",
+      "SUPER.RISHON/data/offers/:5.json",
+      "SUPER.RISHON/data/offers/:6.json",
+      "SUPER.RISHON/data/offers/:7.json",
+      "SUPER.RISHON/data/offers/:8.json",
+      "SUPER.RISHON/data/offers/:9.json"
+    ],
+    "collector_shard_rule": "scripts/refresh_super_prices.py uses pid[-2:] as the offers filename, so a namespaced one-digit item can produce :2.json",
+    "data_integrity_risk": "Omitting the 29 shards would omit previous verified observations; collector also recreates the invalid names. A partial native Windows checkout is not ready for all-city recovery.",
+    "root_AGENTS_md": "Not present in the complete repository tree",
+    "ops_only_push": "pages.yml push paths do not include ops/**"
+  },
+  "reported_by_user_local_work": {
+    "windows_access": "Access allowed; PowerShell and Git tested by separate local Work",
+    "python": "Python 3.12.10 and isolated dependencies reportedly ready",
+    "carrefour": {
+      "method": "HEAD",
+      "url": "https://prices.carrefour.co.il/",
+      "status": 200,
+      "listing_and_price_xml_validated": false
+    },
+    "victory": {
+      "method": "HEAD",
+      "url": "https://laibcatalog.co.il/webapi/api/getfiles?edi=7290696200003",
+      "status": 405,
+      "listing_and_price_xml_validated": false
+    },
+    "scope": "Reports relayed by publisher; this cloud task has not executed commands on Windows."
+  },
+  "next_action": "Local Work checks whether an existing WSL Linux filesystem is available; do not use /mnt/c for colon paths. An existing suitable WSL environment can hold a complete isolated checkout. Separately, one bounded official listing GET may validate Victory directory JSON without downloading price files. If WSL is unavailable, keep recovery blocked and route the Windows-compatible shard design to the existing supermarket owner; no competing collector or publication.",
+  "actions_taken": {
+    "retailer_requests": 0,
+    "collection": false,
+    "recovery": false,
+    "build": false,
+    "deployment": false,
+    "schedule_change": false,
+    "source_code_change": false,
+    "repair_attempts": 0
+  },
+  "claims": {
+    "recovered": false,
+    "windows_ready_for_full_recovery": false,
+    "public_price_freshness_verified": false
+  }
+}
