@@ -103,6 +103,8 @@ on:
       - "scripts/test_stage_source_metadata.py"
       - ".github/workflows/pages.yml"
       - "scripts/prepare_pages_public.py"
+      - "scripts/supermarket_news.py"
+      - "scripts/test_supermarket_news.py"
       - "scripts/super_delivery.json"
       - "scripts/verify_super_delivery.py"
       - "scripts/test_prepare_pages_public.py"
@@ -355,6 +357,7 @@ jobs:
       - name: Stage public assets without collector source and evidence
         run: |
           python scripts/test_prepare_pages_public.py
+          python scripts/test_supermarket_news.py
           python scripts/verify_super_delivery.py
           python scripts/prepare_pages_public.py --output "$RUNNER_TEMP/isnet-pages-public"
 
