@@ -60,8 +60,12 @@ def run(raw_dir):
   value=json.loads((c.D/name).read_text(encoding='utf-8'));value['coverage_complete']=False;c.write(c.D/name,value)
  deals=json.loads((c.D/'deals.json').read_text(encoding='utf-8'));deals['city']='תל אביב-יפו';c.write(c.D/'deals.json',deals)
  c.write(c.D/'refresh-status.json',report);validate(c.D);return report
+def require_fresh_collection(report):
+ if report.get('updated_count',0) <= 0:
+  raise SystemExit('TLV price refresh reached no branches; retaining the last verified public snapshot')
+
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--raw-dir',type=Path);p.add_argument('--bootstrap-only',action='store_true');a=p.parse_args()
  if a.bootstrap_only:bootstrap()
- elif a.raw_dir:run(a.raw_dir)
+ elif a.raw_dir:require_fresh_collection(run(a.raw_dir))
  else:p.error('--raw-dir is required for collection')

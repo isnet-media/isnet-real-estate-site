@@ -31,3 +31,10 @@ with TemporaryDirectory() as td:
  with patch.object(t,'SITE',d.parent),patch.object(t.requests,'get',side_effect=AssertionError('Unexpected network')):
   assert t.bootstrap()['offer_count']==19
 print('PASS: reviewed TLV identities, isolated shared adapter, city/offer/count guards')
+
+# A full source outage must not be recorded as a successful publication.
+for stalled in ({}, {'updated_count': 0, 'branch_count': 19}):
+ try:t.require_fresh_collection(stalled)
+ except SystemExit:pass
+ else:raise AssertionError("No updated stores cannot pass the collector CLI")
+assert t.require_fresh_collection({'updated_count':1,'branch_count':19}) is None
