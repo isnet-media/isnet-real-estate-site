@@ -5,23 +5,24 @@ from unittest.mock import patch
 import copy,json
 import refresh_tlv_super_prices as t
 branches=t.reviewed()
-assert len(branches)==19 and len({b['id'] for b in branches})==19
+N=len(branches)
+assert N>=89 and len({b['id'] for b in branches})==N
 assert all(b['city']=='תל אביב' for b in branches)
 assert t.collector().D==t.SITE/'data'
 with TemporaryDirectory() as td:
  d=Path(td)/'data';(d/'offers').mkdir(parents=True)
  product={'id':'123400','offers':[{'branch_id':b['id'],'source_type':'official_file','price':5} for b in branches]}
- cat={'city':'תל אביב-יפו','branches':branches,'product_count':1,'offer_count':19,'rows':[['123400']]}
+ cat={'city':'תל אביב-יפו','branches':branches,'product_count':1,'offer_count':N,'rows':[['123400']]}
  def write(c,p):
   (d/'catalog.json').write_text(json.dumps(c),encoding='utf-8')
   (d/'offers/00.json').write_text(json.dumps({'123400':p}),encoding='utf-8')
- write(cat,product);assert t.validate(d)['offer_count']==19
+ write(cat,product);assert t.validate(d)['offer_count']==N
  for kind in ['other_city','unregistered','negative_price','count']:
   c=copy.deepcopy(cat);p=copy.deepcopy(product)
   if kind=='other_city':c['city']='אשדוד'
   if kind=='unregistered':p['offers'][0]['branch_id']='other'
   if kind=='negative_price':p['offers'][0]['price']=-1
-  if kind=='count':c['offer_count']=20
+  if kind=='count':c['offer_count']=N+1
   write(c,p)
   try:t.validate(d)
   except ValueError:pass
@@ -29,7 +30,7 @@ with TemporaryDirectory() as td:
  write(cat,product)
  # Existing verified data is never replaced by re-downloading the original snapshot.
  with patch.object(t,'SITE',d.parent),patch.object(t.requests,'get',side_effect=AssertionError('Unexpected network')):
-  assert t.bootstrap()['offer_count']==19
+  assert t.bootstrap()['offer_count']==N
 print('PASS: reviewed TLV identities, isolated shared adapter, city/offer/count guards')
 
 # A full source outage must not be recorded as a successful publication.
@@ -38,3 +39,14 @@ for stalled in ({}, {'updated_count': 0, 'branch_count': 19}):
  except SystemExit:pass
  else:raise AssertionError("No updated stores cannot pass the collector CLI")
 assert t.require_fresh_collection({'updated_count':1,'branch_count':19}) is None
+
+# Stale offers (last official file older than 14 days) are withheld; fresh ones stay.
+from datetime import date
+with TemporaryDirectory() as td:
+ d=Path(td);(d/'offers').mkdir()
+ cat={'branches':[{'id':'old','file_date':'2026-11-09'},{'id':'new','file_date':'2026-12-14'},{'id':'none'}]}
+ (d/'catalog.json').write_text(json.dumps(cat),encoding='utf-8')
+ (d/'offers/00.json').write_text(json.dumps({'1':{'offers':[{'branch_id':'old','price':1},{'branch_id':'new','price':2}]}}),encoding='utf-8')
+ assert t.withhold_stale(d,date(2026,12,14))==['old']
+ assert [o['branch_id'] for o in json.loads((d/'offers/00.json').read_text())['1']['offers']]==['new']
+print('PASS: stale branch prices are withheld, never shown as current')

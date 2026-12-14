@@ -47,15 +47,34 @@ def bootstrap():
   validate(stage)
   data.mkdir(parents=True,exist_ok=True);shutil.copytree(stage,data,dirs_exist_ok=True)
  return validate(data)
+STALE_DAYS=14
+def withhold_stale(data,today):
+ # Publisher rule: old prices are never shown as current. Offers from a branch whose last
+ # verified official file is older than STALE_DAYS are withheld before collection; a branch
+ # that refreshes in this run returns with fresh prices only.
+ from datetime import timedelta
+ cutoff=(today-timedelta(days=STALE_DAYS)).isoformat()
+ cat=json.loads((data/'catalog.json').read_text(encoding='utf-8'))
+ stale={b['id'] for b in cat['branches'] if b.get('file_date') and b['file_date']<cutoff}
+ if not stale:return []
+ for f in (data/'offers').glob('*.json'):
+  shard=json.loads(f.read_text(encoding='utf-8'))
+  for p in shard.values():p['offers']=[o for o in p['offers'] if o.get('branch_id') not in stale]
+  f.write_text(json.dumps(shard,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
+ return sorted(stale)
 def run(raw_dir):
  bootstrap();c=collector();deals=load('build_super_deals','TLV')
+ from datetime import datetime
+ withheld=withhold_stale(c.D,datetime.now(c.TZ).date())
  import build_super_deals
  original=build_super_deals.build;build_super_deals.build=lambda folder:deals.build(folder,minimum_chains=2)
  try:report=c.run(raw_dir)
  finally:build_super_deals.build=original
  # Registered branches and full city coverage are distinct. Legacy identifiers stay pending.
  status=json.loads((c.D/'source-status.json').read_text(encoding='utf-8'));status.pop('connection_notes',None);c.write(c.D/'source-status.json',status)
- report['registered_branch_count']=len(reviewed());report['pending_branch_count']=len(status.get('pending',[]));report['coverage_note']='19 reviewed physical branches; other sources remain unverified'
+ fresh={r['branch_id'] for r in report['branches'] if r.get('status')=='updated'}
+ report['withheld_stale_branches']=[i for i in withheld if i not in fresh]
+ report['registered_branch_count']=len(reviewed());report['pending_branch_count']=len(status.get('pending',[]));report['coverage_note']=f'{len(reviewed())} reviewed physical branches from official Stores files; branches without a fresh official file keep their last verified date'
  for name in ('catalog.json','prices.json'):
   value=json.loads((c.D/name).read_text(encoding='utf-8'));value['coverage_complete']=False;c.write(c.D/name,value)
  deals=json.loads((c.D/'deals.json').read_text(encoding='utf-8'));deals['city']='תל אביב-יפו';c.write(c.D/'deals.json',deals)

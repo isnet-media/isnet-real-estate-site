@@ -6,16 +6,18 @@ from zoneinfo import ZoneInfo
 from super_schedule import COLLECTION_DAYS
 ROOT=Path(__file__).resolve().parents[1]
 ONE_TIME_RECOVERY_DAY=date(2026,12,11)
+# Publisher request 14.12: first collection for the expanded Tel Aviv registry (issue 95), once, by manual dispatch.
+ONBOARDING_DAYS={'TLV':date(2026,12,14)}
 CITIES={'ASHDOD','YAVNE','KGAT','RISHON','HOLON','BATYAM','TLV'}
 def git(*args):
  return subprocess.run(['git',*args],cwd=ROOT,check=True,text=True,capture_output=True).stdout.strip()
-def allowed(now,claim,report,*,event_name=''):
+def allowed(now,claim,report,*,event_name='',city=''):
  # Check actual execution time, not the scheduled event timestamp.
  now=now.astimezone(ZoneInfo('Asia/Jerusalem'))
  today=now.date()
  # Scheduled runners can arrive late. A Tuesday catch-up is still weekly.
  weekly=now.weekday() in COLLECTION_DAYS and now.hour>=8
- recovery=event_name=='workflow_dispatch' and today==ONE_TIME_RECOVERY_DAY
+ recovery=event_name=='workflow_dispatch' and (today==ONE_TIME_RECOVERY_DAY or ONBOARDING_DAYS.get(city)==today)
  if not (weekly or recovery):return False
  for record,key in ((claim,'started_at'),(report,'checked_at')):
   value=record.get(key)
@@ -41,7 +43,7 @@ def main():
  if a.action=='claim':
   # Every caller has per-city workflow concurrency; refresh remote before reading the durable claim.
   git('pull','--rebase','origin','main')
-  collect=allowed(now,read(ledger),read(report),event_name=os.environ.get('GITHUB_EVENT_NAME',''))
+  collect=allowed(now,read(ledger),read(report),event_name=os.environ.get('GITHUB_EVENT_NAME',''),city=a.city)
   if collect:
    ledger.parent.mkdir(exist_ok=True);ledger.write_text(json.dumps({'city':a.city,'started_at':now.isoformat(),'status':'started','run_id':os.environ.get('GITHUB_RUN_ID')},indent=2)+'\n')
    publish([str(ledger.relative_to(ROOT))],f'Claim daily {a.city} supermarket collection {now.date()}')
