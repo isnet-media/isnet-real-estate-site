@@ -150,7 +150,7 @@ for(const [day,time,venue,members] of rishonReviewedFixtures){
  assert.ok(slot.every(e=>q.resolve(slot,e.event_id)));
  assert.equal(q.reconcile([slot[0],{...slot[1],start_time:'08:17'}]).length,2);
 }
-const childLink=q.sanitize(row('board_5d4ca7ace9ba6c425a',{title:'פטר והזאב - תיאטרון אורנה פורת',start_date:'2027-02-20',start_time:'11:00',venue_institution_id:'htrl',purchase_url:'https://tickets.mevalim.co.il/event/J5ZnLJaOAqHrmkz'}));
+const childLink=q.sanitize(row('board_5d4ca7ace9ba6c425a',{title:'פטר והזאב - תיאטרון אורנה פורת',start_date:'2027-02-20',start_time:'11:00',venue:'היכל התרבות ראשון לציון',venue_institution_id:'htrl',purchase_url:'https://tickets.mevalim.co.il/event/J5ZnLJaOAqHrmkz'}));
 assert.equal(childLink.purchase_url,'https://porat-theater.smarticket.co.il/פטר_והזאב/?id=3916');
 const digest=require('node:crypto').createHash('sha256').update(fs.readFileSync('events-preview/shared/event-overlay.js')).digest('hex').slice(0,12);
 for(const city of ['ashdod','rishon-lezion','yavne','kiryat-gat','holon','herzliya']){
