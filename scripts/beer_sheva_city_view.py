@@ -66,6 +66,15 @@ def decorate(content, name, suffix):
                 f'<a class="isnetNavSmall" href="{href}"><span aria-hidden="true">{icon}</span><strong>{label}</strong></a>',
                 content, count=1,
             )
+        classes_url = "https://isnet.co.il/meusharim/beer-sheva/"
+        if classes_url not in content:
+            for before, insertion in [
+                ('<a class="isnetNavSmall" href="places.html?category=must-see"><span aria-hidden="true">◎</span><strong>מקומות להכיר</strong></a>', '<a class="isnetNavSmall" href="https://isnet.co.il/meusharim/beer-sheva/"><span aria-hidden="true">▧</span><strong>חוגים והעשרה</strong></a>'),
+                ('<a href="category.html?category=stage">הופעות ומוזיקה</a>', '<a href="https://isnet.co.il/meusharim/beer-sheva/">חוגים בבאר שבע</a>'),
+            ]:
+                if before not in content:
+                    raise ValueError("Missing classes navigation anchor in Beer Sheva guide")
+                content = content.replace(before, before + "\n" + insertion, 1)
         canonical = (ROOT / "ashdod/index.html").read_text()
         match = re.search(r'<a\b[^>]*\bculinaryHomepageFeature\b[^>]*>[\s\S]*?</a>', canonical)
         if match:
