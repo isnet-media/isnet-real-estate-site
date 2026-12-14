@@ -1,0 +1,22 @@
+name: TLV branch discovery (read-only)
+on:
+  push:
+    branches: [feat/tlv-branch-discovery]
+    paths: [scripts/discover_tlv_branches.py, .github/workflows/tlv-branch-discovery.yml]
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5 beautifulsoup4==4.14.2
+      - run: python scripts/discover_tlv_branches.py "$RUNNER_TEMP/tlv-candidates.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tlv-candidates
+          path: ${{ runner.temp }}/tlv-candidates.json
