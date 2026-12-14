@@ -4808,12 +4808,43 @@
   },
   "latest_news_owner_result_attribution": {
     "incident_id": "controller-active-scope-inherited-writer-approval",
-    "owner": "בעל תשתית הרצת המשימות ושיוך תוצאות",
-    "run_id": "dd064c51-ac30-8330-a934-8ee8607ad3d5",
+    "item_key": "tlv-news-result-attribution-20261214-1600",
     "status": "verified_news_result_matches_distinct_consumer_run",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-13/0136549b-fe6c-8324-8802-42c247a90692.json",
-    "case_path": "ops/incident-response/incidents.json",
-    "observed_at": "2026-12-13T06:38:07Z"
+    "kind": "technical_result_attribution_not_coverage_or_delivery",
+    "observed_at": "2026-12-14T14:41:13.000Z",
+    "recorded_local_date": "2026-12-14",
+    "controller_run_id": "734ca66e-11a0-832c-b614-4661d55bb7bf",
+    "owner": "בעל תשתית הרצת המשימות ושיוך תוצאות",
+    "editorial_owner": "חדשות תל אביב",
+    "news": {
+      "task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+      "run_id": "37fbcd43-6260-8324-86d8-cc2e1beeb55c",
+      "result_id": "37fbcd43-6260-8324-86d8-cc2e1beeb55c",
+      "completed_at": "2026-12-14T14:01:51.959689Z",
+      "result_at": "2026-12-14T14:01:51.787511Z",
+      "chat_ref": {
+        "type": "chatgpt",
+        "id": "6b1f85f5-696c-83ed-b8da-b30384ed3989"
+      },
+      "non_truncated": true
+    },
+    "consumer": {
+      "task_id": "Automation_fa808d30470c8191b3eb981f197bbb1d",
+      "run_id": "ea68b4bf-e180-8321-b441-9b30f0717a2d",
+      "result_id": "ea68b4bf-e180-8321-b441-9b30f0717a2d",
+      "completed_at": "2026-12-14T14:01:52.970174Z",
+      "result_at": "2026-12-14T14:01:52.243700Z",
+      "chat_ref": {
+        "type": "chatgpt",
+        "id": "6af95108-dafc-83ed-8de9-995aa29ba432"
+      },
+      "non_truncated": true
+    },
+    "exact_text_equal": true,
+    "distinct_chat_refs": true,
+    "impact": "The 16:00 News result is byte-identical to the separately completed Supermarket result and self-identifies with that other task. No confirmed new News article/queued handoff in the scanned interval. Wrong-scope displayed result does not prove that the underlying news collector did not run, or establish a delivery failure.",
+    "next_action": "Runtime owner trace routing for the two named run and result IDs and verify the next normal News report against independent Desk intake and live output. Do not replay either task, change schedule or privileges, publish or infer execution failure from attribution alone.",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-14/734ca66e-11a0-832c-b614-4661d55bb7bf.json"
   },
   "latest_economy_227_delivery_readback": {
     "item_key": "tlv-desk-227-economy-delivery-20261213",
@@ -5756,6 +5787,136 @@
         "route_display": "https://bus.instasite.space/tel-aviv/stop/21423",
         "new_verified": "NTA published pedestrian passage stays open and resident access to Haim Levanon directed by traffic staff. NTA describes Rosenfeld street closure as Ben Yishai–Haim Levanon, while Kavim notice and public #197 describe a perimeter through the dorms roundabout; reconcile boundaries and purpose before stating a single extent. Article body already gives road closure and Kavim 506/633 in both directions, so this is an update to #197, not a missing story.",
         "pending": "A transport data display labels Dan 10, 25 and 289 as affected in the same date window. Exact dated notice not found on public Dan board. Verify directly by line and direction before adding. Not a proven feed-wide incident or a relay failure."
+      }
+    }
+  },
+  "latest_controller_16_35_readback": {
+    "run_id": "734ca66e-11a0-832c-b614-4661d55bb7bf",
+    "task_id": "Automation_9776808c73848191a9d748dd09315960",
+    "scheduled_for": "2026-12-14T14:35:00Z",
+    "started_at": "2026-12-14T14:35:56.355491Z",
+    "observed_at": "2026-12-14T14:41:13.000Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-14/734ca66e-11a0-832c-b614-4661d55bb7bf.json",
+    "policy_revision": 29,
+    "policy_checksum": "1c1660ff8dd98befd0e7a0da12f3779c6db2194977438968b1436ecd01068138",
+    "last_successful_raw_window_end": "2026-12-14 14:35:42.263+00",
+    "latest_intake": "2026-12-14 14:32:19.363+00",
+    "news_owner_run_id": "37fbcd43-6260-8324-86d8-cc2e1beeb55c",
+    "monitor_open_ids": [
+      7,
+      8,
+      9,
+      10,
+      17,
+      18
+    ],
+    "status": "verified_news_result_attribution_recurrence_pending_technical_owner",
+    "items": {
+      "basketball": {
+        "key": "tlv-womens-basketball-bnei-yehuda-rishon-20261214",
+        "owner": "ספורט תל אביב",
+        "status": "new_time_sensitive_service_candidate_no_matching_card_or_editorial_verdict_in_sample",
+        "date": "2026-12-14",
+        "event_local": "19:00 בבית דני, שכונת התקווה",
+        "source": "https://ibasketball.co.il/match/779038/",
+        "wire": [
+          {
+            "id": 27734,
+            "first_seen_at": "2026-12-14 13:52:19.313+00",
+            "feed_timestamp": "2026-12-14 13:42:39+00",
+            "verdict": null,
+            "status": "new"
+          }
+        ],
+        "first_report_local": "15:42:39 feed metadata for secondary source, league scheduling publication time not printed",
+        "first_seen_local": "15:52:19",
+        "verified": "IBBA original live fixture confirms venue, start, local home team and league. Free admission was stated only in secondary desk report and is not in league record. Do not publish this detail as confirmed.",
+        "decision": "Route once to the Sports owner in existing journal for coverage suitability or listing, not a transport/emergency alert."
+      },
+      "real_estate": {
+        "key": "tlv-hatikva-property-case-27860-20261214",
+        "owner": "נדל״ן — יומי",
+        "status": "source_report_read_refer_for_case_specific_review_not_breaking",
+        "wire": [
+          {
+            "id": 27860,
+            "first_seen_at": "2026-12-14 14:22:19.279+00",
+            "feed_timestamp": "2026-12-14 12:15:00+00",
+            "verdict": null,
+            "status": "new"
+          }
+        ],
+        "source": "https://www.bizportal.co.il/takdin/news/article/20052884",
+        "source_first_local": "14.12.2026 14:15",
+        "intake_local": "16:22:19",
+        "note": "Read the bylined report. No equivalent current article found in Desk or section sample. Owner to verify judgment date/text before claiming a new ruling or generalizing this property-specific result; below 30 minutes in Desk at cutoff."
+      },
+      "guide": {
+        "key": "tlv-heichal-hatarbut-winter-festival-2027-27777",
+        "owner": "מה עושים בעיר",
+        "status": "new_program_lead_not_verified_against_venue_ticket_listing",
+        "wire": [
+          {
+            "id": 27777,
+            "first_seen_at": "2026-12-14 14:02:19.349+00",
+            "feed_timestamp": "2026-12-14 04:01:00+00",
+            "verdict": null,
+            "status": "new"
+          }
+        ],
+        "source": "https://www.israelhayom.co.il/culture/music/article/22062577",
+        "note": "Current national reporting describes February festival program. Initial Poenta body unavailable to web tool and venue schedule not independently located in this sample. Check exact dates and dedup against existing guide before adding, no separate news copy."
+      },
+      "attribution": {
+        "incident_id": "controller-active-scope-inherited-writer-approval",
+        "item_key": "tlv-news-result-attribution-20261214-1600",
+        "status": "verified_news_result_matches_distinct_consumer_run",
+        "kind": "technical_result_attribution_not_coverage_or_delivery",
+        "observed_at": "2026-12-14T14:41:13.000Z",
+        "recorded_local_date": "2026-12-14",
+        "controller_run_id": "734ca66e-11a0-832c-b614-4661d55bb7bf",
+        "owner": "בעל תשתית הרצת המשימות ושיוך תוצאות",
+        "editorial_owner": "חדשות תל אביב",
+        "news": {
+          "task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+          "run_id": "37fbcd43-6260-8324-86d8-cc2e1beeb55c",
+          "result_id": "37fbcd43-6260-8324-86d8-cc2e1beeb55c",
+          "completed_at": "2026-12-14T14:01:51.959689Z",
+          "result_at": "2026-12-14T14:01:51.787511Z",
+          "chat_ref": {
+            "type": "chatgpt",
+            "id": "6b1f85f5-696c-83ed-b8da-b30384ed3989"
+          },
+          "non_truncated": true
+        },
+        "consumer": {
+          "task_id": "Automation_fa808d30470c8191b3eb981f197bbb1d",
+          "run_id": "ea68b4bf-e180-8321-b441-9b30f0717a2d",
+          "result_id": "ea68b4bf-e180-8321-b441-9b30f0717a2d",
+          "completed_at": "2026-12-14T14:01:52.970174Z",
+          "result_at": "2026-12-14T14:01:52.243700Z",
+          "chat_ref": {
+            "type": "chatgpt",
+            "id": "6af95108-dafc-83ed-8de9-995aa29ba432"
+          },
+          "non_truncated": true
+        },
+        "exact_text_equal": true,
+        "distinct_chat_refs": true,
+        "impact": "The 16:00 News result is byte-identical to the separately completed Supermarket result and self-identifies with that other task. No confirmed new News article/queued handoff in the scanned interval. Wrong-scope displayed result does not prove that the underlying news collector did not run, or establish a delivery failure.",
+        "next_action": "Runtime owner trace routing for the two named run and result IDs and verify the next normal News report against independent Desk intake and live output. Do not replay either task, change schedule or privileges, publish or infer execution failure from attribution alone.",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-14/734ca66e-11a0-832c-b614-4661d55bb7bf.json"
+      },
+      "image_observation": {
+        "asset": "https://tlvnet.com/photo-bank/assets/contemporary-dance-longing-concept-20261120.jpg",
+        "cards": [
+          "https://tlvnet.com/news/kristin-double-viewing-suzanne-dellal-20270121",
+          "https://tlvnet.com/news/portraits-falling-boutrous-arison-20270211",
+          "https://tlvnet.com/news/bekirbenu-erez-vazana-fresco-20261217"
+        ],
+        "adjacent_pair": "portraits-falling, bekirbenu",
+        "owner": "תרבות / בעל מדיניות התמונות",
+        "action": "If a suitable authorized exact-performance alternative is available, prefer it going forward. No independently cleared replacement established, no publishing blocker and no image edits."
       }
     }
   }
