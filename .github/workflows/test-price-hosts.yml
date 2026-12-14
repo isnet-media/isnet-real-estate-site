@@ -1,0 +1,14 @@
+name: test price hosts reach
+on:
+  push:
+    branches: [test/price-hosts-reach]
+jobs:
+  reach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          for u in https://www.matrixcatalog.co.il/NBCompetitionRegulations.aspx https://matrixcatalog.co.il/ https://laibcatalog.co.il/ "https://laibcatalog.co.il/webapi/api/getbranches?edi=7290696200003" https://prices.carrefour.co.il/ http://prices.carrefour.co.il/ https://prices.shufersal.co.il/; do
+            curl -s -o /dev/null --max-time 25 -w "$u %{http_code} %{time_total}s\n" "$u" || echo "$u FAIL exit=$?"
+            curl -6 -s -o /dev/null --max-time 15 -w "  v6 %{http_code}\n" "$u" || echo "  v6 FAIL exit=$?"
+          done
