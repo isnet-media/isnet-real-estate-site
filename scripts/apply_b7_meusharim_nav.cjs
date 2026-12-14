@@ -4,6 +4,7 @@ const artifact=process.argv[2];
 if(!artifact) throw Error('Specify the staged Pages directory');
 const root=path.join(artifact,'meusharim','beer-sheva');
 const base='/meusharim/beer-sheva/';
+fs.copyFileSync(path.join(root,'b7.css'),path.join(root,'b7-nav-v1.css'));
 const script='<script defer src="/assets/isnet-top-navigation.js?v=b7-meusharim-1"></script>';
 const events='/events-preview/beer-sheva/', news='https://www.b7net.co.il/';
 const crumb='<noscript><nav class="b7-nav-noscript" aria-label="ניווט באתרי באר שבע"><a href="'+base+'">עמוד הבית</a><a href="'+base+'catalog.html">כל החוגים</a><a href="'+base+'chugim.html">תחומים</a><a href="'+events+'">מה עושים בבאר שבע</a><a href="'+news+'">באר שבע נט</a></nav></noscript>';
@@ -22,6 +23,7 @@ function apply(h,p){
         const a=/\bclass="([^"]*)"/.test(attrs)?attrs.replace(/\bclass="([^"]*)"/,(_,names)=>'class="'+[...new Set((names+' b7-meusharim').trim().split(/\s+/))].join(' ')+'"'):attrs+' class="b7-meusharim"';
         return '<body'+a+'>'+crumb;
       })
+      .replace(/\bb7\.css(?=")/g,'b7-nav-v1.css')
       .replace('</head>',script+'</head>')
       .replace('</body>',mobile(active)+'</body>')
       .replace(/(<a\b(?=[^>]*\bclass="brandlock")[^>]*\bhref=")(?:\.\/|\/meusharim\/beer-sheva\/)index\.html"/g,'$1'+base+'"');
