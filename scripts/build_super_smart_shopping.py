@@ -96,7 +96,10 @@ def build():
  branches=[{k:b.get(k) for k in ('id','chain','name','address','source_url','price_file_url','file_date')} for b in catalog['branches']]
  result={'schema_version':1,'retrieved_at':catalog['retrieved_at'],'branches':branches,'groups':groups,'method':'Reviewed food-type rules and curated exact-size GTIN groups. Compare only official regular shelf prices in the same branch and snapshot. Cheapest includes the selected reference itself. No price imputation, stock confirmation, nutrition or quality equivalence claim. Savings apply only to the selected demonstration list, not the full family basket. Private labels are curated or explicitly named in the source product name, never inferred from price or manufacturer alone.'}
  # Groups without a price in a branch remain explicitly unavailable in the UI.
- assert all(any(o['branch_id']==b['id'] for g in groups for p in g['products'] for o in p['offers']) for b in branches)
+ # A registered branch without verified official prices yet is not listed; it never gets estimated prices.
+ priced={o['branch_id'] for g in groups for p in g['products'] for o in p['offers']}
+ result['branches']=branches=[b for b in branches if b['id'] in priced]
+ assert branches and all(b['id'] in priced for b in branches)
  (DATA/'smart-shopping.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
  print(f'Smart shopping: {len(groups)} groups, {len(branches)} branches, {sum(len(g["products"]) for g in groups)} curated products')
  return result

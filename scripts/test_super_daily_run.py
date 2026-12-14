@@ -57,3 +57,10 @@ for name,p in workflows.items():
  if p.name!='super-prices.yml':assert '--deployment-only' in t,p
  assert '  refresh:' in t and '    steps:' in t,p
 print('Passed: DST, delayed runners, once-daily failed/successful attempts, concurrent publication retry and seven weekly wake-ups, Tuesday catch-up and one-time manual recovery')
+# TLV onboarding (issue 95): one manual collection on 14.12 for TLV only.
+onboard=now('2026-12-14T13:00:00+02:00')
+assert d.allowed(onboard,{},{},event_name='workflow_dispatch',city='TLV')
+assert not d.allowed(onboard,{},{},event_name='workflow_dispatch',city='HOLON')
+assert not d.allowed(onboard,{},{},event_name='schedule',city='TLV')
+assert not d.allowed(onboard,{'started_at':'2026-12-14T12:00:00+02:00'},{},event_name='workflow_dispatch',city='TLV')
+print('PASS: TLV onboarding collection is one manual run on 14.12')

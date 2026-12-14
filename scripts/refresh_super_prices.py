@@ -156,7 +156,9 @@ def refresh_branch(b,raw_dir,now):
    xml=xmlbytes(s,e);products.update(parse_price(xml,b));hashes.append({'filename':e['name'],'sha256':hashlib.sha256(xml).hexdigest()})
   products={k:v for k,v in products.items() if v is not None}
   if len(products)<max(100,int(b.get('product_count',0)*.65)):raise ValueError('Unexpected loss of branch products')
-  if len(products)>max(1000,b.get('product_count',0)*2):raise ValueError('Unexpected branch product growth')
+  # A newly reviewed branch has no product history yet; its registry entry carries an explicit first-run ceiling.
+  ceiling=b['first_collection_max'] if b.get('first_collection_max') and not b.get('files_applied') else max(1000,b.get('product_count',0)*2)
+  if len(products)>ceiling:raise ValueError('Unexpected branch product growth')
   latest=datetime.strptime(filetime(applied[-1]['name'])[:8],'%Y%m%d').date()
   if latest>now.date():raise ValueError('Future publication timestamp')
   updated=dict(b,file_date=latest.isoformat(),base_file_date=date.isoformat(),retrieved_at=now.isoformat(),files_applied=[x['name'] for x in applied],product_count=len(products),source_files=hashes,price_file_url=b['source_url'],source_type='official_file')
