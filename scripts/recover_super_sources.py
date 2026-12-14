@@ -59,7 +59,17 @@ def recover(city,raw_dir):
  with WORKSPACE_LOCK.open('a') as budget:
   try:fcntl.flock(budget,fcntl.LOCK_EX|fcntl.LOCK_NB)
   except BlockingIOError:raise RuntimeError('Another workspace recovery is active; run cities sequentially')
-  return recover_city(c,city,raw_dir,now)
+  if city!='TLV':return recover_city(c,city,raw_dir,now)
+  # TLV publishes only freshly priced branches; hidden ones (e.g. Carrefour/Victory)
+  # live in branch-state.json. Restore the full reviewed registry so recovery can
+  # reach them, then republish only branches with current verified offers.
+  tlv=importlib.import_module('refresh_tlv_super_prices')
+  tlv.restore_all_branches(c.D)
+  try:result=recover_city(c,city,raw_dir,now)
+  finally:published=tlv.publish_view(c.D)
+  if isinstance(result,dict):
+   result['published_branch_count']=published;c.write(c.D/'refresh-status.json',result)
+  return result
 def recover_city(c,city,raw_dir,now):
  # File locks cover concurrent processes in this checkout; the published report
  # and journal cover later invocations from a fresh main checkout.
