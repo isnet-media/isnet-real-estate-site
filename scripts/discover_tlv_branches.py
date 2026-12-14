@@ -32,7 +32,11 @@ def field(n,*keys):
 
 def discover(chain):
  s,entries=stores_entries(chain)
- stores=sorted([e for e in entries if re.match(r'^Stores',e['name'],re.I)],key=lambda e:c.filetime(e['name']))
+ def stamp(e):
+  try:return c.filetime(e['name'])
+  except ValueError:
+   m=re.search(r'(\d{12,14})',e['name']);return m[1] if m else '0'
+ stores=sorted([e for e in entries if re.match(r'^Stores',e['name'],re.I)],key=stamp)
  if not stores:return {'chain':chain,'error':'no Stores file','branches':[]}
  e=stores[-1];raw=c.request(s,e['url']).content
  xml=gzip.decompress(raw) if raw[:2]==b'\x1f\x8b' else raw
@@ -45,12 +49,12 @@ def discover(chain):
   if not sid or not TLV.search(city.strip()):continue
   out.append({'id':f'{chain_id}-{int(sid):03d}','chain':chain,'chain_id':chain_id,'store_id':f'{int(sid):03d}',
    'name':field(n,'StoreName'),'address':field(n,'Address'),'city_raw':city,'store_type':field(n,'StoreType'),
-   'identity_source':e['name'],'identity_sha256':sha,'file_date':c.filetime(e['name'])[:8]})
+   'identity_source':e['name'],'identity_sha256':sha,'file_date':stamp(e)[:8]})
  return {'chain':chain,'stores_file':e['name'],'branches':out}
 
 if __name__=='__main__':
  res=[]
- for ch in CHAINS:
+ for ch in (sys.argv[2:] or CHAINS):
   try:res.append(discover(ch))
   except Exception as ex:res.append({'chain':ch,'error':f'{type(ex).__name__}: {ex}'[:300],'branches':[]})
  Path(sys.argv[1]).write_text(json.dumps(res,ensure_ascii=False,indent=1),encoding='utf-8')
