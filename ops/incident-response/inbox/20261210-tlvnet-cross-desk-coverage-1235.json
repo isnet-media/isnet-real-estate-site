@@ -472,7 +472,7 @@
         25566
       ],
       "kind": "delayed_intake_and_public_safety_coverage_unverified_no_dispatch",
-      "status": "verified_time_limited_service_warning_awaits_editorial_choice_below_30m",
+      "status": "confirmed_over_30m_without_editorial_decision_or_matching_live_bulletin",
       "recorded_local_date": "2026-12-14",
       "owner": "מבזקי תל אביב נט / עורך החדשות התורן",
       "technical_owner": "תפעול הדסק — קליטת אזהרות השירות המטאורולוגי",
@@ -506,12 +506,29 @@
       "contact": "לא נשלח מייל או מסר לאלדה. לא אומת שרשור אדמין שאפשר להשיב בו. התיק שמור בתור הקיים.",
       "next_action": "בעל המבזקים/עורך החדשות יבדוק את הודעת המקור לפני תום התוקף ויקבל החלטה בתור הקיים. לא לחדש את רשומה 1 או את כתבה 207 כתחליף, לא לפרסם לאחר תום התוקף בלי עדכון מהותי. תפעול הדסק ישווה שעת מקור, קליטה וסינון של מקור 67, ויוודא תוצר חי אם וכאשר נשלח.",
       "observed_at": "2026-12-14T05:39:58.35376Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-12-14/e451cb3f-ddec-8330-b6c0-eae41cb01fd9.json"
+      "evidence": "ops/tlvnet-stability/observations/2026-12-14/e451cb3f-ddec-8330-b6c0-eae41cb01fd9.json",
+      "latest_controller_readback": {
+        "key": "tlv-ims-orange-sea-warning-25566-20261214",
+        "wire_id": 25566,
+        "observed_at": "2026-12-14T06:39:24Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-14/2c115882-b2c4-8330-b0d1-788a3273836a.json",
+        "owner": "מבזקי תל אביב נט / עורך החדשות התורן",
+        "status": "confirmed_over_30m_without_editorial_decision_or_matching_live_bulletin",
+        "first_seen_local": "2026-12-14T07:22:21.426+02:00",
+        "source_last_update_local": "2026-12-13T21:40:00+02:00",
+        "threshold_local": "2026-12-14T07:52:21.426+02:00",
+        "published_validity_until_local": "2026-12-14T10:00:00+02:00",
+        "evidence_refs": [
+          "turn282270375search0"
+        ],
+        "finding": "המקור הרשמי מציג תוקף עד 10:00. בדסק לא נבחר ולא נרשמה החלטה, אין כתבה/מבזק שנשלח לפריט, והפיד החי והשער מציגים רק מבזק 11. נוסף לפער הקליטה שכבר דווח, סף ההחלטה חלף. לא פער מסירה לאזהרה הזאת.",
+        "next_action": "החלטה במבזקים/חדשות כשההתרעה עדיין בתוקף, ולאחר 10:00 רק על סמך עדכון מהותי מהמקור. בדיקת השהיית מקור 67 אצל תפעול הדסק."
+      }
     }
   ],
   "contact": "No mail or external referral. Existing internal owner routes only.",
-  "last_observed_at": "2026-12-14T05:39:58.35376Z",
-  "last_evidence": "ops/tlvnet-stability/observations/2026-12-14/e451cb3f-ddec-8330-b6c0-eae41cb01fd9.json",
+  "last_observed_at": "2026-12-14T06:39:24Z",
+  "last_evidence": "ops/tlvnet-stability/observations/2026-12-14/2c115882-b2c4-8330-b0d1-788a3273836a.json",
   "followup": [
     {
       "item": "Separate overnight 13-line service change",
@@ -2477,6 +2494,30 @@
         "contact": "לא נשלחה פנייה. אין צורך בהחלטת אלדה בשלב זה ולא אומת שרשור תשובה.",
         "observed_at": "2026-12-12T18:40:41Z",
         "evidence": "ops/tlvnet-stability/observations/2026-12-12/d3da443d-9a04-8328-bb48-2208248511a7.json"
+      },
+      "latest_fresh_bulletin_verified": {
+        "key": "tlv-flash-11-whatsapp-20261214",
+        "flash_id": 11,
+        "observed_at": "2026-12-14T06:39:24Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-14/2c115882-b2c4-8330-b0d1-788a3273836a.json",
+        "owner": "מבזקי תל אביב נט / תפעול מסירת מבזקים",
+        "status": "public_feed_and_homepage_verified_before_expiry_no_delivery_incident",
+        "source_earliest_found_local": "2026-12-14T07:05:00+02:00",
+        "desk_record_updated_local": "2026-12-14T07:54:07.229+02:00",
+        "ends_local": "2026-12-14T09:05:00+02:00",
+        "feed_url": "https://tlvnet.com/api/public-resident-flashes",
+        "public_home": "https://tlvnet.com/",
+        "feed_keys": [
+          "desk-11"
+        ],
+        "scope": "national",
+        "sources": [
+          "turn735180723view0",
+          "turn735180723view1"
+        ],
+        "owner_run_id": "f4b5735b-5984-8327-8346-50ba46f2563d",
+        "body_image": "מבזק טקסט ללא articleId, אין כתבה, גוף נפרד או תמונה לאימות עבורו.",
+        "finding": "אומת עצמאית בפיד ובפס בשער לפני תום התוקף. תוצאת המבזק הקודמת לא הצליחה לאמת תצוגה. שעת ההופעה הראשונה לא ידועה. אין ראיה לכשל מסירה נוכחי. אין בכך סגירה של פערי תוקף 6/9 או אזהרת הים."
       }
     },
     {
@@ -3590,7 +3631,20 @@
       "hero_media": 617,
       "headline_matches_original": true,
       "credit": "נתי שוחט / פלאש 90, צילום ארכיון",
-      "next": "לא להתריע שוב על רשומות new של אותו צו ולא לשכפל. ההפרדה בין הודעת היום למעצרים הקודמים נשמרה."
+      "next": "לא להתריע שוב על רשומות new של אותו צו ולא לשכפל. ההפרדה בין הודעת היום למעצרים הקודמים נשמרה.",
+      "latest_headline_edit_readback": {
+        "key": "tlv-rosh-pina-apartment-closure-22282-22300-244-20261213",
+        "article_id": 244,
+        "observed_at": "2026-12-14T06:39:24Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-14/2c115882-b2c4-8330-b0d1-788a3273836a.json",
+        "owner": "עורך החדשות / תפעול הדסק",
+        "status": "existing_live_coverage_separate_headline_revision_http_409_not_dispatched",
+        "article_url": "https://tlvnet.com/news/%D7%A6%D7%95-%D7%A1%D7%92%D7%99%D7%A8%D7%94-%D7%9C30-%D7%99%D7%95%D7%9D-%D7%9C%D7%93%D7%99%D7%A8%D7%94-%D7%91%D7%A8%D7%97%D7%95%D7%91-%D7%A8%D7%90%D7%A9-%D7%A4%D7%99%D7%A0%D7%94-%D7%91%D7%AA%D7%9C-%D7%90%D7%91%D7%99%D7%91-244/",
+        "ref": "turn660426589view2",
+        "news_owner_run_id": "ca5769f8-373c-8328-b360-f51e4e207deb",
+        "writer_note_id": 139,
+        "finding": "גוף ותמונה חיים. הכותרת בכרטיס ובכתבה עדיין פותחת בצו הסגירה ולא במעצר 11 בני אדם. הכותב שמר את תיקון המו״ל ברשומה 139 ודיווח 409. בדסק גרסה 1/1 וללא שיגור עדכון. פער עריכה בכתבה קיימת, לא חוסר כיסוי או מסירה. אין שרשור אלדה עם תשובה שהוכח."
+      }
     },
     {
       "observed_at": "2026-12-13T14:40:06Z",
@@ -4020,6 +4074,97 @@
       ],
       "finding": "שני שירותי תצוגת תחבורה מציגים נוסח דומה על מעקף דן, וייתכן שניזונים מאותו פיד. כתבת האתר שנמצאה על מקטע המלך ג׳ורג׳/חשמונאים היא מנובמבר ואינה הוכחת כיסוי לאירוע זה. ברשומות שהתאימו לשמות הרחובות בדסק לא זוהתה הודעה תואמת. לא נפתחה הודעה ישירה מתוארכת של דן או הרשות לביסוס השעות והקווים. אין להסיק פער קליטה מוכח או חסימה כעת.",
       "next_action": "לבעל התחבורה בסבב הקיים: לאמת הודעת מפעיל/רשות לפני 22:00, לרבות כיוון, תאריך, קווים ותחנות. לשמור בנפרד מהודעות דוד המלך, אלנבי ועבודות נובמבר; לא ליצור עותק."
+    },
+    {
+      "key": "tlv-israel-hayom-source-path-20261214",
+      "observed_at": "2026-12-14T06:39:24Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-14/2c115882-b2c4-8330-b0d1-788a3273836a.json",
+      "owner": "תפעול הדסק — מקורות קליטה / סוכני החדשות והמבזקים",
+      "status": "direct_rss_http_403_public_site_and_search_fallback_verified",
+      "feed_health": [
+        {
+          "id": 7,
+          "name": "ישראל היום",
+          "kind": "rss",
+          "enabled": true,
+          "scope": "network",
+          "city_dedicated": false,
+          "health_last_checked_at": "2026-12-14 06:35:49.669+00",
+          "health_last_success_at": "2026-11-26 07:14:49.546+00",
+          "health_last_http_status": "403",
+          "health_last_item_count": "0",
+          "health_last_relevant_count": "0",
+          "health_last_error": "חסימת הגנה (Cloudflare/403/429) — נדרש מקור חלופי חוקי",
+          "sites": [
+            null
+          ]
+        },
+        {
+          "id": 68,
+          "name": "ישראל היום — תל אביב (דרך גוגל)",
+          "kind": "news-search",
+          "enabled": true,
+          "scope": "network",
+          "city_dedicated": false,
+          "health_last_checked_at": "2026-12-14 06:35:49.669+00",
+          "health_last_success_at": "2026-12-14 06:35:49.669+00",
+          "health_last_http_status": "200",
+          "health_last_item_count": "40",
+          "health_last_relevant_count": "0",
+          "health_last_error": null,
+          "sites": [
+            null
+          ]
+        },
+        {
+          "id": 82,
+          "name": "ישראל היום — פלילים ומבזקים (דרך גוגל)",
+          "kind": "news-search",
+          "enabled": true,
+          "scope": "network",
+          "city_dedicated": false,
+          "health_last_checked_at": "2026-12-14 06:35:49.669+00",
+          "health_last_success_at": "2026-12-14 06:35:49.669+00",
+          "health_last_http_status": "200",
+          "health_last_item_count": "84",
+          "health_last_relevant_count": "1",
+          "health_last_error": null,
+          "sites": [
+            null
+          ]
+        }
+      ],
+      "matching_intakes": [
+        {
+          "id": 25919,
+          "title": "חשד להתעללות בילדים במעון ביפו: עובדת נעצרה",
+          "published_at": "2026-12-13 07:10:50+00",
+          "first_seen_at": "2026-12-14 06:35:42.251+00",
+          "origin_domain": "israelhayom.co.il",
+          "origin_name": "היום",
+          "source_id": 82,
+          "status": "new",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE54M0c5X1g3Ml9PRUtCWlh0ZHE3N2RvVF9FZ042VFlXZjByS2gyTEhLZFY4c0pGSVZIbDljOS02SWxybzhZXzd1cUtsMjRrbWNHWXNLVGtLSDVUbGN2dVc5T1pVb2FsX2c?oc=5"
+        },
+        {
+          "id": 25850,
+          "title": "16 עצורים במחאת פעילי ימין בתל אביב",
+          "published_at": "2026-12-13 20:02:28+00",
+          "first_seen_at": "2026-12-14 06:22:19.825+00",
+          "origin_domain": "israelhayom.co.il",
+          "origin_name": "היום",
+          "source_id": 82,
+          "status": "new",
+          "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1MeUZvMUhYb3MxSFNzVGx3SHdnVFV4bW1wcFVhZndHdXJ5eklJTlhvMzhVcFRROUg4YzhISjBGcHpWY21iUEUyOXhGQ292Q01oM1pKUVdYdVR5MzAwTlpSeGxQWDlZc1k?oc=5"
+        }
+      ],
+      "public_refs": [
+        "turn439454658view2",
+        "turn439454658view3",
+        "turn660426589view1"
+      ],
+      "finding": "ה-RSS הישיר החזיר 403. שני נתיבי חיפוש ציבוריים השיבו 200, ובטבלת תל אביב נמצאו בפועל שתי רשומות דרך חלופת הפלילים והמבזקים תחת כינוי המקור ׳היום׳ ובדומיין israelhayom.co.il, 08:22 לקפלן ו-08:35 למעון ביפו. אין לכלול 25850 כפספוס קליטה כיום או כחדש, כתבה 253 הקיימת חסומה במסירה בנפרד. 25919 כבר מכוסה בגוף ותמונה. אין נתוני מלאות להבטיח שכל פריט מגיע.",
+      "item_key": "tlv-israel-hayom-source-path-20261214"
     }
   ],
   "last_sports_owner_observation": {
@@ -4135,13 +4280,13 @@
     "schedules_changed": false
   },
   "last_controller_scan": {
-    "run_id": "e451cb3f-ddec-8330-b6c0-eae41cb01fd9",
-    "path": "ops/tlvnet-stability/observations/2026-12-14/e451cb3f-ddec-8330-b6c0-eae41cb01fd9.json",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-14/e451cb3f-ddec-8330-b6c0-eae41cb01fd9.json",
-    "observed_at": "2026-12-14T05:39:58.35376Z",
-    "status": "current_marine_warning_intake_delayed_no_verified_public_coverage",
-    "last_successful_raw_window_end": "2026-12-14T05:39:58.35376Z",
-    "raw_unique": 102,
+    "run_id": "2c115882-b2c4-8330-b0d1-788a3273836a",
+    "path": "ops/tlvnet-stability/observations/2026-12-14/2c115882-b2c4-8330-b0d1-788a3273836a.json",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-14/2c115882-b2c4-8330-b0d1-788a3273836a.json",
+    "observed_at": "2026-12-14T06:39:24Z",
+    "status": "flash_11_verified_marine_alert_editorial_threshold_exceeded",
+    "last_successful_raw_window_end": "2026-12-14T06:37:16.072525Z",
+    "raw_unique": 166,
     "monitor_open_ids": [
       17,
       9,
@@ -4151,30 +4296,24 @@
     ],
     "material_deltas": [
       {
-        "wire_id": 25566,
-        "key": "tlv-ims-orange-sea-warning-25566-20261214",
-        "status": "verified_time_limited_service_warning_awaits_editorial_choice_below_30m",
-        "owner": "מבזקי תל אביב נט / עורך החדשות התורן"
-      }
-    ],
-    "verified_live": [
-      {
-        "article": 248,
-        "wire_ids": [
-          25380,
-          25445
-        ],
-        "status": "covered_verified_body_photo_section",
-        "ref": "turn412583486view7"
+        "key": "tlv-flash-11-whatsapp-20261214",
+        "status": "public_feed_and_homepage_verified_before_expiry_no_delivery_incident",
+        "owner": "מבזקי תל אביב נט / תפעול מסירת מבזקים"
       },
       {
-        "article": 244,
-        "wire_ids": [
-          24659,
-          25647
-        ],
-        "status": "covered_verified_body_photo_section",
-        "ref": "turn412583486view8"
+        "key": "tlv-ims-orange-sea-warning-25566-20261214",
+        "status": "confirmed_over_30m_without_editorial_decision_or_matching_live_bulletin",
+        "owner": "מבזקי תל אביב נט / עורך החדשות התורן"
+      },
+      {
+        "key": "tlv-israel-hayom-source-path-20261214",
+        "status": "direct_rss_http_403_public_site_and_search_fallback_verified",
+        "owner": "תפעול הדסק — מקורות קליטה / סוכני החדשות והמבזקים"
+      },
+      {
+        "key": "tlv-rosh-pina-apartment-closure-22282-22300-244-20261213",
+        "status": "existing_live_coverage_separate_headline_revision_http_409_not_dispatched",
+        "owner": "עורך החדשות / תפעול הדסק"
       }
     ]
   },
