@@ -526,8 +526,8 @@
     }
   ],
   "contact": "No mail or external referral. Existing internal owner routes only.",
-  "last_observed_at": "2026-12-14T21:40:27Z",
-  "last_evidence": "ops/tlvnet-stability/observations/2026-12-14/f1b8ea69-f420-8328-abbf-8859566c19d4.json",
+  "last_observed_at": "2026-12-14T22:40:08Z",
+  "last_evidence": "ops/tlvnet-stability/observations/2026-12-14/f722583b-8210-8328-b064-8c151c3df9f4.json",
   "followup": [
     {
       "item": "Separate overnight 13-line service change",
@@ -6857,6 +6857,177 @@
         ],
         "public_home_detail": "Neither displayed in sampled homepage ticker, which showed 14 and 15.",
         "note": "No expiry changes."
+      }
+    }
+  },
+  "latest_controller_20261215_00_35_readback": {
+    "run_id": "f722583b-8210-8328-b064-8c151c3df9f4",
+    "task_id": "Automation_9776808c73848191a9d748dd09315960",
+    "scheduled_for": "2026-12-14T22:35:00Z",
+    "started_at": "2026-12-14T22:35:56.069676Z",
+    "observed_at": "2026-12-14T22:40:08Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-14/f722583b-8210-8328-b064-8c151c3df9f4.json",
+    "policy_revision": 29,
+    "policy_checksum": "1c1660ff8dd98befd0e7a0da12f3779c6db2194977438968b1436ecd01068138",
+    "last_successful_raw_window_end": "2026-12-14T22:39:00Z",
+    "latest_direct_intake": "2026-12-14 22:35:42.294+00",
+    "latest_municipal_success": "2026-12-14 22:35:42.294+00",
+    "monitor_open_ids": [
+      7,
+      8,
+      9,
+      10,
+      17,
+      18,
+      19,
+      20
+    ],
+    "news_owner_run_id": "646ae492-dc00-8320-bf65-b3c4a2305729",
+    "flash_owner_run_id": "873400fa-9718-8333-9e71-b22265a7f802",
+    "status": "midnight_active_flash_projection_mismatch_verified_from_site; sports_flash_partial_not_full_article",
+    "items": {
+      "midnight_flashes": {
+        "item_key": "tlv-flashes-midnight-active-anchor-disagreement-20261215",
+        "status": "new_public_projection_defect_independently_verified",
+        "kind": "public destination display gap after calendar rollover, not initial news intake or absent Desk dispatch",
+        "owner": "בעל תשתית תל אביב נט / תצוגת המבזקים, בתיאום דסק המבזקים",
+        "existing_news_owner_note": 166,
+        "note_lookup": "Reference in news owner report, not a verified editor reply thread.",
+        "date_local": "2026-12-15",
+        "first_owner_public_observation_local": "00:02",
+        "verified_public_check_local": "00:39 approx",
+        "flashes": [
+          {
+            "id": 16,
+            "title": "עימותים בתום משחק הפועל תל אביב בטדי: שלושה חשודים נעצרו ושוטרים נפצעו",
+            "desk_at": "2026-12-14 21:47:47.985804+00",
+            "valid_until": "2026-12-14 23:16:00+00",
+            "status": "active",
+            "link": "https://tlvnet.com/flashes/#flash-desk-16",
+            "display_in_home_ticker": true,
+            "anchor_present_in_destination": false
+          },
+          {
+            "id": 15,
+            "title": "גבר נפצע בינוני בדקירה ברחוב קהילת קנדה ביפו",
+            "desk_at": "2026-12-14 20:50:46.687053+00",
+            "valid_until": "2026-12-15 01:57:00+00",
+            "status": "active",
+            "link": "https://tlvnet.com/flashes/#flash-desk-15",
+            "display_in_home_ticker": true,
+            "anchor_present_in_destination": false
+          }
+        ],
+        "home": "https://tlvnet.com/",
+        "daily": "https://tlvnet.com/flashes/",
+        "proof": "Home renders both text items and links. Both anchor destinations render a December 15 dated view, 'עדיין לא פורסמו מבזקים היום', and neither ID exists in the DOM. Both records are active in Desk during the readback. #15 itself was present and had one correct anchor in same canonical daily page before midnight. Presentation defect is reproducible; mechanism beyond mismatch of current-date list vs. still-active ticker not confirmed.",
+        "next": "Keep the current-day list behavior, ensure every still-active home ticker link exposes its actual text after calendar rollover (prior-day active area or dedicated detail) until the existing TTL ends. Do not republish, extend TTL or change editorial status."
+      },
+      "jaffa_stabbing": {
+        "id": 15,
+        "wire_id": 29321,
+        "key": "tlv-jaffa-kehilat-canada-stabbing-20261214",
+        "status": "home_flash_still_active_daily_destination_regressed_after_midnight",
+        "kind": "text flash; no hero image expected; no duplicate or resend",
+        "owner": "מבזקי תל אביב נט",
+        "source": "https://t.me/Israel_Police_100/5871",
+        "source_time_note": "Police public channel showed 19:59 UTC. Desk flash attributes 21:57 Israel to first report; exact event time not established.",
+        "first_seen_at": "2026-12-14 20:22:19.271+00",
+        "desk_created_at": "2026-12-14T20:50:46.687053Z",
+        "live_at_exact": null,
+        "live_url": "https://tlvnet.com/flashes/#flash-desk-15",
+        "surfaces": [
+          "https://tlvnet.com/",
+          "https://tlvnet.com/flashes/"
+        ],
+        "expires": "2026-12-15T01:57:00Z",
+        "proof": "Public page includes one card with the title and body and unique anchor; homepage links to it. No confirmed time of public projection, so live within 30 min is not inferred from Desk creation.",
+        "secondary_link_finding": {
+          "url": "https://tlvnet.com/flash/15",
+          "status": "404 copied from owner report; not the URL used on public ticker",
+          "owner": "בעל דסק המבזקים",
+          "next": "Use the live anchored link in results; do not republish."
+        },
+        "full_article_status": "No full article or documented rejection found. Case covered live as a text flash, not closed as a full editorial article. If news owner opts for a substantive follow-up, preserve the same event identity.",
+        "next": "Track destination defect in the same note. No duplicate."
+      },
+      "sports_teddy": {
+        "item_key": "tlv-sports-hapoel-beitar-teddy-postmatch-20261214",
+        "status": "police_development_covered_on_home_flash_16; full_result_and_editorial_disposition_unverified",
+        "kind": "sports section, no local civilian emergency asserted (venue Jerusalem)",
+        "owner": "חדשות ספורט — כדורגל",
+        "date_local": "2026-12-14",
+        "preview_url": "https://tlvnet.com/s/257",
+        "section_url": "https://tlvnet.com/news/sports/football",
+        "raw_ids": [
+          29428,
+          29429,
+          29432,
+          29451,
+          29472,
+          29479,
+          29592
+        ],
+        "first_seen_at": "2026-12-14 20:52:19.291+00",
+        "threshold_local": "23:22:19",
+        "earliest_previewed_wires": [
+          {
+            "id": 29429,
+            "wire_report_metadata": "22:36:32",
+            "source": "Sport1"
+          },
+          {
+            "id": 29432,
+            "wire_report_metadata": "22:38:00",
+            "source": "Sport5"
+          }
+        ],
+        "original_independently_observed": "Sport5 live match headline confirmed 1:0. Sport5 homepage reports crowd entry; Ynet live news/published body corroborates. Feed metadata not assumed original.",
+        "sources": [
+          "https://minisite.sport5.co.il/",
+          "https://www.ynet.co.il/news/category/184",
+          "https://www.ynet.co.il/news/article/by000vctgxx"
+        ],
+        "evidence": "Current public football section and #257 body still advertise kickoff. No new article matching outcome/evening crowd incident found in Desk or category, no decision on matching source rows, prior sports run ended before kickoff. Treat match and post-match event as one coverage decision. Do not infer any later disciplinary action.",
+        "next": "Keep existing sports-owner coverage record open for full article or documented disposition. Separately fix midnight destination.",
+        "flash_id": 16,
+        "police_source": "https://t.me/Israel_Police_100/5874",
+        "update_local": "2026-12-14 23:16",
+        "proof": "Police describes 3 suspects detained and injuries among police, matched in home ticker. Underlying match result still absent from sports section; #257 retains preview. Failed daily anchor is the shared tech issue, no second incident."
+      },
+      "euroleague_reaction": {
+        "incident": 20,
+        "wire_id": 29804,
+        "status": "existing_case_pending_body_check_no_new_alert",
+        "owner": "חדשות ספורט — כדורסל",
+        "first_seen_at": "2026-12-14T22:12:19.277Z",
+        "first_visible_source_local": "2026-12-14 23:06–23:07",
+        "source": "https://sports.walla.co.il/?w=%2F157%2F%2F1665%2F%2F4008%2F",
+        "article": "https://tlvnet.com/s/258",
+        "proof": "Existing article independently confirmed with body, credited archive photo loaded width 3101, and same conditional league decision. Walla headline indicates reaction, not established new decision. Original full body unavailable in current retrieval. Only if material new information is verified add it to existing coverage; no duplicate. At scheduled check 23 minutes from intake."
+      },
+      "neighborhoods": {
+        "status": "unchanged_no_repeat_alert",
+        "previously_tracked_missing_ids": [
+          197,
+          233,
+          255,
+          266,
+          268,
+          273
+        ],
+        "public_feed": "https://tlvnet.com/city-hub/updates.json",
+        "feed_card_count": 147,
+        "matching_url_count": 0
+      },
+      "medical": {
+        "wire": 29293,
+        "status": "unchanged_primary_verification_missing"
+      },
+      "old_levinsky_stabbing": {
+        "status": "prior_event_not_new",
+        "date_local": "2026-12-13",
+        "source": "https://www.be106.net/255/168257"
       }
     }
   }
