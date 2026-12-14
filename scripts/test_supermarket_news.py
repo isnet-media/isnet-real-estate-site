@@ -35,6 +35,7 @@ def verify_news():
             news=(site/'news/index.html').read_text()
             assert home.count('data-super-category="news"')==1
             assert home.count('id="super-news-title"')==1
+            assert home.count('לכל חדשות הסופרים')==1 and 'sn-lead' in home
             assert '/supermarket-news/national-one/' in home and '/supermarket-news/national-one/' in news
             assert ('/supermarket-news/local-one/' in news)==(city=='ASHDOD')
             assert '<עדכון ארצי>' not in home+news
