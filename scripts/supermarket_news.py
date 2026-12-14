@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 EDITIONS = {
     "ASHDOD": "אשדוד", "YAVNE": "יבנה", "KGAT": "קריית גת",
     "RISHON": "ראשון לציון", "HOLON": "חולון", "BATYAM": "בת ים",
+    "TLV": "תל אביב–יפו",
 }
 KINDS = {"recall": "ריקול", "deals": "מבצעים", "prices": "מחירים", "stores": "רשתות וסניפים", "guide": "קנייה חכמה"}
 FEED = Path("assets/supermarket-news/items.json")
@@ -123,10 +124,11 @@ def cards(items):
     return '<div class="super-news-grid">' + ''.join(parts) + '</div>'
 
 
-def document(title, content, *, canonical=None):
+def document(title, content, *, canonical=None, noindex=False):
     canon = f'<link rel="canonical" href="https://isnet.co.il{canonical}">' if canonical else ""
+    robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
     return ('<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">'
-            f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title>{canon}'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title>{canon}{robots}'
             f'<link rel="stylesheet" href="{NEWS}news.css"></head><body>{content}</body></html>\n')
 
 
@@ -161,14 +163,18 @@ def stage_news(root, output):
     for city, place in EDITIONS.items():
         base = "/SUPER." + city + "/"
         folder = output / base.strip("/")
-        if not (folder / "index.html").is_file():
+        separate_host = city == "TLV"
+        if not separate_host and not (folder / "index.html").is_file():
             continue
         url = base + "news/"
         items_for_city = stories(items, city)
+        supermarket_home = "https://tlvnet.com/super/" if separate_host else base
         write(output, url, document(f"{NAME} | {place}",
-            f'<header><a href="{base}">מחירי הסופר · {place}</a></header>'
+            f'<header><a href="{supermarket_home}">מחירי הסופר · {place}</a></header>'
             f'<main><section class="super-news-strip"><div class="sn-head"><div><p class="sn-kicker">צרכנות | {place}</p><h1>{NAME}</h1><p>ריקולים, מבצעים ועדכונים לקניות בסופר.</p></div></div>'
-            f'{cards(items_for_city)}</section></main>', canonical=url))
+            f'{cards(items_for_city)}</section></main>', canonical=None if separate_host else url, noindex=separate_host))
+        if separate_host:
+            continue  # Keep the separate TLV price host and its redirect unchanged.
         for page in sorted(folder.rglob("*.html")):
             dirs = page.relative_to(folder).parts[:-1]
             if "assets" in dirs or "news" in dirs:
