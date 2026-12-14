@@ -243,12 +243,6 @@ function sanitize(e){let out={...e};
 // source correction; retain its raw record and purchase URL for editorial review.
 // Verified official: https://www.heichalbair.co.il/עידן_אלתרמן_-_סטנדאפ/?id=3116
 if(e.event_id==='herzliya-94323f69accb9675' && e.start_date==='2026-12-31' && e.start_time==='21:30' && e.title==='עידן אלתרמן ויעל לבנטל במופע משותף')out={...out,status:'hidden',publication_status:'hidden',source_conflict_review:'official_venue_solo_listing'};const fact=factRegistry[e.event_id];if(fact&&!e.human_manual_override&&Object.entries(fact.match).every(([k,v])=>e[k]===v)&&!Object.keys(fact.fields).some(k=>(e.locked_fields||[]).includes(k)||e[k+'_manual_override']))out={...out,...fact.fields,_verified_fact_repair:fact.source_url};delete out.duplicate_of;delete out._duplicate_ids;const repair=mediaRegistry[sourceKey(out.content_source_url||out.detail_source_url||out.source_url)];if(repair&&(!safeImage(out)||illustration(out.image_url))&&norm(repair.title)===norm(e.title)&&!e.image_manual_override&&!(e.locked_fields||[]).includes('image_url'))out={...out,...repair.fields};
-if(e.event_id==='board_5d4ca7ace9ba6c425a' && rishonReviewedKey(e)==='production:reviewed-rishon-4' &&
-   (out.purchase_url==='https://tickets.mevalim.co.il/event/J5ZnLJaOAqHrmkz'||out.ticket_url==='https://tickets.mevalim.co.il/event/J5ZnLJaOAqHrmkz')&&
-   !out.human_manual_override&&!out.purchase_url_manual_override&&!out.ticket_url_manual_override&&!(out.locked_fields||[]).some(k=>k==='purchase_url'||k==='ticket_url')){
- const booking='https://porat-theater.smarticket.co.il/פטר_והזאב/?id=3916';
- out={...out,purchase_url:booking,ticket_url:booking}; // The original record refers to a different Orna Porat show in its source URL.
-}
 if(BAD.test(String(out.image_url||''))){out.image_url=null;out.thumbnail_url=null;out.thumbnail_ready=false;out.image_verified=false;out.image_publishable=false;out.image_represents_event=false;out.source_image_kind='source_placeholder';}
 if(BAD.test(String(out.thumbnail_url||''))){out.thumbnail_url=null;out.thumbnail_ready=false}
 if(illustration(out.image_url)){out.image_represents_event=false;out.source_image_kind='illustration';out.image_credit='תמונת המחשה — לא צילום מהאירוע';}
