@@ -7,6 +7,7 @@ import re
 from pathlib import Path
 import shutil
 import subprocess
+from supermarket_news import stage_news
 
 PAGES_LIMIT = 1_000_000_000
 WARNING_BYTES = 850_000_000
@@ -230,6 +231,8 @@ def stage(root, output, *, cities=None, source_commit=None, preserve_news_releas
             )
             if rendered != original:
                 dest.write_bytes(rendered)
+    if not preserve_news_release:
+        stage_news(root, output)
     offload_bytes = sum(p.stat().st_size for p in source_files if offloaded(p))
     report = {'origin': DELIVERY_ORIGIN if cities else None, 'cities': sorted(cities),
               'data_bytes_offloaded': offload_bytes, 'html_pages_routed': injected,

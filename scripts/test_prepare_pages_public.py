@@ -152,3 +152,6 @@ with tempfile.TemporaryDirectory() as tmp:
     assert 'data-ad-slot' not in (base / 'configured' / 'events-preview/ashdod/index.html').read_text()
     assert 'data-isnet-slot' in (base / 'configured' / 'events-preview/ashdod/index.html').read_text()
     print('PASS: only explicitly configured display units render and their responsive styles remain scoped')
+
+from test_supermarket_news import verify_news
+verify_news()
