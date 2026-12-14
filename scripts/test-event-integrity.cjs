@@ -143,6 +143,15 @@ for(const id of naamanIds)assert.equal(q.resolve(naaman,id).event_id,naamanOne[0
 assert.deepEqual(new Set([naamanOne[0].purchase_url,...naamanOne[0].source_aliases.map(a=>a.url)]),new Set(naaman.map(a=>a.purchase_url)));
 assert.equal(q.reconcile([...naaman,{...naaman[0],event_id:'separate-morning',start_time:'09:30'}]).length,2);
 assert.equal(q.reconcile([naaman[0],{...naaman[1],event_id:'not-reviewed'}]).length,2);
+const rishonReviewedFixtures=[["2027-01-06","20:30","htrl",[["rishon_makore_0513a3610e840cb115ac","קרוב לבית התזמורת האנדלוסית"],["board_de2ec24e7b756c92cd","\"קרוב לבית\" – התזמורת האנדלוסית ושמעון בוסקילה"]]],["2027-01-26","20:30","htrl",[["board_6bb909814248333e75","Gennady Khazanov"],["board_e507ed84cfda65ed7b","Gennady Khazanov | היכל התרבות ראשון לציון"]]],["2027-01-28","21:30","htrl",[["board_92076c57d007fc02e7","אורן זוזל במופע סטנד אפ – קומדי בר"],["mevalim_ri_134387","אורן זוזל במופע סטנדאפ"],["board_6257a6324aef9bbd8e","אורן זוזל במופע סטנד אפ – קומדי בר"]]],["2027-02-11","21:30","htrl",[["auto_ri_ceda088d85593128364a","רוני ששון במופע סטנדאפ"],["board_d05080796e4ade4fe3","רוני ששון במופע סטנד אפ"]]],["2027-02-20","11:00","htrl",[["rishon_makore_a2ed086cff30e40dc74c","פטר והזאב"],["board_5d4ca7ace9ba6c425a","פטר והזאב - תיאטרון אורנה פורת"]]],["2027-03-11","21:00","rishon_friends",[["rishon_friends_355bbe6758fd3f649b90","דניאל סטיופין"],["board_83203a24e9b9606ee4","דניאל סטיופין (\"קופה ראשית\") - מופע סטנדאפ"]]]];
+for(const [day,time,venue,members] of rishonReviewedFixtures){
+ const slot=members.map(([id,title])=>row(id,{title,start_date:day,start_time:time,venue_institution_id:venue}));
+ assert.equal(q.reconcile(slot).length,1);
+ assert.ok(slot.every(e=>q.resolve(slot,e.event_id)));
+ assert.equal(q.reconcile([slot[0],{...slot[1],start_time:'08:17'}]).length,2);
+}
+const childLink=q.sanitize(row('board_5d4ca7ace9ba6c425a',{title:'פטר והזאב - תיאטרון אורנה פורת',start_date:'2027-02-20',start_time:'11:00',venue_institution_id:'htrl',purchase_url:'https://tickets.mevalim.co.il/event/J5ZnLJaOAqHrmkz'}));
+assert.equal(childLink.purchase_url,'https://porat-theater.smarticket.co.il/פטר_והזאב/?id=3916');
 const digest=require('node:crypto').createHash('sha256').update(fs.readFileSync('events-preview/shared/event-overlay.js')).digest('hex').slice(0,12);
 for(const city of ['ashdod','rishon-lezion','yavne','kiryat-gat','holon','herzliya']){
  const html=fs.readFileSync('events-preview/'+city+'/index.html','utf8');assert(html.includes('event-overlay.js?v='+digest),city+' must invalidate cached identity code on every policy edit');
