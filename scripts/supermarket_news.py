@@ -52,6 +52,25 @@ MAGAZINE = """
 @media(max-width:700px){.super-news-grid{grid-template-columns:minmax(0,1fr)} .super-news-card.sn-lead{grid-row:auto} .super-news-card:not(.sn-lead){display:grid;grid-template-columns:minmax(0,1fr) minmax(6rem,.52fr)} .super-news-card:not(.sn-lead) .sn-art{grid-column:2;grid-row:1;height:100%;aspect-ratio:auto} .super-news-card:not(.sn-lead) .sn-copy{grid-area:1/1} .super-news-card .sn-copy{padding:.7rem .8rem} }
 @media(max-width:340px){.super-news-card:not(.sn-lead){display:flex}.super-news-card:not(.sn-lead) .sn-art{aspect-ratio:2.5}}
 """
+MAGAZINE += """
+/* Scoped editorial layout: intrinsic image dimensions must never size a card. */
+.super-news-strip,.super-news-strip *,.super-news-story,.super-news-story *{box-sizing:border-box}
+.super-news-strip{width:100%;max-width:100%;min-width:0;background:#fff;border:0;border-top:4px solid #147b6e;border-radius:0;padding:clamp(12px,2vw,24px);margin:24px 0}
+.super-news-strip .super-news-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;width:100%;min-width:0}
+.super-news-strip .super-news-card{display:flex;flex-direction:column;grid-row:auto;min-width:0;width:100%;max-width:100%;overflow:hidden;border:1px solid #dce4e0;border-radius:12px;padding:0;margin:0;background:#fff}
+.super-news-strip .super-news-card.sn-only{grid-column:1/-1;max-width:420px}
+.super-news-strip .super-news-card .sn-art,.super-news-story .sn-art{display:block;width:100%!important;max-width:100%!important;height:auto!important;aspect-ratio:16/9!important;object-fit:contain!important;margin:0;min-width:0;background:#edf3f0}
+.super-news-strip .super-news-card .sn-copy{min-width:0;width:100%;padding:14px;overflow-wrap:anywhere;white-space:normal}
+.super-news-strip .super-news-card h3,.super-news-strip .super-news-card.sn-lead h3{font-size:clamp(18px,1.6vw,23px);line-height:1.3;margin:8px 0;font-weight:800;white-space:normal}
+.super-news-strip .super-news-card h3 a{color:#142d2a;text-decoration:none;white-space:normal}
+.super-news-strip .super-news-card h3 a:hover{text-decoration:underline}
+.super-news-strip .super-news-card p{font-size:15px;line-height:1.55;white-space:normal}
+.super-news-strip .super-news-card .super-news-meta{font-size:13px}
+.super-news-strip .super-news-card.sn-alert{border-top:4px solid #a32832}
+.super-news-story figure{margin:20px 0}
+@media(max-width:900px){.super-news-strip .super-news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.super-news-strip .super-news-grid{grid-template-columns:minmax(0,1fr)}.super-news-strip .super-news-card{max-width:100%}}
+"""
 ICON = '<svg class="super-news-icon" viewBox="0 0 40 40" role="img" aria-label="סימון עדכון צרכני"><path d="M6 12h28v21H6zM13 12V8h14v4M11 20h18M11 26h12" fill="none" stroke="#125374" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 
@@ -129,7 +148,7 @@ def document(title, content, *, canonical=None, noindex=False):
     robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
     return ('<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">'
             f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title>{canon}{robots}'
-            f'<link rel="stylesheet" href="{NEWS}news.css"></head><body>{content}</body></html>\n')
+            f'<link rel="stylesheet" href="{NEWS}news.css?v=20261214b"><style>{SITE_STYLE + MAGAZINE}</style></head><body>{content}</body></html>\n')
 
 
 def write(output, url, value):
