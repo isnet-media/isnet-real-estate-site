@@ -1,0 +1,84 @@
+{
+  "runKey": "tlvnet-brand-seo-20261214-0e2e750f",
+  "signature": "TLVNET/site-branding/publish/Cloudflare-Sandbox-Worker-no-response",
+  "status": "blocked",
+  "recorded_at": "2026-12-14T15:07:31.075Z",
+  "owner": "manual:tlvnet-brand-seo",
+  "controller_handoff": true,
+  "scope": "Publisher-authorized Hebrew brand SEO metadata and headings only; no collection, schedules, article body, URL, advertising or access changes.",
+  "source": {
+    "project_id": "appgprj_6aeb3c238d748191bf82c9cd9c653c32",
+    "branch": "main",
+    "commit": "25c7eacebe57211af86767a7d6f4316e657d4679",
+    "push_readback_verified": true,
+    "version_number": 984,
+    "version_id": "appgprj_6aeb3c238d748191bf82c9cd9c653c32~appgver_1511f34d123c8191a3a89eb3db5c29cb"
+  },
+  "deployment": {
+    "id": "appgdep_6b200363c3a08191adf5720f06d6dd90",
+    "status": "failed",
+    "started_at": "2026-12-14T14:55:31.886830Z",
+    "terminal_at": "2026-12-14T15:03:39.957448+00:00",
+    "failure_message": "Cloudflare Sandbox Worker request failed before receiving a response",
+    "attempts": 1,
+    "recovery_attempts": 0,
+    "published": false
+  },
+  "rollback": {
+    "version_number": 983,
+    "commit": "8b636669f263bfdf2851b3ab8eeef605c00b8144",
+    "deployment_id": "appgdep_6b1fd047a0308191850ac3a4f8c24ae0",
+    "rollback_executed": false
+  },
+  "implementation": [
+    "Server HTML response branding for all public HTML: requested home title, og:site_name, application names, normalized single WebSite/NewsMediaOrganization graph and NewsArticle publisher.",
+    "One visible home brand H1; hero headline H2 with original typography CSS retained; exact logo alts and copyright; article title suffix including infinite reader client.",
+    "Strict same-day fully hashed prepared-public snapshot reuse to avoid regenerating unrelated article bodies/URLs for metadata-only release; normal preparation remains required when date/input/output changes.",
+    "Focused regression tests included in foundation release gate."
+  ],
+  "validation": {
+    "foundation": "passed on final committed source",
+    "home_lead_policy": "passed (4 tests)",
+    "editorial": "passed",
+    "desk_handoff": "passed",
+    "git_diff_check": "passed",
+    "snapshot": "passed: all recorded inputs/outputs checked; no content regeneration",
+    "html_rewriter": "Real lol-html WASM engine verified home/article title, graph, one visible home H1, hero H2, alt, copyright, unchanged canonical and robots",
+    "article_body_and_url_files_changed": false
+  },
+  "local_build": {
+    "status": "blocked",
+    "error": "dependency installation exited 137; later exec-server unavailable (os error 2)",
+    "attempts": 3,
+    "material_variants": "default; reduced Node memory/concurrency; bounded pnpm workers",
+    "retry_not_before": "2026-12-14T21:03:40Z",
+    "early_retry_requires": "Evidence of changed memory/runner/permission/infrastructure; prompt change alone does not qualify.",
+    "fallback": "Used supported source-only saved version and one native remote build; native build also failed as recorded."
+  },
+  "live_readback": {
+    "url": "https://tlvnet.com/",
+    "new_branding_present": false,
+    "robots": "index,follow,max-image-preview:large",
+    "canonical": "https://tlvnet.com/",
+    "title": "חדשות תל אביב ומה עושים בעיר | תל אביב נט, TLVNET",
+    "og_site_name": "TLVNET — המקומון של תל אביב",
+    "website_name": "TLVNET — המקומון של תל אביב",
+    "site_accessible": true,
+    "site_outage_proven": false
+  },
+  "ranking": {
+    "user_evidence": "Screenshot: query תל אביב נט, start=10, TLVNET home visible on page 2; site label tlvnet.com.",
+    "cause_proven": false,
+    "search_console_metrics_obtained": false,
+    "search_console_blocker": "Navigation did not complete in two browser interfaces; no authenticated property metrics or URL inspection obtained. Not proof of site outage, penalty or access denial.",
+    "needed": "Compare query+homepage performance before/after actual decline date, device/country, selected canonical, last crawl, indexing, manual actions/security.",
+    "guaranteed_position_one": false
+  },
+  "external_validation": {
+    "rich_results_test": "Not completed for new version because publication failed; no pass claimed.",
+    "schema_markup_validator": "Post-publication validation outstanding.",
+    "official_guidance": "Google site names are not supported in Rich Results Test; WebSite identity should be validated with Schema Markup Validator and checked via URL Inspection."
+  },
+  "next_action": "General controller owns shared publication infrastructure. Reconcile current source and deployments and acquire fresh CAS lease before any permitted recovery. Do not launch parallel builds or repeat unchanged failing input. After successful publication, verify live home/article metadata and mobile heading layout, validate structured data, then inspect Search Console and request homepage re-crawl if available.",
+  "schedule_changed": false
+}
