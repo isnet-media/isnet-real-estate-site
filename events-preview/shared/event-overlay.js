@@ -108,7 +108,14 @@ reviewedProductions.push({id:'daniel-styopin-rishon-2027',titles:['דניאל ס
 // FRIENDS 20 Mar 2027 11:30, exact Hansel & Gretel children's performance.
 reviewedProductions.push({id:'hansel-gretel-friends-2027',titles:['עמי ותמי','עמי ותמי - הצגת ילדים'],source:'https://www.hakartis.co.il/event/עמי-ותמי/'});
 const reviewedTitleKeys=new Map(reviewedProductions.flatMap(p=>p.titles.map(t=>[norm(t),'production:'+p.id])));
-function titleKey(e){return ['theatre','music','kids','standup'].includes(e.category)&&reviewedTitleKeys.get(norm(e.title))||baseTitleKey(e)}
+// Verified primary venue occurrence: https://www.mishkan-ashdod.co.il/event.asp?event=5662
+// Another performance at 09:30 must remain separate. Match only the two reviewed source IDs.
+const naamanMishkanIds=new Set(['tickchak_as_3f58d78733a59e32e4','mevalim_as_135023']);
+function titleKey(e){
+ if(naamanMishkanIds.has(e.event_id)&&e.start_date==='2027-01-12'&&e.start_time==='11:30'&&venueKey(e)==='mishkan_ashdod'&&
+    (norm(e.title)===norm('נאמן למקור')||norm(e.title)===norm("״נאמן למקור״ ג'קי לוי ועירן צנחני - במופע תנ״כי"))) return 'production:naaman-mishkan-20270112-1130';
+ return ['theatre','music','kids','standup'].includes(e.category)&&reviewedTitleKeys.get(norm(e.title))||baseTitleKey(e)
+}
 function venueKey(e){const room=String(e.venue||'').match(/(?:אולם|חדר)\s*([1-9]\d*)/);const v=norm(e.venue||e.venue_name||'').replace(/(?:אולם|חדר)\s*\d+/g,'').replace(/^(?:אולם|אודיטוריום)\s+/,'');let key=e.venue_institution_id;
 if(!key){for(const [re,id] of [[/שיכוני המזרח|השדרה 50/,'rishon_shikunei'],[/(?:friends|mofet|מופת).*ראשון/,'rishon_friends'],[/פלשתים/,'philisti-museum'],[/מאירהוף/,'ashdod_city_library'],[/היכל.*(?:מאיר ניצן|ראשון)|מאיר ניצן.*היכל/,'htrl'],[/דיונה/,'ironit_diyona'],[/מונארט/,'ironit_monart'],[/משכן.*אשדוד/,'mishkan_ashdod'],[/תיאטרון חולון/,'holon-theatre'],[/שטיינברג/,'holon-steinberg'],[/הוט סינמה|dream stage/,'hot-cinema'],[/סינמטק יבנה/,'yavne-cinema']])if(re.test(v)){key=id;break}}
 return String(key||v.replace(/אשדוד|ראשון לציון|הרצליה|חולון|יבנה|קרית גת|קריית גת/g,'').replace(/\b(?:אולם|מופעים)\b/g,'').trim())+(room?':room'+room[1]:'')}

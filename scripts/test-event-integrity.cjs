@@ -134,6 +134,15 @@ const letsTalk=letsTalkTitles.map((title,i)=>row('talk-'+i,{title,category:i?'mu
 assert.equal(q.reconcile(letsTalk).length,1);
 for(const e of letsTalk)assert.ok(q.resolve(letsTalk,e.event_id));
 for(const different of [{start_time:'20:30'},{start_date:'2026-12-04'},{venue:'אולם אחר'},{title:'בוא לא נדבר על זה עם צוות אחר'}])assert.equal(q.reconcile([letsTalk[0],{...letsTalk[1],...different}]).length,2);
+const naamanIds=['tickchak_as_3f58d78733a59e32e4','mevalim_as_135023'];
+const naaman=[row(naamanIds[0],{title:'נאמן למקור',venue:'המשכן לאמנויות הבמה אשדוד',start_date:'2027-01-12',start_time:'11:30',purchase_url:'https://booking.test/mishkan'}),row(naamanIds[1],{title:"״נאמן למקור״ ג'קי לוי ועירן צנחני - במופע תנ״כי",category:'standup',venue:'המשכן לאמנויות הבמה אשדוד',start_date:'2027-01-12',start_time:'11:30',purchase_url:'https://booking.test/mevalim'})];
+const naamanOne=q.reconcile(naaman);
+assert.equal(naamanOne.length,1);
+assert.equal(q.suspectedDuplicates(naamanOne).length,0);
+for(const id of naamanIds)assert.equal(q.resolve(naaman,id).event_id,naamanOne[0].event_id);
+assert.deepEqual(new Set([naamanOne[0].purchase_url,...naamanOne[0].source_aliases.map(a=>a.url)]),new Set(naaman.map(a=>a.purchase_url)));
+assert.equal(q.reconcile([...naaman,{...naaman[0],event_id:'separate-morning',start_time:'09:30'}]).length,2);
+assert.equal(q.reconcile([naaman[0],{...naaman[1],event_id:'not-reviewed'}]).length,2);
 const digest=require('node:crypto').createHash('sha256').update(fs.readFileSync('events-preview/shared/event-overlay.js')).digest('hex').slice(0,12);
 for(const city of ['ashdod','rishon-lezion','yavne','kiryat-gat','holon','herzliya']){
  const html=fs.readFileSync('events-preview/'+city+'/index.html','utf8');assert(html.includes('event-overlay.js?v='+digest),city+' must invalidate cached identity code on every policy edit');
