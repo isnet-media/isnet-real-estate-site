@@ -315,5 +315,35 @@
     "proof": "Homepage heading and both flash links lead to /flashes/. Daily page loaded with #12 and #13, both also in public feed. Desk active list remains 6,9,12,13. No test of mobile auto-scroll, layout or midnight rollover.",
     "observed_at": "2026-12-14T11:39:30Z",
     "evidence": "ops/tlvnet-stability/observations/2026-12-14/a1606cfa-b024-832c-a1e2-61c577069b2d.json"
+  },
+  "latest_public_flash_after_expiry": {
+    "key": "tlv-resident-flashes-expiry-mismatch",
+    "observed_at": "2026-12-14T15:41:16Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-14/24ffbdd5-ccf0-832c-acf2-acb250e83aac.json",
+    "owner": "תפעול תל אביב נט / ISNET Desk",
+    "kind": "פער מסירת מבזק קיים",
+    "status": "active_desk_transit_flashes_missing_from_both_live_surfaces_after_last_projected_item_expired",
+    "homepage": "https://tlvnet.com/",
+    "daily": "https://tlvnet.com/flashes/",
+    "desk_active": [
+      {
+        "id": 6,
+        "line": "16",
+        "ends_local": "2026-12-14T23:59:00+02:00"
+      },
+      {
+        "id": 9,
+        "line": "19/163",
+        "ends_local": "2026-12-18T05:00:00+02:00"
+      }
+    ],
+    "daily_visible_ids": [
+      13,
+      12
+    ],
+    "homepage_latest_updates_sample": "Fallback recent article titles, not #6 or #9.",
+    "latest_previously_projected_expired_local": "2026-12-14T17:25:00+02:00",
+    "proof": "Desk shows only #6/#9 live in this sample. Rendered today list includes #12/#13 published earlier today, but neither still-active transport flash. Earlier same case showed partial recovery for #12/#13. Daily retention of earlier same-day entries is not itself a defect.",
+    "next_action": "Check the publication projection and public readback for the same IDs while in validity; no duplicate, extension or resend by controller."
   }
 }
