@@ -34,9 +34,11 @@ def verify_news():
             home=(site/'index.html').read_text()
             news=(site/'news/index.html').read_text()
             if city == 'TLV':
-                assert home == SHELL
-                assert 'content="noindex,follow"' in news
-                assert 'https://tlvnet.com/super/' in news
+                assert 'השוואת המחירים מושהית' in home
+                assert 'http-equiv="refresh"' not in home
+                assert '/supermarket-news/national-one/' in home
+                assert 'href="/SUPER.TLV/"' in news
+                assert 'https://tlvnet.com/super/' not in news
                 assert '/supermarket-news/national-one/' in news
                 continue
             assert home.count('data-super-category="news"')==1
@@ -56,4 +58,4 @@ def verify_news():
 
 if __name__=='__main__':
     verify_news()
-    print('PASS: six embedded editions and a Tel Aviv fallback, no duplicated article, city routing, safe markup and invalid-feed rejection')
+    print('PASS: seven central editions with TLV stale-price protection, no duplicated article, city routing, safe markup and invalid-feed rejection')

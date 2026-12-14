@@ -187,13 +187,26 @@ def stage_news(root, output):
             continue
         url = base + "news/"
         items_for_city = stories(items, city)
-        supermarket_home = "https://tlvnet.com/super/" if separate_host else base
+        supermarket_home = base
         write(output, url, document(f"{NAME} | {place}",
             f'<header><a href="{supermarket_home}">מחירי הסופר · {place}</a></header>'
             f'<main><section class="super-news-strip"><div class="sn-head"><div><p class="sn-kicker">צרכנות | {place}</p><h1>{NAME}</h1><p>ריקולים, מבצעים ועדכונים לקניות בסופר.</p></div></div>'
-            f'{cards(items_for_city)}</section></main>', canonical=None if separate_host else url, noindex=separate_host))
+            f'{cards(items_for_city)}</section></main>', canonical=url))
         if separate_host:
-            continue  # Keep the separate TLV price host and its redirect unchanged.
+            # Serve the central edition directly; do not send readers to stale prices.
+            status_path = root / "SUPER.TLV/data/refresh-status.json"
+            status = json.loads(status_path.read_text(encoding="utf-8")) if status_path.is_file() else {}
+            dates = [str(b.get("previous_file_date", "")) for b in status.get("branches", []) if b.get("previous_file_date")]
+            stamp = escape(min(dates)) if dates else "לא זמין"
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "index.html").write_text(document("הסופרים של תל אביב", 
+                '<header><h1>הסופרים של תל אביב</h1><a href="/">ישראל נט</a></header>'
+                '<main><section class="super-news-strip"><h2>השוואת מחירים</h2>'
+                '<p role="status">השוואת המחירים מושהית עד להשלמת אימות המחירונים העדכניים. '
+                f'תאריך מחירון קודם: {stamp}. אין להסתמך עליו לקנייה היום.</p></section>'
+                f'<section class="super-news-strip"><div class="sn-head"><h2>{NAME}</h2><a class="sn-all" href="{url}">לכל חדשות הסופרים</a></div>'
+                f'{cards(items_for_city[:5])}</section></main>', canonical=base), encoding="utf-8")
+            continue
         for page in sorted(folder.rglob("*.html")):
             dirs = page.relative_to(folder).parts[:-1]
             if "assets" in dirs or "news" in dirs:
