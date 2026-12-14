@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T13:41:05.000Z",
+  "updated_at": "2026-12-14T14:41:13.000Z",
   "controller_task_id": "Automation_9776808c73848191a9d748dd09315960",
   "last_processed_run_created_at": "2026-12-09T03:34:54Z",
   "initial_history": {
@@ -21027,26 +21027,43 @@
   },
   "latest_live_owner_result_attribution": {
     "incident_id": "controller-active-scope-inherited-writer-approval",
-    "task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
-    "run_id": "5e858002-e5f8-8324-9003-6a19f8b8e6e4",
-    "recorded_status": "completed",
-    "scheduled_for": "2026-12-04T07:00:00Z",
-    "started_at": "2026-12-04T07:03:25.657433Z",
-    "completed_at": "2026-12-04T07:11:53.078080Z",
-    "result_id": "5e858002-e5f8-8324-9003-6a19f8b8e6e4",
-    "result_at": "2026-12-04T07:11:52.880622Z",
-    "result_matches": true,
-    "sports_run_id": "5e858002-e5f8-8324-9003-6a19f8b8e6e4",
-    "controller_result_run_id": "091b644f-9d1c-832a-aa10-40ad03f7abaf",
-    "controller_result_at": "2026-12-04T07:11:52.501122Z",
+    "item_key": "tlv-news-result-attribution-20261214-1600",
+    "status": "verified_news_result_matches_distinct_consumer_run",
+    "kind": "technical_result_attribution_not_coverage_or_delivery",
+    "observed_at": "2026-12-14T14:41:13.000Z",
+    "recorded_local_date": "2026-12-14",
+    "controller_run_id": "734ca66e-11a0-832c-b614-4661d55bb7bf",
+    "owner": "בעל תשתית הרצת המשימות ושיוך תוצאות",
+    "editorial_owner": "חדשות תל אביב",
+    "news": {
+      "task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
+      "run_id": "37fbcd43-6260-8324-86d8-cc2e1beeb55c",
+      "result_id": "37fbcd43-6260-8324-86d8-cc2e1beeb55c",
+      "completed_at": "2026-12-14T14:01:51.959689Z",
+      "result_at": "2026-12-14T14:01:51.787511Z",
+      "chat_ref": {
+        "type": "chatgpt",
+        "id": "6b1f85f5-696c-83ed-b8da-b30384ed3989"
+      },
+      "non_truncated": true
+    },
+    "consumer": {
+      "task_id": "Automation_fa808d30470c8191b3eb981f197bbb1d",
+      "run_id": "ea68b4bf-e180-8321-b441-9b30f0717a2d",
+      "result_id": "ea68b4bf-e180-8321-b441-9b30f0717a2d",
+      "completed_at": "2026-12-14T14:01:52.970174Z",
+      "result_at": "2026-12-14T14:01:52.243700Z",
+      "chat_ref": {
+        "type": "chatgpt",
+        "id": "6af95108-dafc-83ed-8de9-995aa29ba432"
+      },
+      "non_truncated": true
+    },
     "exact_text_equal": true,
-    "distinct_result_chat_refs": true,
-    "non_truncated": true,
-    "result_scope_matches_owner": false,
-    "editorial_publication_verified": false,
-    "status": "verified_result_mismatch_unresolved",
-    "observed_at": "2026-12-04T08:16:07Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-04/859776d2-a284-832a-b92a-9fe87c29ab6d.json"
+    "distinct_chat_refs": true,
+    "impact": "The 16:00 News result is byte-identical to the separately completed Supermarket result and self-identifies with that other task. No confirmed new News article/queued handoff in the scanned interval. Wrong-scope displayed result does not prove that the underlying news collector did not run, or establish a delivery failure.",
+    "next_action": "Runtime owner trace routing for the two named run and result IDs and verify the next normal News report against independent Desk intake and live output. Do not replay either task, change schedule or privileges, publish or infer execution failure from attribution alone.",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-14/734ca66e-11a0-832c-b614-4661d55bb7bf.json"
   },
   "latest_newsroom_lead_and_owner_status": {
     "observed_at": "2026-11-30T17:57:31Z",
@@ -25038,17 +25055,17 @@
     ]
   },
   "latest_controller_cycle": {
-    "run_id": "03e086b5-75a4-832c-8381-79957fcb8d27",
+    "run_id": "734ca66e-11a0-832c-b614-4661d55bb7bf",
     "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "scheduled_for": "2026-12-14T13:35:00Z",
-    "started_at": "2026-12-14T13:35:54.813634Z",
-    "observed_at": "2026-12-14T13:41:05.000Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-14/03e086b5-75a4-832c-8381-79957fcb8d27.json",
+    "scheduled_for": "2026-12-14T14:35:00Z",
+    "started_at": "2026-12-14T14:35:56.355491Z",
+    "observed_at": "2026-12-14T14:41:13.000Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-14/734ca66e-11a0-832c-b614-4661d55bb7bf.json",
     "policy_revision": 29,
     "policy_checksum": "1c1660ff8dd98befd0e7a0da12f3779c6db2194977438968b1436ecd01068138",
-    "latest_intake": "2026-12-14 13:35:42.226+00",
-    "last_successful_raw_window_end": "2026-12-14T13:35:42.226Z",
-    "news_owner_run_id": "f204d246-3810-8324-9ed9-9742e8a6ec95",
+    "last_successful_raw_window_end": "2026-12-14 14:35:42.263+00",
+    "latest_intake": "2026-12-14 14:32:19.363+00",
+    "news_owner_run_id": "37fbcd43-6260-8324-86d8-cc2e1beeb55c",
     "monitor_open_ids": [
       7,
       8,
@@ -25057,6 +25074,6 @@
       17,
       18
     ],
-    "status": "bloomfield_covered_and_197_primary_service_delta"
+    "status": "verified_news_result_attribution_recurrence_pending_technical_owner"
   }
 }
