@@ -79,6 +79,17 @@ def build_seo(root,events,slug,visible,day,city='ashdod'):
   body='<nav class="chips">'+''.join(subnav)+'</nav>'+(''.join(card(e) for e in selected) or '<p>אין כרגע אירועים מתאימים. <a href="./">לכל הבילויים באשדוד</a></p>')
   u=page('category-'+key+'.html',title,desc,body,{'@context':'https://schema.org','@type':'CollectionPage','name':title},bool(selected));manifest['categories'][key]={'url':u,'title':title,'description':desc,'count':len(selected),'indexable':bool(selected)};report['categories']+=1
   if selected:manifest['pages'][key]=manifest['categories'][key]
+ # Retain the already-public Ashdod URL for this verified duplicate, without
+ # adding a second Event page to the category lists, manifest, or sitemap.
+ if city=='ashdod':
+  legacy_id='makore_as_02216af64091d576cd'
+  primary_id='mevalim_as_130398'
+  published=manifest['events'].get(primary_id)
+  if published and any(e.get('event_id')==legacy_id and e.get('duplicate_of')==primary_id and e.get('start_date')=='2026-12-31' for e in events):
+   legacy='event-יוסיאל-נאמן-מגיע-לעשות-סטנדאפ-ב-hot-cinema-כפר-סבא-91d576cd.html'
+   url=published['url']
+   (out/legacy).write_text('<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="'+esc(url)+'"><meta http-equiv="refresh" content="0; url='+esc(url)+'"><title>יוסיאל נאמן במופע סטנדאפ באשדוד</title></head><body><a href="'+esc(url)+'">לפרטי המופע באשדוד</a></body></html>',encoding='utf-8')
+   report['pages'].append({'url':BASE+'discover/'+quote(legacy),'title':'יוסיאל נאמן במופע סטנדאפ באשדוד','indexable':False})
  # Remove stale generated pages so hidden/deleted events cannot remain public.
  expected={quote(p['url'].rsplit('/',1)[-1],safe='%-._~') for p in report['pages']}
  from urllib.parse import unquote
