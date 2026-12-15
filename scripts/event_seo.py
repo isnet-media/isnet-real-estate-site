@@ -85,7 +85,7 @@ def build_seo(root,events,slug,visible,day,city='ashdod'):
   legacy_id='makore_as_02216af64091d576cd'
   primary_id='mevalim_as_130398'
   published=manifest['events'].get(primary_id)
-  if published and any(e.get('event_id')==legacy_id and e.get('duplicate_of')==primary_id and e.get('start_date')=='2026-12-31' for e in events):
+  if published and any(e.get('event_id')==primary_id and legacy_id in (e.get('_duplicate_ids') or ()) and e.get('start_date')=='2026-12-31' for e in events):
    legacy='event-יוסיאל-נאמן-מגיע-לעשות-סטנדאפ-ב-hot-cinema-כפר-סבא-91d576cd.html'
    url=published['url']
    (out/legacy).write_text('<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,follow"><link rel="canonical" href="'+esc(url)+'"><meta http-equiv="refresh" content="0; url='+esc(url)+'"><title>יוסיאל נאמן במופע סטנדאפ באשדוד</title></head><body><a href="'+esc(url)+'">לפרטי המופע באשדוד</a></body></html>',encoding='utf-8')
