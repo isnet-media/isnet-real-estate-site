@@ -1157,9 +1157,14 @@ function closeModal(){$("eventModal").hidden=true;document.body.style.overflow="
 function resetAll(){state.quick="all";state.date=null;state.periodStart=null;state.periodEnd=null;state.periodType=null;state.calendarCollapsed=true;state.category=null;state.subcategory=null;state.cinemaOpen=false;state.sportTeam="all";state.sportBranch="all";state.query="";state.favoritesOnly=false;state.sort="date";resetCalendarToToday();$("searchInput").value="";$("sortSelect").value="date";render();renderCinema()}
 
 async function init(){
+  // Video metadata is optional; never block the initial or offline city board.
+  fetch("/events-preview/shared/standup-videos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(catalog=>{
+    if(!Array.isArray(catalog?.artists)||!catalog.artists.length)return;
+    standupArtistClips=catalog.artists;
+    if(state.events.length)render();
+  }).catch(()=>{});
   await window.ISNET_EVENT_IDENTITIES?.ready;
-  const [standupCatalog,data,fallbacks,cinema,sports,taxonomy,cmsRows]=await Promise.all([
-    fetch("/events-preview/shared/standup-videos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null),
+  const [data,fallbacks,cinema,sports,taxonomy,cmsRows]=await Promise.all([
     (window.ISNET_PUBLIC_CMS?.loadSource?.()||fetch("data/events.json",{cache:"no-store"}).then(r=>r.json())),
     (window.ISNET_CITY_BOOTSTRAP?Promise.resolve({}):fetch("category-fallbacks.json?v=20261005-21").then(r=>r.json()).catch(()=>({}))),
     fetch("data/cinema.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("cinema HTTP "+r.status);return r.json()}).then(d=>{if(!Array.isArray(d.movies)||!d.movies.length)throw new Error("empty cinema");return d}).catch(()=>fetch("https://raw.githubusercontent.com/isnet-media/isnet-real-estate-site/main/events-preview/yavne/data/cinema.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("cinema fallback HTTP "+r.status);return r.json()})).catch(()=>({movies:[]})),
@@ -1167,7 +1172,7 @@ async function init(){
     (window.ISNET_CITY_BOOTSTRAP?Promise.resolve(window.ISNET_CITY_BOOTSTRAP.taxonomy):fetch("../admin/data/taxonomy.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>({primary_categories:[]}))),
     window.ISNET_PUBLIC_CMS?.publishedEvents?.("yavne")||Promise.resolve([])
   ]);
-  standupArtistClips=Array.isArray(standupCatalog?.artists)?standupCatalog.artists:[];
+
   state.events=(data.events||[]).filter(e=>!isNonEventActivity(e));
   // Reflect published CMS records on the event board as well as on detail pages.
   const existingById=new Map(state.events.map((event,index)=>[event.event_id,index]));

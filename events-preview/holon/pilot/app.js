@@ -1301,6 +1301,12 @@ function publishedBoardEvents(base,rows,day){
 }
 
 async function init(){
+  // Video metadata is optional; never block the initial or offline city board.
+  fetch("/events-preview/shared/standup-videos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(catalog=>{
+    if(!Array.isArray(catalog?.artists)||!catalog.artists.length)return;
+    standupArtistClips=catalog.artists;
+    if(state.events.length)render();
+  }).catch(()=>{});
   // Data adapters await verified media themselves; start independent requests together.
   if(location.pathname.includes("/holon/")&&["conference","food"].includes(new URLSearchParams(location.search).get("category"))){location.replace("./");return;}
   // Independent sections must not delay the first usable event list.
@@ -1338,14 +1344,13 @@ async function init(){
     }).catch(error=>console.warn("Keeping source cinema listing",error));
   });
   const sportsRequest=fetch("data/sports.json?v=20261005-2").then(r=>{if(!r.ok)throw Error("sports");return r.json()}).catch(()=>({branches:{},teams:[]}));
-  const [standupCatalog,data,fallbacks,taxonomy,cmsRows]=await Promise.all([
-    fetch("/events-preview/shared/standup-videos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null),
+  const [data,fallbacks,taxonomy,cmsRows]=await Promise.all([
     (window.ISNET_PUBLIC_CMS?.loadCards?.()||fetch("data/events.json",{cache:"no-store"}).then(r=>r.json())),
     Promise.resolve({}),
     fetch("../admin/data/taxonomy.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>({primary_categories:[]})),
     window.ISNET_PUBLIC_CMS?.publishedEvents?.("holon",{listing:true})||Promise.resolve([])
   ]);
-  standupArtistClips=Array.isArray(standupCatalog?.artists)?standupCatalog.artists:[];
+
   state.events=(window.ISNET_EVENT_IDENTITIES?.reconcile?.(publishedBoardEvents(data.events||[],cmsRows,iso(today())))||publishedBoardEvents(data.events||[],cmsRows,iso(today())));
   // Do not publish ambiguous imported source-name records as real events:
   // a generic "מבלים" title can carry an unrelated poster and source homepage.
