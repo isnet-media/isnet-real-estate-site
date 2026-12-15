@@ -1050,7 +1050,6 @@ function render(){
 function bindDynamic(){
   document.querySelectorAll("[data-event]").forEach(el=>el.onclick=e=>{if(e.target.closest("[data-heart], [data-event-video], [data-cat], .dateStack__more"))return;location.href="event.html?id="+encodeURIComponent(el.dataset.event)});
   document.querySelectorAll("[data-heart]").forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFavorite(b.dataset.heart)});
-  document.querySelectorAll("[data-event-video]").forEach(b=>b.onclick=e=>{e.stopPropagation();openEventVideo(b.dataset.eventVideo)});
   document.querySelectorAll("[data-date]").forEach(b=>b.onclick=()=>{
     const next=state.date===b.dataset.date?null:b.dataset.date;
     window.rishonAnalytics?.send("select_date",{selected_date:next || "all",selection_type:next ? "day" : "clear"});
@@ -1157,6 +1156,14 @@ function closeModal(){$("eventModal").hidden=true;document.body.style.overflow="
 function resetAll(){state.quick="all";state.date=null;state.periodStart=null;state.periodEnd=null;state.periodType=null;state.calendarCollapsed=true;state.category=null;state.subcategory=null;state.cinemaOpen=false;state.sportTeam="all";state.sportBranch="all";state.query="";state.favoritesOnly=false;state.sort="date";resetCalendarToToday();$("searchInput").value="";$("sortSelect").value="date";render();renderCinema()}
 
 async function init(){
+  // Some city rails rebuild cards after render; bind once, not to transient card nodes.
+  document.addEventListener("click",event=>{
+    const button=event.target instanceof Element&&event.target.closest("[data-event-video]");
+    if(!button)return;
+    event.preventDefault();
+    event.stopPropagation();
+    openEventVideo(button.dataset.eventVideo);
+  },true);
   // Video metadata is optional; never block the initial or offline city board.
   fetch("/events-preview/shared/standup-videos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(catalog=>{
     if(!Array.isArray(catalog?.artists)||!catalog.artists.length)return;
