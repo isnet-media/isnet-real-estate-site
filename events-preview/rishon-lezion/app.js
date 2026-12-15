@@ -1157,7 +1157,7 @@ function resetAll(){state.quick="all";state.date=null;state.periodStart=null;sta
 
 async function init(){
   // Some city rails rebuild cards after render; bind once, not to transient card nodes.
-  document.addEventListener("click",event=>{
+  document.addEventListener?.("click",event=>{
     const button=event.target instanceof Element&&event.target.closest("[data-event-video]");
     if(!button)return;
     event.preventDefault();
