@@ -1,15 +1,7 @@
 name: Refresh Ashdod sea forecast
+# Paused at the publisher's request. Keep the workflow for reversible restoration.
 on:
   workflow_dispatch:
-  schedule:
-    # Morning and noon in Israel (08:17/12:17 winter; 09:17/13:17 summer).
-    - cron: '17 6,10 * * *'
-  push:
-    branches: [main]
-    paths:
-      - scripts/refresh-ashdod-sea.mjs
-      - scripts/refresh-ashdod-sea.test.mjs
-      - .github/workflows/ashdod-sea.yml
 permissions:
   contents: write
 concurrency:
@@ -17,6 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   refresh:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
