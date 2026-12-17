@@ -28,7 +28,11 @@ console.log("Official artwork gate passed");
 // Design and interaction invariants: the new gateways map to existing local data
 // without substituting illustrative art or importing another city's records.
 const markup=fs.readFileSync(path.join(root,'index.html'),'utf8');
-for(const id of ['heroRail','heroStats','heroPrev','heroNext','mainGateways','lifestyleGateways','secondaryGateways','siteMenu','menuLinks','customDate','search','clearSearch','city','dates','categories','results','resultsTitle','favoritesOnly','shareFavorites','sortSelect','resetFilters','content','sourceBtn','detail'])assert(markup.includes('id="'+id+'"'),'Missing #'+id);
+for(const id of ['heroRail','heroStats','siteMenu','menuLinks','customDate','search','clearSearch','city','dates','categories','results','resultsTitle','favoritesOnly','shareFavorites','sortSelect','resetFilters','eventsGrid','sourceBtn','detail','calendarBox','isnetOpenCalendar','monthGrid','dateRail'])assert(markup.includes('id="'+id+'"'),'Missing #'+id);
+for(const name of ['styles.css','home-next-section.css','stage-showcase.css','isnet-category-rails.css','pilot/home.css','home-brand-header.css','home-city-discover.css'])assert(markup.includes('href="../ashdod/'+name+'?'),'Missing shared Ashdod stylesheet '+name);
+for(const name of ['siteTopbar isnetBrandHeader','heroTitle__top','heroTitle__bottom','stageShowcase__track','isnetNavDiscovery__primary','isnetNavDiscovery__lifestyle','isnetNavDiscovery__secondary','isnetDateGateway','cityDiscover__grid'])assert(markup.includes(name),'Missing canonical markup '+name);
+for(const name of ['eventArtStage','eventCard','isnetCategoryRail','homeCinemaCard','isnetUpcomingCards','stageShowcase__set'])assert(src.includes(name),'Missing canonical render component '+name);
+assert(!markup.includes('ashdodnet.com')&&!markup.includes('featured-stage/')&&!markup.includes('meusharim-ashdod'),'Wrong-city data');
 class FixedDate extends Date{constructor(...x){super(...(x.length?x:['2026-12-17T10:00:00+02:00']))}}
 vm.runInNewContext(src+`
 entries=initialEvents;movies=initialMovies;places=initialPlaces;
