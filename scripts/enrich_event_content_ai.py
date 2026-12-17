@@ -84,19 +84,25 @@ def needs_enrichment(event):
     """
     if event.get("source_content_authoritative") or event.get("content_locked") is True:
         return False
-    # Category cleanup is a priority: "other" is a temporary bucket, not a final classification.
-    if event.get("category") == "other":
-        return True
-    if event.get("content_origin") in {"manual", "editorial"} and existing_context(event):
+    if event.get("category") != "other" and event.get("content_origin") in {"manual", "editorial"} and existing_context(event):
         return False
+    current_version = event.get("content_enrichment_version") == CONTENT_ENRICHMENT_VERSION
+    status = event.get("content_enrichment_status")
     retry_after = str(event.get("content_enrichment_retry_after") or "")
-    if (
-        event.get("content_enrichment_status") in {"source_text_insufficient", "model_error"}
-        and event.get("content_enrichment_version") == CONTENT_ENRICHMENT_VERSION
-        and retry_after > date.today().isoformat()
-    ):
-        return False
-    return event.get("content_enrichment_version") != CONTENT_ENRICHMENT_VERSION
+    # All retryable failures respect the cooldown, including unresolved "other"
+    # categories. Failed records otherwise repeatedly consume API calls in one run.
+    if current_version and status in {"source_text_insufficient", "insufficient", "model_error"}:
+        if retry_after > date.today().isoformat():
+            return False
+        # A due retry must be eligible even when its pipeline version is current.
+        return True
+    # Category cleanup remains a priority, except when the current model already
+    # supplied content but could not confidently resolve the category. That case
+    # is explicitly queued for editor review rather than repeatedly asking AI.
+    if event.get("category") == "other":
+        return not (current_version and status == "ready"
+                    and event.get("category_review_status") == "needs_editor_review")
+    return not current_version
 
 def source_urls(event):
     vals = []
