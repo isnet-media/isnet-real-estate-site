@@ -53,3 +53,7 @@ assert(filteredEvents(null).every(isFavorite));assert.equal(filteredMovies().len
 state.favoritesOnly=false;state.sort='priceLow';const price=filteredEvents(null).map(r=>r.item.price_min_ils).filter(x=>typeof x==='number');assert(price.every((x,i)=>!i||x>=price[i-1]));
 console.log('Unified home gateways, source-art diversity, custom date, Saturday, favorites and price order passed');
 `,{...env,Date:FixedDate});
+const adapterCSS=fs.readFileSync(path.join(root,'style.css'),'utf8');
+assert(adapterCSS.includes('repeat(auto-fill,minmax(min(100%,220px),280px))'),'Week cards must never stretch to fill the viewport');
+assert(adapterCSS.includes('.isnetUpcomingCards>.eventCard{width:100%!important;min-width:0!important;max-width:280px!important}'),'Explicit weekly card size cap required');
+console.log('Weekly event cards are capped at canonical rail width');

@@ -45,3 +45,12 @@
 @media(max-width:800px){.rgg-result-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.rgg-brand{font-size:20px}.rgg-brand strong{font-size:11px}.rgg-publishers{padding-inline-start:9px;font-size:12px}.isnetBrandGroup{gap:8px!important}#heroStats{flex-wrap:wrap!important;white-space:normal!important}.heroTitle__bottom{font-size:clamp(25px,8vw,42px)!important}#results{scroll-margin-top:78px}.rgg-result-grid{gap:9px}#detail{padding:18px}#detail h2{font-size:23px}}
 @media(max-width:360px){.rgg-brand{font-size:17px}.rgg-brand strong{font-size:10px}.rgg-publishers{font-size:11px}}
+
+/* Do not let auto-fit stretch an isolated date's event to the entire screen.
+   The original rail's 280px cards are the maximum for the weekly calendar,
+   even when a day contains just one occurrence. */
+.isnetUpcomingCards{grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),280px))!important;justify-content:start;align-items:start}
+.isnetUpcomingCards>.eventCard{width:100%!important;min-width:0!important;max-width:280px!important}
+.isnetUpcomingCards .eventMedia,.isnetUpcomingCards .eventArtStage{max-width:100%}
+.isnetUpcomingCards .eventArtStage img.eventArtMain{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important}
+@media(max-width:650px){.isnetUpcomingCards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.isnetUpcomingCards>.eventCard{max-width:100%!important}.isnetUpcomingCards .eventBody{padding:10px!important}.isnetUpcomingCards .eventBody h3{font-size:16px!important;overflow-wrap:anywhere}}
