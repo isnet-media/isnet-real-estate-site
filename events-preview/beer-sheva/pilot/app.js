@@ -348,17 +348,27 @@ function fallbackMediaHTML(e){
     '<span class="fallbackLabel">'+escapeHtml(catLabels[e.category]||"אירועים")+'</span>'+
   '</div>';
 }
+let standupArtistClips=[];
+function representativeStandupVideo(e){
+  const normalize=value=>" "+String(value||"").normalize("NFKC").replace(/[\u0591-\u05C7]/g,"").replace(/[^\p{L}\p{N}]+/gu," ").trim()+" ";
+  const names=[e.title,e.series_title,...(Array.isArray(e.performers)?e.performers:[])].map(normalize);
+  const matches=standupArtistClips.filter(artist=>artist?.video_verified===true && artist.clip_type==="representative" &&
+    /^[A-Za-z0-9_-]{11}$/.test(artist.youtube_id||"") && [artist.name,...(Array.isArray(artist.aliases)?artist.aliases:[])].some(alias=>String(alias||"").trim()&&names.some(name=>name.includes(normalize(alias)))));
+  const ids=new Set(matches.map(a=>a.youtube_id));
+  if(ids.size!==1)return null;
+  return {id:matches[0].youtube_id,title:"קטע מייצג של "+matches[0].name+" (לא טריילר למופע)",representative:true};
+}
 function eventVideoInfo(e){
   if(!["theatre","standup"].includes(e.category))return null;
   const occurrence=(eventOccurrences(e)||[]).find(x=>/^[A-Za-z0-9_-]{11}$/.test(String(x.youtube_id||"")));
   const item=occurrence||e;
   const id=String(item.youtube_id||"");
-  return /^[A-Za-z0-9_-]{11}$/.test(id)?{id,title:item.youtube_title||"צפו בקטע מהמופע"}:null;
+  return /^[A-Za-z0-9_-]{11}$/.test(id)?{id,title:item.youtube_title||"צפו בקטע מהמופע"}:(e.category==="standup"?representativeStandupVideo(e):null);
 }
 function eventVideoButton(e){
   const video=eventVideoInfo(e);
   if(!video)return "";
-  return '<button type="button" class="eventVideoButton" data-event-video="'+escapeHtml(e.event_id)+'" aria-label="צפו בסרטון מהאירוע '+escapeHtml(e.title)+'"><span aria-hidden="true">▶</span> צפו בסרטון</button>';
+  return '<button type="button" class="eventVideoButton" data-event-video="'+escapeHtml(e.event_id)+'" aria-label="'+(video.representative?"צפו בקטע מייצג של האמן: ":"צפו בסרטון מהאירוע ")+escapeHtml(e.title)+'"><span aria-hidden="true">▶</span> '+(video.representative?"קטע מייצג":"צפו בסרטון")+'</button>';
 }
 function mediaHTML(e,cls="eventMedia"){
   const img=eventImageHTML(e,"card");
@@ -1174,7 +1184,6 @@ function render(){
 function bindDynamic(){
   document.querySelectorAll("[data-event]").forEach(el=>el.onclick=e=>{if(e.target.closest("[data-heart], [data-event-video], [data-cat], .dateStack__more, h3 a"))return;location.href="event.html?id="+encodeURIComponent(el.dataset.event)});
   document.querySelectorAll("[data-heart]").forEach(b=>b.onclick=e=>{e.stopPropagation();toggleFavorite(b.dataset.heart)});
-  document.querySelectorAll("[data-event-video]").forEach(b=>b.onclick=e=>{e.stopPropagation();openEventVideo(b.dataset.eventVideo)});
   document.querySelectorAll("[data-date]").forEach(b=>b.onclick=()=>{
     const next=state.date===b.dataset.date?null:b.dataset.date;
     window.ashdodAnalytics?.send("select_date",{selected_date:next || "all",selection_type:next ? "day" : "clear"});
@@ -1290,6 +1299,20 @@ function publishedBoardEvents(base,rows,day){
 }
 
 async function init(){
+  // Some city rails rebuild cards after render; bind once, not to transient card nodes.
+  document.addEventListener?.("click",event=>{
+    const button=event.target instanceof Element&&event.target.closest("[data-event-video]");
+    if(!button)return;
+    event.preventDefault();
+    event.stopPropagation();
+    openEventVideo(button.dataset.eventVideo);
+  },true);
+  // Video metadata is optional; never block the initial or offline city board.
+  fetch("/events-preview/shared/standup-videos.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(catalog=>{
+    if(!Array.isArray(catalog?.artists)||!catalog.artists.length)return;
+    standupArtistClips=catalog.artists;
+    if(state.events.length)render();
+  }).catch(()=>{});
   // Data adapters await verified media themselves; start independent requests together.
   if(location.pathname.includes("/beer-sheva/")&&["conference","food"].includes(new URLSearchParams(location.search).get("category"))){location.replace("./");return;}
   // Independent sections must not delay the first usable event list.
@@ -1333,6 +1356,7 @@ async function init(){
     fetch("../admin/data/taxonomy.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>({primary_categories:[]})),
     window.ISNET_PUBLIC_CMS?.publishedEvents?.("beer-sheva",{listing:true})||Promise.resolve([])
   ]);
+
   state.events=(window.ISNET_EVENT_IDENTITIES?.reconcile?.(publishedBoardEvents(data.events||[],cmsRows,iso(today())))||publishedBoardEvents(data.events||[],cmsRows,iso(today())));
   // Do not publish ambiguous imported source-name records as real events:
   // a generic "מבלים" title can carry an unrelated poster and source homepage.
