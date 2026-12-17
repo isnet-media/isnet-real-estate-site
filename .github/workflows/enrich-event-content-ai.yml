@@ -43,14 +43,20 @@ jobs:
       - name: Install enrichment dependencies
         run: python -m pip install --disable-pip-version-check requests beautifulsoup4
 
+      - name: Run offline enrichment selection regressions
+        run: python scripts/test_enrich_event_content_ai.py
+
       - name: Verify OpenAI configuration
+        if: github.event_name != 'push'
         run: |
           if [ -z "$OPENAI_API_KEY" ]; then
             echo "::error::Missing OPENAI_API_KEY repository secret."
             exit 2
           fi
 
+      # Code-only pushes run regression checks, never a paid enrichment batch.
       - name: Enrich and checkpoint event content in batches
+        if: github.event_name != 'push'
         run: |
           git config user.name "isnet-events-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -75,6 +81,19 @@ jobs:
             then
               echo "::error::OpenAI API credits exhausted. No event content was published; replenish the API project balance before retrying."
               exit 2
+            fi
+
+            # A timestamp-only report diff is not new editorial work. Stop
+            # the batch loop before creating another commit or scanning again.
+            if python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("events-preview/content-enrichment-report.json").read_text(encoding="utf-8"))
+          raise SystemExit(0 if report["checked"] == 0 else 1)
+          PY
+            then
+              echo "No eligible events remain."
+              break
             fi
 
             git add events-preview/ashdod/data/events.json \
