@@ -23,3 +23,6 @@ No paid API or additional agent is required by the collector. Inspect
 `data/refresh-status.json` for each source, including empty or failed results.
 Never delete existing valid rows because a source is down or an incomplete
 snapshot omits them. UI excludes old occurrences; dated records remain auditable.
+
+### תמונות מקור
+כרטיסי אירועים משתמשים רק בתמונת קידום של האירוע/הפעילות המדויקת, מתוך מקור מארגן רשמי. רענון הלוח הקיים מחלץ את התמונה מאותו כרטיס ב-Smarticket, ובתיאטרון גבעתיים גם מאתר ההפקות הרשמי לפי שם ותאריך. אין שימוש בתמונת קטגוריה חוזרת, תמונת AI או תמונת ברירת מחדל. אם אין תמונה מאומתת — הכרטיס מוצג כטקסט; תמונת מקור משויכת לסדרה חוזרת רק כשהמארגן עצמו משתמש בה לאותה פעילות. קישור למקור וקרדיט מופיעים בפרטי האירוע; קרדיט צלם נשמר כשהוא ידוע. הצגת כרזות רשמיות בקישור ישיר למקור אינה אימות עצמאי של רישיון צילום; יש להסיר אם מקור מציין מגבלת שימוש או בעל הזכויות מבקש זאת. 

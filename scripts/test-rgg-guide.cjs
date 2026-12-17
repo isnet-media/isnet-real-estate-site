@@ -16,4 +16,11 @@ state.free=false;state.query='נונסנס בלתי קיים XYZ';assert.equal(f
 state.query='';state.date='today';assert(filteredEvents(null).every(r=>matchesDate(r.item.start_date,r.item.end_date||r.item.start_date)));
 assert(initialEvents.some(e=>getVideo(e)?.id==='htHrlkksMzk'));assert(initialMovies.some(m=>movieVideo(m)));
 console.log('Guide city, search, free/date filter and video tests passed');
-`,env);
+`,{...env});
+vm.runInNewContext(src+`
+assert.equal(eventArtwork({image_url:"https://example.com/test.jpg",image_verified:true}),null);
+assert.equal(eventArtwork({image_url:"https://example.com/test.jpg",image_verified:true,image_publishable:true,image_represents_event:true,image_rights_status:"official_promotional",image_origin_url:"https://example.com/event",image_credit:"Organizer"}),"https://example.com/test.jpg");
+assert.equal(eventArtwork({image_url:"https://example.com/test.jpg",image_verified:true,image_publishable:true,image_represents_event:false}),null);
+assert(initialEvents.every(e=>!e.image_verified||eventArtwork(e)));
+console.log("Official artwork gate passed");
+`,{...env});

@@ -40,10 +40,105 @@ def make_id(e):
     return "rgg-" + hashlib.sha256("|".join(key(e)).encode()).hexdigest()[:16]
 def valid_https(url):
     return isinstance(url,str) and urlsplit(url).scheme=="https" and bool(urlsplit(url).hostname)
+# Artwork is taken only from a verified organizer card, never a stock image,
+# a source-wide OpenGraph image, a secondary editorial site, or a generated image.
+from urllib.parse import urljoin
+MONTHS = dict(zip("ינואר פברואר מרץ אפריל מאי יוני יולי אוגוסט ספטמבר אוקטובר נובמבר דצמבר".split(),range(1,13)))
+def card_datetime(s):
+    m=re.search(r"(\d{1,2})\s+ב("+ "|".join(MONTHS)+r")\s+(\d{4})\s+בשעה\s+(\d{2}:\d{2})",s)
+    if m:
+        return f"{int(m[3]):04d}-{MONTHS[m[2]]:02d}-{int(m[1]):02d}",m[4]
+    m=re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})\s+(\d{2}:\d{2})",s)
+    return (f"{int(m[3]):04d}-{int(m[2]):02d}-{int(m[1]):02d}",m[4]) if m else (None,None)
+def image_candidate(img,base,prefix):
+    if not img:return None
+    for attr in ("data-src","src"):
+        raw=img.get(attr,"")
+        if not raw:continue
+        u=urljoin(base,raw);p=urlsplit(u)
+        if p.scheme=="https" and p.hostname==urlsplit(base).hostname and p.path.startswith(prefix) and re.search(r"\.(?:jpe?g|png|webp|jfif)$",p.path,re.I) and not re.search(r"no[_-]?pic|placeholder|logo|default",p.path,re.I):
+            return u
+    return None
+
+def smarticket_media(soup,source):
+    result=[]
+    base=source["url"]
+    for a in soup.select('a[href][aria-labelledby*="show_name_"]'):
+        title=a.select_one(".details .h2");dt=a.select_one(".show_datetime");venue=a.select_one(".theater_name")
+        if not title or not dt or not venue:continue
+        day,clock=card_datetime(dt.get_text(" ",strip=True))
+        img=image_candidate(a.select_one("img"),base,"/uploads/thumbs/")
+        origin=urljoin(base,a["href"])
+        if not(day and clock and img and valid_https(origin) and urlsplit(origin).hostname==urlsplit(base).hostname):continue
+        result.append(dict(title=title.get_text(" ",strip=True),date=day,time=clock,venue=venue.get_text(" ",strip=True),image=img,origin=origin,name=source["name"],source_id=source["id"],kind="official_event_card"))
+    return result
+
+def theater_media(soup):
+    base="https://t-g.co.il/"
+    result=[]
+    for a in soup.select('.elementor-heading-title a[href*="/events/"]'):
+        href=urljoin(base,a["href"])
+        if urlsplit(href).hostname!="t-g.co.il":continue
+        # Use only an image linked to the same event in the common listing card.
+        parent=a
+        for _ in range(9):
+            parent=parent.parent
+            if parent is None:break
+            links=[b for b in parent.select("a[href] img") if urljoin(base,b.parent.get("href",""))==href]
+            dates=parent.select(".jet-listing-dynamic-field__content")
+            if not links or not dates:continue
+            # Reject ancestors covering multiple different event cards.
+            if len({urljoin(base,l["href"]) for l in parent.select('.elementor-heading-title a[href*="/events/"]')})!=1:break
+            date_matches={m.group(0) for d in dates for m in re.finditer(r"\b\d{1,2}[./]\d{1,2}\b",d.get_text(" ",strip=True))}
+            img=image_candidate(links[0],base,"/wp-content/uploads/")
+            if len(date_matches)==1 and img:
+                day,month=map(int,re.split(r"[./]",date_matches.pop()))
+                result.append(dict(title=a.get_text(" ",strip=True),day=day,month=month,image=img,origin=href,name="תיאטרון גבעתיים",source_id="tg",kind="official_theater_card"))
+            break
+    return result
+
+def media_match(e,rows):
+    # Exact title, source, time and date; an occurrence in the same location
+    # is required when the listing has separate venues. For the theater's
+    # first-party WordPress fallback, its event date + title must be unambiguous.
+    def title(s):return norm(s).replace("סטנד אפ","סטנדאפ")
+    def same_title(a,b):
+        a,b=title(a),title(b)
+        return a==b
+    matches=[]
+    for r in rows:
+        if r["source_id"]!=e["source_id"]:continue
+        if r.get("date"):
+            if r["date"]!=e["start_date"] or r["time"]!=e.get("start_time"):continue
+            if not same_title(r["title"],e["title"]):continue
+            if norm(r["venue"]) not in norm(e["venue"]) and norm(e["venue"]) not in norm(r["venue"]):continue
+        else:
+            dt=datetime.fromisoformat(e["start_date"])
+            if (dt.day,dt.month)!=(r["day"],r["month"]):continue
+            a,b=title(e["title"]),title(r["title"])
+            if a!=b and not(min(len(a.split()),len(b.split()))>=2 and (a.startswith(b+" ") or b.startswith(a+" "))):continue
+        matches.append(r)
+    if not matches:return None
+    # Prefer an exact occurrence poster. Do not resolve ambiguous titles by guesswork.
+    exact=[r for r in matches if r.get("date")] or matches
+    return exact[0] if len({r["image"] for r in exact})==1 else None
+
+def attach_media(e,r,now):
+    if not r:return False
+    # Named credits already verified by the editorial team are preserved.
+    if e.get("image_verified") and e.get("image_url")==r["image"]:return False
+    if e.get("image_verified") and str(e.get("image_credit","")).startswith("צילום:"):return False
+    e.update(image_url=r["image"],image_source=r["name"],image_origin_url=r["origin"],
+        image_credit="תמונת אירוע מאתר "+r["name"],image_rights_status="official_promotional",
+        source_image_kind=r["kind"],image_publishable=True,image_verified=True,
+        image_represents_event=True,image_checked_at=now.date().isoformat())
+    return True
+
 def event_refresh(now):
     data=read("events.json")
     bykey={key(e):e for e in data["events"]}
     results=[]
+    artwork=[]
     for s in read("sources.json")["sources"]:
         if s["parser"] not in {"smarticket","habama","generic"}: continue
         try:
@@ -51,7 +146,9 @@ def event_refresh(now):
             resp.raise_for_status()
             if urlsplit(resp.url).hostname!=urlsplit(s["url"]).hostname: raise ValueError("unexpected redirect")
             config={**s,"name":s["id"],"source_type":"secondary" if s["parser"]=="habama" else "official"}
-            found=source_rows(BeautifulSoup(resp.text,"html.parser"),config)
+            soup=BeautifulSoup(resp.text,"html.parser")
+            found=source_rows(soup,config)
+            if s["parser"]=="smarticket":artwork.extend(smarticket_media(soup,s))
             added=0
             for e in found:
                 d=e.get("start_date","");t=e.get("start_time","")
@@ -84,6 +181,19 @@ def event_refresh(now):
             results.append(dict(source=s["id"],status="ok" if found else "empty_preserved",observed=len(found),added=added))
         except Exception as ex:
             results.append(dict(source=s["id"],status="failed_preserved",error=str(ex)[:220]))
+    # Only one extra organizer page per refresh; no model calls.
+    try:
+        resp=requests.get("https://t-g.co.il/",timeout=25,headers={"User-Agent":"ISNET-Events/1.0 public calendar"})
+        resp.raise_for_status()
+        if urlsplit(resp.url).hostname!="t-g.co.il":raise ValueError("unexpected redirect")
+        artwork.extend(theater_media(BeautifulSoup(resp.text,"html.parser")))
+    except Exception as ex:
+        results.append(dict(source="tg-artwork",status="failed_preserved",error=str(ex)[:220]))
+    matched=0
+    for item in bykey.values():
+        if item.get("end_date",item["start_date"])<now.date().isoformat():continue
+        matched+=attach_media(item,media_match(item,artwork),now)
+    results.append(dict(source="official-artwork",status="ok" if artwork else "empty_preserved",observed=len(artwork),updated=matched,covered=sum(bool(e.get("image_verified")) for e in bykey.values())))
     # Retain archived rows and editorial metadata; UI filters past rows.
     data["events"]=sorted(bykey.values(),key=lambda e:(e["start_date"],e.get("start_time",""),e["city"],e["title"]))
     data["generated_at"]=now.date().isoformat()
