@@ -24,3 +24,28 @@ assert.equal(eventArtwork({image_url:"https://example.com/test.jpg",image_verifi
 assert(initialEvents.every(e=>!e.image_verified||eventArtwork(e)));
 console.log("Official artwork gate passed");
 `,{...env});
+
+// Design and interaction invariants: the new gateways map to existing local data
+// without substituting illustrative art or importing another city's records.
+const markup=fs.readFileSync(path.join(root,'index.html'),'utf8');
+for(const id of ['heroRail','heroStats','heroPrev','heroNext','mainGateways','lifestyleGateways','secondaryGateways','siteMenu','menuLinks','customDate','search','clearSearch','city','dates','categories','results','resultsTitle','favoritesOnly','shareFavorites','sortSelect','resetFilters','content','sourceBtn','detail'])assert(markup.includes('id="'+id+'"'),'Missing #'+id);
+class FixedDate extends Date{constructor(...x){super(...(x.length?x:['2026-12-17T10:00:00+02:00']))}}
+vm.runInNewContext(src+`
+entries=initialEvents;movies=initialMovies;places=initialPlaces;
+const records=heroRecords();
+assert(records.length>=4&&records.length<=12);
+assert.equal(new Set(records.map(eventArtwork)).size,records.length);
+assert.equal(new Set(records.map(e=>norm(e.title))).size,records.length);
+assert(records.every(e=>eventArtwork(e)&&e.publication_status==='published'));
+assert.equal(new Set(records.map(e=>e.city)).size,2);
+state.city='גבעתיים';assert(heroRecords().every(e=>e.city==='גבעתיים'));
+state.city='all';assert(filteredEvents('stage').length>0);assert(filteredEvents('stage').every(r=>stages.has(r.item.category)));
+state.date='custom';state.customDate='2026-12-23';assert.equal(activeDates().join(','),'2026-12-23,2026-12-23');
+state.date='saturday';assert.equal(activeDates().join(','),'2026-12-19,2026-12-19');
+state.date='month';assert.equal(activeDates().join(','),'2026-12-17,2026-12-31');
+state.date='all';const r=filteredEvents(null)[0];assert(r);
+favorites.add(recordKey(r.type,r.item));state.favoritesOnly=true;
+assert(filteredEvents(null).every(isFavorite));assert.equal(filteredMovies().length,0);
+state.favoritesOnly=false;state.sort='priceLow';const price=filteredEvents(null).map(r=>r.item.price_min_ils).filter(x=>typeof x==='number');assert(price.every((x,i)=>!i||x>=price[i-1]));
+console.log('Unified home gateways, source-art diversity, custom date, Saturday, favorites and price order passed');
+`,{...env,Date:FixedDate});

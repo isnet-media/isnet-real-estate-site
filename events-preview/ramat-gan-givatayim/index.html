@@ -2,21 +2,51 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10141c">
+<meta name="theme-color" content="#0b0d12">
 <title>מה עושים ברמת גן גבעתיים | מדריך הבילוי של ישראל נט</title>
 <meta name="description" content="כל מה שעושים ברמת גן וגבעתיים: הופעות, סטנדאפ, קולנוע, ילדים, הרצאות, תרבות, גמלאים, אטרקציות ופנאי.">
-<link rel="stylesheet" href="style.css?v=2"><script defer src="app.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=3"><script defer src="app.js?v=3"></script>
 </head>
 <body>
-<header class="top"><div class="wrap topline"><a class="brand" href="./">ישראל <b>נט</b><small>מדריכי העיר</small></a><nav aria-label="אתרי החדשות"><a href="https://ramatgannet.co.il/">רמת גן נט</a><a href="https://givatayimnet.co.il/">גבעתיים נט</a></nav></div></header>
+<header class="siteTopbar">
+  <div class="wrap topline">
+    <a class="brand" href="./" aria-label="לעמוד הראשי של מה עושים ברמת גן גבעתיים"><span>מה עושים</span><b>ברמת גן גבעתיים</b></a>
+    <nav class="publishers" aria-label="אתרי החדשות"><span>מבית</span><a href="https://ramatgannet.co.il/">רמת גן <b>נט</b></a><a href="https://givatayimnet.co.il/">גבעתיים <b>נט</b></a></nav>
+    <div class="topActions">
+      <button type="button" id="shareGuide" class="topButton" aria-label="שיתוף המדריך">↗ <span>שיתוף</span></button>
+      <details class="siteMenu" id="siteMenu"><summary><i aria-hidden="true">☰</i><span>תפריט</span></summary><nav id="menuLinks" aria-label="כל מדורי המדריך"></nav></details>
+    </div>
+  </div>
+</header>
+<header class="hero">
+  <div class="wrap heroContent">
+    <h1 class="heroTitle"><span>מה עושים</span> <em>ברמת גן גבעתיים</em></h1>
+    <section class="stageShowcase" aria-label="אירועים קרובים בתמונות מקור">
+      <div class="heroRail" id="heroRail"></div>
+      <button type="button" id="heroPrev" class="heroArrow heroPrev" aria-label="לאירועים הקודמים">→</button>
+      <button type="button" id="heroNext" class="heroArrow heroNext" aria-label="לאירועים הבאים">←</button>
+    </section>
+    <div id="heroStats" class="heroStats" aria-live="polite"></div>
+    <div id="city" class="segmented" aria-label="בחרו עיר"></div>
+  </div>
+</header>
 <main class="wrap">
-<section class="intro"><div class="introcopy"><span class="eyebrow">העיר שלכם. הזמן שלכם.</span><h1>מה עושים<br class="mobile"> <em>ברמת גן גבעתיים</em></h1><p>הופעות, הצגות, סרטים, בילוי משפחתי וכל מה שקורה ליד הבית.</p><div id="city" class="segmented" aria-label="בחרו עיר"></div></div></section>
-<div class="controls"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="חפשו אירוע, סרט, מקום או אמן" aria-label="חיפוש"></label><div id="dates" class="filters" aria-label="סינון תאריך"></div><label class="free"><input type="checkbox" id="free"> חינם בלבד</label></div>
-<nav id="categories" class="categories" aria-label="מדורי המדריך"></nav>
-<div id="status" role="status" aria-live="polite"></div>
-<div id="content" class="content"><p>טוענים את לוח הבילויים...</p></div>
+  <section class="navDiscovery" aria-label="כל האפשרויות לבילוי ברמת גן וגבעתיים">
+    <nav class="navPrimary" id="mainGateways" aria-label="תחומי בילוי מרכזיים"></nav>
+    <nav class="navLifestyle" id="lifestyleGateways" aria-label="בילויים וקולינריה"></nav>
+    <nav class="navSecondary" id="secondaryGateways" aria-label="קטגוריות נוספות"></nav>
+  </section>
+  <section class="searchPanel" aria-label="חיפוש וסינון בילויים">
+    <label class="searchLabel" for="search">חיפוש חופשי של בילויים ואירועים</label>
+    <div class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="איזה בילוי מתחשק לכם?" aria-label="חפשו אירוע, סרט, מקום או אמן"><button type="button" id="clearSearch" aria-label="נקה חיפוש" hidden>×</button></div>
+    <div class="controls"><label class="datePicker"><span>בחרו תאריך</span><input type="date" id="customDate" aria-label="בחירת תאריך"></label><div id="dates" class="filters" aria-label="סינון מועד"></div><label class="free"><input type="checkbox" id="free"> חינם בלבד</label></div>
+  </section>
+  <nav id="categories" class="categories" aria-label="מדורי המדריך"></nav>
+  <div class="resultToolbar" id="results"><div><h2 id="resultsTitle">כל האירועים ברמת גן גבעתיים</h2><div id="status" role="status" aria-live="polite">טוענים את לוח הבילויים...</div></div><div class="resultActions"><button type="button" id="favoritesOnly" class="toolButton" aria-pressed="false">♡ המועדפים שלי</button><button type="button" id="shareFavorites" class="toolButton">שיתוף המועדפים</button><label class="sortLabel"><span class="sr-only">מיון אירועים</span><select id="sortSelect"><option value="date">הקרובים ביותר</option><option value="priceLow">מחיר נמוך</option><option value="priceHigh">מחיר גבוה</option></select></label><button type="button" id="resetFilters" class="text-btn" hidden>איפוס סינון</button></div></div>
+  <div id="content" class="content"><p>טוענים את לוח הבילויים...</p></div>
 </main>
-<footer class="wrap"><p>מדריך הבילויים של ישראל נט · רמת גן וגבעתיים</p><p>פרטי האירועים עשויים להשתנות. בדקו מול המארגנים לפני יציאה.</p><button class="text-btn" id="sourceBtn">מקורות ועדכונים</button></footer>
+<footer class="wrap"><div><strong>מה עושים ברמת גן גבעתיים</strong><p>מדריך הבילויים של ישראל נט · בשיתוף רמת גן נט וגבעתיים נט</p><p>פרטי האירועים עשויים להשתנות. בדקו מול המארגנים לפני יציאה.</p></div><div class="footerLinks"><a href="./">חזרה לעמוד הראשי</a><button class="text-btn" id="sourceBtn">מקורות ועדכונים</button></div></footer>
+<div class="sr-only" id="actionStatus" role="status" aria-live="polite"></div>
 <dialog id="detail" aria-labelledby="detailTitle"><button class="close" aria-label="סגירה">×</button><div id="detailContent"></div></dialog>
 <noscript>המדריך משתמש ב-JavaScript להצגת מידע וסינונים. אפשר לפנות ללוחות העירוניים של רמת גן וגבעתיים.</noscript>
 </body></html>
