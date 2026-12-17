@@ -5,6 +5,10 @@ on:
   pull_request:
     paths:
       - "scripts/sync_events_from_sources.py"
+      - "scripts/refresh_ramat_gan_givatayim.py"
+      - "scripts/test_ramat_gan_givatayim.py"
+      - "scripts/test-rgg-guide.cjs"
+      - "events-preview/ramat-gan-givatayim/**"
       - "scripts/test_city_event_intake.py"
       - "scripts/finalize_rishon_quality.py"
       - "scripts/repair_rishon_public_quality.py"
@@ -16,6 +20,10 @@ on:
     branches: [main]
     paths:
       - "scripts/sync_events_from_sources.py"
+      - "scripts/refresh_ramat_gan_givatayim.py"
+      - "scripts/test_ramat_gan_givatayim.py"
+      - "scripts/test-rgg-guide.cjs"
+      - "events-preview/ramat-gan-givatayim/**"
       - "scripts/test_smarticket_details.py"
       - "scripts/enrich_smarticket_event_details.py"
       - "scripts/enrich_events_institutions.py"
@@ -55,3 +63,8 @@ jobs:
           python scripts/test_institution_enrichment.py
           python scripts/test_rishon_editorial.py
           python scripts/test_ashdod_supplemental_safety.py
+
+          python scripts/test_ramat_gan_givatayim.py
+          node --check events-preview/ramat-gan-givatayim/app.js
+          node scripts/test-rgg-guide.cjs
+

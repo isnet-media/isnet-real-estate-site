@@ -83,3 +83,43 @@ jobs:
           git commit -m 'Refresh verified Beer Sheva guide data'
           git -c rebase.autoStash=true pull --rebase origin main
           git push origin HEAD:main
+
+  ramat-gan-givatayim:
+    needs: refresh
+    if: ${{ always() && (github.event.schedule == '20 6 * * 0' || github.event.schedule == '20 6 * * 4' || (github.event_name == 'workflow_dispatch' && inputs.section != 'restaurants')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4 pillow
+      - name: Refresh combined local guide
+        env:
+          CRON: ${{ github.event.schedule }}
+          MANUAL_SECTION: ${{ inputs.section }}
+        run: |
+          set -eu
+          case "$CRON" in
+            '20 6 * * 0') section=events ;;
+            '20 6 * * 4') section=cinema ;;
+            *) section="$MANUAL_SECTION" ;;
+          esac
+          python -u scripts/refresh_ramat_gan_givatayim.py "$section"
+          python scripts/test_ramat_gan_givatayim.py
+          node --check events-preview/ramat-gan-givatayim/app.js
+          node scripts/test-rgg-guide.cjs
+      - name: Save the combined edition only
+        run: |
+          git config user.name 'isnet-events-bot'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -- events-preview/ramat-gan-givatayim/data
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Refresh verified Ramat Gan Givatayim guide data'
+          git -c rebase.autoStash=true pull --rebase origin main
+          git push origin HEAD:main
+
