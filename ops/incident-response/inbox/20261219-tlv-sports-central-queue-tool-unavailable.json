@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "incident_id": "tlv-desk-central-sports-newsdesk-queue-tool-unavailable",
+  "status": "open",
+  "task_id": "Automation_499e6c8b36648191a9f8f102b0d5d6fe",
+  "runKey": "Automation_499e6c8b36648191a9f8f102b0d5d6fe/2026-12-19T21:00:00+02:00",
+  "created_at": "2026-12-19T19:04:28Z",
+  "site": "tel-aviv",
+  "route": "sports",
+  "policy_revision": 18,
+  "observation": "The central connector tool catalog exposes raw_materials but did not expose newsdesk_queue. There was no callable route=sports queue tool in this run.",
+  "mitigation": "Read central raw_materials using the sports task identity and checked the live coverage and match sources. Updated the two existing articles and verified that they render publicly under football and youth football.",
+  "updated_live": [
+    {
+      "article_id": 354,
+      "url": "https://tlvnet.com/news/sports/%D7%94%D7%A4%D7%95%D7%A2%D7%9C-%D7%AA%D7%9C-%D7%90%D7%91%D7%99%D7%91-%D7%AA%D7%90%D7%A8%D7%97-%D7%90%D7%AA-%D7%94%D7%A4%D7%95%D7%A2%D7%9C-%D7%97%D7%99%D7%A4%D7%94-%D7%91%D7%9C%D7%99-%D7%90%D7%A8%D7%91%D7%A2%D7%94-%D7%9E%D7%95%D7%A8%D7%97%D7%A7%D7%99%D7%9D-354/"
+    },
+    {
+      "article_id": 360,
+      "url": "https://tlvnet.com/news/sports/%D7%9E%D7%9B%D7%91%D7%99-%D7%AA%D7%9C-%D7%90%D7%91%D7%99%D7%91-%D7%99%D7%95%D7%A6%D7%90%D7%AA-%D7%9C%D7%A8%D7%9E%D7%AA-%D7%94%D7%A9%D7%A8%D7%95%D7%9F-%D7%91%D7%A0%D7%99-%D7%99%D7%94%D7%95%D7%93%D7%94-%D7%9E%D7%90%D7%A8%D7%97%D7%AA-%D7%90%D7%AA-%D7%A8%D7%90%D7%A9%D7%95%D7%9F-%D7%9C%D7%A6%D7%99%D7%95%D7%9F-%D7%91%D7%9C%D7%99%D7%92%D7%AA-%D7%94%D7%A0%D7%95%D7%A2%D7%A8-360/"
+    }
+  ],
+  "pending_verification": [
+    {
+      "content_id": "bsl-game-26710",
+      "source_url": "https://basket.co.il/livestats/game.html?game_id=476",
+      "reason": "Official live feed still displayed 1:19 remaining in the fourth quarter after reload."
+    }
+  ],
+  "local_coverage": [
+    {
+      "source_url": "https://tlvonline.co.il/",
+      "status": "read"
+    },
+    {
+      "source_url": "https://telavivi.news/",
+      "status": "read"
+    }
+  ],
+  "next_action": "Check whether newsdesk_queue can be exposed for this existing identity and route. Recheck game 26710 for a final result in the existing sports cycle."
+}
