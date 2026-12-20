@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T10:39:28Z",
+  "updated_at": "2026-12-20T11:39:29Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -5591,6 +5591,25 @@
         "observed_at": "2026-12-06T15:12:46.686Z",
         "runKey": "e9e14979-d704-832a-8af5-36215964fc41",
         "evidence": "ops/tlvnet-stability/observations/2026-12-06/e9e14979-d704-832a-8af5-36215964fc41.json"
+      },
+      "classified_owner_alert": {
+        "run_ids": [
+          50028981238
+        ],
+        "count": 1,
+        "first": "2026-12-17T10:15:31Z",
+        "last": "2026-12-17T10:15:31Z",
+        "repo": "isnet-media/isnet-real-estate-site",
+        "workflow": "Publish priceboard",
+        "step": "Deploy",
+        "normalized_error": "deploy-pages found no matching artifact metadata despite prior successful upload and visibility",
+        "status": "historical occurrence; later deployment working in sample",
+        "owner": "Existing Pages release owner",
+        "example": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50028981238",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-20/81e0609a-4d9c-832a-a7b1-b071aa89232f.json",
+        "observed_at": "2026-12-20T11:39:29Z",
+        "impact": "17 December deployed nothing from that run; later successful artifact-to-site result externally confirmed for run 50613415715.",
+        "existing_inbox_capture": "ops/incident-response/inbox/50028981238-1.json"
       }
     },
     {
@@ -10287,6 +10306,28 @@
         "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/48411687143",
         "assertion": "Ofek verified future snapshot is empty; refresh the source evidence",
         "qualification": "Separate QA check; Rishon assertion blocked the shared release in this job."
+      },
+      "classified_owner_alert": {
+        "run_ids": [
+          50615224292,
+          50615328041,
+          50615339284,
+          50615664012,
+          50615780832,
+          50615867437,
+          50617785868
+        ],
+        "count": 7,
+        "first": "2026-12-20T10:48:09Z",
+        "last": "2026-12-20T11:14:07Z",
+        "repo": "isnet-media/isnet-real-estate-site",
+        "workflow": "Publish priceboard",
+        "step": "Ofek source verification",
+        "normalized_error": "Ofek verified future snapshot is empty",
+        "status": "open",
+        "owner": "Existing Ashdod events owner",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-20/81e0609a-4d9c-832a-a7b1-b071aa89232f.json",
+        "observed_at": "2026-12-20T11:39:29Z"
       }
     },
     {
@@ -15616,6 +15657,24 @@
         "successes_retained": 0,
         "failed_7d": 7,
         "error_class": "backup_key_unavailable"
+      },
+      "classified_owner_alert": {
+        "priority": "urgent",
+        "observed_at": "2026-12-20T11:39:29Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-20/81e0609a-4d9c-832a-a7b1-b071aa89232f.json",
+        "backup": [
+          {
+            "kind": "db",
+            "failures_7d": 7,
+            "last_success_at": null
+          },
+          {
+            "kind": "media",
+            "failures_7d": 0,
+            "last_success_at": "2026-12-11 03:11:55.5361+00"
+          }
+        ],
+        "action": "Existing production Desk infrastructure owner verify encrypted external backup and a real isolated restore; investigate the continuing failure through authorized access."
       }
     },
     {
@@ -17492,6 +17551,24 @@
         "source_trigger": "13 dated astrology HTML updates committed. No relevant city event source or guard changes relative to the prior known failure.",
         "existing_repair": "Four exact ID-scoped rules already validated in isolated builds; existing city/event and Pages owners must integrate fresh verified inputs, keep guard, verify terminal deployment and read back the edition.",
         "no_retry_reason": "Exact Rishon assertion still 3 versus 0. No changed release input supporting a retry."
+      },
+      "classified_owner_alert": {
+        "run_ids": [
+          50615224292,
+          50615328041,
+          50615339284
+        ],
+        "count": 3,
+        "first": "2026-12-20T10:48:09Z",
+        "last": "2026-12-20T10:49:59Z",
+        "repo": "isnet-media/isnet-real-estate-site",
+        "workflow": "Publish priceboard",
+        "step": "Build compact event listings and canonical sitemap",
+        "normalized_error": "rishon-lezion has unresolved candidates before release",
+        "status": "open",
+        "owner": "Existing Rishon events owner",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-20/81e0609a-4d9c-832a-a7b1-b071aa89232f.json",
+        "observed_at": "2026-12-20T11:39:29Z"
       }
     },
     {
@@ -18020,6 +18097,36 @@
         "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50613206365",
         "observed_at": "2026-12-20T10:39:28Z"
       }
+    },
+    {
+      "id": "isnet-event-pages-ashdod-unresolved-candidates",
+      "status": "open",
+      "owner": "Existing Ashdod events and shared Pages release owners",
+      "root_cause": "ashdod has unresolved candidates before release",
+      "existing_inbox_capture": "ops/incident-response/inbox/50617177355-1.json",
+      "classified_owner_alert": {
+        "run_ids": [
+          50615664012,
+          50615780832,
+          50615867437,
+          50617177355,
+          50617785868
+        ],
+        "count": 5,
+        "first": "2026-12-20T10:52:17Z",
+        "last": "2026-12-20T11:14:07Z",
+        "repo": "isnet-media/isnet-real-estate-site",
+        "workflow": "Publish priceboard",
+        "step": "Build compact event listings and canonical sitemap",
+        "normalized_error": "ashdod has unresolved candidates before release",
+        "owner": "Existing Ashdod events and shared Pages release owners",
+        "status": "open",
+        "example": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50617177355",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-20/81e0609a-4d9c-832a-a7b1-b071aa89232f.json",
+        "observed_at": "2026-12-20T11:39:29Z"
+      },
+      "next_action": "Existing Ashdod guide owner: resolve candidate identities on evidence, and separately validate the organizer/source integrity warning with the Rishon guide owner. Shared Pages owner verify a natural successful release and its live marker. No replay or gate override.",
+      "impact": "New shared event data could not reach deploy in the sampled failed runs. A previously successful release still serves."
     }
   ],
   "last_review_runKey": "48236a4e-6a2c-8324-98fb-70fe27cc1de1",
