@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T09:39:21Z",
+  "updated_at": "2026-12-20T10:39:28Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -17411,18 +17411,14 @@
         }
       ],
       "latest_observation": {
-        "run_id": "feaac5da-5a44-8322-8002-36b68ff90de4",
-        "runKey": "feaac5da-5a44-8322-8002-36b68ff90de4",
-        "task_id": "Automation_9776808c73848191a9d748dd09315960",
-        "started_at": "2026-12-07T16:11:54.599668Z",
-        "scheduled_for": "2026-12-07T16:35:00Z",
-        "observed_at": "2026-12-07T16:16:17Z",
-        "policy_revision": 7,
-        "policy_version": "2026-11-15/1.2",
-        "policy_read_at": "2026-12-07 16:12:21.45238+00",
-        "status": "localized_candidate_passed_isolated_static_build_not_deployed",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-07/feaac5da-5a44-8322-8002-36b68ff90de4.json",
-        "handoff": "ops/incident-response/inbox/20261207-rishon-pages-candidate-proof-47827372126.json"
+        "run_id": 50613928715,
+        "workflow": "Publish priceboard",
+        "source_commit": "187aab6d49d48d754bf9de4272bc6599bd92bdb3",
+        "failed_step": "Build compact event listings and canonical sitemap",
+        "diagnosis": "Shared release stopped on an empty verified future Ofek snapshot and unresolved Rishon candidates.",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-20/d1e62de7-dd7c-832a-a104-9885f288fa1d.json",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50613928715",
+        "observed_at": "2026-12-20T10:39:28Z"
       },
       "latest_metadata_reconciliation": {
         "run_id": 47857747785,
@@ -17960,7 +17956,70 @@
       },
       "existing_capture": "ops/incident-response/inbox/50606717995-1.json",
       "verification": "The Ashdod events landing is present in web retrieval with a two-day crawl date. This does not verify live rendering during the CI failure or show a site outage.",
-      "next_action": "Review the read-only hosting/CI access path and reproduce from the authorized monitoring context. Compare the exact public target and allow rule without bypassing access controls or changing permissions in this task."
+      "next_action": "Review the read-only hosting/CI access path and reproduce from the authorized monitoring context. Compare the exact public target and allow rule without bypassing access controls or changing permissions in this task.",
+      "followup_same_step": {
+        "run_ids": [
+          50608760839,
+          50609515863,
+          50609742962,
+          50612370618,
+          50613027679
+        ],
+        "root_reverified": false,
+        "evidence": "ops/tlvnet-stability/observations/2026-12-20/d1e62de7-dd7c-832a-a104-9885f288fa1d.json",
+        "observed_at": "2026-12-20T10:39:28Z"
+      }
+    },
+    {
+      "id": "holon-events-media-release-regression",
+      "status": "open",
+      "root_cause": "Holon media regression validation reported 77 against required 110.",
+      "owner": "Existing Holon events owner",
+      "next_action": "Compare current authentic artwork inventory with the last successful release. Preserve honest missing media and the existing release gate.",
+      "latest_observation": {
+        "run_id": 50608760832,
+        "workflow": "Refresh Holon events and culinary guide",
+        "source_commit": "44ce4dca284d25d2bb1cef9e6b20d751712c0859",
+        "failed_step": "Run python scripts/test_holon_events.py",
+        "diagnosis": "Holon media regression validation reported 77 against required 110.",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-20/d1e62de7-dd7c-832a-a104-9885f288fa1d.json",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50608760832",
+        "observed_at": "2026-12-20T10:39:28Z"
+      }
+    },
+    {
+      "id": "beer-sheva-refresh-cross-city-rg-givatayim-image-host-gate",
+      "status": "open",
+      "root_cause": "Combined guide produced counts, then Ramat Gan/Givatayim event image host rule failed in cross-city validation.",
+      "owner": "Existing shared event-release and RG/Givatayim guide owners",
+      "next_action": "Inspect the failing image host and inventory from the same build. Fix only the source mapping or allow rule if the independent rights and identity evidence supports it.",
+      "latest_observation": {
+        "run_id": 50612093901,
+        "workflow": "Refresh Beer Sheva events, restaurants and cinema",
+        "source_commit": "94a040f4741bbc2304529376af2415ce69dbd374",
+        "failed_step": "Refresh combined local guide",
+        "diagnosis": "Combined guide produced counts, then Ramat Gan/Givatayim event image host rule failed in cross-city validation.",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-20/d1e62de7-dd7c-832a-a104-9885f288fa1d.json",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50612093901",
+        "observed_at": "2026-12-20T10:39:28Z"
+      }
+    },
+    {
+      "id": "ashdod-mevalim-source-table-missing",
+      "status": "open",
+      "root_cause": "Ashdod Mevalim expected a source HTML table and raised IndexError when it was absent.",
+      "owner": "Existing Ashdod Mevalim release owner",
+      "next_action": "Check the supplier page shape in the authorized source path. Keep the last verified occurrences while the importer has no parseable table.",
+      "latest_observation": {
+        "run_id": 50613206365,
+        "workflow": "Daily Mevalim Ashdod direct event publication",
+        "source_commit": "8d693d34932d9de2179af992d3a0497e477895bc",
+        "failed_step": "Read all Mevalim-sold Ashdod occurrences and their purchase cards",
+        "diagnosis": "Ashdod Mevalim expected a source HTML table and raised IndexError when it was absent.",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-20/d1e62de7-dd7c-832a-a104-9885f288fa1d.json",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50613206365",
+        "observed_at": "2026-12-20T10:39:28Z"
+      }
     }
   ],
   "last_review_runKey": "48236a4e-6a2c-8324-98fb-70fe27cc1de1",
