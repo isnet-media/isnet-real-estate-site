@@ -1,0 +1,262 @@
+{
+  "schema_version": 1,
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "run_id": "ea051dec-536c-832a-940b-0b16151d38c9",
+  "runKey": "ea051dec-536c-832a-940b-0b16151d38c9",
+  "scheduled_for": "2026-12-20T13:35:00Z",
+  "started_at": "2026-12-20T13:35:55.872318Z",
+  "observed_at": "2026-12-20T13:40:26Z",
+  "status": "no_material_escalation",
+  "policy": {
+    "revision": 35,
+    "checksum": "66f578ee0193faa0d9beb6cc913ee6820847cf47888391fd206b563f76d2171e",
+    "read_receipt": "2026-12-20 13:37:40.269805+00",
+    "central_instructions_and_site_info": "verified"
+  },
+  "targets": [
+    "Tel Aviv Net",
+    "Ashdod Net (existing handoff and shared event release only)"
+  ],
+  "priceboard": {
+    "failed_new_occurrences": [
+      {
+        "run_id": 50627403236,
+        "attempt": 1,
+        "job_id": 156218325134,
+        "source_commit": "acf48e4a373f2ae0172a2b003796b95ab802be51",
+        "completed_at": "2026-12-20T12:51:04Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50627403236",
+        "inbox": "ops/incident-response/inbox/50627403236-1.json",
+        "step": "Build compact event listings and canonical sitemap"
+      },
+      {
+        "run_id": 50627499001,
+        "attempt": 1,
+        "job_id": 156218617417,
+        "source_commit": "0ca0f6b110db5c3f66caf8ecfa558e02ec66c266",
+        "completed_at": "2026-12-20T12:52:01Z",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50627499001",
+        "inbox": "ops/incident-response/inbox/50627499001-1.json",
+        "step": "Build compact event listings and canonical sitemap"
+      }
+    ],
+    "release_gate": "ashdod has unresolved candidates before release",
+    "earlier_warning": "Ofek verified future snapshot is empty; refresh the source evidence",
+    "case_ids": [
+      "isnet-event-pages-ashdod-unresolved-candidates",
+      "ashdod-ofek-future-snapshot-empty"
+    ],
+    "live_marker": {
+      "url": "https://isnet.co.il/deployment-version.json",
+      "source_commit": "0d9874940f99e72756c31d38808523f79a336f37",
+      "run_id": 50613415715,
+      "attempt": 1,
+      "verification": "fresh public browser read",
+      "effect": "the two failed attempts did not replace the live release"
+    }
+  },
+  "desk": {
+    "raw_window": {
+      "from": "2026-12-20T05:37:00Z",
+      "to": "2026-12-20T13:37:00Z",
+      "rows": 235,
+      "distinct": 234,
+      "truncated": false
+    },
+    "production_open_case_sample": [
+      76,
+      75,
+      74,
+      73,
+      55,
+      72,
+      38,
+      71,
+      70,
+      69,
+      41,
+      63,
+      61,
+      62,
+      58,
+      49,
+      47,
+      29,
+      23,
+      26
+    ],
+    "production_updated_articles": [
+      {
+        "id": 273,
+        "delivery": "acknowledged",
+        "updated_at": "2026-12-20 13:02:09.865+00"
+      },
+      {
+        "id": 275,
+        "delivery": "acknowledged",
+        "updated_at": "2026-12-20 13:01:28+00"
+      },
+      {
+        "id": 374,
+        "delivery": "acknowledged",
+        "updated_at": "2026-12-20 13:01:27.192+00"
+      },
+      {
+        "id": 320,
+        "delivery": "acknowledged",
+        "updated_at": "2026-12-20 13:01:01.025+00"
+      }
+    ],
+    "staging_health": {
+      "last_backup_at": "2026-12-20 01:15:00.070868+00",
+      "hours_since_backup": "12.3801719141666667",
+      "failed_backups_7d": 0,
+      "handoff_stuck_over_2h": 0,
+      "handoff_failed": 3,
+      "autopublish_enabled": false,
+      "last_migration": "20261207_140000_wire_topics"
+    },
+    "staging_reconcile": {
+      "status": "succeeded",
+      "start_time": "2026-12-20 13:30:00.05556+00",
+      "end_time": "2026-12-20 13:30:00.058042+00"
+    },
+    "recent_source_reconciliation": [
+      {
+        "ids": [
+          87710,
+          87579
+        ],
+        "case_ids": [
+          75,
+          76
+        ],
+        "public_sample": "https://tlvnet.com/s/320",
+        "status": "same protest cluster; existing articles and case do not constitute proof of full coverage of all subsequent claims"
+      },
+      {
+        "id": 87373,
+        "status": "additional competing accounts of a past incident; no fresh public safety event confirmed",
+        "source": "https://www.walla.co.il/news/israel/383966865"
+      },
+      {
+        "id": 87578,
+        "status": "institutional follow-up location is Shfaram, no new incident confirmed in city",
+        "source": "https://www.walla.co.il/news/israel/383966872"
+      },
+      {
+        "id": 87576,
+        "status": "covered",
+        "url": "https://tlvnet.com/s/344"
+      }
+    ],
+    "independent_sources": {
+      "read": [
+        "https://tlvnet.com/news/",
+        "https://www.tel-aviv.gov.il/Pages/HomePage.aspx",
+        "https://t.me/s/mdaisrael",
+        "TLVonline, Walla and Kan via Desk/search",
+        "ynet flash archive mirror"
+      ],
+      "not_directly_read": [
+        "Police Telegram",
+        "C14 flash page",
+        "ynet direct flash URL",
+        "two Walla direct article URLs; Desk wire available"
+      ]
+    }
+  },
+  "social": {
+    "handoff": "ops/incident-response/inbox/20261220-social-two-city-pilot-owner-handoff.json",
+    "status": "awaiting_external_action",
+    "owner_acknowledged": false,
+    "implementation_verified": false,
+    "approval_gate_verified": false,
+    "meta_daily_read": "same-day observation retained in original handoff; no second check",
+    "ashdod_clock_started": false,
+    "tlv_pilot_start_local": "2026-12-18",
+    "ordinary_published_count_in_checked_day_to_slot": 3,
+    "latest_slot": {
+      "time_local": "15:00",
+      "slot": "2026-12-20T13",
+      "status": "pilot_wait",
+      "article_url": null,
+      "post_id": null,
+      "detail": null,
+      "started_at": "2026-12-20T13:00:01.540Z",
+      "finished_at": "2026-12-20T13:00:02.148Z"
+    },
+    "article_339": {
+      "url": "https://tlvnet.com/culture/%D7%94%D7%90%D7%99-%D7%A9%D7%9E%D7%9E%D7%A0%D7%95-%D7%90%D7%99-%D7%90%D7%A4%D7%A9%D7%A8-%D7%9C%D7%91%D7%A8%D7%95%D7%97-%D7%9E%D7%90%D7%A1%D7%98%D7%A8%D7%95-%D7%91%D7%9B%D7%97%D7%95%D7%9C-%D7%97%D7%95%D7%96%D7%A8%D7%AA-%D7%9C%D7%A4%D7%A7%D7%A1%D7%95%D7%A1-%D7%9C%D7%A2%D7%95%D7%A0%D7%AA-%D7%94%D7%A4%D7%A8%D7%99%D7%93%D7%94-339/",
+      "status": "published; Habima Square illustration still visible in live page",
+      "image_change_verified": false
+    },
+    "reels_verified": false
+  },
+  "tlvnet": {
+    "version": 993,
+    "source_commit": "85655666da053d3ec76759520bb6ac309e80b186",
+    "deployment_id": "appgdep_6b250257ba0481918c261fc863ca335b",
+    "worker_error_sample": [
+      {
+        "path": "https://tlvnet.com/ai.txt",
+        "status": 404,
+        "outcome": "ok"
+      },
+      {
+        "path": "https://tlvnet.com/llms.txt",
+        "status": 404,
+        "outcome": "ok"
+      },
+      {
+        "path": "https://tlvnet.com/favicon.ico",
+        "status": 404,
+        "outcome": "ok"
+      },
+      {
+        "path": "https://tlvnet.com/favicon.ico",
+        "status": 404,
+        "outcome": "ok"
+      },
+      {
+        "path": "https://tlvnet.com/",
+        "outcome": "canceled"
+      }
+    ],
+    "measurement_limit": "bounded Worker sample, no error rate or latency measured"
+  },
+  "backups": {
+    "production": [
+      {
+        "kind": "db",
+        "ok": false,
+        "created_at": "2026-12-20 02:40:35.232351+00"
+      },
+      {
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-11 03:11:55.5361+00"
+      }
+    ],
+    "staging": [
+      {
+        "kind": "db",
+        "ok": true,
+        "created_at": "2026-12-20 02:41:10.131405+00"
+      },
+      {
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-20 03:10:36.403084+00"
+      }
+    ],
+    "production_failed_backup_previously_owner_notified": true,
+    "full_restore_verified": false,
+    "qualification_started": false
+  },
+  "reporting": {
+    "already_delivered_daily_digest_local_date": "2026-12-20",
+    "new_urgent_alert": false,
+    "schedule_or_permissions_changed": false
+  }
+}
