@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T18:38:52Z",
+  "updated_at": "2026-12-20T13:40:26Z",
   "controller_task_id": "Automation_9776808c73848191a9d748dd09315960",
   "last_processed_run_created_at": "2026-12-09T03:34:54Z",
   "initial_history": {
@@ -4612,7 +4612,9 @@
     "48372044214-1.json",
     "48411505979-1.json",
     "48411687143-1.json",
-    "tlvnet-sports-editorial-latest-list-stale-desk167-20261210.json"
+    "tlvnet-sports-editorial-latest-list-stale-desk167-20261210.json",
+    "50627403236-1.json",
+    "50627499001-1.json"
   ],
   "pending_github_run_ids": [],
   "cycle_history": [
@@ -20308,67 +20310,27 @@
     "evidence": "ops/tlvnet-stability/observations/2026-11-29/367799f2-1704-8320-936d-ce02aec77d57.json"
   },
   "latest_shared_pages_release_observation": {
-    "run_id": "3ec77425-e1a0-832e-a045-243bc51f2322",
-    "runKey": "3ec77425-e1a0-832e-a045-243bc51f2322",
-    "task_id": "Automation_9776808c73848191a9d748dd09315960",
-    "started_at": "2026-12-08T14:40:25.569807Z",
-    "scheduled_for": "2026-12-08T14:35:00Z",
-    "observed_at": "2026-12-08T14:44:48Z",
-    "policy_version": "2026-11-15/1.2 + consolidation-20261208",
-    "policy_revision": 16,
-    "policy_checksum": "d69188f258b5dc354ddff93f7517af9371cb438a71d6519b3f80b59c0faa287a",
-    "policy_read_at": "2026-12-08 14:41:05.852115+00",
-    "status": "regression",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-08/3ec77425-e1a0-832e-a045-243bc51f2322.json",
-    "id": "rishon-reviewed-duplicate-blocks-pages",
-    "failed_run_id": 48079403512,
-    "job_id": 147523005735,
-    "source_commit": "ed981954c8e8eefdc2ee0c6810377507970facd8",
-    "failed_step": "Build compact event listings and canonical sitemap",
-    "message": "rishon-lezion has unresolved candidates before release (3 != 0)",
-    "repo_guard": "scripts/test-event-integrity.cjs:141",
-    "run_url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/48079403512/job/147523005735",
-    "immutable_inbox": "ops/incident-response/inbox/48079403512-1.json",
-    "public_marker": {
-      "k": "marker",
-      "url": "https://isnet.co.il/deployment-version.json",
-      "http": 200,
-      "date": "Tue, 08 Dec 2026 14:42:37 GMT",
-      "run_id": "47660618191"
-    },
-    "bus_source_files": [
-      {
-        "path": "bus/ashdod/data/ashdod-streets.json",
-        "url": "https://isnet.co.il/bus/ashdod/data/ashdod-streets.json",
-        "http": 200,
-        "live_sha": "7afbfba3b4e1bebfce6db00e7fa1c946d1f88e0f",
-        "expected_sha": "236ef0d23f883b3bb6d878c05b5dd84de5635721",
-        "meta": {}
-      },
-      {
-        "path": "bus/ashdod/data/network.json",
-        "url": "https://isnet.co.il/bus/ashdod/data/network.json",
-        "http": 200,
-        "live_sha": "3e3cfa64442143d1b4e8ee8773824bf595b1cd98",
-        "expected_sha": "3c45a1998a10b607ef201130e687f8097a209cbe",
-        "meta": {
-          "generated_at": "2026-12-06T13:45:35.902421+02:00"
-        }
-      },
-      {
-        "path": "bus/ashdod/data/rail.json",
-        "url": "https://isnet.co.il/bus/ashdod/data/rail.json",
-        "http": 200,
-        "live_sha": "eb112f3d8cc9423392610ff1dabe2dd8b3a2cf1f",
-        "expected_sha": "e8743e614ef8c1d6f287df0056fbba35f1fd80e9",
-        "meta": {
-          "generated_at": "2026-12-06T11:46:04.788044+00:00"
-        }
-      }
+    "run_id": "ea051dec-536c-832a-940b-0b16151d38c9",
+    "path": "ops/tlvnet-stability/observations/2026-12-20/ea051dec-536c-832a-940b-0b16151d38c9.json",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-20/ea051dec-536c-832a-940b-0b16151d38c9.json",
+    "observed_at": "2026-12-20T13:40:26Z",
+    "status": "known_release_gate_recurred",
+    "failed_run_ids": [
+      50627403236,
+      50627499001
     ],
-    "confirmed_live_files_matching_new_source": 0,
-    "owner_next": "Existing Rishon event data owner reviews the three flagged candidates. Existing shared Pages owner verifies approved data and deployment, then confirms the 3 Ashdod transport datasets plus the two urgent guides. Do not bypass validation, apply broad deduplication, or retry unchanged.",
-    "no_retry": true
+    "case_ids": [
+      "isnet-event-pages-ashdod-unresolved-candidates",
+      "ashdod-ofek-future-snapshot-empty"
+    ],
+    "public_marker": {
+      "url": "https://isnet.co.il/deployment-version.json",
+      "source_commit": "0d9874940f99e72756c31d38808523f79a336f37",
+      "run_id": 50613415715,
+      "attempt": 1,
+      "verification": "fresh public browser read",
+      "effect": "the two failed attempts did not replace the live release"
+    }
   },
   "latest_rishon_cinema_workflow_repair": {
     "id": "rishon-cinema-branch-guard-test-message-mismatch",
@@ -20448,7 +20410,7 @@
     },
     "scope": "Exact normalized public JSON readback; cinema pipeline and rendered cards not covered by the audit."
   },
-  "last_verified_shared_pages_run_id": 47539030036,
+  "last_verified_shared_pages_run_id": 50613415715,
   "latest_realestate_owner_publication_observation": {
     "run_id": "82aeb3c2-56d4-8324-b6bf-42333537f65e",
     "runKey": "82aeb3c2-56d4-8324-b6bf-42333537f65e",
