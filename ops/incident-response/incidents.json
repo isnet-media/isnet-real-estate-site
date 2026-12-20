@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T17:39:50Z",
+  "updated_at": "2026-12-20T18:39:03Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -18399,8 +18399,8 @@
       "source_inbox_url": "https://github.com/isnet-media/isnet-real-estate-site/blob/main/ops/incident-response/inbox/tlvnet-editorial-source-collision-estate-20261220.json",
       "signature": "central isnet desk / check_story / unrelated completed match by source / tel-aviv / site:tel-aviv:8e6144c5b0d971a41add9697974a2275d9c3f64da50cf4240f7b76cc0797f6ca",
       "root_cause": "A false duplicate match is confirmed: the central Desk's source-based check maps different current Tel Aviv stories, including a crime update and an unrelated real-estate lead, to the same completed story. The source-normalization defect itself has not yet been isolated in code.",
-      "impact": "The arrest and release reporting is live in article 320. The separate retail-planning lead still maps to the unrelated completed Neve Tzedek story.",
-      "next_action": "Existing central Desk owner to isolate and repair the source-based false duplicate match while retaining true duplicate protection.",
+      "impact": "A new official local injury report in Dubnov was rejected by the source-based duplicate check. The MDA source returned a completed Florentin item marked sameStory=false, while the separate Walla source also returned the unrelated Neve Tzedek grenade item. No live Dubnov coverage was found in the sampled article and flash records.",
+      "next_action": "Existing Tel Aviv newsroom / flash owner: review the verified MDA report now, reconcile with the live queues, and cover it through the authorized route if it remains absent. Existing central Desk owner: trace both false blocking results and repair the matcher, retaining true duplicate protection.",
       "evidence": "ops/tlvnet-stability/observations/2026-12-20/05a1e91c-c798-832a-9827-3bd891819986.json",
       "occurrences": [
         {
@@ -18417,9 +18417,33 @@
           "unrelated_estate_probe_same_id": true,
           "read_only_title_probe": "free=true",
           "scope": "Tel Aviv crime + real estate"
+        },
+        {
+          "run_id": "96d819cc-8b64-832a-8449-eb1c0c5404b9",
+          "path": "ops/tlvnet-stability/observations/2026-12-20/96d819cc-8b64-832a-8449-eb1c0c5404b9.json",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-20/96d819cc-8b64-832a-8449-eb1c0c5404b9.json",
+          "observed_at": "2026-12-20T18:39:03Z",
+          "status": "new_urgent_dubnov_coverage_gap",
+          "official_source": "https://t.me/mdaisrael/27267",
+          "wire_ids": [
+            "89691",
+            "89694",
+            "89695",
+            "89700",
+            "89841"
+          ],
+          "official_probe": {
+            "reason": "source",
+            "sameStory": false,
+            "wrong_title": "גבר נפצע קשה ברחוב פלורנטין בתל אביב"
+          },
+          "second_probe": {
+            "wrong_title": "חשד להשלכת רימון בנווה צדק"
+          },
+          "coverage": "No matching article or flash found in two Desk checks or sampled public news page."
         }
       ],
-      "last_seen_at": "2026-12-20T16:39:11Z",
+      "last_seen_at": "2026-12-20T18:39:03Z",
       "latest_occurrence": {
         "observed_at": "2026-12-20T14:40:00Z",
         "matched_story_id": "site:tel-aviv:8e6144c5b0d971a41add9697974a2275d9c3f64da50cf4240f7b76cc0797f6ca",
@@ -18436,30 +18460,28 @@
         "scope": "Tel Aviv crime + real estate"
       },
       "latest_followup": {
-        "status": "release_development_live_source_collision_remains_open",
-        "evidence": "ops/tlvnet-stability/observations/2026-12-20/fa63d472-d0b8-832a-8b69-8f02b6d62302.json",
-        "observed_at": "2026-12-20T16:39:11Z",
-        "article_id": 320,
-        "public_url": "https://tlvnet.com/s/320",
-        "visible_update_local": "2026-12-20 17:06",
-        "remaining_false_match": {
-          "case_id": "tlvnet-editorial-source-collision-estate-20261220",
-          "source": "https://www.nadlancenter.co.il/article/16161",
-          "confirmed_wrong_live_source_match": "חשד להשלכת רימון בנווה צדק"
+        "run_id": "96d819cc-8b64-832a-8449-eb1c0c5404b9",
+        "path": "ops/tlvnet-stability/observations/2026-12-20/96d819cc-8b64-832a-8449-eb1c0c5404b9.json",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-20/96d819cc-8b64-832a-8449-eb1c0c5404b9.json",
+        "observed_at": "2026-12-20T18:39:03Z",
+        "status": "new_urgent_dubnov_coverage_gap",
+        "official_source": "https://t.me/mdaisrael/27267",
+        "wire_ids": [
+          "89691",
+          "89694",
+          "89695",
+          "89700",
+          "89841"
+        ],
+        "official_probe": {
+          "reason": "source",
+          "sameStory": false,
+          "wrong_title": "גבר נפצע קשה ברחוב פלורנטין בתל אביב"
         },
-        "follow_up_source": "https://www.ynet.co.il/news/article/rjtctdr11xl",
-        "follow_up_verified": true,
-        "run_id": "fa63d472-d0b8-832a-8b69-8f02b6d62302",
-        "path": "ops/tlvnet-stability/observations/2026-12-20/fa63d472-d0b8-832a-8b69-8f02b6d62302.json",
-        "release_coverage": {
-          "article_id": 320,
-          "url": "https://tlvnet.com/s/320",
-          "live_title": "שוחרר החשוד הבגיר בהצתת הניידת ברחוב תובל",
-          "public_update_local": "2026-12-20 18:01",
-          "police_response_update_local": "2026-12-20 18:05",
-          "body_verified_in_browser": true,
-          "duplicate_article_not_created_by_controller": true
-        }
+        "second_probe": {
+          "wrong_title": "חשד להשלכת רימון בנווה צדק"
+        },
+        "coverage": "No matching article or flash found in two Desk checks or sampled public news page."
       }
     },
     {
