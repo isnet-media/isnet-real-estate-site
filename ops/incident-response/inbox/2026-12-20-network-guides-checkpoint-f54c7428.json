@@ -2,7 +2,7 @@
   "schema_version": 1,
   "task_id": "Automation_f54c7428b898819199ebd8595d71aa14",
   "runKey": "ea984b35-c9d8-8332-bb02-a8e38b70fccb",
-  "recorded_at": "2026-12-20T15:56:50Z",
+  "recorded_at": "2026-12-20T15:57:43Z",
   "status": "partial_blocked",
   "scope_complete": false,
   "previous_queue": "ops/incident-response/inbox/2026-12-13-network-guides-checkpoint-f54c7428.json",
@@ -98,7 +98,14 @@
       "public_counter": 182,
       "visible_representative_clip_buttons": 2,
       "technical_owner": "בעל המדריך המשותף הקיים",
-      "evidence": "PR #105 מוזג, נתיב main והיעד החי קיימים. קטלוג אחד, קטעים נראים ליד אסף ודניאל; ניגון לא אומת."
+      "evidence": "PR #105 מוזג, נתיב main והיעד החי קיימים. קטלוג אחד, קטעים נראים ליד אסף ודניאל; ניגון לא אומת.",
+      "source_counts": {
+        "rows": 198,
+        "future_by_date": 181,
+        "source_generated_at": "2026-12-17",
+        "public_counter": 182,
+        "note": "source rows and live count measured separately; publication claim requires matching by id, date and detail view"
+      }
     }
   },
   "source_sync": {
@@ -113,12 +120,34 @@
       "RIZONE+ no_parseable_events",
       "Eventim ReadTimeout"
     ],
-    "other_report_paths_not_yet_resolved": [
-      "national-events-discovery",
-      "unified-stage-events-ashdod-rishon",
-      "stage-productions-candidates"
-    ],
-    "collector_runs_started": 0
+    "collector_runs_started": 0,
+    "reports": {
+      "national": {
+        "generated_at": "2026-12-20T10:28:44.781385+00:00",
+        "candidates": 341,
+        "status": "discovery_only"
+      },
+      "unified_stage": {
+        "generated_at": "2026-12-20T10:51:26.221490+00:00",
+        "candidates": 247,
+        "with_schedule": 246,
+        "video_candidates": 0,
+        "status": "review_only"
+      },
+      "stage_productions": {
+        "generated_at": "2026-12-20T12:47:15.914392+00:00",
+        "candidates": 285,
+        "source_links": 299,
+        "status": "provisional_identification"
+      }
+    },
+    "mechanical_checks": {
+      "available": [
+        "scripts/audit_network_event_quality.py",
+        "scripts/verify_public_event_readback.py"
+      ],
+      "status": "source scripts located; no fresh persisted audit result located, no rerun of collectors"
+    }
   },
   "handoffs": [
     {
@@ -195,5 +224,40 @@
       "evidence": "18015 מ־16.12 הוא רגרסיה בלבד, שעת הספק 19:30 ולא 19:00, בלי שחזור למדריך. בראשון נצפו 90e60bcc ו־f9007817 ב־22 ו־29.12 ב־11:00 עם אילוסטרציה כללית. עטיפות 2730/2732 טעונות אימות מקור וזכויות. ״מופע מוזיקלי סובב ים תיכון״ לא נמצא בשער שנבדק; המפיק מציין שהרישום נפתח ב־30.12; אין שעה."
     }
   ],
-  "next_action": "קליטת הפריטים הדחופים בבעלות המקומית, בדיקת דף חי וניגון. המשך יתרת המסעדות לנתוני מקור משתנים בלבד. קולנוע וחוגים לפי חלונותיהם."
+  "next_action": "קליטת הפריטים הדחופים בבעלות המקומית, בדיקת דף חי וניגון. המשך יתרת המסעדות לנתוני מקור משתנים בלבד. קולנוע וחוגים לפי חלונותיהם.",
+  "restaurants_followup": {
+    "status": "partial",
+    "ashdod": [
+      {
+        "id": "pescado",
+        "source": "https://pescado.co.il/",
+        "finding": "כתובת מרטין בובר 1/12 תואמת; לא חודש תאריך אוטומטית"
+      },
+      {
+        "id": "kira",
+        "source": "https://kira.rest.co.il/",
+        "finding": "יאיר 4 תואמת; לא חודש תאריך אוטומטית"
+      },
+      {
+        "id": "idi",
+        "source": "https://ididagim.co.il/",
+        "finding": "דף הבית נפתח, כתובת סניף לא נמצאה בו"
+      }
+    ],
+    "holon": [
+      {
+        "id": "silo",
+        "source": "https://silo.co.il/",
+        "finding": "אתר העסק מציג שדרות ירושלים 210, לה פארק; השוואה מלאה לכרטיס החי ממתינה"
+      }
+    ],
+    "tel_aviv": [
+      {
+        "id": "food-hudson",
+        "source": "https://ontopo.com/he/il/page/92184508",
+        "finding": "דף ההזמנות מציג הברזל 27; השוואה מלאה לכרטיס החי ממתינה"
+      }
+    ],
+    "pending_ref": "ops/incident-response/inbox/2026-12-13-network-guides-checkpoint-f54c7428.json"
+  }
 }
