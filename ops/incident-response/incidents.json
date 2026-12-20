@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T18:42:08Z",
+  "updated_at": "2026-12-20T09:39:21Z",
   "incidents": [
     {
       "id": "rishon-reviewed-duplicate-blocks-pages",
@@ -17934,6 +17934,33 @@
           "finding": "The same Flash90 photograph is visible on Facebook and on the article. The Desk media record documents site 3 only, Facebook authorization remains unverified and no credit or archive label was visible on the post."
         }
       ]
+    },
+    {
+      "id": "events-health-preview-http403-ci",
+      "status": "awaiting_external_action",
+      "root_cause": "Production preview URLs returned HTTP 403 to the public-events CI health check across six cities while its four data checks succeeded. The source of the denial is unconfirmed.",
+      "owner": "Existing public-events health workflow and hosting owner",
+      "first_observation": {
+        "run_id": 50606717995,
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50606717995",
+        "source_commit": "c000116a2b5e788aa18ea7a6252379544030a2c8",
+        "observed_at": "2026-12-20T09:39:21Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-20/2de6f1f0-6de4-832e-9b4e-2c761c03f206.json",
+        "http_403": 30,
+        "successful_checks": 3
+      },
+      "latest_observation": {
+        "run_id": 50606717995,
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50606717995",
+        "source_commit": "c000116a2b5e788aa18ea7a6252379544030a2c8",
+        "observed_at": "2026-12-20T09:39:21Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-20/2de6f1f0-6de4-832e-9b4e-2c761c03f206.json",
+        "http_403": 30,
+        "successful_checks": 3
+      },
+      "existing_capture": "ops/incident-response/inbox/50606717995-1.json",
+      "verification": "The Ashdod events landing is present in web retrieval with a two-day crawl date. This does not verify live rendering during the CI failure or show a site outage.",
+      "next_action": "Review the read-only hosting/CI access path and reproduce from the authorized monitoring context. Compare the exact public target and allow rule without bypassing access controls or changing permissions in this task."
     }
   ],
   "last_review_runKey": "48236a4e-6a2c-8324-98fb-70fe27cc1de1",
