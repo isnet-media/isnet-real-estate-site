@@ -1,0 +1,539 @@
+diff --git a/app/api/desk-sync/route.ts b/app/api/desk-sync/route.ts
+index e17a864..4a8007a 100644
+--- a/app/api/desk-sync/route.ts
++++ b/app/api/desk-sync/route.ts
+@@ -1,8 +1,19 @@
+ import {env} from 'cloudflare:workers';
+ import {isAdminRequest,ADMIN_USER_ID} from '../../admin-access';
+ import policy from '../../../config/publication-paths.json';
+-import {ensureDesk} from '../../../lib/desk-handoff.mjs';
++import {ensureDesk,photoFollowupQuery} from '../../../lib/desk-handoff.mjs';
+ import {reconcileDesk} from '../../../lib/desk-delivery.mjs';
+ export const dynamic='force-dynamic';
+-export async function GET(r:Request){if(!isAdminRequest(r))return Response.json({error:'נדרשת הרשאת בעלים'},{status:403});await ensureDesk(env.DB);const [state,pending,receipts]=await env.DB.batch([env.DB.prepare('SELECT last_ok,last_error,next_at FROM desk_sync_state WHERE id=1'),env.DB.prepare('SELECT * FROM desk_delivery_queue ORDER BY received_at DESC LIMIT 50'),env.DB.prepare('SELECT * FROM desk_receipts ORDER BY updated_at DESC LIMIT 50')]);return Response.json({policy,state:state.results,pending:pending.results,receipts:receipts.results},{headers:{'Cache-Control':'private, no-store'}})}
++export async function GET(r:Request){
++ if(!isAdminRequest(r))return Response.json({error:'נדרשת הרשאת בעלים'},{status:403});
++ await ensureDesk(env.DB);
++ const [state,pending,receipts,photoFollowups]=await env.DB.batch([
++  env.DB.prepare('SELECT last_ok,last_error,next_at FROM desk_sync_state WHERE id=1'),
++  env.DB.prepare('SELECT * FROM desk_delivery_queue ORDER BY received_at DESC LIMIT 50'),
++  env.DB.prepare('SELECT * FROM desk_receipts ORDER BY updated_at DESC LIMIT 50'),
++  photoFollowupQuery(env.DB),
++ ]);
++ return Response.json({policy,state:state.results,pending:pending.results,
++  receipts:receipts.results,photoFollowups:photoFollowups.results},{headers:{'Cache-Control':'private, no-store'}});
++}
+ export async function POST(r:Request){if(!isAdminRequest(r))return Response.json({error:'נדרשת הרשאת בעלים'},{status:403});if(r.headers.get('origin')!==new URL(r.url).origin||!r.headers.get('content-type')?.includes('application/json'))return Response.json({error:'מקור לא מורשה'},{status:403});return Response.json(await reconcileDesk(env,policy,ADMIN_USER_ID,{force:true}),{headers:{'Cache-Control':'no-store'}})}
+diff --git a/lib/culture-live.mjs b/lib/culture-live.mjs
+index 423a2c9..583d9de 100644
+--- a/lib/culture-live.mjs
++++ b/lib/culture-live.mjs
+@@ -12,6 +12,7 @@ const tagCategories=[
+  ['books',/ספרות|ספרים|ספרותית/u],
+  ['music',/מוזיקה|אלבומים|הופעות/u],
+ ];
++const generatedCredit=/אילוסטרצי.{0,12}AI|generated.{0,12}AI|chatgpt/i;
+ const dateFormatter=new Intl.DateTimeFormat('he-IL',{timeZone:'Asia/Jerusalem',day:'numeric',month:'numeric',year:'numeric'});
+ const titleKey=title=>title.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'');
+ function safeUrl(input,local){
+@@ -28,14 +29,15 @@ function linkKey(url){
+ }
+ function makeArticle(a){
+  const title=String(a.title||'').trim(),url=safeUrl(a.url,true),image=safeUrl(a.image,false),time=Date.parse(a.published);
+- if(!title||!url||!image)return null;
++ if(!title||!url)return null;
+  return {...a,title,url,image,time:Number.isFinite(time)?time:0,category:categories[a.key]||'תרבות נט'};
+ }
+ function normalizeLive(row){
+  try{
+   const p=JSON.parse(row.payload);
+   if(p.section!=='culture'||p.listed!==true)return null;
+-  const image=p.images?.[0],tags=Array.isArray(p.tags)?p.tags:[];
++  const candidate=p.images?.[0],tags=Array.isArray(p.tags)?p.tags:[];
++  const image=candidate?.generated||generatedCredit.test(candidate?.credit||'')?null:candidate;
+   const key=tagCategories.find(([,pattern])=>tags.some(t=>pattern.test(String(t))))?.[0]||'general';
+   const body=String(p.bodyHtml||'').replace(/<[^>]+>/g,' ').trim();
+   return makeArticle({title:p.title,lead:p.summary||p.subtitle||p.seoDescription||'',url:p.originPath||'/articles/'+p.id,
+@@ -47,8 +49,8 @@ export function cultureArticles(archive,liveRows){
+  const live=liveRows.map(normalizeLive).filter(Boolean);
+  if(!live.length)return [];
+  const archived=archive.filter(a=>a.status==null||a.status==='published').map(a=>makeArticle({
+-  title:a.title,lead:a.lead,key:a.key,url:a.url||'/culture/article-'+a.id,image:a.image_url,
+-  credit:photoCreditText(a.image_credit,{generated:a.ai_generated}),author:a.author||'מערכת תרבות נט',
++  title:a.title,lead:a.lead,key:a.key,url:a.url||'/culture/article-'+a.id,image:a.ai_generated||generatedCredit.test(a.image_credit||'')?'':a.image_url,
++  credit:a.ai_generated||generatedCredit.test(a.image_credit||'')?'':photoCreditText(a.image_credit),author:a.author||'מערכת תרבות נט',
+   minutes:Number(a.minutes)||1,portrait:a.portrait===true,published:a.sourcePublishedAt||a.date_iso,live:false,
+  })).filter(Boolean);
+  const unique=[],links=new Set(),titles=new Set();
+@@ -61,12 +63,12 @@ export function cultureArticles(archive,liveRows){
+ }
+ const minutes=a=>a.minutes===1?'דקת קריאה':esc(a.minutes)+' דקות קריאה';
+ const date=a=>a.time?dateFormatter.format(new Date(a.time)):'';
+-const img=(a,hero=false)=>'<img src="'+esc(a.image)+'" alt="'+esc(a.title)+'" '+(hero?'fetchpriority="high"':'loading="lazy"')+'>';
++const img=(a,hero=false)=>a.image?'<img src="'+esc(a.image)+'" alt="'+esc(a.title)+'" '+(hero?'fetchpriority="high"':'loading="lazy"')+'>':'';
+ const href=a=>' href="'+esc(a.url)+'"';
+ const deck=a=>esc(a.lead);
+-const hero=a=>'<div><a class="hero-media"'+href(a)+'>'+img(a,true)+'</a>'+(a.credit?'<small class="image-credit">'+esc(a.credit)+'</small>':'')+'</div><div><span class="kicker">הסיפור הראשי / '+esc(a.category)+'</span><h2><a'+href(a)+'>'+esc(a.title)+'</a></h2><p class="lead">'+deck(a)+'</p><p class="meta">'+[esc(a.author),esc(date(a)),minutes(a)].filter(Boolean).join(' · ')+'</p><a class="read-link"'+href(a)+'>להיכנס לסיפור <b>↗</b></a></div>';
+-const card=a=>'<article class="article-card" data-category="'+esc(a.key)+'"><a class="cover'+(a.portrait?' poster':'')+'"'+href(a)+'>'+img(a)+'</a><span class="kicker">'+esc(a.category)+'</span><h3><a'+href(a)+'>'+esc(a.title)+'</a></h3><p>'+deck(a)+'</p><div class="card-end"><span class="meta">'+minutes(a)+'</span><a'+href(a)+'>לכתבה המלאה ↗</a></div></article>';
+-const railCard=(a,i)=>'<a class="card culture-home-card"'+href(a)+'><div class="photo'+(a.portrait?' culture-poster':'')+'">'+img(a)+'<span class="number">'+String(i+1).padStart(2,'0')+'</span></div><div class="card-copy"><span class="senior-tag">'+esc(a.category)+' · '+minutes(a)+'</span><h3>'+esc(a.title)+'</h3><p>'+esc(a.lead.length>180?a.lead.slice(0,179).trimEnd()+'…':a.lead)+'</p><span class="card-link">לכתבה המלאה <b>↗</b></span></div></a>';
++const hero=a=>(a.image?'<div><a class="hero-media"'+href(a)+'>'+img(a,true)+'</a>'+(a.credit?'<small class="image-credit">'+esc(a.credit)+'</small>':'')+'</div>':'')+'<div><span class="kicker">הסיפור הראשי / '+esc(a.category)+'</span><h2><a'+href(a)+'>'+esc(a.title)+'</a></h2><p class="lead">'+deck(a)+'</p><p class="meta">'+[esc(a.author),esc(date(a)),minutes(a)].filter(Boolean).join(' · ')+'</p><a class="read-link"'+href(a)+'>להיכנס לסיפור <b>↗</b></a></div>';
++const card=a=>'<article class="article-card'+(a.image?'':' culture-text-card')+'" data-category="'+esc(a.key)+'">'+(a.image?'<a class="cover'+(a.portrait?' poster':'')+'"'+href(a)+'>'+img(a)+'</a>':'')+'<span class="kicker">'+esc(a.category)+'</span><h3><a'+href(a)+'>'+esc(a.title)+'</a></h3><p>'+deck(a)+'</p><div class="card-end"><span class="meta">'+minutes(a)+'</span><a'+href(a)+'>לכתבה המלאה ↗</a></div></article>';
++const railCard=(a,i)=>'<a class="card culture-home-card'+(a.image?'':' culture-text-card')+'"'+href(a)+'>'+(a.image?'<div class="photo'+(a.portrait?' culture-poster':'')+'">'+img(a)+'<span class="number">'+String(i+1).padStart(2,'0')+'</span></div>':'')+'<div class="card-copy"><span class="senior-tag">'+esc(a.category)+' · '+minutes(a)+'</span><h3>'+esc(a.title)+'</h3><p>'+esc(a.lead.length>180?a.lead.slice(0,179).trimEnd()+'…':a.lead)+'</p><span class="card-link">לכתבה המלאה <b>↗</b></span></div></a>';
+ const setHtml=markup=>({element(e){e.setInnerContent(markup,{html:true});}});
+ export async function injectCultureMagazine(env,request,response,archive){
+  const path=new URL(request.url).pathname,home=homePaths.has(path);
+@@ -81,10 +83,13 @@ export async function injectCultureMagazine(env,request,response,archive){
+    rew.on('#culture-cards',setHtml(cards.map(railCard).join('')));
+    rew.on('.culture-home .rail-total',setHtml(String(cards.length).padStart(2,'0')));
+   }else{
+-   rew.on('main .hero',setHtml(hero(articles[0])));
++   rew.on('main .hero',{element(e){
++    if(!articles[0].image)e.setAttribute('class','hero culture-text-hero');
++    e.setInnerContent(hero(articles[0]),{html:true});
++   }});
+    rew.on('main .article-grid[data-list]',setHtml(articles.map(card).join('')));
+    rew.on('#culture-count',setHtml(articles.length===1?'כתבה אחת':articles.length+' כתבות'));
+-   rew.on('meta[property="og:image"]',{element(e){e.setAttribute('content',new URL(articles[0].image,site).href);}});
++   rew.on('meta[property="og:image"]',{element(e){e.setAttribute('content',new URL(articles[0].image||'/tlvnet-logo-approved.png',site).href);}});
+   }
+   const headers=new Headers(response.headers);
+   headers.set('Cache-Control','no-store');headers.delete('content-length');headers.delete('etag');
+diff --git a/lib/desk-handoff.mjs b/lib/desk-handoff.mjs
+index b8c5874..bfd4f87 100644
+--- a/lib/desk-handoff.mjs
++++ b/lib/desk-handoff.mjs
+@@ -13,6 +13,13 @@ export async function ensureDesk(db){if(schemaCache.has(db))return schemaCache.g
+  db.prepare("CREATE TABLE IF NOT EXISTS desk_delivery_queue(desk_id INTEGER NOT NULL,version INTEGER NOT NULL,action TEXT NOT NULL,received_at INTEGER NOT NULL,attempts INTEGER NOT NULL DEFAULT 0,state TEXT NOT NULL,next_at INTEGER NOT NULL,lease_until INTEGER NOT NULL DEFAULT 0,last_error TEXT,updated_at INTEGER,PRIMARY KEY(desk_id,version))"),
+  db.prepare('CREATE INDEX IF NOT EXISTS desk_delivery_due ON desk_delivery_queue(state,next_at,lease_until)'),
+  db.prepare('CREATE TABLE IF NOT EXISTS desk_sync_state(id INTEGER PRIMARY KEY,lease_until INTEGER NOT NULL,next_at INTEGER NOT NULL,last_ok TEXT,last_error TEXT)')]);schemaCache.set(db,pending);try{await pending}catch(e){schemaCache.delete(db);throw e}}
++export function photoFollowupQuery(db){
++ return db.prepare(`SELECT r.desk_id,r.path,r.desk_version,p.updated_at,
++  json_extract(p.payload,'$.photoFollowup.reason') AS reason
++  FROM publications p JOIN desk_receipts r ON r.article_id=p.article_id
++  WHERE p.status='published' AND json_extract(p.payload,'$.photoFollowup.status')='pending_verified_photo'
++  ORDER BY p.updated_at DESC,p.article_id LIMIT 50`);
++}
+ export function validateRecord(item){
+  if(item?.contract!=='isnet-desk-handoff/v2'||item.siteId!=='tel-aviv'||!Number.isSafeInteger(item.deskId)||item.deskId<1||!Number.isSafeInteger(item.version)||item.version<1||!['publish','update','withdraw'].includes(item.action)||!new RegExp('^isnet-desk:'+item.deskId+':v'+item.version+':[a-f0-9]{16,64}$').test(item.liveMarker||''))throw Error('invalid_desk_record');
+  const path=canonicalPath(item.url);if(!item.url.startsWith('https://tlvnet.com/')||!item.title||typeof item.html!=='string'||item.html.length>500000||!['news','real-estate','economy-tech','community','consumer','sports','culture-news','bli-heshbon','night','city-inside','culture','future','stay'].includes(item.categorySlug))throw Error('invalid_desk_content');
+@@ -23,88 +30,72 @@ const mediaURL=value=>{
+  if(u.protocol!=='https:'||u.port||u.username||u.password||!['eu9mptn31foriwet.public.blob.vercel-storage.com','desk.israelnet.co.il','tlvnet.com'].includes(u.hostname))throw Error('image_origin_not_allowed');
+  return u;
+ };
+-// Reviewed 2026-12-14: exact bank originals 375/389 and Commons CC0 originals 590/592.
+-const reviewedImages={
+-  "375": [
+-    "https://eu9mptn31foriwet.public.blob.vercel-storage.com/u/mx92qz7v-0e804fc9/tlv-maccabi-bayern-away-20261124-aszMisTJwMFtQkJwiRJJg7Y7UAQrMA.jpg",
+-    "באדיבות מועדון מכבי תל אביב בכדורסל",
+-    "fa9daf11c85beaa0bf119dacb086bdf4221190e3ba14a042a1dbc105ac2ca7f7"
+-  ],
+-  "590": [
+-    "https://eu9mptn31foriwet.public.blob.vercel-storage.com/u/mxip89b8-ffd7cb57/Laptop_on_a_desk-8QtFRT9Gin4ZL9R5LRLD6oKl5fT8Gw.jpg",
+-    "Radek Grzybowski / Unsplash, CC0",
+-    "0ea082e426c36efaab6906e31f5216c15bb7e3262eaef182c8e2877058632175"
+-  ],
+-  "592": [
+-    "https://eu9mptn31foriwet.public.blob.vercel-storage.com/u/mxirgt3b-c44162d9/Carrot_cake-_Our_Chalet_-60680--sRb6Q77JpYWXf7purknIo3UoB6Aodc.jpg",
+-    "Cactus0625 / Wikimedia Commons, CC0",
+-    "c9523b5a9e745b0d01c3324f079bd7c8abad9d689a6c92e46676e750a586b9cd"
+-  ],
+-  "389": [
+-    "https://eu9mptn31foriwet.public.blob.vercel-storage.com/u/mx92rdh2-d9628fe5/tlv-deposit-azrieli-ayalon-night-Zahnt6Ebbe76Fsx3fH0Dj7SDWD54yp.jpg",
+-    "נתיבי איילון ומתחם עזריאלי, תל אביב · Depositphotos",
+-    "ed48d838729f294c35629b6602cae0f37f5ecf5a5d4b6799f3d2e889d789b754"
+-  ]
+-};
+-function authorizedMedia(p){
+- if(p?.credit&&p.rights){
+-  if(p.rightsStatus==='verified')return p;
+-  const review=reviewedImages[p.id];
+-  if(p.rightsStatus==='pending'&&review&&p.publicURL===review[0]&&p.credit===review[1]&&p.mimeType==='image/jpeg')return p;
+- }
++function authorizedMedia(media){
++ if(media?.rightsStatus==='verified'&&typeof media.credit==='string'&&media.credit.trim()&&typeof media.rights==='string'&&media.rights.trim())return media;
+  throw Error('image_rights_not_verified');
+ }
+-async function imageFor(env,item,p){authorizedMedia(p);
++async function photoAlreadyUsed(db,deskId,mediaId,id,contentHash){
++ const recent=await db.prepare(`SELECT 1 FROM (
++   SELECT payload FROM publications WHERE status='published' AND article_id!=?
++   ORDER BY published_at DESC LIMIT 30
++  ) AS recent JOIN json_each(recent.payload,'$.images') AS photo
++  WHERE json_extract(photo.value,'$.id')=?
++    OR json_extract(photo.value,'$.sourceMediaId')=?
++    OR (? IS NOT NULL AND json_extract(photo.value,'$.contentHash')=?) LIMIT 1`)
++  .bind('desk-'+deskId,id,String(mediaId),contentHash,contentHash).first();
++ return !!recent;
++}
++async function imageFor(env,item,p){
++ authorizedMedia(p);
++ if(['culture','culture-news'].includes(item.categorySlug)&&
++    (p.generated===true||/אילוסטרצי.{0,12}AI|generated.{0,12}AI|chatgpt/i.test(p.credit)))throw Error('culture_image_generated');
+  const u=mediaURL(p.publicURL||p.url);
+  const fingerprint=await hash('desk-media:'+p.id+':'+u.href),id=fingerprint.slice(0,8)+'-'+fingerprint.slice(8,12)+'-4'+fingerprint.slice(13,16)+'-a'+fingerprint.slice(17,20)+'-'+fingerprint.slice(20,32),key='editorial-media/'+id+'.jpg';
+  const existing=await env.DB.prepare('SELECT id FROM editorial_media WHERE id=?').bind(id).first();
+- if(!existing||!await env.BUCKET.head(key)){
+-  const r=await fetch(u.href,{redirect:'manual',signal:AbortSignal.timeout(12000)});if(!r.ok||!r.headers.get('content-type')?.includes('image/jpeg'))throw Error('image_download_failed');
+-  const length=Number(r.headers.get('content-length'));if(length>8388608)throw Error('image_too_large');const raw=await r.arrayBuffer();if(raw.byteLength>8388608)throw Error('image_too_large');if(p.rightsStatus==='pending'&&await hash(raw)!==reviewedImages[p.id][2])throw Error('image_review_hash_mismatch');
+-  // Reviewed Commons 592 has 5522 trailing bytes after the decoded JPEG end marker.
+-  const bytes=stripJpegMetadata(p.id===592&&await hash(raw)===reviewedImages[592][2]?raw.slice(0,-5522):raw);
+-  await env.BUCKET.put(key,bytes,{httpMetadata:{contentType:'image/jpeg'}});
++ const stored=existing?await env.BUCKET.head(key):null;
++ let contentHash=stored?.customMetadata?.contentHash??null;
++ if(await photoAlreadyUsed(env.DB,item.deskId,p.id,id,contentHash))throw Error('image_already_used_in_recent_article');
++ if(!stored){
++  const r=await fetch(u.href,{redirect:'manual',signal:AbortSignal.timeout(12000)});
++  if(!r.ok||!r.headers.get('content-type')?.includes('image/jpeg'))throw Error('image_download_failed');
++  const length=Number(r.headers.get('content-length'));if(length>8388608)throw Error('image_too_large');
++  const raw=await r.arrayBuffer();if(raw.byteLength>8388608)throw Error('image_too_large');
++  const bytes=stripJpegMetadata(raw);
++  contentHash=await hash(bytes);
++  if(await photoAlreadyUsed(env.DB,item.deskId,p.id,id,contentHash))throw Error('image_already_used_in_recent_article');
++  await env.BUCKET.put(key,bytes,{httpMetadata:{contentType:'image/jpeg'},customMetadata:{contentHash}});
+   await env.DB.prepare('INSERT INTO editorial_media(id,object_key,credit,permission,alt,created_by,created_at) VALUES(?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING').bind(id,key,p.credit,p.rights,p.alt||item.title,DESK_ACTOR,new Date().toISOString()).run();
+  }
+- return {id,url:'/media/'+id+'.jpg',alt:p.alt||item.title,credit:p.credit,caption:item.media.caption||'',archive:/ארכיון|archive/i.test(item.media.caption||''),generated:false};
++ return {id,url:'/media/'+id+'.jpg',sourceMediaId:String(p.id),contentHash,alt:p.alt||item.title,credit:p.credit,caption:item.media.caption||'',archive:/ארכיון|archive/i.test(item.media.caption||''),generated:false};
+ }
+-// Local, rights-reviewed illustrations, available even when external media is offline.
+-const alternatives=[
+- [/כדורסל|יורוליג/, ["basketball-ball-2026", "/photo-bank/assets/basketball-ball-2026.jpg", "כדור כדורסל Wilson — צילום להמחשה, 2026", "צילום: User:Zafer · CC BY-SA 4.0 · הקטנה ודחיסת JPEG, ללא חיתוך נוסף", false]],
+- [/כדורגל|בלומפילד/, ["football-ball-ai-2026", "/photo-bank/assets/football-ball-ai-2026.jpg", "כדורגל על כר דשא — אילוסטרציית AI", "אילוסטרציה: TLVNET באמצעות AI", true]],
+- [/משטר|מעצר|נעצר|שוד|דקירה/, ["police-patrol-tlv-2026", "/photo-bank/assets/police-patrol-tlv-2026.jpg", "ניידת משטרה בתל אביב", "צילום: MoserB · CC0 1.0 · הוקטן ונדחס ל־JPG", false]],
+- [/רכבת/, ["deposit-israel-rail-ayalon", "/photo-bank/assets/deposit-israel-rail-ayalon.jpg", "רכבת ישראל לצד נתיבי איילון", "מסילת איילון ונתיבי איילון, תל אביב · Depositphotos", false]],
+- [/איילון/, ["deposit-azrieli-ayalon-night", "/photo-bank/assets/deposit-azrieli-ayalon-night.jpg", "נתיבי איילון ומגדלי עזריאלי בלילה", "נתיבי איילון ומתחם עזריאלי, תל אביב · Depositphotos", false]],
+- [/עיריי|כיכר רבין/, ["deposit-rabin-square", "/photo-bank/assets/deposit-rabin-square.jpg", "כיכר רבין ובניין עיריית תל אביב", "כיכר רבין ובניין העירייה, תל אביב · Depositphotos", false]],
+- [/תרבות|תיאטרון|הבימה|culture/, ["deposit-habima-square-panorama", "/photo-bank/assets/deposit-habima-square-panorama.jpg", "כיכר הבימה והיכל התרבות", "כיכר הבימה, תל אביב · Depositphotos", false]],
+- [/מסעד|בתי קפה/, ["deposit-tlv-port-restaurants", "/photo-bank/assets/deposit-tlv-port-restaurants.jpg", "מסעדות ודק בנמל תל אביב", "נמל תל אביב, אזור המסעדות מול הים · Depositphotos", false]],
+- [/מלונ|חוף|רחצה|stay/, ["deposit-tlv-south-beach-day", "/photo-bank/assets/deposit-tlv-south-beach-day.jpg", "קו החוף הדרומי של תל אביב ביום", "קו החוף הדרומי והמלונות, תל אביב · Depositphotos", false]],
+- [/נדל|דירות|real-estate|economy/, ["deposit-toha-sunset", "/photo-bank/assets/deposit-toha-sunset.jpg", "מגדל ToHa ואזור יגאל אלון בשקיעה", "מגדל ToHa ואזור יגאל אלון, תל אביב · Depositphotos", false]],
+- [/יפו/, ["deposit-jaffa-flea-market-street", "/photo-bank/assets/deposit-jaffa-flea-market-street.jpg", "חנויות ושטיחים בשוק הפשפשים", "שוק הפשפשים, יפו · Depositphotos", false]],
+- [/./, ["deposit-tlv-south-coast-evening", "/photo-bank/assets/deposit-tlv-south-coast-evening.jpg", "קו החוף הדרומי של תל אביב בשעת ערב", "קו החוף הדרומי, תל אביב · Depositphotos", false]],
+-];
+ async function mediaFor(env,item){
+- try{return await originalMedia(env,item);}
+- catch(error){
+-  const context=item.title+' '+(item.summary||'')+' '+item.categorySlug;
+-  const [bankId,url,alt,credit,generated]=alternatives.find(([pattern])=>pattern.test(context))[1];
+-  const caption=generated?'אילוסטרציה באמצעות AI':'צילום להמחשה בלבד';
+-  console.warn('desk_photo_replaced',{deskId:item.deskId,bankId,reason:error?.message?.slice(0,90)});
+-  return {image:{bankId,url,alt:alt+' ('+caption+')',credit,caption,archive:!generated,generated},video:null,embed:null};
+- }
+-}
+-async function originalMedia(env,item){
+- const primary=authorizedMedia(item.media?.primary);
++ let primary;
++ try{primary=authorizedMedia(item.media?.primary);}catch(error){return missingPhoto(item,error);}
+  const isVideo=/^video\/(?:mp4|webm)$/i.test(primary.mimeType||'');
+- const image=await imageFor(env,item,isVideo?item.media.poster:primary);
+- const video=isVideo?{url:mediaURL(primary.publicURL||primary.url).href,type:primary.mimeType,credit:primary.credit,poster:image.url}:null;
++ let video=null;
++ if(isVideo){
++  try{video={url:mediaURL(primary.publicURL||primary.url).href,type:primary.mimeType,credit:primary.credit};}
++  catch(error){return missingPhoto(item,error);}
++ }
+  const embed=item.media?.embed;
+- return {image,video,embed:typeof embed==='string'?embed:embed?.url||embed?.src};
++ const embedURL=typeof embed==='string'?embed:embed?.url||embed?.src;
++ try{
++  const image=await imageFor(env,item,isVideo?item.media.poster:primary);
++  return {image,video:video?{...video,poster:image.url}:null,embed:embedURL,photoFollowup:null};
++ }catch(error){return {...missingPhoto(item,error),video,embed:embedURL};}
++}
++const expectedPhotoErrors=new Set([
++ 'image_rights_not_verified','image_origin_not_allowed','image_already_used_in_recent_article',
++ 'image_download_failed','image_too_large','culture_image_generated',
++]);
++function missingPhoto(item,error){
++ const reason=expectedPhotoErrors.has(error?.message)?error.message:'image_unavailable';
++ const photoFollowup={status:'pending_verified_photo',reason,deskId:item.deskId,deskVersion:item.version};
++ console.warn('desk_photo_followup',photoFollowup);
++ return {image:null,video:null,embed:null,photoFollowup};
+ }
+ function metadata(item,image){
+- let candidate;
+- try{if(!image.bankId)candidate=mediaURL(item.seo?.og?.image).href}catch{}
+- return {title:clean(item.seo?.og?.title||item.seo?.title||item.title),description:clean(item.seo?.og?.description||item.seo?.description||item.summary),image:candidate||'https://tlvnet.com'+image.url};
++ return {title:clean(item.seo?.og?.title||item.seo?.title||item.title),description:clean(item.seo?.og?.description||item.seo?.description||item.summary),image:image?'https://tlvnet.com'+image.url:null};
+ }
+ export async function importDeskRecord(env,item,ownerId){
+  const path=validateRecord(item),id='desk-'+item.deskId;await ensureDesk(env.DB);
+@@ -126,9 +117,9 @@ export async function importDeskRecord(env,item,ownerId){
+   if(!receipt||!previous)throw Error('withdraw_target_missing');
+   await env.DB.batch([env.DB.prepare("UPDATE publications SET status='withdrawn',version=version+1,updated_at=?,updated_by=? WHERE article_id=? AND version=?").bind(now,DESK_ACTOR,id,previous.version),env.DB.prepare("UPDATE desk_receipts SET desk_version=?,marker=?,publication_version=?,updated_at=? WHERE desk_id=? AND EXISTS(SELECT 1 FROM publications WHERE article_id=? AND version=? AND status='withdrawn')").bind(item.version,item.liveMarker,pv,now,item.deskId,id,pv)]);
+  }else{
+-  const {image,video,embed}=await mediaFor(env,item),bodyHtml=safeBody(clean(item.html)),body=decode(bodyHtml.replace(/<[^>]+>/g,' '));
+-  const a={id,title:clean(item.title),kicker:clean(item.kicker),summary:clean(item.summary),subtitle:clean(item.subtitle||item.summary),body,bodyHtml,author:item.writer?.name||item.authorName||'מערכת TLVNET',category:item.writer?.column?.name||item.categorySlug,publicationSection:item.categorySlug,publicationListed:true,source:item.sources?.join('\n')||'דיווח מקורי של מערכת ISNET',tags:(item.tags||[]).join(', '),seoTitle:clean(item.seo?.title||item.title),seoDescription:clean(item.seo?.description||item.summary),shareMetadata:metadata(item,image),shortURL:item.shortURL==='https://tlvnet.com/s/'+item.deskId?item.shortURL:'https://tlvnet.com/s/'+item.deskId,deskVideo:video,youtube:embed,images:[{...(image.bankId?{bankId:image.bankId}:{uploadId:image.id}),alt:image.alt,caption:image.caption}],videos:[],ready:true,workflowStatus:'published',originPath:new URL(item.url).pathname,desk:{id:item.deskId,version:item.version,liveMarker:item.liveMarker,idempotencyKey:item.idempotencyKey},sponsored:item.sponsored===true,sponsor:item.sponsor||'',breaking:item.breaking===true,writer:item.writer||null};
+-  const snapshot={...publicSnapshot(a,[image]),originPath:a.originPath,sourceOverlay:true,desk:a.desk,breaking:a.breaking,writer:a.writer,kicker:a.kicker,summary:a.summary,tags:item.tags||[],shareMetadata:a.shareMetadata,shortURL:a.shortURL,deskVideo:a.deskVideo};
++  const {image,video,embed,photoFollowup}=await mediaFor(env,item),bodyHtml=safeBody(clean(item.html)),body=decode(bodyHtml.replace(/<[^>]+>/g,' '));
++  const a={id,title:clean(item.title),kicker:clean(item.kicker),summary:clean(item.summary),subtitle:clean(item.subtitle||item.summary),body,bodyHtml,author:item.writer?.name||item.authorName||'מערכת TLVNET',category:item.writer?.column?.name||item.categorySlug,publicationSection:item.categorySlug,publicationListed:true,source:item.sources?.join('\n')||'דיווח מקורי של מערכת ISNET',tags:(item.tags||[]).join(', '),seoTitle:clean(item.seo?.title||item.title),seoDescription:clean(item.seo?.description||item.summary),shareMetadata:metadata(item,image),shortURL:item.shortURL==='https://tlvnet.com/s/'+item.deskId?item.shortURL:'https://tlvnet.com/s/'+item.deskId,deskVideo:video,youtube:embed,images:image?[{uploadId:image.id,alt:image.alt,caption:image.caption}]:[],photoFollowup,videos:[],ready:true,workflowStatus:'published',originPath:new URL(item.url).pathname,desk:{id:item.deskId,version:item.version,liveMarker:item.liveMarker,idempotencyKey:item.idempotencyKey},sponsored:item.sponsored===true,sponsor:item.sponsor||'',breaking:item.breaking===true,writer:item.writer||null};
++  const snapshot={...publicSnapshot(a,image?[image]:[]),photoFollowup,originPath:a.originPath,sourceOverlay:true,desk:a.desk,breaking:a.breaking,writer:a.writer,kicker:a.kicker,summary:a.summary,tags:item.tags||[],shareMetadata:a.shareMetadata,shortURL:a.shortURL,deskVideo:a.deskVideo};
+   await reserveIdentity(env.DB,id,item.url,item.deskId,snapshot);
+   const payload=JSON.stringify(a),live=JSON.stringify(snapshot);
+   await env.BUCKET.put('publication-checkpoints/'+id+'/'+crypto.randomUUID()+'.json',JSON.stringify({format:1,at:now,actor:DESK_ACTOR,draft,previous,next:snapshot}),{httpMetadata:{contentType:'application/json'}});
+diff --git a/lib/editorial-content.mjs b/lib/editorial-content.mjs
+index ca91ae6..d62bea9 100644
+--- a/lib/editorial-content.mjs
++++ b/lib/editorial-content.mjs
+@@ -30,4 +30,4 @@ export function publicSnapshot(a,images){
+  const sportsCategory=section==='sports'?sportsTopic({...a,tags}):null;
+  return {...(tags.length?{tags}:{}),...(sportsCategory?{sportsCategory}:{}),...(a.desk?{desk:a.desk,originPath:a.originPath,sourceOverlay:true,writer:a.writer||null,breaking:a.breaking===true}:{}),sponsored:a.sponsored===true,sponsor:a.sponsored===true?String(a.sponsor).slice(0,200):'',id:a.id,title:a.title.trim(),subtitle:String(a.subtitle||'').slice(0,1000),author:String(a.author||'מערכת TLVNET').slice(0,150),section,youtube:youtubeID(a.youtube),bodyHtml:a.sponsored===true?safeBody(a.bodyHtml,a.body).replaceAll('rel="noopener noreferrer"','rel="sponsored nofollow noopener noreferrer"'):safeBody(a.bodyHtml,a.body),images,seoTitle:String(a.seoTitle||a.title).slice(0,160),seoDescription:String(a.seoDescription||a.subtitle||a.body.slice(0,160)).slice(0,300),noindex:a.noindex===true,listed:a.publicationListed!==false};
+ }
+-export function card(p){const a=typeof p.payload==='string'?JSON.parse(p.payload):p.payload;const topic=a.section==='sports'?sportsTopic(a):null;const im=deskPhotoVariant(a.images?.[0])||{url:'/photo-bank/assets/dizengoff-square-2024.jpg',alt:'כיכר דיזנגוף בתל אביב, צילום להמחשה',credit:'אילוסטרציה · Roded Shlomo Pikiwiki Israel · CC BY 2.5'};return '<a class="brief-item editorial-card" data-publication="'+esc(a.id)+'" data-published-at="'+esc(p.published_at)+'" href="'+esc(a.originPath||'/articles/'+a.id)+'">'+(im?'<span class="brief-photo"><img src="'+esc(im.url)+'" alt="'+esc(im.alt)+'" loading="lazy"></span>':'')+'<span class="brief-meta">'+(a.sponsored?'תוכן מקודם · '+esc(a.sponsor)+' · ':'')+esc(sportsTopics[topic]||sections[a.section])+' · '+esc(new Date(p.published_at).toLocaleDateString('he-IL',{timeZone:'Asia/Jerusalem'}))+'</span><h3>'+esc(a.title)+'</h3><p>'+esc(a.subtitle)+'</p><span class="brief-read-more">קרא עוד ←</span></a>'}
++export function card(p){const a=typeof p.payload==='string'?JSON.parse(p.payload):p.payload;const topic=a.section==='sports'?sportsTopic(a):null;const im=deskPhotoVariant(a.images?.[0]);return '<a class="brief-item editorial-card'+(im?'':' editorial-text-card')+'" data-publication="'+esc(a.id)+'" data-published-at="'+esc(p.published_at)+'" href="'+esc(a.originPath||'/articles/'+a.id)+'">'+(im?'<span class="brief-photo"><img src="'+esc(im.url)+'" alt="'+esc(im.alt)+'" loading="lazy"></span>':'')+'<span class="brief-meta">'+(a.sponsored?'תוכן מקודם · '+esc(a.sponsor)+' · ':'')+esc(sportsTopics[topic]||sections[a.section])+' · '+esc(new Date(p.published_at).toLocaleDateString('he-IL',{timeZone:'Asia/Jerusalem'}))+'</span><h3>'+esc(a.title)+'</h3><p>'+esc(a.subtitle)+'</p><span class="brief-read-more">קרא עוד ←</span></a>'}
+diff --git a/lib/editorial-public.mjs b/lib/editorial-public.mjs
+index e0abc00..c5a4eaf 100644
+--- a/lib/editorial-public.mjs
++++ b/lib/editorial-public.mjs
+@@ -36,9 +36,9 @@ export async function storyResponse(env,r,id){if(!['GET','HEAD'].includes(r.meth
+  const deskId=Number.isSafeInteger(a.desk?.id)&&a.desk.id>0?a.desk.id:null;
+  const assignedShort=deskId?'https://tlvnet.com/s/'+deskId:null;
+  const shareURL=assignedShort?(a.shortURL===assignedShort?a.shortURL:assignedShort):url;
+- const hero=a.deskVideo?'<figure class="reader-hero"><video class="reader-video" controls preload="metadata" poster="'+esc(a.deskVideo.poster)+'"><source src="'+esc(a.deskVideo.url)+'" type="'+esc(a.deskVideo.type)+'"></video><figcaption>'+esc(a.deskVideo.credit)+'</figcaption></figure>':a.images.slice(0,1).map(i=>'<figure class="reader-hero"><img src="'+esc(i.url)+'" alt="'+esc(i.alt)+'" fetchpriority="high">'+photoCreditMarkup(i,{showCaption:i.showCaption===true})+'</figure>').join('');
++ const hero=a.deskVideo?'<figure class="reader-hero"><video class="reader-video" controls preload="metadata" '+(a.deskVideo.poster?'poster="'+esc(a.deskVideo.poster)+'"':'')+'><source src="'+esc(a.deskVideo.url)+'" type="'+esc(a.deskVideo.type)+'"></video><figcaption>'+esc(a.deskVideo.credit)+'</figcaption></figure>':a.images.slice(0,1).map(i=>'<figure class="reader-hero"><img src="'+esc(i.url)+'" alt="'+esc(i.alt)+'" fetchpriority="high">'+photoCreditMarkup(i,{showCaption:i.showCaption===true})+'</figure>').join('');
+ 
+- let html='<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">'+(a.desk?'<meta name="isnet-desk" content="'+esc(a.desk.liveMarker)+'"><meta name="tlvnet-share-url" content="'+esc(shareURL)+'">':'')+'<meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(a.seoDescription)+'"><meta name="robots" content="'+robots+'"><link rel="canonical" href="'+url+'"><meta property="og:type" content="article"><meta property="og:locale" content="he_IL"><meta property="og:title" content="'+esc(ogTitle)+'"><meta property="og:description" content="'+esc(ogDescription)+'"><meta property="og:url" content="'+url+'"><meta property="og:image" content="'+esc(ogImage)+'"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="/editorial-public.css"><link rel="stylesheet" href="/ads.css"><script src="/ads-runtime.js" defer></script><script type="application/ld+json">'+ld+'</script></head><body class="editorial-reader '+(night?'is-night':'')+'"><header class="reader-masthead"><a href="/" aria-label="TLVNET — דף הבית"><img src="/tlvnet-logo-approved.png" alt="TLVNET — המקומון של תל אביב"></a><nav><a href="/home?mode=day">תל אביב ביום</a><a href="/night/">תל אביב בלילה</a><a href="'+sectionURL+'">'+esc(sections[a.section])+'</a></nav></header><main><article'+(deskId?' data-desk-article-id="'+deskId+'"':'')+'><a class="reader-kicker" href="'+storySectionURL+'">'+esc(sport?storySectionName:(a.kicker||storySectionName))+'</a>'+(a.sponsored?'<p class="reader-sponsored">תוכן מקודם · בשיתוף '+esc(a.sponsor)+'</p>':'')+'<h1>'+esc(a.title)+'</h1><p class="reader-deck">'+esc(a.subtitle)+'</p>'+(a.summary&&a.summary!==a.subtitle?'<p class="reader-summary">'+esc(a.summary)+'</p>':'')+'<div class="reader-meta">'+esc(byline)+' · '+esc(new Date(publishedAt).toLocaleString('he-IL',{timeZone:'Asia/Jerusalem',dateStyle:'short',timeStyle:'short',hourCycle:'h23'}))+'</div><div class="reader-share"><a href="https://wa.me/?text='+encodeURIComponent(a.title+'\n'+shareURL)+'" target="_blank" rel="noopener noreferrer">שיתוף ב־WhatsApp</a><button type="button" data-reader-share data-reader-share-url="'+esc(shareURL)+'">שיתוף הכתבה</button><span role="status" id="reader-share-status"></span></div>'+hero+'<div class="reader-body">'+deskStoryBody(a)+'</div>'+deskStoryGallery(a)+(a.tags?.length?'<ul class="reader-tags">'+a.tags.map(tag=>'<li>'+esc(tag)+'</li>').join('')+'</ul>':'')+(a.youtube?'<iframe class="reader-video" title="סרטון הכתבה" src="https://www.youtube-nocookie.com/embed/'+esc(a.youtube)+'" allowfullscreen loading="lazy"></iframe>':'')+a.images.slice(1).map(i=>'<figure><img loading="lazy" src="'+esc(i.url)+'" alt="'+esc(i.alt)+'">'+photoCreditMarkup(i,{showCaption:i.showCaption===true})+'</figure>').join('')+'<footer class="reader-end"><a href="'+storySectionURL+'">לעוד כתבות ב'+esc(storySectionName)+' ←</a><a href="/">לדף הבית ←</a></footer></article></main><script src="/editorial-reading.js" defer></script></body></html>';
++ let html='<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8">'+(a.desk?'<meta name="isnet-desk" content="'+esc(a.desk.liveMarker)+'"><meta name="tlvnet-share-url" content="'+esc(shareURL)+'">':'')+'<meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(a.seoDescription)+'"><meta name="robots" content="'+robots+'"><link rel="canonical" href="'+url+'"><meta property="og:type" content="article"><meta property="og:locale" content="he_IL"><meta property="og:title" content="'+esc(ogTitle)+'"><meta property="og:description" content="'+esc(ogDescription)+'"><meta property="og:url" content="'+url+'"><meta property="og:image" content="'+esc(ogImage)+'"><meta name="twitter:card" content="'+(a.images.length?'summary_large_image':'summary')+'"><link rel="stylesheet" href="/editorial-public.css"><link rel="stylesheet" href="/ads.css"><script src="/ads-runtime.js" defer></script><script type="application/ld+json">'+ld+'</script></head><body class="editorial-reader '+(night?'is-night':'')+'"><header class="reader-masthead"><a href="/" aria-label="TLVNET — דף הבית"><img src="/tlvnet-logo-approved.png" alt="TLVNET — המקומון של תל אביב"></a><nav><a href="/home?mode=day">תל אביב ביום</a><a href="/night/">תל אביב בלילה</a><a href="'+sectionURL+'">'+esc(sections[a.section])+'</a></nav></header><main><article'+(deskId?' data-desk-article-id="'+deskId+'"':'')+'><a class="reader-kicker" href="'+storySectionURL+'">'+esc(sport?storySectionName:(a.kicker||storySectionName))+'</a>'+(a.sponsored?'<p class="reader-sponsored">תוכן מקודם · בשיתוף '+esc(a.sponsor)+'</p>':'')+'<h1>'+esc(a.title)+'</h1><p class="reader-deck">'+esc(a.subtitle)+'</p>'+(a.summary&&a.summary!==a.subtitle?'<p class="reader-summary">'+esc(a.summary)+'</p>':'')+'<div class="reader-meta">'+esc(byline)+' · '+esc(new Date(publishedAt).toLocaleString('he-IL',{timeZone:'Asia/Jerusalem',dateStyle:'short',timeStyle:'short',hourCycle:'h23'}))+'</div><div class="reader-share"><a href="https://wa.me/?text='+encodeURIComponent(a.title+'\n'+shareURL)+'" target="_blank" rel="noopener noreferrer">שיתוף ב־WhatsApp</a><button type="button" data-reader-share data-reader-share-url="'+esc(shareURL)+'">שיתוף הכתבה</button><span role="status" id="reader-share-status"></span></div>'+hero+'<div class="reader-body">'+deskStoryBody(a)+'</div>'+deskStoryGallery(a)+(a.tags?.length?'<ul class="reader-tags">'+a.tags.map(tag=>'<li>'+esc(tag)+'</li>').join('')+'</ul>':'')+(a.youtube?'<iframe class="reader-video" title="סרטון הכתבה" src="https://www.youtube-nocookie.com/embed/'+esc(a.youtube)+'" allowfullscreen loading="lazy"></iframe>':'')+a.images.slice(1).map(i=>'<figure><img loading="lazy" src="'+esc(i.url)+'" alt="'+esc(i.alt)+'">'+photoCreditMarkup(i,{showCaption:i.showCaption===true})+'</figure>').join('')+'<footer class="reader-end"><a href="'+storySectionURL+'">לעוד כתבות ב'+esc(storySectionName)+' ←</a><a href="/">לדף הבית ←</a></footer></article></main><script src="/editorial-reading.js" defer></script></body></html>';
+  html=html.replace('</body>',mobileDock+'</body>').replace('</head>','<link rel="stylesheet" href="/mobile-dock.css?v=20261111-2"></head>');
+  html=html.replace(/<header class="reader-masthead">[\s\S]*?<\/header>/,night?headerNight:headerDay).replace('<body class="editorial-reader ', '<body class="tlv-unified '+(night?'tlv-night-theme ':'tlv-day-theme ')+'editorial-reader ').replace('</head>','<link rel="stylesheet" href="/site-polish.css?v=20261110-1"><script src="/site-shell.js" defer></script></head>');
+  return new Response(r.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','X-Robots-Tag':robots}});
+@@ -125,7 +125,7 @@ export async function injectPublications(env,r,response,placements={},staticNews
+   else present.add(selector);
+  }});
+  if(['/','/home','/home.html','/index.html'].includes(path)){
+- rewriter.on('script[src="/editorial-live.js"],script[src^="/editorial-live.js?"]',{element(e){e.setAttribute('src','/editorial-live.js?v=20261213-12');}});
++ rewriter.on('script[src="/editorial-live.js"],script[src^="/editorial-live.js?"]',{element(e){e.setAttribute('src','/editorial-live.js?v=20261221-1');}});
+  for(const section of Object.keys(sections).filter(s=>s!=='night'))registerHomepageRail(rewriter,section,rows);
+   }else{
+  const sectionRows=rows.filter(p=>JSON.parse(p.payload).section===section);
+diff --git a/public/culture/culture.css b/public/culture/culture.css
+index 3eb4dcc..538a50e 100644
+--- a/public/culture/culture.css
++++ b/public/culture/culture.css
+@@ -1,3 +1,6 @@
+ @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&display=swap');
+ :root{--paper:#f5f2ec;--ink:#222126;--red:#ae3045;--muted:#6a6567;--line:#d5ceca;--navy:#072538}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:120px}body{margin:0;background:var(--paper);color:var(--ink);font-family:Heebo,Arial,sans-serif}a{color:inherit;text-decoration:none}button,input{font:inherit}button{cursor:pointer}img{max-width:100%}.topbar{position:sticky;top:0;background:var(--navy);color:#fff;z-index:20;border-bottom:1px solid #ffffff25}.topinner{max-width:1320px;margin:auto;min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:10px 28px}.logo{position:relative;display:block;overflow:hidden;width:127px;aspect-ratio:1000/525;flex-shrink:0}.logo img{position:absolute;width:167.2%;max-width:none;left:-35%;top:-28.57%}.toplinks{display:flex;gap:25px;font-size:13px;font-weight:600}.culture-small{font-size:25px;font-weight:900;letter-spacing:-1px}.culture-small span{color:#ff858e}.wrap{max-width:1320px;margin:auto;padding:0 28px}.masthead{border-bottom:2px solid var(--ink);padding:38px 0 23px;display:flex;align-items:end;justify-content:space-between;gap:25px}.masthead h1{font-size:clamp(54px,8vw,100px);letter-spacing:-5px;line-height:1;margin:0;font-weight:900}.masthead h1 span{color:var(--red)}.edition{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;margin:14px 0 0}.masthead>p{font-size:17px;line-height:1.8;margin:0 0 2px;max-width:320px}.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}.filters a{padding:9px 18px;border:1px solid var(--line);border-radius:30px;font-size:14px;font-weight:600}.filters a:hover,.filters a.active{background:var(--ink);color:white;border-color:var(--ink)}.search{margin-right:auto;position:relative}.search input{width:230px;background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:10px 25px 10px 0;font-size:14px}.search span{position:absolute;right:0;top:10px}.hero{display:grid;grid-template-columns:1.1fr 1fr;padding:32px 0 38px;border-bottom:1px solid var(--line);gap:36px;align-items:center}.hero-media{display:block;position:relative;aspect-ratio:1.15;background:#161925;overflow:hidden}.hero-media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.hero-media:hover img{transform:scale(1.03)}.image-credit{display:block;font-size:10px;line-height:1.6;color:var(--muted);margin:7px 0 0}.kicker{font-size:12px;color:var(--red);font-weight:800;letter-spacing:.5px}.hero h2{font-size:clamp(28px,3.2vw,44px);line-height:1.3;letter-spacing:-1.5px;margin:16px 0;font-weight:900}.hero h2 a:hover{color:var(--red)}.hero .lead{font-size:17px;line-height:1.85;margin:0 0 20px;color:#555055}.read-link{font-size:14px;font-weight:700;display:inline-flex;gap:35px;align-items:center;border-bottom:2px solid var(--red);padding:8px 0}.read-link b{font-size:25px;color:var(--red)}.meta{font-size:11px;color:var(--muted);line-height:1.8}.section-label{display:flex;justify-content:space-between;align-items:center;margin:33px 0 20px}.section-label h2{font-size:26px;margin:0;letter-spacing:-.8px}.section-label span{font-size:12px;color:var(--muted)}.article-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 26px;margin-bottom:50px}.article-card{border-bottom:1px solid var(--line);padding-bottom:23px}.article-card .cover{display:block;aspect-ratio:1.55;overflow:hidden;background:#dad4d0;margin-bottom:17px}.cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.cover:hover img{transform:scale(1.04)}.article-card h3{font-size:23px;line-height:1.42;margin:9px 0 12px;letter-spacing:-.6px}.article-card h3 a:hover{color:var(--red)}.article-card p{font-size:14px;line-height:1.9;color:#615b5c;margin:0 0 17px}.article-card .card-end{display:flex;align-items:center;justify-content:space-between}.article-card .card-end a{font-weight:700;font-size:13px;color:var(--red)}.no-results{padding:50px 0;font-size:20px}.site-footer{background:var(--navy);color:white;margin-top:55px;padding:38px 28px}.footer-inner{max-width:1264px;margin:auto;display:flex;align-items:center;gap:28px;flex-wrap:wrap}.footer-inner p{font-size:13px;color:#c9d1d6}.footer-inner a:last-child{margin-right:auto;font-size:13px}.breadcrumbs{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:12px;padding:30px 0 20px}.article-head{max-width:1000px;margin:0 auto;padding:12px 0 30px}.article-head h1{font-size:clamp(34px,4.5vw,60px);line-height:1.25;letter-spacing:-1.8px;margin:17px 0 23px;font-weight:900}.article-head .standfirst{font-size:21px;line-height:1.8;color:#5c5457;margin:0 0 26px}.byline{display:flex;align-items:center;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;font-size:12px}.byline strong{font-size:13px}.share{margin-right:auto;display:flex;gap:8px}.share a,.share button{background:white;border:1px solid var(--line);padding:9px 14px;border-radius:25px;font-size:12px;color:var(--ink)}.share .wa{border-color:#b7cbbf;color:#176d4e}.article-hero{max-width:1100px;margin:0 auto 40px}.article-hero img{width:100%;max-height:620px;object-fit:contain;background:#e9e3df;display:block}.article-hero figcaption{font-size:11px;color:var(--muted);margin-top:8px}.reading-layout{display:grid;grid-template-columns:minmax(0,760px) 220px;gap:70px;max-width:1050px;margin:0 auto 50px;align-items:start}.story{font-size:19px;line-height:1.95;overflow-wrap:break-word}.story p{margin:0 0 25px}.story h2,.story h3{font-size:28px;line-height:1.45;letter-spacing:-.7px;margin:44px 0 18px;font-weight:800}.story a{color:var(--red);text-decoration:underline;text-underline-offset:4px}.story img{display:block;max-height:650px;width:auto;max-width:100%;margin:25px auto}.story figure{margin:25px 0}.story figcaption{font-size:12px;color:var(--muted)}.story iframe{display:block;width:100%;height:auto;aspect-ratio:16/9;border:0;margin:25px 0}.story blockquote{border-right:4px solid var(--red);padding:8px 24px;margin:30px 0;font-size:23px;color:#6b3342}.story table{font-size:14px;line-height:1.7;border-collapse:collapse;width:100%;display:block;overflow:auto}.story td,.story th{padding:12px;border:1px solid var(--line)}.story hr{border:0;border-top:1px solid var(--line);margin:32px 0}.reading-aside{position:sticky;top:115px;font-size:13px;border-top:3px solid var(--red);padding-top:16px}.reading-aside summary{font-size:15px;font-weight:800;cursor:pointer}.reading-aside ol{padding:0 18px 0 0;margin:14px 0 22px}.reading-aside li{padding:7px 0;line-height:1.7;color:#6a6063}.reading-aside a:hover{color:var(--red)}.origin-note{font-size:12px;line-height:1.8;color:var(--muted);border-top:1px solid var(--line);padding-top:18px}.origin-note a{text-decoration:underline}.reading-progress{position:absolute;bottom:-2px;height:3px;right:0;background:#ff7a86;width:0}.back-to-culture{display:inline-block;border-bottom:2px solid var(--red);font-size:15px;font-weight:700;padding:8px 0;margin-top:12px}.related{border-top:2px solid var(--ink);padding-top:25px}.related h2{font-size:29px;margin:0 0 25px}.article-grid .article-card[hidden],.hero[hidden]{display:none}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:4px}@media(max-width:900px){.filters{gap:7px}.filters a{padding:8px 13px}.search{width:100%;margin:4px 0 0}.search input{width:100%}.hero{gap:24px;grid-template-columns:1fr 1fr}.hero h2{font-size:31px}.article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.reading-layout{grid-template-columns:1fr;gap:20px}.reading-aside{position:static;grid-row:1;padding:14px;border:1px solid var(--line);border-top:3px solid var(--red)}.reading-aside details:not([open])~.origin-note{margin-top:12px}.article-head h1{font-size:43px}}@media(max-width:600px){html{scroll-padding-top:90px}.topinner{padding:9px 18px;min-height:70px;gap:15px}.logo{width:102px}.culture-small{font-size:22px}.toplinks{font-size:11px;gap:13px}.toplinks .guide-nav{display:none}.wrap{padding:0 19px}.masthead{padding:28px 0 20px;display:block}.masthead h1{font-size:66px;letter-spacing:-4px}.edition{font-size:9px;letter-spacing:1px}.masthead>p{font-size:14px;line-height:1.7;margin-top:16px;max-width:none}.filters{gap:6px;padding:15px 0}.filters a{font-size:11px;padding:8px 12px}.hero{display:flex;flex-direction:column;gap:20px;padding:23px 0 28px}.hero>div{width:100%}.hero-media{aspect-ratio:1.4}.hero h2{font-size:32px;letter-spacing:-1px;margin:12px 0}.hero .lead{font-size:16px;line-height:1.8}.hero .image-credit{font-size:9px}.article-grid{grid-template-columns:1fr;gap:27px}.article-card h3{font-size:25px}.article-card p{font-size:15px}.article-card .cover{aspect-ratio:1.55}.section-label{margin-top:28px}.section-label h2{font-size:23px}.article-head{padding:6px 0 20px}.breadcrumbs{font-size:11px;padding:22px 0 17px}.article-head h1{font-size:34px;letter-spacing:-1px;line-height:1.33;margin:13px 0 20px}.article-head .standfirst{font-size:18px;line-height:1.8}.byline{gap:9px 18px}.share{width:100%;margin:5px 0 0}.share a,.share button{padding:10px 15px}.article-hero{margin:0 -19px 27px}.article-hero figcaption{margin:8px 19px}.story{font-size:18px;line-height:1.95}.story h2,.story h3{font-size:25px;margin-top:33px}.reading-layout{margin-bottom:28px}.reading-aside{font-size:12px}.reading-aside details[open] ol{columns:1}.site-footer{padding:28px 19px;margin-top:35px}.footer-inner{gap:13px}.footer-inner a:last-child{margin:0}.footer-inner p{width:100%;margin:0}.related h2{font-size:26px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+ .cover.poster img{object-fit:contain}.cover.poster{background:#e7dfd9}
++
++.hero.culture-text-hero{grid-template-columns:minmax(0,1fr);padding-block:clamp(2rem,5vw,4rem)}
++.article-card.culture-text-card{border-block-start:3px solid var(--red);padding-block-start:1.25rem}
+diff --git a/public/editorial-live.js b/public/editorial-live.js
+index ca422f4..94e94ad 100644
+--- a/public/editorial-live.js
++++ b/public/editorial-live.js
+@@ -1,6 +1,6 @@
+ /* Fallback for statically served section pages; server-rendered cards are deduplicated. */
+ (async()=>{try{const serverDirectory=()=>document.querySelector?.('[data-server-editorial-directory]');if(serverDirectory())return;const r=await fetch('/api/public-articles?view=reader',{cache:'no-store'});if(!r.ok)return;const {articles}=await r.json();if(serverDirectory()||!articles.length)return;const path=location.pathname;const home=['/','/home','/home.html','/index.html'].includes(path);let section=path.startsWith('/night')?'night':path.match(/^\/news\/([^/.]+)/)?.[1]||'news';if(section==='index')section='news';
+- const make=a=>{if(!a.images?.length)a={...a,images:[{url:'/photo-bank/assets/dizengoff-square-2024.jpg',alt:'כיכר דיזנגוף בתל אביב, צילום להמחשה',credit:'אילוסטרציה · Roded Shlomo Pikiwiki Israel · CC BY 2.5'}]};const link=document.createElement('a');link.className='brief-item editorial-card';link.dataset.publication=a.id;link.dataset.publishedAt=a.publishedAt;link.href=a.url;if(a.images[0]){const im=document.createElement('img');im.src=a.images[0].url;im.alt=a.images[0].alt;im.loading='lazy';const wrap=document.createElement('span');wrap.className='brief-photo';const credit=document.createElement('span');credit.className='brief-photo-credit';credit.textContent=(a.images[0].archive?'צילום ארכיון · ':'')+(a.images[0].credit||'');wrap.append(im,credit);link.append(wrap)}const meta=document.createElement('span');meta.className='brief-meta';meta.textContent=(a.sponsored?'תוכן מקודם · '+a.sponsor+' · ':'')+new Date(a.publishedAt).toLocaleDateString('he-IL');const title=document.createElement('h3');title.textContent=a.title;const lead=document.createElement('p');lead.textContent=a.subtitle;const more=document.createElement("span");more.className="brief-read-more";more.textContent="קרא עוד ←";link.append(meta,title,lead,more);return link};
++ const make=a=>{const link=document.createElement('a');link.className='brief-item editorial-card'+(a.images?.length?'':' editorial-text-card');link.dataset.publication=a.id;link.dataset.publishedAt=a.publishedAt;link.href=a.url;if(a.images?.[0]){const im=document.createElement('img');im.src=a.images[0].url;im.alt=a.images[0].alt;im.loading='lazy';const wrap=document.createElement('span');wrap.className='brief-photo';const credit=document.createElement('span');credit.className='brief-photo-credit';credit.textContent=(a.images[0].archive?'צילום ארכיון · ':'')+(a.images[0].credit||'');wrap.append(im,credit);link.append(wrap)}const meta=document.createElement('span');meta.className='brief-meta';meta.textContent=(a.sponsored?'תוכן מקודם · '+a.sponsor+' · ':'')+new Date(a.publishedAt).toLocaleDateString('he-IL');const title=document.createElement('h3');title.textContent=a.title;const lead=document.createElement('p');lead.textContent=a.subtitle;const more=document.createElement("span");more.className="brief-read-more";more.textContent="קרא עוד ←";link.append(meta,title,lead,more);return link};
+  if(home){
+   const time=card=>{const value=Date.parse(card.dataset.publishedAt);return Number.isFinite(value)?value:-Infinity};
+   const key=card=>new URL(card.href,location.href).pathname.replace(/\.html\/?$/,'').replace(/\/$/,'');
+diff --git a/public/editorial-public.css b/public/editorial-public.css
+index 5a8831e..d4622ce 100644
+--- a/public/editorial-public.css
++++ b/public/editorial-public.css
+@@ -5,3 +5,5 @@
+ .reader-video{width:100%;aspect-ratio:16/9;border:0;margin:24px 0}
+ 
+ .editorial-reader figure img{width:auto;height:auto;max-width:100%;max-height:650px;object-fit:contain;margin-inline:auto;display:block;image-rendering:auto}.editorial-reader figure{max-width:100%;min-width:0}.editorial-reader figcaption{overflow-wrap:anywhere}@media(max-width:650px){.editorial-reader figure img{max-height:480px}}
++
++.editorial-card.editorial-text-card,.culture-home-card.culture-text-card{border-block-start:3px solid currentColor;padding-block-start:1.25rem}
+diff --git a/scripts/check-foundation.mjs b/scripts/check-foundation.mjs
+index ccfd7e9..9424ac6 100644
+--- a/scripts/check-foundation.mjs
++++ b/scripts/check-foundation.mjs
+@@ -1,7 +1,7 @@
+ import {spawnSync} from 'node:child_process';
+ {const r=spawnSync(process.execPath,['tests/site-branding.mjs'],{stdio:'inherit'});if(r.status!==0)process.exit(r.status||1);}
+ {const r=spawnSync(process.execPath,['tests/platform-readiness.mjs'],{stdio:'inherit'});if(r.status!==0)process.exit(r.status||1);}
+-for(const file of ['tests/managed-public.mjs','tests/desk-handoff.mjs','tests/desk-delivery.mjs','tests/desk-article-view.mjs','tests/recovery-plan.mjs','tests/site-settings.mjs','tests/recent-news.mjs','tests/home-news-publication-order.mjs','tests/publication-discovery.mjs','tests/home-lead-policy.mjs','tests/password-auth.mjs','tests/password-invitations.mjs','tests/owner-code.mjs','tests/full-owner-code.mjs','tests/agent-control.mjs','tests/full-backup.mjs','tests/publication-evidence.mjs','tests/social-scheduler.mjs','tests/social-publisher.mjs','tests/agent-dispatch.mjs','tests/prepared-news-recovery.mjs','tests/local-news-coverage.mjs','tests/workspace.mjs','tests/agents.mjs','tests/design.mjs','tests/editorial.mjs','tests/editorial-client.mjs','tests/editorial-publish-client.mjs','tests/publishing.mjs','tests/ads.mjs','tests/team-chat.mjs','tests/news-photos.mjs','tests/press-desk.mjs','tests/enrichment.mjs','tests/enrichment-sources.mjs','tests/audience-navigation.mjs','tests/guide-event-media.mjs']){
++for(const file of ['tests/managed-public.mjs','tests/desk-handoff.mjs','tests/desk-delivery.mjs','tests/desk-photo-continuity.mjs','tests/culture-live.mjs','tests/desk-article-view.mjs','tests/recovery-plan.mjs','tests/site-settings.mjs','tests/recent-news.mjs','tests/home-news-publication-order.mjs','tests/publication-discovery.mjs','tests/home-lead-policy.mjs','tests/password-auth.mjs','tests/password-invitations.mjs','tests/owner-code.mjs','tests/full-owner-code.mjs','tests/agent-control.mjs','tests/full-backup.mjs','tests/publication-evidence.mjs','tests/social-scheduler.mjs','tests/social-publisher.mjs','tests/agent-dispatch.mjs','tests/prepared-news-recovery.mjs','tests/local-news-coverage.mjs','tests/workspace.mjs','tests/agents.mjs','tests/design.mjs','tests/editorial.mjs','tests/editorial-client.mjs','tests/editorial-publish-client.mjs','tests/publishing.mjs','tests/ads.mjs','tests/team-chat.mjs','tests/news-photos.mjs','tests/press-desk.mjs','tests/enrichment.mjs','tests/enrichment-sources.mjs','tests/audience-navigation.mjs','tests/guide-event-media.mjs']){
+  const r=spawnSync(process.execPath,[file],{stdio:'inherit'});if(r.status!==0)process.exit(r.status||1);
+ }
+ for(const file of ['public/server.js','public/editorial-foundation.js','public/request-editorial-access.js','public/editorial-publishing.js','public/editorial-live.js','public/editorial-reading.js','public/ads-runtime.js','public/ads-admin.js','public/team-chat.js','public/press-desk.js','public/meusharim/app.js','public/meusharim/course.js','public/meusharim/catalog-data.js']){
+diff --git a/tests/culture-live.mjs b/tests/culture-live.mjs
+index 7cc1310..1b3c5e2 100644
+--- a/tests/culture-live.mjs
++++ b/tests/culture-live.mjs
+@@ -17,9 +17,11 @@ const rows=[
+  live('עותק כתובת',1,{},'2026-12-10T08:00:00Z'),
+ ];
+ const combined=cultureArticles(archive,rows);
+-assert.deepEqual(combined.map(a=>a.title),['חדש','סדרה','ללא סוגה','כתבה ותיקה']);
+-assert.deepEqual(combined.map(a=>a.key),['cinema','tv','general','books']);
+-assert.equal(combined[0].credit,'אילוסטרציה – AI');
++assert.deepEqual(combined.map(a=>a.title),['חדש','תמונה פסולה','סדרה','ללא סוגה','כתבה ותיקה']);
++assert.deepEqual(combined.map(a=>a.key),['cinema','cinema','tv','general','books']);
++assert.equal(combined[0].credit,'');
++assert.equal(combined[0].image,'');
++assert.equal(combined[1].image,'');
+ assert.deepEqual(cultureArticles(archive,[]),[]);
+ assert.deepEqual(cultureArticles(archive,[{payload:'not-json'},rows[3]]),[]);
+ 
+@@ -40,16 +42,18 @@ assert.equal(reads,0);
+ const home=await injectCultureMagazine(env,new Request('https://tlvnet.com/'),make(),archive);
+ assert.equal(home.headers.get('ETag'),null);
+ assert.equal(home.headers.get('Cache-Control'),'no-store');
+-const html=handler=>{let value;handler.element({setInnerContent(v,o){assert(o.html);value=v;}});return value;};
++const html=handler=>{let value;handler.element({setInnerContent(v,o){assert(o.html);value=v;},setAttribute(){}});return value;};
+ const rail=html(last['#culture-cards']);
+ assert.match(rail,/culture-home-card/);
+ assert.match(rail,/תקציר &lt;לא HTML&gt;/);
+-assert.equal((rail.match(/culture-home-card/g)||[]).length,4);
++assert.equal((rail.match(/culture-home-card/g)||[]).length,5);
+ assert.doesNotMatch(rail,/אילוסטרציה/);
+-assert.equal(html(last['.culture-home .rail-total']),'04');
++assert.equal(html(last['.culture-home .rail-total']),'05');
++assert.match(rail,/culture-home-card culture-text-card/);
++assert.doesNotMatch(rail,/src=""|javascript:|\/media\/img.jpg/);
+ await injectCultureMagazine(env,new Request('https://tlvnet.com/culture/?category=tv'),make(),archive);
+ assert.match(html(last['main .article-grid[data-list]']),/data-category="tv"/);
+-assert.match(html(last['main .hero']),/אילוסטרציה – AI/);
++assert.doesNotMatch(html(last['main .hero']),/hero-media|<img/);
+ assert.match(html(last['main .hero']),/culture\/item-1/);
+-assert.equal(html(last['#culture-count']),'4 כתבות');
++assert.equal(html(last['#culture-count']),'5 כתבות');
+ console.log('culture magazine archive, live merge, and discovery verified');
+diff --git a/tests/desk-delivery.mjs b/tests/desk-delivery.mjs
+index ad2faaf..22843a0 100644
+--- a/tests/desk-delivery.mjs
++++ b/tests/desk-delivery.mjs
+@@ -54,7 +54,9 @@ try{
+  const mr=await reconcileDesk(env,policy,ADMIN_USER_ID,{force:true});
+  assert.equal(liveDB(),3);
+  assert.deepEqual(reported,[156,148,158]);
+- assert.match(sql.prepare("SELECT payload FROM publications WHERE article_id='desk-158'").get().payload,/photo-bank\/assets/);
++ const textOnly=JSON.parse(sql.prepare("SELECT payload FROM publications WHERE article_id='desk-158'").get().payload);
++ assert.deepEqual(textOnly.images,[]);
++ assert.equal(textOnly.photoFollowup.reason,'image_rights_not_verified');
+  const page=await deskStoryResponse(env,new Request(record.url),storyResponse), rendered=await page.text();
+  assert.equal(page.status,200);assert.match(rendered,/name="isnet-desk"/);assert.match(rendered,/כותרת שיתוף/);assert.match(rendered,/כותרת גג/);assert.match(rendered,/גוף הכתבה המלא/);assert.match(rendered,/wa.me.*s%2F156/);
+  const short=await deskShortResponse(env,new Request(record.shortURL),'156');assert.equal(short.status,301);assert.equal(short.headers.get('Location'),record.url);
+diff --git a/tests/desk-photo-continuity.mjs b/tests/desk-photo-continuity.mjs
+new file mode 100644
+index 0000000..788be94
+--- /dev/null
++++ b/tests/desk-photo-continuity.mjs
+@@ -0,0 +1,121 @@
++import assert from 'node:assert/strict';
++import {readFileSync, readdirSync} from 'node:fs';
++import {DatabaseSync} from 'node:sqlite';
++import {card} from '../lib/editorial-content.mjs';
++import {storyResponse} from '../lib/editorial-public.mjs';
++import {importDeskRecord,photoFollowupQuery} from '../lib/desk-handoff.mjs';
++
++const sqlite = new DatabaseSync(':memory:');
++for (const file of readdirSync('drizzle').filter(name => name.endsWith('.sql')).sort()) {
++ sqlite.exec(readFileSync('drizzle/' + file, 'utf8'));
++}
++const DB = {
++ prepare(sql) {
++  let args = [];
++  return {
++   bind(...values) { args = values; return this; },
++   async first() { return sqlite.prepare(sql).get(...args) ?? null; },
++   async all() { return {results: sqlite.prepare(sql).all(...args)}; },
++   async run() { return sqlite.prepare(sql).run(...args); },
++  };
++ },
++ async batch(statements) {
++  sqlite.exec('BEGIN');
++  try {
++   const results = await Promise.all(statements.map(statement => statement.all()));
++   sqlite.exec('COMMIT');
++   return results;
++  } catch (error) {
++   sqlite.exec('ROLLBACK');
++   throw error;
++  }
++ },
++};
++const objects = new Map();
++const BUCKET = {
++ async head(key) { return objects.get(key) ?? null; },
++ async put(key, bytes, metadata) { objects.set(key, {bytes, ...metadata}); },
++};
++const seed = JSON.parse(readFileSync('data/desk-handoff-bootstrap.json', 'utf8')).items[0];
++const jpeg = Uint8Array.from([255,216,255,192,0,11,8,0,1,0,1,1,1,17,0,255,218,0,2,1,2,255,217]);
++const env = {DB, BUCKET};
++const snapshot = id => JSON.parse(sqlite.prepare('SELECT payload FROM publications WHERE article_id=?').get('desk-'+id).payload);
++const story = (id, primary, extras = {}) => ({
++ ...seed, deskId: id, version: 1, action: 'publish', idempotencyKey: 'photo-test-'+id,
++ categorySlug: 'culture', liveMarker: `isnet-desk:${id}:v1:0123456789abcdef`,
++ title: `תוכן תרבות בדיקה ${id}`, html: `<p>תוכן עצמאי לאחר בדיקת הדסק ${id} עם פרטים ומקורות מאומתים.</p>`,
++ url: `https://tlvnet.com/culture/photo-test-${id}/`, shortURL: `https://tlvnet.com/s/${id}`,
++ media: {primary, ...extras},
++});
++const media = (id, suffix, updates = {}) => ({
++ ...seed.media.primary, id, publicURL: `https://desk.israelnet.co.il/assets/${suffix}.jpg`,
++ rights: 'Verified photo for TLVNET', credit: 'Test archive photographer', rightsStatus: 'verified',
++ ...updates,
++});
++const originalFetch = globalThis.fetch;
++let fetches = 0;
++let offline = false;
++let differentBytes = false;
++globalThis.fetch = async () => {
++ fetches++;
++ if (offline) throw Error('offline');
++ const bytes = jpeg.slice();
++ if (differentBytes) bytes[9] = 2;
++ return new Response(bytes, {headers: {'Content-Type':'image/jpeg'}});
++};
++try {
++ const licensed = story(401, media(801, 'original'));
++ await importDeskRecord(env, licensed, 'owner');
++ assert.equal(snapshot(401).images[0].sourceMediaId, '801');
++ assert.match(snapshot(401).images[0].contentHash, /^[a-f\d]{64}$/);
++ assert.equal(snapshot(401).shareMetadata.image, 'https://tlvnet.com'+snapshot(401).images[0].url);
++ assert.equal(snapshot(401).photoFollowup, null);
++ const repeated = story(402, media(801, 'original'));
++ await importDeskRecord(env, repeated, 'owner');
++ assert.equal(snapshot(402).photoFollowup.reason, 'image_already_used_in_recent_article');
++ assert.equal(fetches, 1);
++ await importDeskRecord(env, story(403, media(803, 'new-address')), 'owner');
++ assert.equal(snapshot(403).photoFollowup.reason, 'image_already_used_in_recent_article');
++ assert.equal(snapshot(403).images.length, 0);
++ await importDeskRecord(env, story(404, media(804, 'pending', {rightsStatus:'pending'})), 'owner');
++ assert.equal(snapshot(404).photoFollowup.reason, 'image_rights_not_verified');
++ await importDeskRecord(env, story(405, media(805, 'ai', {generated:true})), 'owner');
++ assert.equal(snapshot(405).photoFollowup.reason, 'culture_image_generated');
++ assert.equal(fetches, 2);
++ offline = true;
++ await importDeskRecord(env, story(406, media(806, 'offline')), 'owner');
++ assert.equal(snapshot(406).photoFollowup.status, 'pending_verified_photo');
++ offline = false;
++ const video = media(807, 'movie', {mimeType:'video/mp4', publicURL:'https://desk.israelnet.co.il/assets/movie.mp4'});
++ await importDeskRecord(env, story(407, video, {poster:media(817, 'no-poster', {rightsStatus:'pending'})}), 'owner');
++ assert.match(snapshot(407).deskVideo.url, /movie\.mp4$/);
++ assert.equal(snapshot(407).deskVideo.poster, undefined);
++ assert.equal(snapshot(407).images.length, 0);
++ for (const id of [402,403,404,405,406,407]) {
++  const publicUrl = `https://tlvnet.com/culture/photo-test-${id}/`;
++  const response = await storyResponse(env,new Request(publicUrl),'desk-'+id);
++  assert.equal(response.status, 200);
++  const html = await response.text();
++  assert.match(html, /property="og:image" content="https:\/\/tlvnet.com\/tlvnet-logo-approved.png"/);
++  assert.doesNotMatch(html, /reader-hero"><img|deposit-habima|poster=""/);
++  const markup = card({payload:snapshot(id),published_at:seed.datePublished});
++  assert.match(markup, /editorial-text-card/);
++  assert.doesNotMatch(markup, /<img/);
++ }
++ assert.equal((await photoFollowupQuery(DB).all()).results.length, 6);
++ differentBytes = true;
++ const arrival = {...repeated, version:2, action:'update', liveMarker:'isnet-desk:402:v2:0123456789abcdef', media:{primary:media(808,'later-photo')}};
++ await importDeskRecord(env, arrival, 'owner');
++ assert.equal(snapshot(402).originPath, '/culture/photo-test-402/');
++ assert.equal(snapshot(402).images[0].sourceMediaId, '808');
++ assert.equal(snapshot(402).photoFollowup, null);
++ const activeFollowups=(await photoFollowupQuery(DB).all()).results;
++ assert.equal(activeFollowups.length, 5);
++ assert.ok(activeFollowups.every(row=>row.desk_id!==402));
++ assert.equal((await importDeskRecord(env,arrival,'owner')).result, 'unchanged');
++ assert.equal(sqlite.prepare('SELECT count(*) AS count FROM publications').get().count, 7);
++} finally {
++ globalThis.fetch = originalFetch;
++ sqlite.close();
++}
++console.log('Desk photo integrity, text-only publication and safe same-ID photo recovery verified');
