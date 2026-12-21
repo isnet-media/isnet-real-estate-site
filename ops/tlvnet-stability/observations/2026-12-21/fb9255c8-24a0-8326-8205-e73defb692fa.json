@@ -45,7 +45,17 @@
     "distinct": 47,
     "police_vehicle_fire_existing_public_coverage": "https://tlvnet.com/s/320",
     "no_new_urgent_gap_established": true,
-    "coverage": "bounded Desk and public source sample"
+    "coverage": "bounded Desk and public source sample",
+    "covered_examples": [
+      {
+        "desk_raw_id": 95003,
+        "flash_id": 37
+      },
+      {
+        "desk_raw_id": 95096,
+        "flash_id": 34
+      }
+    ]
   },
   "backups": {
     "production": [
@@ -161,6 +171,31 @@
     "dec20_d1_counts": {
       "published": 5,
       "pilot_wait": 8
+    },
+    "growth_partial_prior_authorized_readback": {
+      "status": "partially_verified_existing_publisher_identity_and_drafts",
+      "tel_aviv": {
+        "actual_publisher_label": "ISNET Social Publisher",
+        "proof_meta_post_id": "122122805727545268",
+        "post_date_local": "2026-12-19 11:00",
+        "official_meta_reactions_dialog_verified": true,
+        "sampled_reactions": 1,
+        "sampled_already_following": 1,
+        "sampled_eligible_invites": 0,
+        "all_page_eligibility_count": null,
+        "comment_count_on_sample": 0,
+        "draft_queue_readback_count": 2,
+        "ordinary_published_posts_observed_dec20": 5
+      },
+      "ashdod": {
+        "commercial_terms_blocker_still_visible": true,
+        "clock_started": false,
+        "facebook_followers_display": "105.1K",
+        "unread_comments_display": 10,
+        "invite_control_verified": false
+      },
+      "owner_acknowledged": false,
+      "integrated_approval_gate_verified": false
     }
   },
   "culture": {
@@ -204,7 +239,7 @@
     "owner_reported_home_assets_mobile_og_and_v3_receipts": true,
     "no_new_articles_observed": true,
     "network_guard_deployment_verified": false,
-    "network_guard_source_check": "Sites source authentication and Git transport established via approved site and platform trust bundle; workspace source checkout is still downloading, no guard change or deployment verified.",
+    "network_guard_source_check": "Keep this candidate separate from the regenerated static payload: full preparation changed hundreds of unrelated public files. No clean scoped production package was validated or pushed, and no production deployment took place. Existing owners can prepare a scoped release from a fresh source under the existing lease.",
     "independent_d1_v3_receipts": [
       {
         "desk_id": 281,
@@ -227,7 +262,59 @@
         "publication_version": 3,
         "updated_at": "2026-12-21T06:06:18.402Z"
       }
-    ]
+    ],
+    "independent_media_records": [
+      {
+        "desk_id": 339,
+        "media_id": 778,
+        "object_id": "5c26c108-9eca-42c5-ada3-49ff53365295",
+        "credit": "Pantelis Georgitsis / Unsplash",
+        "rights_validation_present": true,
+        "recorded_source_sha256": "e90bbde74b1389458529364a60d90a92968795ee0cb1d21ff2001b63420bd279",
+        "source_hash_independently_recomputed": false
+      },
+      {
+        "desk_id": 308,
+        "media_id": 779,
+        "object_id": "c0c65eae-c65d-4d91-ad57-cb2de8ad7515",
+        "credit": "NJM2010 / Wikimedia Commons, CC0 1.0",
+        "rights_validation_present": true,
+        "recorded_source_sha256": "91913f48e76e25e16c34f2a5b2fb8116945b176a130af04b8c3d5f8a92a6c976",
+        "source_hash_independently_recomputed": false
+      },
+      {
+        "desk_id": 281,
+        "media_id": 780,
+        "object_id": "d603447e-5f52-4239-af1e-1e918f0aa991",
+        "credit": "הבית הלבן, תצלום ארכיון בנחלת הכלל",
+        "rights_validation_present": true,
+        "recorded_source_sha256": "205043e87abfe3648a6d53da1175c8afce7f4447a6497353ad0703ffb91f11d7",
+        "source_hash_independently_recomputed": false
+      }
+    ],
+    "source_diagnosis": {
+      "base": "85655666da053d3ec76759520bb6ac309e80b186",
+      "deployed_version": 993,
+      "root": "Invalid/missing photograph triggered a category fallback that mapped culture to the same Habima picture. A separate client and server card fallback used a generic Dizengoff image.",
+      "code_prepared_locally": true,
+      "foundation_and_focused_tests_passed": true,
+      "full_production_release_pending": true,
+      "base_commit": "85655666da053d3ec76759520bb6ac309e80b186",
+      "version_observed": 993,
+      "status": "tested_candidate_not_deployed",
+      "patch_path": "ops/incident-response/evidence/20261221-tlvnet-photo-continuity.review.patch",
+      "patch_commit": "5d0a715cb0da80a242fdd3913911057ca4a4fee7",
+      "scope": "TLVNET Desk delivery and public article/home/section rendering; does not change other cities",
+      "coverage": [
+        "production source read",
+        "authorized D1 article and media readback",
+        "8 targeted tests and foundation checks passed",
+        "full local build completed including broad regenerated static output"
+      ],
+      "release_gate": "Keep this candidate separate from the regenerated static payload: full preparation changed hundreds of unrelated public files. No clean scoped production package was validated or pushed, and no production deployment took place. Existing owners can prepare a scoped release from a fresh source under the existing lease.",
+      "at": "2026-12-21T07:04:57Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-21/fb9255c8-24a0-8326-8205-e73defb692fa.json"
+    }
   },
   "priceboard": {
     "root_incident": "isnet-event-pages-ashdod-unresolved-candidates",
