@@ -366,6 +366,54 @@
         ]
       },
       "remaining": "Implement and test network-wide fallback selection and duplicate prevention in existing production code. No source deployment verified."
+    },
+    "recheck_20261221": {
+      "status": "same_three_live_verified_again",
+      "desk_receipts": {
+        "281": 3,
+        "308": 3,
+        "339": 3
+      },
+      "desktop": {
+        "home": true,
+        "section": true,
+        "article": true,
+        "distinct_og": true
+      },
+      "mobile": {
+        "viewport": [
+          390,
+          844
+        ],
+        "home": true,
+        "section": true,
+        "article": true
+      },
+      "section_sample": {
+        "article_cards": 35,
+        "distinct_link_ids": 34,
+        "one_related_reuse": {
+          "urls": [
+            "https://tlvnet.com/culture/article-daily-2026-11-11",
+            "https://tlvnet.com/culture/article-daily-2026-11-09"
+          ],
+          "image": "/culture/assets/daily-2026-11-09-booker-judges.jpg",
+          "note": "two Booker prize-related pieces; not proof of unrelated use"
+        }
+      },
+      "source_findings": [
+        "Desk editorial-checks.ts makes 24-hour hero reuse advisory; agentHandoff submit does not pass heroReusedIn and accepts pending images; MCP search previously omitted rights verification filter; existing writer eligibleMedia requires verified rights and site scope.",
+        "Exact TLV receiver fallback branch not yet verified; do not make absent media a global publish blocker."
+      ],
+      "desk_pr": {
+        "url": "https://github.com/isnet-media/isnet-desk/pull/503",
+        "head": "8f88e758db967de1cbc20c576c87b6e2b00e2621",
+        "local_tests": "3 passed",
+        "status": "open; CI pending; not yet deployed",
+        "scope": "external agent search filters verified, city-authorized, credited unexpired media, excludes recently reused hero IDs, central instructions; receiver not included"
+      },
+      "site_source_version": 993,
+      "remaining": "Existing controller/owner should follow PR CI, merge only with usual release checks, verify actual production search, and fix receiver neutral-card fallback and content-hash dedupe with no-photo delivery test before wider release. Do not claim network protection complete."
     }
   },
   "herzliya_news_activation": {
