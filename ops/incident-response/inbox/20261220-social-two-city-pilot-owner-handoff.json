@@ -564,7 +564,7 @@
   },
   "herzliya_news_activation": {
     "date": "2026-12-21",
-    "status": "awaiting_existing_publisher_destination_and_permission_verification",
+    "status": "existing_meta_grant_verified_runtime_single_target_requires_code",
     "owner": "Existing ISNET Social Publisher only",
     "authorization": "Ordinary local news only, 4–6/day; marketing, follow invitations and new promotional content require individual approval.",
     "meta": {
@@ -578,7 +578,21 @@
       "followers": 1,
       "visible_published_rows": 3,
       "latest_editorial_post": "2026-11-19 launch announcement, 122106414051546984",
-      "publisher_app_grant_verified": false
+      "publisher_app_grant_verified": true,
+      "publisher_app_grant_readback": {
+        "account": "Eyal Ben Simhon",
+        "app": "ISNET Social Publisher",
+        "active_since": "2026-11-13",
+        "observed_date": "2026-12-21",
+        "url": "https://www.facebook.com/settings/?tab=business_tools",
+        "herzliya_checked": [
+          "create and manage content on Page",
+          "read published Page content",
+          "list managed Pages"
+        ],
+        "tel_aviv_checked": true,
+        "changed": false
+      }
     },
     "requirements": [
       "Use only pre-existing publisher credentials and city-specific destination mapping; verify actual application scope by read-only official authorized check; never reuse TLV page token for Herzliya or expand grants.",
@@ -642,6 +656,16 @@
         "muse_connected": false,
         "spend": 0
       }
+    },
+    "runtime_source_readback": {
+      "admin": "https://tlvnet.com/admin?desk=code",
+      "file": "lib/social-publisher.mjs",
+      "page_id_constant": "1520426491146188",
+      "herzliya_asset_id": "1414442771758192",
+      "connection_model": "single encrypted Page token; inspectPage rejects any id != PAGE_ID with wrong_page",
+      "publication_model": "both Graph feed and photos hard-coded to PAGE_ID; canonical article origin tlvnet.com and short URL tlvnet.com/s/<id> enforced",
+      "status": "production read-only source, no change or deploy",
+      "next_action": "Implement additive isolated per-destination config in authoritative TLVNET Sites project, preserve original TLV token/store, require existing app grant-derived distinct Herzliya Page credential in separately encrypted storage, verify Graph me id before enabling. City-specific source canonical validation, approved images and captions, isolated dedupe/run logs, 5 slots 09/11/13/16/19 Israel (within 4–6/day), no catch-up spam; test wrong-page prevention and unchanged TLV, then deploy and publish one actual Herzliya article. No permission change, no manual substitute, no spending. Do not count app-level grant as live credential proof."
     }
   },
   "tlv_organic_interaction_authorization": {
