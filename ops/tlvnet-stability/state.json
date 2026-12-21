@@ -17,7 +17,7 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-21T02:41:07Z",
+  "last_observation_at": "2026-12-21T03:39:05Z",
   "last_daily_summary_at": "2026-12-20T11:39:29Z",
   "observations": [
     {
@@ -3958,20 +3958,19 @@
     "evidence": "ops/tlvnet-stability/observations/2026-12-13/5455b5d2-ca78-8324-a8e9-f6c90b2091af.json"
   },
   "latest_controller_cycle": {
-    "run_id": "a526352c-e0bc-8326-8800-4f889217d049",
-    "path": "ops/tlvnet-stability/observations/2026-12-21/a526352c-e0bc-8326-8800-4f889217d049.json",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-21/a526352c-e0bc-8326-8800-4f889217d049.json",
-    "observed_at": "2026-12-21T02:41:07Z",
-    "status": "urgent_new_failed_production_database_backup",
+    "run_id": "950c8fe3-01c8-8326-b7df-7515ff710022",
+    "path": "ops/tlvnet-stability/observations/2026-12-21/950c8fe3-01c8-8326-b7df-7515ff710022.json",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-21/950c8fe3-01c8-8326-b7df-7515ff710022.json",
+    "observed_at": "2026-12-21T03:39:05Z",
+    "status": "known_priceboard_event_gate_recurred_staging_backups_verified",
     "policy_revision": 35,
-    "last_successful_raw_window_end": "2026-12-21T02:37:00.000Z",
+    "last_successful_raw_window_end": "2026-12-21T03:37:00.000Z",
     "reporting": {
       "local_date": "2026-12-21",
       "daily_digest_due_local": "08:35",
       "daily_digest_sent": false,
-      "urgent_new_or_worse": true,
-      "mail_sent": false,
-      "urgent_reason": "new_failed_dated_production_external_db_backup_with_no_success_rows_in_7d"
+      "urgent_new_or_worse": false,
+      "mail_sent": false
     }
   },
   "latest_social_growth_pilot_check": {
@@ -4236,5 +4235,39 @@
     "owner": "Existing authorized ISNET Desk production infrastructure owner",
     "next_action": "Restore approved production backup-key access, confirm a successful encrypted offsite database export, and verify isolated restore.",
     "alert": "urgent_new_failed_database_backup"
+  },
+  "latest_priceboard_root_observation": {
+    "incident_id": "isnet-event-pages-ashdod-unresolved-candidates",
+    "status": "open_known_recurrence",
+    "owner": "Existing Ashdod events and shared Pages release owners",
+    "occurrence": {
+      "run_id": 50722153762,
+      "attempt": 1,
+      "job_id": 156516664633,
+      "source_commit": "b074c79347b97794d93b52fd3f8335b1f1babf1f",
+      "created_at": "2026-12-21T03:35:01Z",
+      "completed_at": "2026-12-21T03:35:46Z",
+      "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50722153762",
+      "inbox": "ops/incident-response/inbox/50722153762-1.json",
+      "step": "Build compact event listings and canonical sitemap",
+      "assertion": "ashdod has unresolved candidates before release",
+      "organizer_source_warning": "Ofek verified future snapshot is empty; refresh the source evidence",
+      "organizer_source_qa_passed": false,
+      "blocked_deployment_by_this_check": true,
+      "upload_step": "skipped",
+      "deploy_step": "skipped",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-21/950c8fe3-01c8-8326-b7df-7515ff710022.json"
+    },
+    "public_marker": {
+      "url": "https://isnet.co.il/deployment-version.json",
+      "direct_browser": true,
+      "run_id": 50613415715,
+      "run_attempt": 1,
+      "source_commit": "0d9874940f99e72756c31d38808523f79a336f37",
+      "verified_at": "2026-12-21T03:39:05Z"
+    },
+    "observed_at": "2026-12-21T03:39:05Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-21/950c8fe3-01c8-8326-b7df-7515ff710022.json",
+    "action": "Existing Ashdod events owner resolves the candidate records and confirms the data check; source owner refreshes the Ofek evidence; Pages owner verifies the next ordinary successful release and live marker."
   }
 }
