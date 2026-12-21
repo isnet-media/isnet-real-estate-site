@@ -261,7 +261,7 @@
     "desk_hero": "Erimitis Beach, Paxos",
     "public_hero": "Habima Square and Culture Palace",
     "desk_acknowledged_at": "2026-12-19 08:56:56.41+00",
-    "status": "regression_rights_pending_and_public_fallback_verified",
+    "status": "three_live_images_restored_and_verified_network_code_pending",
     "owner": "Existing culture owner and TLVNET Desk-to-site delivery owner",
     "need": "Verify article version consumed and rendered hero/credit at original URL and share preview; patch same article/receipt only if needed by authorized owner.",
     "observed_at": "2026-12-20T19:40:24Z",
@@ -306,7 +306,62 @@
     },
     "source_diagnosis": "D1 desk_receipts show version 2 for all three. Desk articles have distinct media IDs, and production media records show rights_status=pending. Strong evidence of unresolved approval/fallback; exact renderer branch still needs inspection. Browser Desk admin shows sign-in required. No direct database rights override.",
     "next_action": "Existing culture and delivery owners: verify exact stored media to sources + rights and approved scope in normal Desk admin, do not bypass approval. Fix queue/renderer to preserve actual verified media and credit across home, category, article, og; trigger supported same-ID media-only delivery not duplicate article. For absent or unverified image, select licensed relevant alternate; without one use no-photo neutral designed card rather than unrelated picture; never block ready text. Add normalized asset ID/hash duplicate and subject-specific checks, section and site scope, archive labeling, readback of actual DOM/OG desktop/mobile and alert controller when mismatch. No paid asset, new agent, rewrite body or permission change. Do not mark fixed until verification.",
-    "code_release": "not_verified"
+    "code_release": "not_verified",
+    "recovery_20261221": {
+      "status": "verified_live",
+      "method": "Authorized Desk SuperAdmin GUI; source page and stored image visual comparison; saved verified rights scoped to Tel Aviv; same-ID update requested, version 3; no new article.",
+      "articles": [
+        {
+          "desk_id": 339,
+          "media_id": 778,
+          "rights": "verified",
+          "public_path": "/media/5c26c108-9eca-42c5-ada3-49ff53365295.jpg",
+          "width": 1600
+        },
+        {
+          "desk_id": 308,
+          "media_id": 779,
+          "rights": "verified",
+          "public_path": "/media/c0c65eae-c65d-4d91-ad57-cb2de8ad7515.jpg",
+          "width": 1728
+        },
+        {
+          "desk_id": 281,
+          "media_id": 780,
+          "rights": "verified",
+          "public_path": "/media/d603447e-5f52-4239-af1e-1e918f0aa991.jpg",
+          "width": 1200,
+          "note": "Exact same White House official video frame confirmed visually; local JPG has dark padding."
+        }
+      ],
+      "verification": {
+        "desktop": [
+          1920,
+          863
+        ],
+        "mobile": [
+          390,
+          844
+        ],
+        "home_card_ids": [
+          339,
+          308,
+          281
+        ],
+        "section_card_ids": [
+          339,
+          308,
+          281
+        ],
+        "article_heroes_loaded": [
+          339,
+          308,
+          281
+        ],
+        "og_image_distinct": true
+      },
+      "remaining": "Verify final version 3 receipts; implement and test network-wide fallback selection and duplicate prevention in existing production code. No source deployment verified."
+    }
   },
   "herzliya_news_activation": {
     "date": "2026-12-21",
