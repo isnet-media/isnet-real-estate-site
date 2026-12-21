@@ -1,0 +1,398 @@
+<!-- isnet-img-retry start -->
+<script id="isnet-img-retry">/* ISNET: a picture of a story just published can briefly be missing on the server, and the "missing" answer stays cached for hours. A picture that fails is asked for again a few times, with a fresh address, so it appears as soon as it exists. Remove this block to turn it off. */
+(function(){var W=[1500,4000,9000];window.addEventListener('error',function(e){var i=e.target;if(!i||i.tagName!=='IMG')return;var s=i.getAttribute('src')||'';if(!/\/dyncontent\//.test(s))return;var n=+(i.dataset.isnRetry||0);if(n>=W.length)return;i.dataset.isnRetry=n+1;setTimeout(function(){var b=s.replace(/([?&])isnr=\d+&?/,'$1').replace(/[?&]$/,'');i.removeAttribute('srcset');i.src=b+(b.indexOf('?')<0?'?':'&')+'isnr='+Date.now()},W[n])},true)})();</script>
+<!-- isnet-img-retry end -->
+<!-- isnet-anno-skip start -->
+<script id="isnet-anno-skip">/* ISNET: Google ad intents may not turn words of the site's texts into ad links (desktop and mobile). Remove this block to turn it off. */
+(function(){var q=0,k=function(){q=0;if(!document.body)return;if(!document.body.classList.contains('google-anno-skip'))document.body.classList.add('google-anno-skip');document.querySelectorAll('a.google-anno').forEach(function(a){a.replaceWith(document.createTextNode(a.textContent))});document.querySelectorAll('.google-anno-sc').forEach(function(e){e.remove()})};new MutationObserver(function(){if(!q)q=requestAnimationFrame(k)}).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',k)})();</script>
+<!-- isnet-anno-skip end -->
+<!-- isnet-design-early start -->
+<style id="isnet-d-early">html[data-isd-early] body{opacity:0!important}</style>
+<script id="isnet-d-early-js">/* ISNET desktop design: while the page loads, the browser keeps showing the page the reader came from and does not draw the old design; the new design is shown in one step. Shown right after the page is read, or after 3 seconds at most. Remove this block to turn it off. */
+(function(){var h=document.documentElement;if(window.innerWidth<1000||/[?&]design=old\b/.test(location.search))return;h.setAttribute('data-isd-early','');var l=document.createElement('link');l.rel='expect';l.href='#isnet-page-read';l.setAttribute('blocking','render');document.head.appendChild(l);var done=function(){h.removeAttribute('data-isd-early')};setTimeout(done,3000);document.addEventListener('DOMContentLoaded',function(){setTimeout(done,0)});})();</script>
+<!-- isnet-design-early end -->
+<!-- isnet-design-mobile-early start --><script>(function(){if(!/^\/mobile(\/|$)/i.test(location.pathname)||/[?&]design=old\b/.test(location.search))return;var s=document.createElement('style');s.id='ism-wait';s.textContent='.page-content{visibility:hidden}';(document.head||document.documentElement).appendChild(s);setTimeout(function(){s.remove()},3500)})()</script><!-- isnet-design-mobile-early end -->
+<!-- isnet-network-header-actions-v1 -->
+<style>
+#isnet-site-actions{display:flex;align-items:center;justify-content:center;gap:6px;direction:rtl;box-sizing:border-box;padding:5px 0;font:700 13px/1.3 Arial,sans-serif;clear:both}
+#isnet-site-actions button{min-height:36px;padding:7px 10px;border:1px solid #b5232c;border-radius:7px;background:#fff;color:#9f2028;cursor:pointer;font:inherit;white-space:nowrap}
+#isnet-site-actions button:last-child{background:#b5232c;color:#fff}
+#isnet-ad-contact{position:fixed;inset:0;z-index:2147483000;background:#0008;display:flex;align-items:center;justify-content:center;padding:18px;direction:rtl;box-sizing:border-box}
+#isnet-ad-contact[hidden]{display:none!important}
+#isnet-ad-contact .isnet-contact-card{position:relative;box-sizing:border-box;width:420px;max-width:100%;padding:28px 22px 22px;background:#fff;border-radius:14px;box-shadow:0 12px 45px #0004;text-align:right;color:#222;font:17px/1.7 Arial,sans-serif}
+#isnet-ad-contact h2{font:700 21px/1.5 Arial,sans-serif;margin:6px 0 16px;padding:0;background:none;height:auto;color:#9f2028}
+#isnet-ad-contact a{color:#9f2028;display:block;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
+#isnet-ad-contact .isnet-contact-close{position:absolute;top:6px;left:8px;width:36px;height:36px;border:0;background:transparent;font-size:26px;color:#444;cursor:pointer}
+#isnet-site-actions button:focus-visible,#isnet-ad-contact a:focus-visible,#isnet-ad-contact button:focus-visible{outline:3px solid #153b70;outline-offset:3px}
+#isnet-share-status{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:2147483001;padding:10px 18px;background:#222;color:#fff;border-radius:8px;font:16px Arial,sans-serif}
+.LogoPlace:has(#isnet-site-actions){height:auto!important;min-height:0!important;padding-bottom:6px!important;position:relative!important}.LogoPlace:has(#isnet-site-actions)>a{display:inline-block;vertical-align:top;line-height:0}.HeaderMiddle:has(#isnet-site-actions){height:auto!important;min-height:0!important}.LogoPlace>#isnet-site-actions{position:absolute;right:calc(var(--isnet-logo-width,322px) + 17px);top:65px;width:max-content;clear:none;padding:0}
+#isnet-site-actions [data-isnet-share]{display:inline-flex!important;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;padding:8px!important;box-sizing:border-box}#isnet-site-actions [data-isnet-share] svg{position:static!important;transform:none!important;overflow:visible!important;opacity:1!important;visibility:visible!important;display:block!important;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}#isnet-site-actions [data-isnet-share] svg *{fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;opacity:1!important;visibility:visible!important;animation:none!important;transform:none!important}
+.header-holder>.top.isnet-mobile-actions-host{display:flex!important;align-items:center!important;direction:rtl;gap:8px!important;height:65px!important;min-height:65px!important;padding:7px 10px!important;box-sizing:border-box!important;width:100%!important;left:0;right:0;overflow:visible!important}
+.header-holder>.top.isnet-mobile-actions-host>.back{display:none!important}
+.header-holder>.top.isnet-mobile-actions-host>.hamburger{order:0;position:relative!important;top:auto!important;right:auto!important;left:auto!important;float:none!important;flex:0 0 40px!important;width:40px!important;height:44px!important;margin:0!important;padding:10px 8px!important;box-sizing:border-box!important}
+.isnet-mobile-actions-host>.hamburger .hamburger-box{width:24px!important;height:24px!important}.isnet-mobile-actions-host>.hamburger .hamburger-inner,.isnet-mobile-actions-host>.hamburger .hamburger-inner:before,.isnet-mobile-actions-host>.hamburger .hamburger-inner:after{width:24px!important}
+.header-holder>.top.isnet-mobile-actions-host>a.logo{order:1;display:flex!important;align-items:center;justify-content:center;flex:1 1 0!important;min-width:0!important;max-width:none!important;height:50px!important;max-height:50px!important;padding:0!important;margin:0!important;float:none!important;position:static!important;line-height:0!important}
+.header-holder>.top.isnet-mobile-actions-host>a.logo img{display:block!important;width:auto!important;height:auto!important;max-width:100%!important;max-height:48px!important;object-fit:contain!important;margin:0!important;float:none!important}
+.header-holder>.top.isnet-mobile-actions-host>#isnet-site-actions{order:2;position:static!important;transform:none!important;display:flex!important;flex:0 0 auto!important;flex-wrap:nowrap!important;width:auto!important;max-width:none!important;clear:none!important;gap:6px!important;padding:0!important;margin:0!important;line-height:1.3!important}
+.isnet-mobile-actions-host>#isnet-site-actions [data-isnet-ad]{height:40px;min-height:40px;padding:6px 9px!important;font-size:11px!important}
+.header-holder:has(>.isnet-mobile-actions-host)>.dropdown{top:65px!important}
+</style>
+<script>
+(function(){function init(){if(document.getElementById('isnet-site-actions'))return;
+var mobile=document.querySelector('.header-holder > .top');var logo=mobile||document.querySelector('.LogoPlace');
+if(!logo)return;
+var actions=document.createElement('div');actions.id='isnet-site-actions';actions.setAttribute('aria-label','שיתוף ופרסום באתר');
+actions.innerHTML='<button type="button" data-isnet-share aria-label="שיתוף האתר" title="שיתוף האתר"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/></svg></button><button type="button" data-isnet-ad aria-haspopup="dialog">לפרסום באתר</button>';
+logo.classList.add(mobile?'isnet-mobile-actions-host':'isnet-actions-logo-host');logo.appendChild(actions);function positionActions(){var img=logo.querySelector('img');if(img){var r=img.getBoundingClientRect();var p=logo.getBoundingClientRect();logo.style.setProperty('--isnet-logo-width',r.width+'px');actions.style.setProperty('--isnet-logo-center',(r.top-p.top+r.height/2)+'px');}}positionActions();window.addEventListener('load',positionActions);window.addEventListener('resize',positionActions);var logoImage=logo.querySelector('img');if(logoImage)logoImage.addEventListener('load',positionActions);
+var overlay=document.createElement('div');overlay.id='isnet-ad-contact';overlay.hidden=true;overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','isnet-contact-title');
+overlay.innerHTML='<div class="isnet-contact-card"><button type="button" class="isnet-contact-close" aria-label="סגירה">×</button><h2 id="isnet-contact-title">מנהלת שיווק פרסום וקידום עסקים - רשת האתרים של ישראל נט</h2><a href="mailto:elda@isnet.co.il">אלדה נתנאל</a><a href="mailto:elda@isnet.co.il" dir="ltr" style="text-align:right">elda@isnet.co.il</a><a href="tel:0507870908" dir="ltr" style="text-align:right">050-7870908</a></div>';
+document.body.appendChild(overlay);var ad=actions.querySelector('[data-isnet-ad]');function close(){overlay.hidden=true;ad.focus();}ad.addEventListener('click',function(){overlay.hidden=false;overlay.querySelector('button').focus();});overlay.querySelector('button').addEventListener('click',close);overlay.addEventListener('click',function(e){if(e.target===overlay)close();});overlay.addEventListener('keydown',function(e){if(e.key==='Escape')close();if(e.key==='Tab'){var focusable=Array.from(overlay.querySelectorAll('button,a'));var first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+actions.querySelector('[data-isnet-share]').addEventListener('click',async function(){var url=location.origin+'/';var title=(document.querySelector('.LogoPlace img')||{}).alt||document.title;try{if(navigator.share){await navigator.share({title:title,url:url});return;}if(navigator.clipboard){await navigator.clipboard.writeText(url);var status=document.createElement('div');status.id='isnet-share-status';status.setAttribute('role','status');status.textContent='כתובת האתר הועתקה לשיתוף';document.body.appendChild(status);setTimeout(function(){status.remove();},3000);return;}window.prompt('העתיקו את כתובת האתר לשיתוף',url);}catch(e){if(e.name!=='AbortError')window.prompt('העתיקו את כתובת האתר לשיתוף',url);}});
+}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
+</script>
+<!-- /isnet-network-header-actions-v1 -->
+
+<script id="isnet-sport-buttons-70percent">(function(){function apply(){document.querySelectorAll('nav[aria-label*="ספורט"],.ashdod-sports-nav,#ashdod-mobile-sports-header nav').forEach(function(n){n.querySelectorAll('a').forEach(function(a){if(a.hasAttribute('data-sport-size-70'))return;if(document.getElementById('sport-buttons-direct-70')&&(a.closest('.ashdod-sports-nav')||a.closest('#ashdod-mobile-sports-header'))){a.setAttribute('data-sport-size-70','1');return;}var s=getComputedStyle(a);if(parseFloat(s.borderTopWidth)===0)return;a.setAttribute('data-sport-size-70','1');['font-size','padding-top','padding-bottom','padding-left','padding-right','min-height','border-radius'].forEach(function(p){var v=s.getPropertyValue(p);if(/^[0-9.]+px$/.test(v))a.style.setProperty(p,(parseFloat(v)*.7)+'px','important');});});});}function init(){apply();window.addEventListener('load',apply);new MutationObserver(function(records){if(records.some(function(r){return r.addedNodes.length;}))apply();}).observe(document.body,{childList:true,subtree:true});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();</script>
+<!-- isnet-share-functional-v2 -->
+<style>
+#isnet-site-actions [data-isnet-share]{position:relative!important;z-index:2;pointer-events:auto!important;touch-action:manipulation}#isnet-site-actions [data-isnet-share] *{pointer-events:none!important}
+#isnet-share-dialog{position:fixed;inset:0;z-index:2147483646;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px;direction:rtl;box-sizing:border-box}
+#isnet-share-dialog[hidden]{display:none!important}#isnet-share-dialog *{box-sizing:border-box}
+#isnet-share-dialog .share-card{position:relative;background:#fff;color:#222;width:360px;max-width:100%;padding:28px 20px 20px;border-radius:12px;box-shadow:0 12px 40px #0004;font:16px/1.5 Arial,sans-serif;text-align:right}
+#isnet-share-dialog h2{font:700 22px/1.4 Arial,sans-serif;color:#a5232c;margin:0 0 16px;padding:0;height:auto;background:none}
+#isnet-share-dialog a,#isnet-share-dialog button.share-option{display:block;width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:6px;background:#fff;color:#222;font:700 17px/1.4 Arial,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+#isnet-share-dialog a.share-wa{background:#168749;color:#fff;border-color:#168749}
+#isnet-share-dialog .share-close{position:absolute;left:8px;top:5px;width:36px;height:36px;border:0;background:none;color:#444;font:28px Arial;cursor:pointer}
+#isnet-share-dialog input{width:100%;padding:10px;border:1px solid #ccc;border-radius:4px;font:14px Arial;direction:ltr;text-align:left}#isnet-share-dialog [role=status]{font:14px/1.4 Arial;min-height:20px;color:#555}#isnet-share-dialog :focus-visible{outline:3px solid #153b70;outline-offset:2px}
+</style>
+<script>
+(function(){if(window.isnetShareFunctionalV2)return;window.isnetShareFunctionalV2=true;
+var dialog,opener;
+function close(){if(dialog){dialog.hidden=true;if(opener&&opener.isConnected)opener.focus();}}
+function open(button){opener=button;var url=location.origin+'/',title=(document.querySelector('.header-holder .logo img,.LogoPlace img')||{}).alt||document.title;
+if(!dialog){dialog=document.createElement('div');dialog.id='isnet-share-dialog';dialog.hidden=true;dialog.setAttribute('role','dialog');dialog.setAttribute('aria-modal','true');dialog.setAttribute('aria-labelledby','isnet-share-heading');dialog.innerHTML='<div class="share-card"><button class="share-close" type="button" aria-label="סגירה">×</button><h2 id="isnet-share-heading">שיתוף האתר</h2><button class="share-option share-native" type="button">שיתוף באמצעות המכשיר</button><a class="share-wa" target="_blank" rel="noopener noreferrer">שיתוף ב־WhatsApp</a><a class="share-mail">שיתוף בדוא״ל</a><button class="share-option share-copy" type="button">העתקת קישור</button><input aria-label="קישור האתר לשיתוף" readonly><div role="status" aria-live="polite"></div></div>';document.body.appendChild(dialog);dialog.querySelector('.share-close').addEventListener('click',close);dialog.addEventListener('click',function(e){if(e.target===dialog)close();});dialog.addEventListener('keydown',function(e){if(e.key==='Escape')close();if(e.key==='Tab'){var f=Array.from(dialog.querySelectorAll('button,a,input')).filter(function(el){return !el.hidden;});var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});}
+dialog.querySelector('.share-wa').href='https://wa.me/?text='+encodeURIComponent(title+'\n'+url);dialog.querySelector('.share-mail').href='mailto:?subject='+encodeURIComponent(title)+'&body='+encodeURIComponent(url);var field=dialog.querySelector('input'),status=dialog.querySelector('[role=status]');field.value=url;status.textContent='';var nativeButton=dialog.querySelector('.share-native');nativeButton.hidden=typeof navigator.share!=='function';nativeButton.style.display=nativeButton.hidden?'none':'block';nativeButton.onclick=function(){navigator.share({title:title,url:url}).then(close).catch(function(e){if(e.name!=='AbortError')status.textContent='אפשר לשתף ב־WhatsApp או להעתיק את הקישור.';});};dialog.querySelector('.share-copy').onclick=function(){field.focus();field.select();function fallback(){var ok=false;try{ok=document.execCommand('copy');}catch(e){}status.textContent=ok?'הקישור הועתק — אפשר להדביק ולשתף':'לחצו לחיצה ארוכה על הקישור ובחרו העתקה';}if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(function(){status.textContent='הקישור הועתק — אפשר להדביק ולשתף';}).catch(fallback);else fallback();};dialog.hidden=false;dialog.querySelector('.share-close').focus();}
+document.addEventListener('click',function(e){var button=e.target.closest&&e.target.closest('#isnet-site-actions [data-isnet-share]');if(!button)return;e.preventDefault();e.stopImmediatePropagation();open(button);},true);
+})();
+</script>
+<!-- /isnet-share-functional-v2 -->
+
+<!-- isnet-seo-publisher-identity-v1 -->
+<script type="application/ld+json" id="isnet-seo-publisher-identity-v1">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://raanananet.co.il/#website",
+      "url": "https://raanananet.co.il/",
+      "name": "רעננה נט",
+      "inLanguage": "he-IL",
+      "publisher": {
+        "@id": "https://raanananet.co.il/#publisher"
+      }
+    },
+    {
+      "@type": "NewsMediaOrganization",
+      "@id": "https://raanananet.co.il/#publisher",
+      "name": "רעננה נט",
+      "url": "https://raanananet.co.il/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://raanananet.co.il/dyncontent/2025/6/24/0500feca-cbf2-4bc6-8476-796e63f161a5.jpg"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "רעננה"
+      }
+    }
+  ]
+}
+</script>
+<!-- /isnet-seo-publisher-identity-v1 -->
+
+<!-- raanana-weather-pilot-v1 -->
+<style>
+#raanana-weather-live{direction:rtl;box-sizing:border-box;clear:both;margin:5px 14px 12px;padding:0;background:#fff;color:#252525;font-family:Arial,sans-serif;text-align:right;border-bottom:1px solid #ededed}
+#raanana-weather-live *{box-sizing:border-box}#raanana-weather-live[hidden]{display:none!important}
+#raanana-weather-live summary{display:flex!important;position:static!important;align-items:center;gap:9px;list-style:none;cursor:pointer;min-height:44px;padding:5px 0;font:400 13px/1.4 Arial,sans-serif;color:#444}
+#raanana-weather-live summary::-webkit-details-marker{display:none}
+#raanana-weather-live .yw-icon{position:static!important;display:block!important;transform:none!important;width:25px!important;height:25px!important;flex:0 0 25px;color:#a32631}
+#raanana-weather-live .yw-city{font-weight:700}#raanana-weather-live .yw-temp{font:700 22px/1 Arial,sans-serif;direction:ltr;white-space:nowrap}#raanana-weather-live .yw-condition{font-size:12px;color:#666}
+#raanana-weather-live .yw-open{margin-right:auto;color:#962630;font-size:15.6px;white-space:nowrap}#raanana-weather-live[open] .yw-open{font-size:0}#raanana-weather-live[open] .yw-open:after{content:'סגירה ⌃';font-size:12px}
+#raanana-weather-live .yw-panel{padding:8px 0 13px}#raanana-weather-live h3{height:auto;background:none;margin:0 0 12px;padding:0;color:#222;font:700 17px/1.4 Arial,sans-serif}
+#raanana-weather-live .yw-hours{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:12px 0;border-top:1px solid #eee;border-bottom:1px solid #eee}
+#raanana-weather-live .yw-hours div{text-align:center;min-width:0}#raanana-weather-live .yw-hours span{display:block;font:400 11px/1.4 Arial,sans-serif;color:#777}#raanana-weather-live .yw-hours b{display:block;margin:7px 0 0;font:700 19px/1.3 Arial,sans-serif;direction:ltr}
+#raanana-weather-live .yw-days{margin:7px 0 0}#raanana-weather-live .yw-day{display:flex;align-items:center;gap:8px;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f1f1f1;font:400 13px/1.4 Arial,sans-serif}#raanana-weather-live .yw-range{direction:ltr;font-weight:700}
+#raanana-weather-live .yw-note{font:400 11px/1.6 Arial,sans-serif!important;color:#777!important;margin:10px 0 0!important;padding:0!important}#raanana-weather-live .yw-note a{color:#777!important;text-decoration:underline}
+#raanana-weather-live summary:focus-visible{outline:2px solid #a32631;outline-offset:3px}
+
+@media(max-width:350px){#raanana-weather-live summary{gap:7px}#raanana-weather-live .yw-condition{display:none}#raanana-weather-live .yw-city{white-space:nowrap}}
+</style>
+<script>
+(function(){
+ function init(){
+  var nav=document.querySelector('.menu-categories');
+  if(!nav||document.getElementById('raanana-weather-live'))return;
+  if(!/(^|\.)raanananet\.co\.il$/.test(location.hostname))return;
+  var box=document.createElement('details');box.id='raanana-weather-live';box.hidden=true;
+  box.innerHTML='<summary aria-label="תחזית מזג האוויר ברעננה"><svg class="yw-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 26h13a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0 0 8"/><path d="M12 11a5 5 0 1 0-7 7M9 2v3M2 9h3M3 3l2 2"/></svg><span class="yw-city">רעננה</span><b class="yw-temp"></b><span class="yw-condition"></span><span class="yw-open">לתחזית המלאה ⌄</span></summary><div class="yw-panel"><h3>מזג האוויר ברעננה בשעות הקרובות</h3><div class="yw-hours"></div><div class="yw-days"></div><p class="yw-note"><span class="yw-updated"></span><br>תחזית מודל · <a href="https://www.met.no/" target="_blank" rel="noopener">MET Norway</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br>הנתונים עובדו לתצוגה בעברית. התחזית אינה מדידה מתחנה.</p></div>';
+  nav.insertAdjacentElement('afterend',box);
+  var key='raanana-weather-met-pilot-v1',busy=false,nextFetch=0,latest=null;
+  function read(){try{return JSON.parse(localStorage.getItem(key));}catch(e){return null;}}
+  function label(code){code=(code||'').split('_')[0];if(/thunder/.test(code))return 'סופות רעמים';if(/snow|sleet/.test(code))return 'משקעים חורפיים';if(/rain/.test(code))return /heavy/.test(code)?'גשם חזק':'גשם';if(code==='fog')return 'ערפל';if(code==='cloudy')return 'מעונן';if(code==='partlycloudy')return 'מעונן חלקית';if(code==='fair')return 'בהיר עד מעונן חלקית';if(code==='clearsky')return 'בהיר';return 'תחזית מקומית';}
+  function symbol(point){var d=point.data;return label((d.next_1_hours||d.next_6_hours||d.next_12_hours||{summary:{}}).summary.symbol_code);}
+  function dayKey(time){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(time));}
+  function render(data){
+   if(!data||!data.properties||!Array.isArray(data.properties.timeseries))return false;
+   var updated=Date.parse(data.properties.meta.updated_at);if(!Number.isFinite(updated)||Date.now()-updated>18*3600000)return false;
+   var now=Date.now(),all=data.properties.timeseries;
+   var relevant=all.filter(function(p){return Date.parse(p.time)>=now-3600000&&Number.isFinite(p.data.instant.details.air_temperature);});
+   if(!relevant.length)return false;
+   var first=relevant[0],delta=now-Date.parse(first.time);if(delta>3600000)return false;
+   box.querySelector('.yw-temp').textContent=Math.round(first.data.instant.details.air_temperature)+'°';box.querySelector('.yw-condition').textContent=symbol(first);
+   box.querySelector('.yw-hours').textContent='';relevant.slice(0,6).forEach(function(p){var div=document.createElement('div'),span=document.createElement('span'),b=document.createElement('b');span.textContent=new Intl.DateTimeFormat('he-IL',{timeZone:'Asia/Jerusalem',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(p.time));b.textContent=Math.round(p.data.instant.details.air_temperature)+'°';div.append(span,b);box.querySelector('.yw-hours').appendChild(div);});
+   var today=dayKey(now),groups={};all.forEach(function(p){var k=dayKey(p.time);if(k===today||Date.parse(p.time)<now)return;(groups[k]||(groups[k]=[])).push(p);});
+   box.querySelector('.yw-days').textContent='';Object.keys(groups).slice(0,3).forEach(function(k){var points=groups[k],temps=points.map(function(p){return p.data.instant.details.air_temperature;}),p=points[Math.floor(points.length/2)],row=document.createElement('div'),name=document.createElement('span'),description=document.createElement('span'),range=document.createElement('span');row.className='yw-day';name.textContent=new Intl.DateTimeFormat('he-IL',{timeZone:'Asia/Jerusalem',weekday:'short',day:'numeric',month:'numeric'}).format(new Date(p.time));description.textContent=symbol(p);range.className='yw-range';range.textContent=Math.round(Math.min.apply(null,temps))+'° – '+Math.round(Math.max.apply(null,temps))+'°';row.append(name,description,range);box.querySelector('.yw-days').appendChild(row);});
+   box.querySelector('.yw-updated').textContent='התחזית לשעה '+new Intl.DateTimeFormat('he-IL',{timeZone:'Asia/Jerusalem',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(first.time))+' · עדכון מקור '+new Intl.DateTimeFormat('he-IL',{timeZone:'Asia/Jerusalem',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(updated));
+   box.dataset.forecastTime=first.time;box.dataset.updatedAt=data.properties.meta.updated_at;box.hidden=false;return true;
+  }
+  function refresh(){
+   var cached=read(),valid=cached&&cached.expires>Date.now();if(valid){latest=cached.data;if(!render(latest))box.hidden=true;nextFetch=cached.expires;return;}
+   if(busy||Date.now()<nextFetch)return;busy=true;nextFetch=Date.now()+3600000;
+   var controller=new AbortController(),timer=setTimeout(function(){controller.abort();},10000);
+   fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=32.1848&lon=34.8713',{credentials:'omit',signal:controller.signal}).then(function(r){if(!r.ok)throw new Error('weather unavailable');var expires=Date.parse(r.headers.get('Expires'));nextFetch=Math.max(Date.now()+3600000,Number.isFinite(expires)?expires:0);return r.json();}).then(function(data){if(!render(data))throw new Error('invalid forecast');latest=data;try{localStorage.setItem(key,JSON.stringify({expires:nextFetch,data:data}));}catch(e){}}).catch(function(){if(!latest||!render(latest))box.hidden=true;}).finally(function(){clearTimeout(timer);busy=false;});
+  }
+  refresh();setInterval(function(){if(document.hidden)return;if(latest&&!render(latest))box.hidden=true;refresh();},900000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh();});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<!-- /raanana-weather-pilot-v1 -->
+<!-- isnet-city-desktop-masthead-v1 -->
+<style>
+body:has(#Header) .MainMenuHolder{background:none!important;height:auto!important;min-height:46px!important;border:0!important}
+body:has(#Header) .MainMenu{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;direction:rtl;align-items:stretch;width:980px!important;max-width:100%;height:auto!important;min-height:46px!important;background:#9e2633!important;background-image:none!important;border:0!important;box-sizing:border-box;overflow:visible!important}
+body:has(#Header) .MainMenu>.CategoriesPopup{float:none!important;flex:1 0 auto;display:block!important;height:46px!important;line-height:46px!important;padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important;font:700 14px/46px Arial,sans-serif!important}
+body:has(#Header) .MainMenu>.CategoriesPopup>a{display:block!important;box-sizing:border-box;height:46px!important;padding:0 9px!important;background:transparent!important;background-image:none!important;border:0!important;color:#fff!important;text-decoration:none!important;white-space:nowrap;text-align:center;font:inherit!important;transition:background-color .15s ease;box-shadow:none}
+body:has(#Header) .MainMenu>.CategoriesPopup:before,body:has(#Header) .MainMenu>.CategoriesPopup:after{display:none!important}
+body:has(#Header) .MainMenu>.CategoriesPopup>a:hover,body:has(#Header) .MainMenu>.CategoriesPopup>a:focus-visible{background:#7c1d28!important;outline:0!important;box-shadow:inset 0 -3px #efd2d6!important}
+body:has(#Header) .MainMenu>.CategoriesPopup>a[aria-current=page]{background:#8b202c!important;box-shadow:inset 0 -3px #fff!important}
+#Header{background:#fff!important;background-image:none!important;box-shadow:none!important}
+#Header .HeaderMiddle{background:#fff!important}
+#Header .LogoPlace>#isnet-site-actions{top:calc(var(--isnet-logo-center,76px) - 20px)!important;gap:8px!important}
+#Header #isnet-site-actions button{height:40px!important;min-height:40px!important;border-radius:3px!important;border-color:#9e2633!important;color:#9e2633!important;background:#fff!important}
+#Header #isnet-site-actions [data-isnet-ad]{background:#9e2633!important;color:#fff!important}
+#Header .TopLineWhite{width:980px!important;max-width:100%;height:44px!important;background:#fff!important;background-image:none!important;border-top:1px solid #e6e7e9!important;box-shadow:none!important}
+#Header .TopLineContainer{width:100%!important;height:44px!important;display:flex!important;align-items:center;justify-content:space-between;direction:ltr;box-sizing:border-box;padding:5px 0!important}
+#Header #searchFrm{display:flex!important;align-items:center;direction:ltr;margin:0!important;border:1px solid #e1e3e6;border-radius:3px;background:#f6f7f8;height:32px;box-sizing:border-box;overflow:hidden}
+#Header .MainMenuSearchBtn{display:block!important;float:none!important;flex:0 0 30px;height:30px!important;border:0!important;background-color:transparent!important}
+#Header .MainMenuSearchTxt{float:none!important;height:30px!important;width:165px!important;background:none!important;border:0!important}
+#Header .MainMenuSearchTxt input{width:100%!important;height:30px!important;box-sizing:border-box;padding:5px 9px!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#555!important;font:13px Arial,sans-serif!important;direction:rtl}
+#Header .TopButtons{float:none!important;display:flex!important;align-items:center;direction:rtl;gap:10px;color:#6b7077!important;height:32px!important}
+#Header .TopButtons .Button{color:#62666d!important;font:13px/32px Arial,sans-serif!important}
+#Header .TopButtons #RedMail{color:#9e2633!important}
+#Header .TopButtons .Sep{color:#d8dadd!important}
+</style>
+<script>
+(function(){function init(){if(!document.getElementById('Header'))return;var path=decodeURIComponent(location.pathname).replace(/\/$/,'')||'/';document.querySelectorAll('.MainMenu>.CategoriesPopup>a').forEach(function(a){try{var u=new URL(a.href,location.href),p=decodeURIComponent(u.pathname).replace(/\/$/,'')||'/';if(u.origin===location.origin&&(p===path||(p!=='/'&&path.indexOf(p+'/')===0)))a.setAttribute('aria-current','page');}catch(e){}});}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
+</script>
+<!-- /isnet-city-desktop-masthead-v1 -->
+
+<!-- isnet-city-desktop-menu-separators-v1 -->
+<style>body:has(#Header) .MainMenu>.CategoriesPopup{position:relative!important}body:has(#Header) .MainMenu>.CategoriesPopup:not(:last-child):after{content:""!important;display:block!important;position:absolute!important;left:0!important;top:14px!important;width:1px!important;height:18px!important;background:rgba(255,255,255,.38)!important;border:0!important;pointer-events:none!important}</style>
+<!-- /isnet-city-desktop-menu-separators-v1 -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3043177344534285" crossorigin="anonymous"></script>
+<!-- magazine-home-image-quality-v1 --><script>(function(){'use strict';
+if(!/^\/(?:mobile\/?)?(?:default\.aspx)?$/i.test(location.pathname))return;
+var selector='#isnet-culture-gateway img,#fl-gateway img',handled=new WeakMap();
+function full(src){try{var u=new URL(src,location.href),m=u.pathname.match(/^\/dyncontent\/tmp\/\d+\/(\d{4})_(\d{1,2})_(\d{1,2})_([0-9a-f-]{36})_\d+_\d+_[^/]+\.(jpg|jpeg|png|webp)$/i);if(!m)return null;u.pathname='/dyncontent/'+m[1]+'/'+Number(m[2])+'/'+Number(m[3])+'/'+m[4]+'.'+m[5];return u.href}catch(e){return null}}
+function upgrade(img){var old=img.getAttribute('src'),url=full(old);if(!url||handled.get(img)===old)return;handled.set(img,url);img.addEventListener('error',function(){if(img.getAttribute('src')===url){handled.set(img,old);img.src=old}},{once:true});img.removeAttribute('srcset');img.src=url}
+function scan(){document.querySelectorAll(selector).forEach(upgrade)}
+function start(){scan();new MutationObserver(function(changes){changes.forEach(function(c){if(c.type==='attributes'){if(c.target.matches(selector))upgrade(c.target)}else c.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.matches(selector))upgrade(n);n.querySelectorAll(selector).forEach(upgrade)})})}).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['src']})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();</script><!-- /magazine-home-image-quality-v1 --><!-- raanana-network-magazines-v1 --><script id="raanana-network-magazines-v1">(function(){'use strict';function start(){if(!/^\/(?:mobile\/?)?(?:default\.aspx)?$/i.test(location.pathname))return;
+function original(src){var u=new URL(src,location.href),m=u.pathname.match(/^\/dyncontent\/tmp\/\d+\/(\d{4})_(\d{1,2})_(\d{1,2})_([0-9a-f-]{36})_\d+_\d+_[^/]+\.(jpg|jpeg|png|webp)$/i);if(m)u.pathname='/dyncontent/'+m[1]+'/'+Number(m[2])+'/'+Number(m[3])+'/'+m[4]+'.'+m[5];return u.href}
+function update(id,path,culture){var root=document.getElementById(id);if(!root)return;root.querySelectorAll(culture?'.cg-mast>a,.cg-enter':'.fl-mast>a,.fl-enter').forEach(function(a){a.href=path});root.dataset.networkFeedStatus='loading';
+fetch(path,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(10000)}).then(function(r){if(!r.ok)throw Error('feed');return r.text()}).then(function(html){var d=new DOMParser().parseFromString(html,'text/html'),seen=new Set(),items=Array.from(d.querySelectorAll('a.triple-item[postid],.MainArticelBlock')).map(function(c){var a=c.matches('a')?c:c.querySelector('.MainArticelBlockHeader a'),h=c.querySelector('.main-title,.MainArticelBlockHeader'),im=c.querySelector('img:not(.LeftIcon)'),raw=a&&a.getAttribute('href'),m=raw&&raw.match(/(?:-|\/)(\d+)\/?(?:[?#].*)?$/);if(!a||!h||!im||!m)return null;var id=Number(m[1]),u=new URL(raw,location.origin),src=im.getAttribute('src')||im.getAttribute('data-src');if(!src||seen.has(id)||u.origin!==location.origin)return null;seen.add(id);return{id:id,url:u.href,title:h.textContent.trim(),image:original(src),credit:im.getAttribute('title')||im.alt||''}}).filter(Boolean).slice(0,3);
+var cards=root.querySelectorAll(culture?'.cg-main,.cg-small':'.fl-card');if(items.length<3||cards.length<3)throw Error('incomplete');items.forEach(function(x,i){var a=cards[i],im=a.querySelector('img'),h=a.querySelector('h3'),topic=a.querySelector(culture?'.cg-topic':'small');a.href=x.url;a.title=x.title;a.dataset.articleId=String(x.id);if(h)h.textContent=x.title;if(topic)topic.textContent=culture?'תרבות נט':'החיים של המחר';if(im){var previous=im.getAttribute('src');im.onerror=function(){this.onerror=null;this.src=previous};im.removeAttribute('srcset');im.src=x.image;im.alt=x.title;im.title=x.credit;im.loading='lazy';im.decoding='async'}if(culture)a.classList.remove('cg-book')});root.dataset.articleIds=items.map(function(x){return x.id}).join(',');root.dataset.networkFeedStatus='current';
+}).catch(function(){root.dataset.networkFeedStatus='feed-unavailable'})}
+update('isnet-culture-gateway','/תרבות-נט',true);update('fl-gateway','/החיים-של-המחר',false);
+}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();})();</script><!-- /raanana-network-magazines-v1 -->
+<style id="raanana-thumbnail-cleanup">.PostImage .RightIcon{display:none!important}</style>
+<style id="raanana-home-small-screen">@media(max-width:700px){#ContentBox:has(.MainBigArticle){width:100%!important;max-width:100%!important;padding:0 12px;box-sizing:border-box}#ContentBox:has(.MainBigArticle)>.SeperatorTable,#ContentBox:has(.MainBigArticle) .SeperatorTable,.Sep660>table,.Sep660>table>tbody,.Sep660>table>tbody>tr,.Sep660>table>tbody>tr>td,#ContentBox:has(.MainBigArticle) .SeperatorTable>tbody,#ContentBox:has(.MainBigArticle) .SeperatorTable>tbody>tr,#ContentBox:has(.MainBigArticle) .SeperatorTable>tbody>tr>td{display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box}#ContentBox:has(.MainBigArticle) .MainArticelBlock{width:100%!important;height:auto!important;min-height:0!important;overflow:hidden;margin-bottom:16px}#ContentBox:has(.MainBigArticle) .MainBigArticle .RightSide,#ContentBox:has(.MainBigArticle) .MainBigArticle .PostImage{width:100%!important;height:auto!important;float:none!important}#ContentBox:has(.MainBigArticle) .MainBigArticle .PostImage img{width:100%!important;height:auto!important;display:block}#ContentBox:has(.MainBigArticle) .MainArticleBlockContent{width:100%!important;max-width:100%!important;box-sizing:border-box;height:auto!important;overflow:visible!important}#ContentBox:has(.MainBigArticle) .MainBigArticle .MainArticelBlockHeader{width:100%!important;max-width:100%!important;font-size:24px;line-height:1.3;height:auto!important}#ContentBox:has(.MainBigArticle) .MainArticleBlockFooter{position:static!important;clear:both;padding-top:8px}#ContentBox:has(.MainBigArticle) .HorisontalArticleList,#ContentBox:has(.MainBigArticle) .HorisontalArticleList>tbody{display:block;width:100%!important}#ContentBox:has(.MainBigArticle) .HorisontalArticleList>tbody>tr{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#ContentBox:has(.MainBigArticle) .HorisontalArticleList td.Item{display:block!important;width:auto!important;min-width:0}#ContentBox:has(.MainBigArticle) .VerticalArticle .RightSide,#ContentBox:has(.MainBigArticle) .VerticalArticle .PostImage{width:100%!important;height:auto!important;float:none!important}#ContentBox:has(.MainBigArticle) .VerticalArticle img{width:100%!important;height:auto!important;display:block}#ContentBox:has(.MainBigArticle) .BlockTitle{height:auto!important;min-height:28px}.MainMenuHolder{max-width:100%;overflow-x:auto}.MainMenu{min-width:max-content}.MainBorders>.Container,.Header .Container{width:100%!important;max-width:100%!important;margin-left:0!important;margin-right:0!important}.MainPage:has(.MainBigArticle){width:100%!important;max-width:100%!important;margin:0!important}.Header .Container{max-width:100%!important}.Header .HeaderMiddle{height:auto!important;min-height:130px}} </style>
+<!-- raanana-auto-headlines-v1 -->
+<script>(function(){'use strict';if(!/^(www\.)?raanananet\.co\.il$/.test(location.hostname)||location.pathname!=='/')return;
+function start(){var lead=document.querySelector('#ContentBox .MainBigArticle'),box=lead&&lead.closest('table.SeperatorTable');if(!box||box.dataset.autoHeadlines)return;var slots=Array.from(box.querySelectorAll('.MainArticelBlock')).slice(0,4);if(slots.length!==4)return;box.dataset.autoHeadlines='waiting';var busy=false,last=0;
+function key(u){return decodeURI(new URL(u,location.origin).pathname).replace(/\/$/,'').toLowerCase()}
+function date(s){var m=s.match(/(\d{2}):(\d{2})\s*\/\s*(\d{2})\.(\d{2})\.(\d{2})/);return m?new Date(2000+ +m[5],+m[4]-1,+m[3],+m[1],+m[2]).getTime():0}
+async function load(path){var ctrl=new AbortController(),timer=setTimeout(function(){ctrl.abort()},10000);try{var r=await fetch(path,{credentials:'omit',cache:'no-store',signal:ctrl.signal});if(!r.ok)throw Error('feed');var d=new DOMParser().parseFromString(await r.text(),'text/html');return Array.from(d.querySelectorAll('#ContentBox .MainArticelBlock')).map(function(n){var a=n.querySelector('.MainArticelBlockHeader a'),im=n.querySelector('.PostImage img'),cat=n.querySelector('.ArtCategory a'),ft=n.querySelector('.MainArticleBlockFooter'),desc=n.querySelector('.MainArticleBlockDescription');if(!a||!im||!ft)return null;var u=new URL(a.getAttribute('href'),location.origin),img=new URL(im.getAttribute('data-original')||im.getAttribute('src'),location.origin),stamp=date(ft.textContent);if(u.origin!==location.origin||img.origin!==location.origin||!stamp||stamp>Date.now()+60000)return null;return {url:u.href,title:a.textContent.trim(),image:img.href,alt:im.alt,category:cat?cat.textContent.trim():'חדשות רעננה',categoryUrl:cat?cat.getAttribute('href'):path,footer:ft.textContent.trim(),stamp:stamp,description:desc?desc.textContent.trim().replace(/^\.\.\.$/,''):''}}).filter(function(x){return x&&x.title.length>8}).slice(0,12)}finally{clearTimeout(timer)}}
+function update(slot,x){var old=slot.querySelector('.MainArticelBlockHeader a');if(old&&key(old.href)===key(x.url))return;slot.querySelectorAll('.MainArticelBlockHeader a,.MainArticleBlockDescription a,.PostImage>a').forEach(function(a){a.href=x.url;a.title=x.title});var h=slot.querySelector('.MainArticelBlockHeader a');if(h)h.textContent=x.title;var desc=slot.querySelector('.MainArticleBlockDescription a');if(desc)desc.textContent=x.description;var im=slot.querySelector('.PostImage img');if(im){im.src=x.image;im.removeAttribute('data-original');im.alt=x.alt;im.title=x.alt}var cat=slot.querySelector('.ArtCategory a');if(cat){cat.href=x.categoryUrl;cat.textContent=x.category}var footer=slot.querySelector('.MainArticleBlockFooter>div');if(footer)footer.textContent=x.footer;slot.querySelectorAll('.RightIcon').forEach(function(n){n.remove()})}
+async function refresh(){if(busy||document.hidden)return;busy=true;try{var feeds=await Promise.all(['/חדשות/חדשות-רעננה','/קהילה','/תרבות'].map(load)),seen=new Set(),all=feeds.flat().filter(function(x){var k=key(x.url);if(seen.has(k))return false;seen.add(k);return true}).sort(function(a,b){return b.stamp-a.stamp});if(!feeds[0].length||all.length<4)throw Error('incomplete');var first=feeds[0][0],items=[first].concat(all.filter(function(x){return key(x.url)!==key(first.url)})).slice(0,4);if(key(slots[0].querySelector('.MainArticelBlockHeader a').href)!==key(first.url)){var detail=await loadImage(first.url);if(detail)first.image=detail}items.forEach(function(x,i){update(slots[i],x)});box.dataset.autoHeadlines='current';box.dataset.autoHeadlineUrls=items.map(function(x){return x.url}).join('|');box.dataset.autoHeadlinesCheckedAt=new Date().toISOString();last=Date.now()}catch(e){box.dataset.autoHeadlines='fallback'}finally{busy=false}}
+async function loadImage(url){var c=new AbortController(),t=setTimeout(function(){c.abort()},8000);try{var r=await fetch(url,{credentials:'omit',cache:'no-store',signal:c.signal});if(!r.ok)return null;var d=new DOMParser().parseFromString(await r.text(),'text/html'),m=d.querySelector('meta[property="og:image"]');if(!m)return null;var pic=d.querySelector('#DefaultPicture'),u=new URL(pic?pic.getAttribute('src'):m.content,location.origin);return /^(www\.)?raanananet\.co\.il$/.test(u.hostname)?u.href:null}catch(e){return null}finally{clearTimeout(t)}}
+refresh();setInterval(refresh,300000);document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-last>60000)refresh()})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start()})();</script>
+<!-- /raanana-auto-headlines-v1 -->
+<!-- RAANANA_DESKTOP_TRIPLES_START -->
+<script id="raanana-desktop-triples-switch">
+if (/^(www\.)?raanananet\.co\.il$/i.test(location.hostname) && location.pathname === '/' && new URLSearchParams(location.search).get('layout') !== 'original') document.documentElement.classList.add('raanana-desktop-triples');
+</script>
+<style id="raanana-desktop-triples-style">
+@media (min-width: 1024px) {
+.raanana-desktop-triples body:has(#Header) #ContentBox .InnerSepLeft120:not(:has(a, img, iframe, ins, object, video, .Banner, button)) { display:none !important; }
+.raanana-desktop-triples body:has(#Header) #ContentBox .Sep660 > table:has(.InnerSepRight530) { width:100% !important; table-layout:fixed; }
+.raanana-desktop-triples body:has(#Header) #ContentBox .InnerSepRight530 { width:auto !important; box-sizing:border-box; }
+.raanana-desktop-triples body:has(#Header) .InnerSepRight530 > .HorisontalArticleList { display:block !important; width:100% !important; }
+.raanana-desktop-triples body:has(#Header) .InnerSepRight530 > .HorisontalArticleList > tbody { display:block; }
+.raanana-desktop-triples body:has(#Header) .InnerSepRight530 > .HorisontalArticleList > tbody > tr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.raanana-desktop-triples body:has(#Header) .InnerSepRight530 > .HorisontalArticleList > tbody > tr > td.Sep,
+.raanana-desktop-triples body:has(#Header) .InnerSepRight530 > .HorisontalArticleList > tbody > tr > td.Item:nth-child(n+4 of .Item) { display:none !important; }
+.raanana-desktop-triples body:has(#Header) .InnerSepRight530 > .HorisontalArticleList td.Item { display:block; width:auto !important; min-width:0 !important; padding:0 !important; }
+.raanana-desktop-triples body:has(#Header) .InnerSepRight530 > .HorisontalArticleList .VerticalArticle { display:flex; flex-direction:column; width:100% !important; height:100% !important; min-height:0 !important; padding:6px; box-sizing:border-box; text-align:right; }
+.raanana-desktop-triples body:has(#Header) .InnerSepRight530 > .HorisontalArticleList .VerticalArticle .RightSide { float:none !important; width:100% !important; }
+.raanana-desktop-triples body:has(#Header) .InnerSepRight530 > .HorisontalArticleList .VerticalArticle .PostImage { width:100% !important; height:auto !important; aspect-ratio:16/10; overflow:hidden; }
+.raanana-desktop-triples body:has(#Header) .InnerSepRight530 > .HorisontalArticleList .VerticalArticle img.Image { display:block; width:100% !important; height:100% !important; object-fit:cover; }
+.raanana-desktop-triples body:has(#Header) .InnerSepRight530 > .HorisontalArticleList .VerticalArticle .MainArticleBlockContent { display:flex; flex:1; flex-direction:column; width:100% !important; height:auto !important; padding-top:5px; }
+.raanana-desktop-triples body:has(#Header) .InnerSepRight530 > .HorisontalArticleList .VerticalArticle .MainArticelBlockHeader { height:auto !important; }
+.raanana-desktop-triples body:has(#Header) .InnerSepRight530 > .HorisontalArticleList .VerticalArticle .MainArticelBlockHeader a { font-size:16px !important; line-height:1.28 !important; }
+.raanana-desktop-triples body:has(#Header) .InnerSepRight530 > .HorisontalArticleList .VerticalArticle .MainArticleBlockDescription { height:auto !important; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+.raanana-desktop-triples body:has(#Header) .InnerSepRight530 > .HorisontalArticleList .VerticalArticle .MainArticleBlockFooter { margin-top:auto; padding-top:4px; }
+}
+</style>
+<!-- RAANANA_DESKTOP_TRIPLES_END -->
+
+<!-- RAANANA_HERO_PREVIEW_START -->
+<script>
+if (/^(www\.)?raanananet\.co\.il$/i.test(location.hostname) && location.pathname === '/' && new URLSearchParams(location.search).get('layout') !== 'original') document.documentElement.classList.add('raanana-hero-preview');
+</script>
+<style id="raanana-hero-preview-style">
+@media (min-width:1024px) {
+.raanana-hero-preview body:has(#Header) :is(#ContentBox) .SeperatorTable.Center { display:block; width:100% !important; border:0 !important; padding:0 !important; margin:0 0 20px; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center > tbody,
+.raanana-hero-preview #ContentBox .SeperatorTable.Center > tbody > tr { display:block; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center > tbody > tr > td { display:block; width:100% !important; padding:0 !important; border:0 !important; box-sizing:border-box; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center > tbody > tr > td:first-child { margin-bottom:12px; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center > tbody > tr > td:nth-child(2) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle { display:grid; grid-template-columns:minmax(0,42fr) minmax(0,58fr); grid-template-areas:'copy photo'; width:100% !important; height:auto !important; min-height:247px; background:#f7eded !important; border:0 !important; border-radius:3px; overflow:hidden; text-align:right; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle > .RightSide { grid-area:photo; width:100% !important; height:100% !important; float:none !important; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle > .MainArticleBlockContent { grid-area:copy; display:flex; flex-direction:column; justify-content:center; height:auto !important; width:100% !important; padding:16px; box-sizing:border-box; background:none !important; border-inline-start:4px solid #982438; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle .MainArticelBlockHeader { height:auto !important; max-height:none !important; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle .MainArticelBlockHeader a { font-size:27px !important; line-height:1.12 !important; color:#2d1721 !important; font-weight:800; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle .MainArticleBlockDescription { height:auto !important; max-height:none !important; margin-top:8px; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle .MainArticleBlockDescription a { font-size:14px !important; line-height:1.35 !important; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle > div:empty:not(.RightSide) { display:none; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle .PostImage { position:relative; width:100% !important; height:100% !important; min-height:247px; overflow:hidden; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle .PostImage > a:not(.ArtCategory a) { display:block; height:100%; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle .PostImage img { display:block; width:100% !important; height:100% !important; min-height:247px; object-fit:cover; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .PostShaddow { width:100% !important; height:auto !important; min-width:0; margin:0 !important; padding:0 !important; background:#fff !important; border:1px solid #e8e1e3; box-sizing:border-box; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .PostShaddow .MainArticelBlock { display:block; width:100% !important; height:auto !important; background:none !important; border:0 !important; box-sizing:border-box; text-align:right; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .PostShaddow .RightSide { float:none !important; width:100% !important; height:auto !important; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .PostShaddow .PostImage { width:100% !important; height:auto !important; aspect-ratio:16/9; overflow:hidden; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .PostShaddow .PostImage img { display:block; width:100% !important; height:100% !important; object-fit:cover; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .PostShaddow .MainArticleBlockContent { width:100% !important; height:auto !important; background:none !important; padding:8px; box-sizing:border-box; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .PostShaddow .MainArticelBlockHeader a { font-size:16px !important; line-height:1.24 !important; color:#281e22 !important; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .PostShaddow .MainArticleBlockDescription { display:none !important; }
+}
+</style>
+<style id="raanana-hero-copy-alignment">
+@media (min-width:1024px) {
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle { grid-template-areas:'copy photo' 'meta photo'; grid-template-rows:minmax(0,1fr) auto; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle > .RightSide { margin:0 !important; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle > .MainArticleBlockContent { padding:20px 18px 8px; gap:10px; min-width:0; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle .MainArticelBlockHeader,
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle .MainArticleBlockDescription { margin:0 !important; padding:0 !important; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle .MainArticelBlockHeader a { display:block; text-wrap:balance; font-size:25px !important; line-height:1.17 !important; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle .MainArticleBlockDescription a { display:block; line-height:1.45 !important; }
+.raanana-hero-preview #ContentBox .SeperatorTable.Center .MainBigArticle > .MainArticleBlockFooter { grid-area:meta; box-sizing:border-box; width:100% !important; height:auto !important; min-height:32px; margin:0 !important; padding:0 18px 12px; border-inline-start:4px solid #982438; text-align:right; }
+}
+</style>
+<!-- RAANANA_HERO_PREVIEW_END -->
+
+<!-- RAANANA_SHARP_CARDS_START -->
+<script id="raanana-sharp-cards">
+(function () {
+  if (!/^(www\.)?raanananet\.co\.il$/i.test(location.hostname) || location.pathname !== '/') return;
+  function init() {
+    if (!document.querySelector('#Header') || !matchMedia('(min-width: 1024px)').matches) return;
+    var selector = [
+      'html.raanana-desktop-triples #ContentBox .InnerSepRight530 > .HorisontalArticleList .PostImage img.Image',
+      'html.raanana-hero-preview #ContentBox .SeperatorTable.Center .PostImage img.Image'
+    ].join(',');
+    var seen = new WeakMap();
+    var nearby = new WeakSet();
+    function upgrade(img) {
+      var small = img.getAttribute('src');
+      if (!small || !img.matches(selector) || !img.getClientRects().length || seen.get(img) === small) return;
+      var url = new URL(small, location.origin);
+      if (url.origin !== location.origin || !/^\/dyncontent\/tmp\//i.test(url.pathname) || !/_(113_90|385_276)_Crop_\.(jpe?g|png|webp)$/i.test(url.pathname)) return;
+      seen.set(img, small);
+      url.pathname = url.pathname.replace(/_(113_90|385_276)_Crop_(?=\.)/i, '_640_480_Crop_');
+      var large = new Image();
+      large.onload = function () {
+        if (img.getAttribute('src') === small && large.naturalWidth >= img.getBoundingClientRect().width) img.src = url.href;
+      };
+      large.src = url.href;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { nearby.add(entry.target); upgrade(entry.target); }
+        else nearby.delete(entry.target);
+      });
+    }, {rootMargin:'400px 0px'});
+    document.querySelectorAll(selector).forEach(function (img) { observer.observe(img); });
+    var content = document.querySelector('#ContentBox');
+    if (content) new MutationObserver(function (changes) {
+      changes.forEach(function (item) {
+        if (item.type === 'attributes') {
+          if (nearby.has(item.target)) upgrade(item.target);
+          return;
+        }
+        item.addedNodes.forEach(function (node) {
+          if (node.nodeType !== 1) return;
+          if (node.matches(selector)) observer.observe(node);
+          node.querySelectorAll(selector).forEach(function (img) { observer.observe(img); });
+        });
+      });
+    }).observe(content, {subtree:true, childList:true, attributes:true, attributeFilter:['src']});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
+  else init();
+}());
+</script>
+<!-- RAANANA_SHARP_CARDS_END -->
+
+<!-- RAANANA_MASTHEAD_PREVIEW_START -->
+<style id="raanana-masthead-preview">
+@media (min-width:1024px) {
+html.raanana-hero-preview #Header > .Container { position:relative; height:104px !important; }
+html.raanana-hero-preview #Header .HeaderMiddle,
+html.raanana-hero-preview #Header .HeaderBannerPlace,
+html.raanana-hero-preview #Header .LogoPlace { height:104px !important; }
+html.raanana-hero-preview #Header .LogoPlace > a { position:absolute !important; inset:5px 0 auto auto !important; display:block !important; width:188px !important; height:94px !important; margin:0 !important; }
+html.raanana-hero-preview #Header .LogoPlace > a > img { display:block; width:188px !important; height:94px !important; object-fit:contain; }
+html.raanana-hero-preview #Header .LogoPlace #isnet-site-actions { position:absolute !important; inset:51px auto auto 0 !important; transform:none !important; z-index:5; }
+html.raanana-hero-preview #Header #isnet-site-actions > button { height:34px !important; min-height:34px !important; border-radius:4px !important; }
+html.raanana-hero-preview #Header .TopLineWhite { position:absolute !important; inset:0 auto auto 0 !important; width:400px !important; height:90px !important; z-index:4; background:none !important; border:0 !important; pointer-events:none; }
+html.raanana-hero-preview #Header .TopLineContainer { position:relative !important; width:100% !important; height:100% !important; }
+html.raanana-hero-preview #Header .TopButtons { position:absolute !important; inset:15px auto auto 0 !important; width:auto !important; height:auto !important; display:flex !important; gap:9px; align-items:center; color:#5c5357; pointer-events:auto; }
+html.raanana-hero-preview #Header .TopButtons > :nth-child(-n+2) { display:none !important; }
+html.raanana-hero-preview #Header .TopButtons > * { float:none !important; margin:0 !important; padding:0 !important; line-height:22px !important; }
+html.raanana-hero-preview #Header #searchFrm { position:absolute !important; inset:51px auto auto 158px !important; width:212px !important; height:34px !important; box-sizing:border-box; margin:0 !important; background:#faf8f8 !important; border:1px solid #dfd6d8 !important; border-radius:4px; pointer-events:auto; }
+html.raanana-hero-preview #Header #searchFrm .MainMenuSearchTxt { width:calc(100% - 34px) !important; }
+html.raanana-hero-preview #Header #searchFrm .MainMenuSearchTxt input { width:100% !important; box-sizing:border-box; background:transparent !important; }
+html.raanana-hero-preview body :is(#Header,.MainBorders) .MainMenuHolder { height:auto !important; min-height:0 !important; margin:0 !important; }
+html.raanana-hero-preview body :is(#Header,.MainBorders) .MainMenuHolder > .MainMenu { display:flex !important; direction:rtl; align-items:stretch; justify-content:space-between; width:100% !important; height:45px !important; max-width:none !important; padding:0 4px; box-sizing:border-box; background:#702535 !important; border-radius:5px 5px 0 0; }
+html.raanana-hero-preview body :is(#Header,.MainBorders) .MainMenuHolder > .MainMenu > div { flex:0 0 auto; width:auto !important; height:45px !important; background:none !important; border:0 !important; box-shadow:none !important; }
+html.raanana-hero-preview body :is(#Header,.MainBorders) .MainMenuHolder > .MainMenu > div > a { display:block; padding:0 8px !important; line-height:45px !important; color:#fff !important; background:transparent !important; box-shadow:none !important; font-size:14px !important; font-weight:700; white-space:nowrap; }
+html.raanana-hero-preview body :is(#Header,.MainBorders) .MainMenuHolder > .MainMenu > div > a[aria-current=page],
+html.raanana-hero-preview body :is(#Header,.MainBorders) .MainMenuHolder > .MainMenu > div > a:hover { background:#883246 !important; box-shadow:inset 0 -3px #f5c5ce !important; }
+html.raanana-hero-preview #ContentBox { padding-top:12px; }
+}
+</style>
+<style id="raanana-menu-preview-links">
+@media (min-width:1024px) {
+html.raanana-hero-preview body :is(#Header,.MainBorders) .MainMenuHolder > .MainMenu > div:has(> a:is([title="וואטספ"],[title="וואטסאפ"],[title="וואצאפ"],[title="אינדקס עסקים"])) { display:none !important; }
+}
+</style>
+<!-- RAANANA_MASTHEAD_PREVIEW_END -->
