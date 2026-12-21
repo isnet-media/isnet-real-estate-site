@@ -452,6 +452,24 @@
         "homepage image assets, Open Graph, and mobile checks"
       ],
       "network_guard": "Open: require verified source change and regression covering relevant imagery, rights, text-only fallback, duplicate prevention, and downstream delivery."
+    },
+    "controller_candidate_20261221": {
+      "base_commit": "85655666da053d3ec76759520bb6ac309e80b186",
+      "version_observed": 993,
+      "status": "tested_candidate_not_deployed",
+      "patch_path": "ops/incident-response/evidence/20261221-tlvnet-photo-continuity.review.patch",
+      "patch_commit": "5d0a715cb0da80a242fdd3913911057ca4a4fee7",
+      "scope": "TLVNET Desk delivery and public article/home/section rendering; does not change other cities",
+      "root": "Invalid/missing photograph triggered a category fallback that mapped culture to the same Habima picture. A separate client and server card fallback used a generic Dizengoff image.",
+      "coverage": [
+        "production source read",
+        "authorized D1 article and media readback",
+        "8 targeted tests and foundation checks passed",
+        "full local build completed including broad regenerated static output"
+      ],
+      "release_gate": "Keep this candidate separate from the regenerated static payload: full preparation changed hundreds of unrelated public files. No clean scoped production package was validated or pushed, and no production deployment took place. Existing owners can prepare a scoped release from a fresh source under the existing lease.",
+      "at": "2026-12-21T07:04:57Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-21/fb9255c8-24a0-8326-8205-e73defb692fa.json"
     }
   },
   "herzliya_news_activation": {
