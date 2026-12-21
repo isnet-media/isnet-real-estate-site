@@ -261,11 +261,52 @@
     "desk_hero": "Erimitis Beach, Paxos",
     "public_hero": "Habima Square and Culture Palace",
     "desk_acknowledged_at": "2026-12-19 08:56:56.41+00",
-    "status": "public_picture_replacement_not_verified",
+    "status": "regression_rights_pending_and_public_fallback_verified",
     "owner": "Existing culture owner and TLVNET Desk-to-site delivery owner",
     "need": "Verify article version consumed and rendered hero/credit at original URL and share preview; patch same article/receipt only if needed by authorized owner.",
     "observed_at": "2026-12-20T19:40:24Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-20/dec62541-6cc4-832a-9ba1-41dec4ffa8c6.json"
+    "evidence": "ops/tlvnet-stability/observations/2026-12-20/dec62541-6cc4-832a-9ba1-41dec4ffa8c6.json",
+    "observed_date": "2026-12-21",
+    "affected": [
+      {
+        "desk_id": 339,
+        "media_id": 778,
+        "receipt_version": 2,
+        "credit": "Pantelis Georgitsis / Unsplash",
+        "source_page": "https://unsplash.com/photos/clear-blue-green-ocean-water-with-rocks-and-a-sandy-beach-pHyReb0s13E",
+        "rights_status": "pending",
+        "verification": "source page confirms photographer, location, license; exact stored object must be compared"
+      },
+      {
+        "desk_id": 308,
+        "media_id": 779,
+        "receipt_version": 2,
+        "credit": "NJM2010 / Wikimedia Commons, CC0 1.0",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Johnny_Depp_in_Queensland,_Australia_(June_2015).JPG",
+        "rights_status": "pending",
+        "verification": "original file page explicitly confirms CC0; compare stored object"
+      },
+      {
+        "desk_id": 281,
+        "media_id": 780,
+        "receipt_version": 2,
+        "credit": "White House archive",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Jhumpa_Lahiri_receiving_the_National_Humanities_Medal_from_Barack_Obama_(2015).png",
+        "rights_status": "pending",
+        "verification": "existing stored JPG originated from Ashdod Net; exact match to archived public domain source not verified; use direct verified source if necessary"
+      }
+    ],
+    "public_evidence": {
+      "home": "https://tlvnet.com",
+      "section": "https://tlvnet.com/culture/",
+      "all_three_cards_and_article_heroes_and_og_image": "/photo-bank/assets/deposit-habima-square-panorama.jpg",
+      "desktop_verified": true,
+      "mobile_281_width": 390,
+      "mobile_other_pages_verified": false
+    },
+    "source_diagnosis": "D1 desk_receipts show version 2 for all three. Desk articles have distinct media IDs, and production media records show rights_status=pending. Strong evidence of unresolved approval/fallback; exact renderer branch still needs inspection. Browser Desk admin shows sign-in required. No direct database rights override.",
+    "next_action": "Existing culture and delivery owners: verify exact stored media to sources + rights and approved scope in normal Desk admin, do not bypass approval. Fix queue/renderer to preserve actual verified media and credit across home, category, article, og; trigger supported same-ID media-only delivery not duplicate article. For absent or unverified image, select licensed relevant alternate; without one use no-photo neutral designed card rather than unrelated picture; never block ready text. Add normalized asset ID/hash duplicate and subject-specific checks, section and site scope, archive labeling, readback of actual DOM/OG desktop/mobile and alert controller when mismatch. No paid asset, new agent, rewrite body or permission change. Do not mark fixed until verification.",
+    "code_release": "not_verified"
   },
   "herzliya_news_activation": {
     "date": "2026-12-21",
