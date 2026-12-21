@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "incident_key": "tlvnet-estate-weekly-source-20261221",
+  "status": "new",
+  "target": "TLVNET-site",
+  "priority": "operational",
+  "captured_at": "2026-12-21T14:37:48Z",
+  "symptom": "The regular Monday TLVNET property-sales check reached the government and documented archive sources, but could not run the existing importer or compare its canonical baseline in the authorized source checkout.",
+  "evidence": [
+    {
+      "public_source": "https://www.nadlan.gov.il/?view=settlement&id=5000&page=deals",
+      "observed": "Settled interactive direct view showed reported December sales, latest observed deal 2026-12-09."
+    },
+    {
+      "public_source": "https://www.over.org.il/versions/b9b9af70-aa1b-4e2f-9d42-76c687ddf223",
+      "observed": "Documented version 1 of 2026-12-13. Filtered public cumulative archive returned 78,324 records for settlement code 5000, latest displayed deal 2026-09-15, archive first-seen date 2026-12-13. Date-bounded aggregate SQL in the public UI requires sign-in."
+    },
+    {
+      "public_source": "https://tlvnet.com/real-estate/deals/",
+      "observed": "Published partial set shows 141 records including 31 in 2026-Q3 and one in incomplete Q4. The TLVNET project is reachable, but there is no existing source checkout in this run. The shared ISNET GitHub repo is distinct and responds 404 for scripts/import-estate-weekly.py and data/real-estate/weekly-market.json."
+    }
+  ],
+  "outcome": "No market-file write or deployment. Preserved public baseline; no no-change conclusion.",
+  "next_action": "Restore the existing authorized TLVNET source checkout for the scheduled real-estate run, then execute the existing importer in read-only comparison mode against its baseline. Retain archive coverage, dates and deal identifiers, and verify city and neighborhood output only after a meaningful validated data change.",
+  "owner_run": "d499ce98-8808-8325-b2f1-bd019ea63a62"
+}
