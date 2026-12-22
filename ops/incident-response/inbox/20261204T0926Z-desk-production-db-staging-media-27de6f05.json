@@ -422,66 +422,116 @@
     },
     "prior_owner_progress_alert": "Already reported 22 Dec at 14:13 Israel per publisher instruction.",
     "latest_controller_manifest_readback": {
-      "observed_at": "2026-12-22T18:39:04Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-12-22/22b0c721-f1c0-832e-9f9e-88f54ac92070.json",
-      "state": "manifest_progress_no_new_completed_media_receipt_or_joint_restore",
+      "observed_at": "2026-12-22T19:43:25Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-22/b1b47d44-9374-832e-994e-b28b99cd7f35.json",
+      "state": "media_receipts_40_43_incomplete_ten_source_urls_outstanding",
       "manifest": {
         "source_manifest_rows": 752,
         "source_rows_with_object_reference": 742,
         "recorded_source_404_unmapped": 10,
         "other_unmapped_source_rows": 0,
-        "latest_source_attempt": "2026-12-22 18:30:03.970868+00",
+        "latest_source_attempt": "2026-12-22T18:30:03.970868+00:00",
+        "objects": 2055,
         "unique_object_records": 2055,
-        "latest_ok_media_receipt": "2026-12-11 03:11:55.5361+00",
-        "latest_ok_db_receipt": "2026-12-22 10:36:18.027547+00"
+        "latest_ok_media_receipt": "2026-12-11T03:11:55.5361+00:00",
+        "latest_ok_db_receipt": "2026-12-22T10:36:18.027547+00:00"
       },
-      "reference_count_delta": 102,
-      "baseline_reference_count": 640,
+      "reference_count_delta": 0,
+      "baseline_reference_count": 742,
       "cron_invocation": {
-        "jobname": "desk-backup-media",
-        "active": true,
         "status": "succeeded",
-        "start_time": "2026-12-22 18:30:00.101321+00",
-        "end_time": "2026-12-22 18:30:00.138726+00"
+        "jobname": "desk-backup-media",
+        "end_time": "2026-12-22T19:30:00.125079+00:00",
+        "start_time": "2026-12-22T19:30:00.118458+00:00"
       },
       "latest_production_receipts": [
         {
-          "id": 34,
+          "id": 33,
+          "ok": false,
           "kind": "db",
+          "bytes": null,
+          "files": null,
+          "tables": null,
+          "created_at": "2026-12-22T02:40:35.571002+00:00",
+          "total_rows": null,
+          "error_group": "other",
+          "snapshot_at": null
+        },
+        {
+          "id": 34,
           "ok": true,
-          "created_at": "2026-12-22 10:36:18.027547+00",
-          "snapshot_at": "2026-12-22 10:36:08.582+00",
+          "kind": "db",
           "bytes": 9311941,
           "files": null,
           "tables": 140,
+          "created_at": "2026-12-22T10:36:18.027547+00:00",
           "total_rows": 49497,
-          "digest_recorded": true
+          "error_group": null,
+          "snapshot_at": "2026-12-22T10:36:08.582+00:00"
         },
         {
-          "id": 39,
-          "kind": "media",
+          "id": 43,
           "ok": false,
-          "created_at": "2026-12-22 17:00:05.491027+00",
-          "files": 2020,
-          "bytes": 894496139,
-          "safe_error_category": "partial_batch"
+          "kind": "media",
+          "bytes": 1055983139,
+          "files": 2165,
+          "tables": null,
+          "created_at": "2026-12-22T19:30:02.64358+00:00",
+          "total_rows": null,
+          "error_group": "other",
+          "snapshot_at": "2026-12-22T19:30:02.64358+00:00"
         },
         {
-          "id": 38,
+          "id": 22,
+          "ok": true,
           "kind": "media",
-          "ok": false,
-          "created_at": "2026-12-22 16:45:01.989893+00",
-          "files": 1999,
-          "bytes": 868117852,
-          "safe_error_category": "partial_batch"
+          "bytes": 310537133,
+          "files": 1511,
+          "tables": null,
+          "created_at": "2026-12-11T03:11:55.5361+00:00",
+          "total_rows": null,
+          "error_group": "other",
+          "snapshot_at": "2026-12-11T03:11:55.5361+00:00"
         }
       ],
       "distinct_active_media_loss_verified": false,
       "coordinated_snapshot_verified": false,
       "isolated_original_card_thumb_alias_verified": false,
       "unattended_complete_db_media_verified": false,
-      "notes": "No media receipt newer than #39 was returned. The latest cron invocation confirms its trigger only. The 10 source 404 rows stayed unchanged. Neither a coordinated post-mapping snapshot nor an isolated production-media restore was verified.",
-      "production_backup_drill_rows_returned": 0
+      "notes": "Four fresh media receipts, #40–43, remain incomplete with 2,165 files reported and 10 outstanding URLs in each receipt, down from 155 outstanding in #39. The source manifest still has 742 referenced URLs and 10 unmapped source 404s. The matching counts alone do not establish the outstanding URL identities or whether they map to published active assets. No coordinated DB/media snapshot or isolated production restore accepted.",
+      "production_backup_drill_rows_returned": 0,
+      "media_receipt_progression": [
+        {
+          "id": 39,
+          "created_at": "2026-12-22 17:00:05.491027+00",
+          "files": 2020,
+          "source_urls_outstanding": 155
+        },
+        {
+          "id": 40,
+          "created_at": "2026-12-22 18:45:01.433464+00",
+          "files": 2165,
+          "source_urls_outstanding": 10
+        },
+        {
+          "id": 41,
+          "created_at": "2026-12-22 19:00:02.010062+00",
+          "files": 2165,
+          "source_urls_outstanding": 10
+        },
+        {
+          "id": 42,
+          "created_at": "2026-12-22 19:15:03.223307+00",
+          "files": 2165,
+          "source_urls_outstanding": 10
+        },
+        {
+          "id": 43,
+          "created_at": "2026-12-22 19:30:02.64358+00",
+          "files": 2165,
+          "source_urls_outstanding": 10
+        }
+      ]
     }
   }
 }
