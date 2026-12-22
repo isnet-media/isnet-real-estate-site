@@ -11,5 +11,14 @@
   "source_owner_task": "Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
   "source_owner_run": "5030ccd3-fd08-832e-ae29-93e829501c17",
   "observation": "The owner reports the scoped account exists; the production environment's secure connection and server-side publish grant are missing. All three migration switches are off, and the writer lease returned NULL. No publication was attempted. Staging reconciliation independently succeeded and does not authorize production.",
-  "next_action": "The authorized Desk infrastructure owner confirms the existing production secure connection and Herzliya-only server publication grant through the supported configuration, then validates the next normal writer lease before enabling the migration."
+  "next_action": "The authorized Desk infrastructure owner confirms the existing production secure connection and Herzliya-only server publication grant through the supported configuration, then validates the next normal writer lease before enabling the migration.",
+  "owner_readback_20261222": {
+    "observed_at": "2026-12-22T06:40:26Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-22/428f657d-e9ac-8332-b794-3bbbce10654c.json",
+    "owner_run": "c635ed85-2d38-8322-8623-53f9de4b566d",
+    "owner_source_commit": "709c54bc",
+    "status": "current_writer_whatsapp_intake_denied",
+    "finding": "Owner reports raw_materials denied because writer is not registered for the connector's site. No existing authorized writer endpoint was confirmed and no material was marked consumed. The separately sampled staging publish queue is empty; this does not verify incoming WhatsApp or production connector access.",
+    "action": "Existing Desk owner checks the writer's configured site and approved connector against the intended Herzliya-only identity, then returns a read-only press intake receipt and confirms ordinary publication through the existing route. Do not use the TLV controller identity to access Herzliya or expand permissions."
+  }
 }
