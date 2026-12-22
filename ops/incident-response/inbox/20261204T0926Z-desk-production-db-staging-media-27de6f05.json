@@ -533,30 +533,50 @@
         }
       ],
       "latest_receipt_followup": {
-        "observed_at": "2026-12-22T19:47:17Z",
-        "receipt": {
-          "id": 44,
-          "kind": "media",
-          "ok": false,
-          "files": 2165,
-          "created_at": "2026-12-22 19:45:04.245072+00",
-          "outstanding": 10,
-          "classification": "incomplete"
-        },
+        "observed_at": "2026-12-22T20:38:55Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-22/a1b6ad81-603c-832a-93a9-dfec82df9d5d.json",
+        "receipts": [
+          {
+            "id": 45,
+            "ok": false,
+            "kind": "media",
+            "files": 2165,
+            "created_at": "2026-12-22T20:00:02.306956+00:00",
+            "error_class": "incomplete",
+            "outstanding": 10
+          },
+          {
+            "id": 46,
+            "ok": false,
+            "kind": "media",
+            "files": 2165,
+            "created_at": "2026-12-22T20:15:01.357986+00:00",
+            "error_class": "incomplete",
+            "outstanding": 10
+          },
+          {
+            "id": 47,
+            "ok": false,
+            "kind": "media",
+            "files": 2165,
+            "created_at": "2026-12-22T20:30:01.776876+00:00",
+            "error_class": "incomplete",
+            "outstanding": 10
+          }
+        ],
         "manifest": {
-          "source_rows_with_object_reference": 742,
+          "sources": 752,
+          "refs": 742,
           "source_404": 10,
-          "latest_source_attempt": "2026-12-22 18:30:03.970868+00",
-          "drills": 0,
-          "last_media_success": "2026-12-11 03:11:55.5361+00",
-          "last_db_success": "2026-12-22 10:36:18.027547+00"
+          "latest_source_attempt": "2026-12-22T18:30:03.970868+00:00",
+          "objects": 2055
         },
-        "staging": {
-          "last_reconcile": "2026-12-22 19:40:00.107178+00",
-          "herzliya_queued": 0
+        "latest_success": {
+          "db": "2026-12-22T10:36:18.027547+00:00",
+          "media": "2026-12-11T03:11:55.5361+00:00"
         },
-        "evidence": "ops/tlvnet-stability/observations/2026-12-22/b1b47d44-9374-832e-994e-b28b99cd7f35.json",
-        "diagnosis": "Same incomplete signature as four previous receipts. No full media backup or isolated joint restore evidenced."
+        "restore_drill_count": 0,
+        "diagnosis": "Receipts 45–47 repeat the same incomplete backup at 10 outstanding URLs. Source manifest still shows 10 source-side 404s, which do not prove loss of active assets. No full automated media backup or coordinated isolated production restore evidenced."
       }
     }
   }
