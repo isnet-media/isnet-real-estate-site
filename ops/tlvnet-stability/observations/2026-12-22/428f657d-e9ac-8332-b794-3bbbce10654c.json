@@ -1,0 +1,792 @@
+{
+  "schema_version": 1,
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "run_id": "428f657d-e9ac-8332-b794-3bbbce10654c",
+  "scheduled_for": "2026-12-22T06:35:00Z",
+  "observed_at": "2026-12-22T06:40:26Z",
+  "evidence": "ops/tlvnet-stability/observations/2026-12-22/428f657d-e9ac-8332-b794-3bbbce10654c.json",
+  "status": "owner_daily_digest_verified_partial",
+  "policy": {
+    "revision": 38,
+    "checksum": "d9cb1931ae99a8c95205dac5bf9de7671753923e76f0c236faf693fc5f8083a2",
+    "read_ack": {
+      "revision": 38,
+      "checksum": "d9cb1931ae99a8c95205dac5bf9de7671753923e76f0c236faf693fc5f8083a2",
+      "last_read_at": "2026-12-22 06:36:33.176409+00"
+    },
+    "central_desk": true
+  },
+  "reporting": {
+    "local_date": "2026-12-22",
+    "daily_digest_due_local": "08:35",
+    "one_digest_reserved_by_current_record": true,
+    "urgent_new_or_worse": false,
+    "mail_sent": false
+  },
+  "owner_daily_summary": {
+    "local_date": "2026-12-22",
+    "range_local": "2026-12-21 08:35 – 2026-12-22 08:35",
+    "coverage": "partial_verified_samples",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-22/428f657d-e9ac-8332-b794-3bbbce10654c.json",
+    "observations_reviewed": 22,
+    "preceding_scheduled_observations": 23,
+    "missing_observations": [
+      {
+        "id": "83c9c465-a9c8-8322-b5bc-0fbc88cfc77c",
+        "scheduled_for": "2026-12-21T15:35:00Z",
+        "status": "completed"
+      }
+    ],
+    "new_urgent_change": false,
+    "groups": [
+      {
+        "id": "desk-production-external-db-backup-missing-key",
+        "status": "awaiting_existing_infrastructure_owner",
+        "last_attempt": "2026-12-22T02:40:35.571002+00:00",
+        "last_7d": [
+          {
+            "kind": "db",
+            "failed": 7,
+            "success": 0
+          }
+        ],
+        "action": "Restore the approved backup key via existing owner and prove encrypted offsite export and isolated restore. Latest DB failure was already separately escalated."
+      },
+      {
+        "id": "desk-prod-media-offsite-receipt-stale",
+        "status": "unknown_recent_receipt",
+        "last_verified": "2026-12-11T03:11:55.5361+00:00",
+        "action": "Existing Desk owner reviews the offsite media delivery receipt."
+      },
+      {
+        "id": "isnet-event-pages-ashdod-unresolved-candidates",
+        "status": "open",
+        "latest": {
+          "run_id": 50986510120,
+          "attempt": 1,
+          "job_id": 157406677076,
+          "source_commit": "b5489d243a3a9dca3b49db332cebf843dfaae0d2",
+          "created_at": "2026-12-22T06:03:02Z",
+          "completed_at": "2026-12-22T06:03:52Z",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50986510120",
+          "inbox": "ops/incident-response/inbox/50986510120-1.json",
+          "step": "Build compact event listings and canonical sitemap",
+          "assertion": "ashdod has unresolved candidates before release",
+          "organizer_source_warning": "Ofek verified future snapshot is empty; refresh the source evidence",
+          "upload_step": "skipped",
+          "deploy_step": "skipped",
+          "evidence": "ops/tlvnet-stability/observations/2026-12-22/428f657d-e9ac-8332-b794-3bbbce10654c.json"
+        },
+        "group_count": 23
+      },
+      {
+        "id": "ashdod-ofek-future-snapshot-empty",
+        "status": "open",
+        "latest": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50986510120",
+        "action": "Existing source owner refreshes independently verified future records; still a separate source QA signal."
+      },
+      {
+        "id": "tlv-image-no-primary-photo-text-card",
+        "status": "open",
+        "pr": 503,
+        "ci": 50744478235,
+        "held_ids": [
+          393,
+          395,
+          396
+        ],
+        "next": "Existing Desk and TLV receiver owners verify both text-only paths, binary duplicate exclusion, neutral/OG treatment and credit before release."
+      },
+      {
+        "id": "tlv-inline-image-delivery",
+        "status": "desk_merge_confirmed_tlv_production_body_images_missing",
+        "observed_at": "2026-12-22T06:40:26Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-22/428f657d-e9ac-8332-b794-3bbbce10654c.json",
+        "pr": "https://github.com/isnet-media/isnet-desk/pull/504",
+        "merge_commit": "87274004e5094df45fc3f3ac754a54b5d1b5d4bc",
+        "staging_ci_run": 50979108949,
+        "desk_production_deployed_verified": false,
+        "site_version": 993,
+        "desk_article_id": 407,
+        "public_short_url": "https://tlvnet.com/s/407",
+        "desk_inline_img_count": 3,
+        "public_body_inline_img_count": 0,
+        "primary_image_loaded": true,
+        "public_og_present": true,
+        "owner_action": "Existing Desk and Sites owners confirm actual Desk production delivery and exact Sites receiver deployment; measure the complete candidate against the documented expanded archive cap before release, then validate the same record end to end without creating a duplicate. Keep this body-image handoff separate from PR 503's text-only failure."
+      },
+      {
+        "id": "tlv-organic-interaction-20261221",
+        "status": "authorized_pending_runtime_implementation",
+        "active_site_version": 993,
+        "public_policy": "2026-12-18/7",
+        "first_publisher_post_verified": false,
+        "licensed_reel_verified": false,
+        "utm_ga4_verified": false
+      },
+      {
+        "id": "isnet-social-herzliya-20261221",
+        "status": "existing_meta_grant_verified_runtime_single_target_requires_code",
+        "existing_app_grant_verified_in_owner_readback": true,
+        "first_live_receipt_verified": false
+      },
+      {
+        "id": "social-audience-growth",
+        "status": "awaiting_existing_owner_implementation",
+        "ashdod_extension": "held",
+        "owner_ack_and_item_level_receipts_unverified": true
+      },
+      {
+        "id": "raanana-sports-stats-archive-media",
+        "status": "seven_reconciled_statistics_and_archive_open",
+        "seven_ids": [
+          817376,
+          817377,
+          817378,
+          817379,
+          817380,
+          817381,
+          817382
+        ],
+        "stale_fixture_cards": [
+          811093,
+          812793
+        ],
+        "duplicate_image_articles": [
+          812793,
+          817229
+        ]
+      },
+      {
+        "id": "raanana-writer-connector-media",
+        "at": "2026-12-22T06:40:26Z",
+        "evidence": "ops/tlvnet-stability/observations/2026-12-22/428f657d-e9ac-8332-b794-3bbbce10654c.json",
+        "status": "controller_public_readback_verified_writer_connector_path_still_open",
+        "article_id": 817415,
+        "canonical_url": "https://www.raanananet.co.il/חדשות/raanana-freedom-index-couple-registry-2026",
+        "browser": {
+          "live_article": true,
+          "body": true,
+          "homepage": true,
+          "photo_loaded": true,
+          "cms_asset_id": 859675,
+          "credit": "Nataliya Vaitkevich / Pexels",
+          "og_present": true,
+          "bytes_hash_verified": false,
+          "mobile_visual_verified": false
+        },
+        "connector": {
+          "controller_get_post_complete": [
+            817415,
+            817012,
+            816869
+          ],
+          "return_shape": "Raw JSON in first content text block; no structuredContent required.",
+          "writer_reported_get_post_empty": true,
+          "writer_recovery_verified": false,
+          "ready_update_817012_owner_only": true
+        },
+        "owner_action": "Existing Raanana news owner and connector owner should compare their own tool identity and exact response shape, then retry read-only and use the returned body for the pending update only after fresh readback. Keep the byte/hash and mobile checks open unless separately proved; preserve the sports scope."
+      },
+      {
+        "id": "herzliya-desk-production-connection-and-permission"
+      },
+      {
+        "id": "herzliya-sports-goal-minute-352"
+      }
+    ],
+    "carried_groups": [
+      {
+        "id": "pages-artifact-metadata-transient-missing",
+        "status": "mitigated",
+        "root": "Artifact retrieval failure observed. Underlying GitHub service/consistency cause unestablished.",
+        "new_evidence_this_digest": false
+      },
+      {
+        "id": "isnet-event-pages-rishon-unresolved-candidates",
+        "status": "open",
+        "root": "scripts/test-event-integrity.cjs:141: three unresolved Rishon-LeZion event candidates",
+        "new_evidence_this_digest": false
+      },
+      {
+        "id": "tlvnet-social-pilot-post-346-photo-rights-20261218",
+        "status": "awaiting_external_action",
+        "owner": "Existing social publisher and editorial media rights owner",
+        "new_evidence_this_digest": false
+      },
+      {
+        "id": "events-health-preview-http403-ci",
+        "status": "awaiting_external_action",
+        "owner": "Existing public-events health workflow and hosting owner",
+        "root": "Production preview URLs returned HTTP 403 to 30 CI requests across six cities, while 3 data checks succeeded. The source of the denial is unconfirmed.",
+        "new_evidence_this_digest": false
+      },
+      {
+        "id": "holon-events-media-release-regression",
+        "status": "open",
+        "owner": "Existing Holon events owner",
+        "root": "Holon media regression validation reported 77 against required 110.",
+        "new_evidence_this_digest": false
+      },
+      {
+        "id": "beer-sheva-refresh-cross-city-rg-givatayim-image-host-gate",
+        "status": "open",
+        "owner": "Existing shared event-release and RG/Givatayim guide owners",
+        "root": "Combined guide produced counts, then Ramat Gan/Givatayim event image host rule failed in cross-city validation.",
+        "new_evidence_this_digest": false
+      },
+      {
+        "id": "ashdod-mevalim-source-table-missing",
+        "status": "open",
+        "owner": "Existing Ashdod Mevalim release owner",
+        "root": "Ashdod Mevalim expected a source HTML table and raised IndexError when it was absent.",
+        "new_evidence_this_digest": false
+      },
+      {
+        "id": "tlvnet-editorial-source-collision-estate-20261220",
+        "status": "open",
+        "owner": "Existing central ISNET Desk owner and Tel Aviv news editor",
+        "source_inbox": "ops/incident-response/inbox/tlvnet-editorial-source-collision-estate-20261220.json",
+        "root": "A false duplicate match is confirmed: the central Desk's source-based check maps different current Tel Aviv stories, including a crime update and an unrelated real-estate lead, to the same completed story. The source-normalization defect itself has not yet been isolated in code.",
+        "new_evidence_this_digest": false
+      },
+      {
+        "id": "rishon-cd6854d8-event-presenter-mismatch",
+        "status": "awaiting_external_action",
+        "owner": "sync-city-events; Pages event SEO",
+        "source_inbox": "ops/incident-response/inbox/2026-12-20-network-guides-checkpoint-f54c7428.json",
+        "root": "Public display disagrees with organizer on presenter; upstream record responsible for the mismatch remains unverified.",
+        "new_evidence_this_digest": false
+      }
+    ],
+    "resolved_or_verified": [
+      "Raanana seven sports records were published with original event dates and independently verified in CMS and the live section, without a duplicate found in the checked set.",
+      "Raanana article 817415 verified in CMS, public article and homepage, including loaded photo and credit.",
+      "Raanana 817039 visible in correct home culture cards.",
+      "TLV culture 339/308/281 retained their verified v3 public recovery.",
+      "Staging backups succeeded and handoff reconciliation completed; Herzliya staging queue observed empty.",
+      "Private policy connector recovered following prior transient access failure."
+    ],
+    "decision_required_from_publisher_now": [],
+    "single_item_owner_approval_required": [
+      "Meta invites",
+      "replies",
+      "other unapproved growth actions"
+    ],
+    "metrics_known": {
+      "analytics_baseline_20261221": {
+        "observed": "2026-12-21",
+        "facebook_followers": 89,
+        "ga4_yesterday_active_users": 24,
+        "ga4_yesterday_sessions": 48,
+        "ga4_last_7_days_organic_social_sessions": 214,
+        "ga4_facebook_referral_sessions_visible_total": 212
+      },
+      "priceboard_deduped_retained_occurrences": 23,
+      "raanana_sports_verified_backfill": 7,
+      "desk_production_backup_latest_7_days": [
+        {
+          "kind": "db",
+          "failed": 7,
+          "success": 0
+        }
+      ],
+      "tlv_native_archive_bytes": 265912320,
+      "expanded_archive_cap_from_prior_verified_case": 268435456,
+      "remaining_bytes_against_that_cap": 2523136
+    },
+    "metrics_unavailable": [
+      "New Meta reach, net followers, comments and invitation opportunities",
+      "Interactive campaign/content GA4 sessions and engaged sessions",
+      "Reel performance",
+      "Complete workflow history and network-wide turnaround/duplicate metrics",
+      "Complete refreshed Ra'anana public stats and mobile evidence",
+      "Full recovery-test evidence and measured cost"
+    ],
+    "case_write_readbacks": [
+      {
+        "path": "ops/incident-response/inbox/50617177355-1.json",
+        "sha": "f18feb760a4d4f616be9c88e511681efa1cb83bd",
+        "verified": true
+      },
+      {
+        "path": "ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
+        "sha": "f0ebd600e04d33f9c35cc8d25971df1273153620",
+        "verified": true
+      },
+      {
+        "path": "ops/incident-response/inbox/20261220-social-two-city-pilot-owner-handoff.json",
+        "sha": "af43ad4a840f4f823a5bb7076db04696ab3d2dbd",
+        "verified": true
+      },
+      {
+        "path": "ops/incident-response/inbox/1927caf2-031c-832a-be97-5f0e736b0730-herzliya-desk-production-gates.json",
+        "sha": "bd5290685c94ca07610cd8fbb95c8d171014816b",
+        "verified": true
+      },
+      {
+        "path": "ops/incident-response/inbox/20261127-herzliya-sports-results-owner-handoff.json",
+        "sha": "bea33266ff913c664fd7531a4567b02ee3b66032",
+        "verified": true
+      }
+    ]
+  },
+  "observations_reviewed": [
+    {
+      "scheduled_for": "2026-12-22T05:35:00Z",
+      "run_id": "118f5ca0-db48-8332-aeda-f96ff2c2e986",
+      "status": "service_editorial_followup_routed_no_new_urgent_operational_change"
+    },
+    {
+      "scheduled_for": "2026-12-22T04:35:00Z",
+      "run_id": "2a23ab79-7bb4-8332-9d19-16f0fe2e1441",
+      "status": "public_safety_lead_routed_for_primary_verification_no_new_urgent_change"
+    },
+    {
+      "scheduled_for": "2026-12-22T03:35:00Z",
+      "run_id": "ff44b7ba-3804-8332-addf-13313088ba48",
+      "status": "known_publish_priceboard_failure_deduplicated_and_live_marker_checked"
+    },
+    {
+      "scheduled_for": "2026-12-22T02:35:00Z",
+      "run_id": "ffef48bf-e678-8332-839c-924574f4ee10",
+      "status": "urgent_new_production_external_backup_failure"
+    },
+    {
+      "scheduled_for": "2026-12-22T01:35:00Z",
+      "run_id": "ec6e5619-4a64-8332-a88f-38a2e1fcf9a3",
+      "status": "timed_culture_leads_verified_and_routed_for_dedupe"
+    },
+    {
+      "scheduled_for": "2026-12-22T00:35:00Z",
+      "run_id": "2d7fc015-89d8-8332-be0f-7f8b9ebaff24",
+      "status": "raanana_cms_and_public_reconciliation_no_new_urgent_change"
+    },
+    {
+      "scheduled_for": "2026-12-21T23:35:00Z",
+      "run_id": "57845751-debc-8332-a0f6-f65a9dd9b731",
+      "status": "live_service_articles_verified_no_new_urgent_change"
+    },
+    {
+      "scheduled_for": "2026-12-21T22:35:00Z",
+      "run_id": "2b2282e0-39e4-8332-bdb0-80c63a75e859",
+      "status": "midnight_flashes_readback_and_prior_dubnov_coverage_reconciled"
+    },
+    {
+      "scheduled_for": "2026-12-21T21:35:00Z",
+      "run_id": "4d6a688b-65f0-8332-8f7e-af409a233dcb",
+      "status": "official_tlv_result_added_to_existing_owner_case"
+    },
+    {
+      "scheduled_for": "2026-12-21T20:35:00Z",
+      "run_id": "9235658e-ad78-8332-afac-d7f459148913",
+      "status": "editorial_source_deltas_routed_existing_open_incidents_rechecked"
+    },
+    {
+      "scheduled_for": "2026-12-21T19:35:00Z",
+      "run_id": "0e78943c-7004-8322-a596-e8b213372504",
+      "status": "raanana_queue_verified_other_known_blockers_open"
+    },
+    {
+      "scheduled_for": "2026-12-21T18:35:00Z",
+      "run_id": "eadde5a1-8c5c-8322-b115-8cdd2b4fe219",
+      "status": "routine_network_recheck_editorial_followups_logged"
+    },
+    {
+      "scheduled_for": "2026-12-21T17:35:00Z",
+      "run_id": "3800d273-1244-8322-a347-2ea59557c32b",
+      "status": "raanana_existing_owner_case_updated_no_new_urgent_issue"
+    },
+    {
+      "scheduled_for": "2026-12-21T16:35:00Z",
+      "run_id": "3fcb9ee3-6420-8322-8509-97927586824d",
+      "status": "private_policy_access_recovered_and_ayalon_flash_verified_live"
+    },
+    {
+      "scheduled_for": "2026-12-21T14:35:00Z",
+      "run_id": "4f8caaba-9608-8322-9bd5-676e2ac02861",
+      "status": "new_tlv_coverage_gap_routed"
+    },
+    {
+      "scheduled_for": "2026-12-21T13:35:00Z",
+      "run_id": "09e6d437-d994-8322-bd5f-d8b6172e2cc6",
+      "status": "existing_owner_cases_rechecked_no_new_urgent_change"
+    },
+    {
+      "scheduled_for": "2026-12-21T12:35:00Z",
+      "run_id": "9bb7b79f-cc64-8322-8b7a-df8dd929140a",
+      "status": "herzliya_existing_meta_grant_verified_runtime_route_pending"
+    },
+    {
+      "scheduled_for": "2026-12-21T11:35:00Z",
+      "run_id": "8a3156be-4e7c-8322-8e5a-ff39be30d99c",
+      "status": "organic_tlv_authorized_live_runtime_unverified"
+    },
+    {
+      "scheduled_for": "2026-12-21T10:35:00Z",
+      "run_id": "6e1621d6-7770-8322-b17e-49ec6548195b",
+      "status": "known_priceboard_build_failure_recurred_no_new_impact"
+    },
+    {
+      "scheduled_for": "2026-12-21T09:35:00Z",
+      "run_id": "a540ab71-4690-8326-9d34-9c024ee78f99",
+      "status": "existing_no_photo_gate_worsened_two_new_drafts_verified"
+    },
+    {
+      "scheduled_for": "2026-12-21T08:35:00Z",
+      "run_id": "ddadac76-578c-8326-be37-13797574bea6",
+      "status": "routine_followups_open_no_material_regression"
+    },
+    {
+      "scheduled_for": "2026-12-21T07:35:00Z",
+      "run_id": "07204d45-e684-8326-9137-9e1a0180cf91",
+      "status": "raanana_sports_verified_partially_desk_receiver_followup_open"
+    }
+  ],
+  "press_intake": {
+    "from": "2026-12-21T22:36:00.000Z",
+    "to": "2026-12-22T06:36:00.000Z",
+    "items": 59,
+    "new_window_count": 9,
+    "verified_new_urgent_gap": false,
+    "mako_followup_wire": "105236 describes the already reported protests, no current city emergency was established"
+  },
+  "sites": {
+    "current_version": 993,
+    "deployment": "succeeded",
+    "public_policy_version": "2026-12-18/7",
+    "live_desk_flashes_now": 0
+  },
+  "raanana": {
+    "case": "ops/incident-response/inbox/20261221-morning-sports-source-followup.json",
+    "case_sha": "471da781ab8a864106072e9cf31ff301212f3244",
+    "home_url": "https://www.raanananet.co.il/",
+    "category_url": "https://www.raanananet.co.il/ספורט",
+    "verified_on_public_desktop_home": [
+      817228,
+      817230,
+      817381,
+      817382
+    ],
+    "verified_on_public_desktop_category": [
+      817228,
+      817229,
+      817230
+    ],
+    "distinct_category_primary_assets": {
+      "817228": 853892,
+      "817229": 852594,
+      "817230": 859432
+    },
+    "image_readback": "Three distinct CDN image basenames for the three requested items in the category. Both items still shown at home use their distinct assigned images. The 18 Dec afternoon 817229 is fifth by event date in the category and is not in the four current home cards; not a section/home sync failure. Its category image and 812793 share the same original CDN basename across renditions; binary hashes were not compared.",
+    "festival_817039_home_culture_card_visible": true,
+    "archival_cards_still_label_past_fixtures_as_next": [
+      812793,
+      811093
+    ],
+    "owner_previous_queue_verification": {
+      "status": "seven_queue_items_verified_live_stats_and_archive_followup_open",
+      "case": "ops/incident-response/inbox/20261221-morning-sports-source-followup.json",
+      "owner_task_id": "Automation_29d3e70850b48191a6b03b0aa468fdc9",
+      "owner_run": "fadede07-fda8-8320-9cae-3abef5cabfba",
+      "verified_ids": [
+        817228,
+        817229,
+        817230,
+        817376,
+        817377,
+        817378,
+        817379,
+        817380,
+        817381,
+        817382
+      ],
+      "evidence": "ops/tlvnet-stability/observations/2026-12-21/0e78943c-7004-8322-a596-e8b213372504.json",
+      "observed_at": "2026-12-21T19:40:53Z",
+      "remains_open": {
+        "aggregate_statistics": "Verify current tables and next fixtures against official sources; owner registry incomplete.",
+        "previous_archival_card_ids": [
+          811093,
+          812793
+        ],
+        "photo_reuse": "Prior same asset ID 852594 on 812793 and 817229 remains open until corrected and verified.",
+        "mobile": "No mobile readback provided."
+      },
+      "original_dates": [
+        [
+          817376,
+          "2026-12-04T15:00:00"
+        ],
+        [
+          817377,
+          "2026-12-05T16:20:00"
+        ],
+        [
+          817378,
+          "2026-12-10T18:00:00"
+        ],
+        [
+          817379,
+          "2026-12-14T19:00:00"
+        ],
+        [
+          817380,
+          "2026-12-17T18:00:00"
+        ],
+        [
+          817381,
+          "2026-12-19T10:30:00"
+        ],
+        [
+          817382,
+          "2026-12-19T19:30:00"
+        ]
+      ],
+      "owner_evidence": "ops/incident-response/inbox/20261221-evening-sports-source-followup.json",
+      "owner_next_action": "Existing sports owner: check historical labels for the two existing cards and fix where needed, remove repeated image in place, verify official current fixtures/statistics and return image/client readbacks in the same case. Seven queue records are complete."
+    },
+    "aggregate_statistics_verified": false,
+    "mobile_readback_this_cycle": false,
+    "website_59_lease_state": "free",
+    "news817415": {
+      "at": "2026-12-22T06:40:26Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-22/428f657d-e9ac-8332-b794-3bbbce10654c.json",
+      "status": "controller_public_readback_verified_writer_connector_path_still_open",
+      "article_id": 817415,
+      "canonical_url": "https://www.raanananet.co.il/חדשות/raanana-freedom-index-couple-registry-2026",
+      "browser": {
+        "live_article": true,
+        "body": true,
+        "homepage": true,
+        "photo_loaded": true,
+        "cms_asset_id": 859675,
+        "credit": "Nataliya Vaitkevich / Pexels",
+        "og_present": true,
+        "bytes_hash_verified": false,
+        "mobile_visual_verified": false
+      },
+      "connector": {
+        "controller_get_post_complete": [
+          817415,
+          817012,
+          816869
+        ],
+        "return_shape": "Raw JSON in first content text block; no structuredContent required.",
+        "writer_reported_get_post_empty": true,
+        "writer_recovery_verified": false,
+        "ready_update_817012_owner_only": true
+      },
+      "owner_action": "Existing Raanana news owner and connector owner should compare their own tool identity and exact response shape, then retry read-only and use the returned body for the pending update only after fresh readback. Keep the byte/hash and mobile checks open unless separately proved; preserve the sports scope."
+    }
+  },
+  "priceboard": {
+    "newOccurrence": {
+      "run_id": 50986510120,
+      "attempt": 1,
+      "job_id": 157406677076,
+      "source_commit": "b5489d243a3a9dca3b49db332cebf843dfaae0d2",
+      "created_at": "2026-12-22T06:03:02Z",
+      "completed_at": "2026-12-22T06:03:52Z",
+      "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50986510120",
+      "inbox": "ops/incident-response/inbox/50986510120-1.json",
+      "step": "Build compact event listings and canonical sitemap",
+      "assertion": "ashdod has unresolved candidates before release",
+      "organizer_source_warning": "Ofek verified future snapshot is empty; refresh the source evidence",
+      "upload_step": "skipped",
+      "deploy_step": "skipped",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-22/428f657d-e9ac-8332-b794-3bbbce10654c.json"
+    },
+    "marker": {
+      "url": "https://isnet.co.il/deployment-version.json",
+      "run_id": 50613415715,
+      "run_attempt": 1,
+      "source_commit": "0d9874940f99e72756c31d38808523f79a336f37",
+      "direct_browser": true,
+      "verified_at": "2026-12-22T06:40:26Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-22/428f657d-e9ac-8332-b794-3bbbce10654c.json"
+    },
+    "group": {
+      "run_ids": [
+        50615664012,
+        50615780832,
+        50615867437,
+        50617177355,
+        50617785868,
+        50625285152,
+        50627403236,
+        50627499001,
+        50633259159,
+        50633378969,
+        50722153762,
+        50780132645,
+        50785440548,
+        50788074217,
+        50795642750,
+        50795850750,
+        50795974574,
+        50798183515,
+        50818167741,
+        50842007540,
+        50842210612,
+        50963552561,
+        50986510120
+      ],
+      "count": 23,
+      "first": "2026-12-20T10:52:17Z",
+      "last": "2026-12-22T06:03:52Z",
+      "repo": "isnet-media/isnet-real-estate-site",
+      "workflow": "Publish priceboard",
+      "step": "Build compact event listings and canonical sitemap",
+      "normalized_error": "ashdod has unresolved candidates before release",
+      "owner": "Existing Ashdod events and shared Pages release owners",
+      "status": "open",
+      "example": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50617177355",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-20/81e0609a-4d9c-832a-a7b1-b071aa89232f.json",
+      "observed_at": "2026-12-20T11:39:29Z",
+      "latest_evidence": "ops/tlvnet-stability/observations/2026-12-22/428f657d-e9ac-8332-b794-3bbbce10654c.json",
+      "latest_run_url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50986510120",
+      "latest_organizer_source_warning": "Ofek verified future snapshot is empty; refresh the source evidence",
+      "latest_observed_at": "2026-12-22T06:40:26Z"
+    }
+  },
+  "backups": {
+    "production": {
+      "last7d": [
+        {
+          "kind": "db",
+          "failed": 7,
+          "success": 0
+        }
+      ],
+      "latest": [
+        {
+          "ok": false,
+          "kind": "db",
+          "created_at": "2026-12-22T02:40:35.571002+00:00"
+        },
+        {
+          "ok": true,
+          "kind": "media",
+          "created_at": "2026-12-11T03:11:55.5361+00:00"
+        }
+      ]
+    },
+    "staging": {
+      "health": {
+        "handoff_failed": 3,
+        "last_backup_at": "2026-12-22T01:15:00.129567+00:00",
+        "last_migration": "20261207_140000_wire_topics",
+        "failed_backups_7d": 0,
+        "hours_since_backup": 5.378708255555556,
+        "autopublish_enabled": false,
+        "handoff_stuck_over_2h": 0
+      },
+      "backups": [
+        {
+          "ok": true,
+          "kind": "db",
+          "created_at": "2026-12-22T02:41:10.050864+00:00"
+        },
+        {
+          "ok": true,
+          "kind": "media",
+          "created_at": "2026-12-22T03:10:24.354239+00:00"
+        }
+      ],
+      "reconcile": {
+        "status": "succeeded",
+        "start_time": "2026-12-22T06:30:00.109638+00:00"
+      },
+      "herzliya_queue": 0
+    }
+  },
+  "social": {
+    "case": "ops/incident-response/inbox/20261220-social-two-city-pilot-owner-handoff.json",
+    "case_blob": "eb79c23058f7fe71ee506d0af46d7c6c223e3fec",
+    "tlv_status": "authorized_pending_runtime_implementation",
+    "herzliya_status": "existing_meta_grant_verified_runtime_single_target_requires_code",
+    "herzliya_live_receipt_verified": false,
+    "ashdod_extension": "held",
+    "growth_status": "awaiting_existing_owner_implementation",
+    "tlv_release_or_permalink_or_utm_ga4_verified": false,
+    "new_owner_evidence": false,
+    "public_policy_version_direct": "2026-12-18/7",
+    "latest_saved_version": 993,
+    "previous_ssl_and_login_blocks_documented": true
+  },
+  "culture": {
+    "pr": 503,
+    "head": "8f88e758db967de1cbc20c576c87b6e2b00e2621",
+    "ci_run": 50744478235,
+    "ci": "success",
+    "owner_handoff": "https://github.com/isnet-media/isnet-desk/pull/503#issuecomment-7905185475",
+    "merged": false,
+    "deployed": false,
+    "missing_image_and_no_fresh_alternative_e2e_verified": false,
+    "new_image_resubmission": false,
+    "retained_v3_ids": [
+      339,
+      308,
+      281
+    ],
+    "same_root_held_drafts": [
+      {
+        "id": 393,
+        "status": "draft",
+        "decision": "held",
+        "blocking": [
+          "אין מדיה ראשית"
+        ],
+        "live_url": null,
+        "delivery": {
+          "state": "none",
+          "live": false
+        }
+      },
+      {
+        "id": 395,
+        "status": "draft",
+        "decision": "held",
+        "blocking": [
+          "אין מדיה ראשית"
+        ],
+        "live_url": null,
+        "delivery": {
+          "state": "none",
+          "live": false
+        }
+      },
+      {
+        "id": 396,
+        "status": "draft",
+        "decision": "held",
+        "blocking": [
+          "אין מדיה ראשית"
+        ],
+        "live_url": null,
+        "delivery": {
+          "state": "none",
+          "live": false
+        }
+      }
+    ],
+    "inline": {
+      "observed_at": "2026-12-22T06:40:26Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-22/428f657d-e9ac-8332-b794-3bbbce10654c.json",
+      "status": "desk_merge_confirmed_tlv_production_body_images_missing",
+      "pr": "https://github.com/isnet-media/isnet-desk/pull/504",
+      "merge_commit": "87274004e5094df45fc3f3ac754a54b5d1b5d4bc",
+      "staging_ci_run": 50979108949,
+      "desk_production_deployed_verified": false,
+      "site_version": 993,
+      "desk_article_id": 407,
+      "public_short_url": "https://tlvnet.com/s/407",
+      "desk_inline_img_count": 3,
+      "public_body_inline_img_count": 0,
+      "primary_image_loaded": true,
+      "public_og_present": true,
+      "owner_action": "Existing Desk and Sites owners confirm actual Desk production delivery and exact Sites receiver deployment; measure the complete candidate against the documented expanded archive cap before release, then validate the same record end to end without creating a duplicate. Keep this body-image handoff separate from PR 503's text-only failure."
+    }
+  },
+  "herzliya": {}
+}
