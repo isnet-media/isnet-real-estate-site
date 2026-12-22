@@ -420,6 +420,60 @@
       "owner": "Existing Desk infrastructure owner",
       "controller_initiated_backup_or_restore": false
     },
-    "prior_owner_progress_alert": "Already reported 22 Dec at 14:13 Israel per publisher instruction."
+    "prior_owner_progress_alert": "Already reported 22 Dec at 14:13 Israel per publisher instruction.",
+    "latest_controller_manifest_readback": {
+      "observed_at": "2026-12-22T14:39:28Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-22/0c52aa99-9504-832e-9a1b-a168c53b1f95.json",
+      "state": "partial_no_fresh_completed_media_receipt",
+      "manifest": {
+        "source_manifest_rows": 374,
+        "source_rows_with_object_reference": 364,
+        "recorded_source_404_unmapped": 10,
+        "other_unmapped_source_rows": 0,
+        "latest_source_attempt": "2026-12-22 14:30:05.102365+00",
+        "unique_object_records": 1688,
+        "latest_ok_media_receipt": "2026-12-11 03:11:55.5361+00",
+        "latest_ok_db_receipt": "2026-12-22 10:36:18.027547+00"
+      },
+      "reference_count_delta": 57,
+      "baseline_reference_count": 307,
+      "cron_invocation": {
+        "jobname": "desk-backup-media",
+        "active": true,
+        "status": "succeeded",
+        "start_time": "2026-12-22 14:30:00.325703+00",
+        "end_time": "2026-12-22 14:30:00.377132+00"
+      },
+      "latest_production_receipts": [
+        {
+          "id": 34,
+          "kind": "db",
+          "ok": true,
+          "created_at": "2026-12-22 10:36:18.027547+00",
+          "snapshot_at": "2026-12-22 10:36:08.582+00",
+          "bytes": 9311941,
+          "files": null,
+          "tables": 140,
+          "total_rows": 49497,
+          "digest_recorded": true
+        },
+        {
+          "id": 37,
+          "kind": "media",
+          "ok": false,
+          "created_at": "2026-12-22 11:00:03.854291+00",
+          "snapshot_at": "2026-12-22 11:00:03.854291+00",
+          "bytes": 360453982,
+          "files": 1538,
+          "tables": null,
+          "total_rows": null,
+          "digest_recorded": false
+        }
+      ],
+      "distinct_active_media_loss_verified": false,
+      "coordinated_snapshot_verified": false,
+      "isolated_original_card_thumb_alias_verified": false,
+      "unattended_complete_db_media_verified": false
+    }
   }
 }
