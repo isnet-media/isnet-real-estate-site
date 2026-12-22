@@ -422,27 +422,27 @@
     },
     "prior_owner_progress_alert": "Already reported 22 Dec at 14:13 Israel per publisher instruction.",
     "latest_controller_manifest_readback": {
-      "observed_at": "2026-12-22T16:39:46Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-12-22/5cd766d3-e31c-832e-a2f1-94c49420f10b.json",
-      "state": "partial_no_fresh_completed_media_receipt",
+      "observed_at": "2026-12-22T17:39:53Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-22/fa82fe7f-ed44-832e-94fb-51f68fc027d7.json",
+      "state": "partial_batch_receipts_38_39_no_completed_media_or_joint_restore",
       "manifest": {
-        "source_manifest_rows": 549,
-        "source_rows_with_object_reference": 539,
+        "source_manifest_rows": 650,
+        "source_rows_with_object_reference": 640,
         "recorded_source_404_unmapped": 10,
         "other_unmapped_source_rows": 0,
-        "latest_source_attempt": "2026-12-22 16:30:03.133249+00",
-        "unique_object_records": 1860,
+        "latest_source_attempt": "2026-12-22 17:30:03.47137+00",
+        "unique_object_records": 1961,
         "latest_ok_media_receipt": "2026-12-11 03:11:55.5361+00",
         "latest_ok_db_receipt": "2026-12-22 10:36:18.027547+00"
       },
-      "reference_count_delta": 89,
-      "baseline_reference_count": 450,
+      "reference_count_delta": 101,
+      "baseline_reference_count": 539,
       "cron_invocation": {
         "jobname": "desk-backup-media",
         "active": true,
         "status": "succeeded",
-        "start_time": "2026-12-22 16:30:00.226292+00",
-        "end_time": "2026-12-22 16:30:00.253772+00"
+        "start_time": "2026-12-22 17:30:00.216221+00",
+        "end_time": "2026-12-22 17:30:00.305958+00"
       },
       "latest_production_receipts": [
         {
@@ -458,22 +458,29 @@
           "digest_recorded": true
         },
         {
-          "id": 37,
+          "id": 39,
           "kind": "media",
           "ok": false,
-          "created_at": "2026-12-22 11:00:03.854291+00",
-          "snapshot_at": "2026-12-22 11:00:03.854291+00",
-          "bytes": 360453982,
-          "files": 1538,
-          "tables": null,
-          "total_rows": null,
-          "digest_recorded": false
+          "created_at": "2026-12-22 17:00:05.491027+00",
+          "files": 2020,
+          "bytes": 894496139,
+          "safe_error_category": "partial_batch"
+        },
+        {
+          "id": 38,
+          "kind": "media",
+          "ok": false,
+          "created_at": "2026-12-22 16:45:01.989893+00",
+          "files": 1999,
+          "bytes": 868117852,
+          "safe_error_category": "partial_batch"
         }
       ],
       "distinct_active_media_loss_verified": false,
       "coordinated_snapshot_verified": false,
       "isolated_original_card_thumb_alias_verified": false,
-      "unattended_complete_db_media_verified": false
+      "unattended_complete_db_media_verified": false,
+      "notes": "The two new media receipts recorded progress and returned ok=false, with the same partial-batch classification. The successful cron invocation confirms the trigger only. Source 404 count did not change."
     }
   }
 }
