@@ -9,17 +9,17 @@
   "incidents": [
     {
       "id": "desk-production-external-db-backup-missing-key",
-      "status": "awaiting_external_action",
+      "status": "database_export_receipt_recovered_full_protection_unverified",
       "stage": "production",
-      "latest_attempt": "2026-12-22 02:40:35.571002+00",
-      "known_successes": 0,
+      "latest_attempt": "2026-12-22 10:36:18.027547+00",
+      "known_successes": 1,
       "failed_7d": 7,
       "cause": "Latest retained database backup record reports a missing backup key.",
-      "next_action": "Existing authorized Desk infrastructure owner configures the approved production backup key, verifies an encrypted offsite export and isolated restore, and checks production alert coverage."
+      "next_action": "Existing Desk infrastructure owner verifies the encrypted offsite artifact and isolated restore, then confirms the next unattended DB export and production media freshness. Preserve the prior failure and avoid changing production from this controller."
     },
     {
       "id": "desk-staging-external-media-backup-stale",
-      "status": "open",
+      "status": "recent_success_receipt_observed",
       "stage": "staging",
       "latest_attempt": {
         "ok": false,
@@ -27,7 +27,12 @@
         "created_at": "2026-12-04T09:11:18.160372+00:00"
       },
       "cause": "Latest media backup reports failure. The underlying cause was not established by the staging read-only projection.",
-      "next_action": "Desk owner checks the failed media backup job and verifies the next successful offsite receipt."
+      "next_action": "Desk owner checks the failed media backup job and verifies the next successful offsite receipt.",
+      "latest_readback": {
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-22 03:10:24.354239+00"
+      }
     }
   ],
   "checks": {
@@ -89,6 +94,57 @@
     }
   },
   "latest_production_backup_readback": {
+    "observed_at": "2026-12-22T10:39:04Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-22/e4eb4c6d-2170-832e-be0a-fe32c0d500c2.json",
+    "status": "database_export_receipt_recovered_full_protection_unverified",
+    "db": {
+      "id": 34,
+      "kind": "db",
+      "ok": true,
+      "created_at": "2026-12-22 10:36:18.027547+00",
+      "snapshot_at": "2026-12-22 10:36:08.582+00",
+      "bytes": 9311941,
+      "tables": 140,
+      "total_rows": 49497,
+      "files": null,
+      "artifact_digest_recorded": true,
+      "plaintext_digest_recorded": true,
+      "key_reference_recorded": true,
+      "location_recorded": true,
+      "commit_sha": "f59bd37220cde2d7d519f4f5fcd4b3808957925e"
+    },
+    "retained_7d": [
+      {
+        "kind": "db",
+        "successes_7d": 1,
+        "failures_7d": 7,
+        "latest_success": "2026-12-22 10:36:18.027547+00"
+      },
+      {
+        "kind": "media",
+        "successes_7d": 0,
+        "failures_7d": 0,
+        "latest_success": "2026-12-11 03:11:55.5361+00"
+      }
+    ],
+    "media": {
+      "kind": "media",
+      "successes_7d": 0,
+      "failures_7d": 0,
+      "latest_success": "2026-12-11 03:11:55.5361+00"
+    },
+    "isolated_restore_verified": false,
+    "recurring_success_verified": false,
+    "artifact_readback": "Database receipt only. Offsite artifact independently opened or restored: no.",
+    "pr508": {
+      "status": "open_unmerged",
+      "ci": "success",
+      "run": 51031614405
+    },
+    "owner": "Existing authorized ISNET Desk production infrastructure owner",
+    "next_action": "Existing Desk infrastructure owner verifies the encrypted offsite artifact and isolated restore, then confirms the next unattended DB export and production media freshness. Preserve the prior failure and avoid changing production from this controller."
+  },
+  "previous_production_backup_failure_readback": {
     "incident_id": "desk-production-external-db-backup-missing-key",
     "case": "ops/incident-response/inbox/20261204T0926Z-desk-production-db-staging-media-27de6f05.json",
     "observed_at": "2026-12-22T02:41:18Z",
