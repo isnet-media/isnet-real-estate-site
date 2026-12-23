@@ -17,9 +17,16 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-23T01:38:42Z",
+  "last_observation_at": "2026-12-23T02:38:00Z",
   "last_daily_summary_at": "2026-12-20T11:39:29Z",
   "observations": [
+    {
+      "run_id": "22e5da00-2db0-832a-8f93-306f525e8b05",
+      "path": "ops/tlvnet-stability/observations/2026-12-23/22e5da00-2db0-832a-8f93-306f525e8b05.json",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-23/22e5da00-2db0-832a-8f93-306f525e8b05.json",
+      "observed_at": "2026-12-23T02:38:00Z",
+      "status": "verified_article_update_and_existing_flash_display_followup"
+    },
     {
       "run_id": "39503de8-88fc-832a-970b-e76f00ecc6ff",
       "path": "ops/tlvnet-stability/observations/2026-12-23/39503de8-88fc-832a-970b-e76f00ecc6ff.json",
@@ -4255,24 +4262,38 @@
     "owner": "Existing TLVNET display/delivery owner",
     "evidence": "ops/tlvnet-stability/observations/2026-12-21/cd2282aa-e5f0-8326-a676-5c468674aeae.json",
     "latest_readback": {
-      "live_browser_url": "https://tlvnet.com/flashes/",
-      "local_date_visible": "2026-12-22",
-      "message": "עדיין לא פורסמו מבזקים היום.",
-      "previous_day_entries_under_today": false,
-      "new_daily_news_separate": {
-        "article_id": 405,
-        "posted_local": "00:05",
-        "url": "https://tlvnet.com/s/405",
-        "title": "ועד עובדי בתי המשפט הודיע על שביתה בשלישי",
-        "verification": "Title and link shown in separate news section. The public article body was not independently fetched in this check."
+      "case_id": 38,
+      "url": "https://desk.israelnet.co.il/admin/collections/incidents/38",
+      "owner": "Existing TLVNET display/delivery owner",
+      "status": "open_ttl_and_archive_display_followup",
+      "observed_at": "2026-12-23T02:38:00Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-23/22e5da00-2db0-832a-8f93-306f525e8b05.json",
+      "flash42": {
+        "desk_live": false,
+        "expired_local": "2026-12-23 04:12",
+        "old_home_html_contains_the_item": true,
+        "archive_omission_pre_expiry_verified_in_prior_cycle": true,
+        "current_home_after_expiry_unconfirmed_due_to_readback_age": true
       },
-      "desk_live_count": 0,
-      "existing_case_id": 38,
-      "existing_case": "https://desk.israelnet.co.il/admin/collections/incidents/38",
-      "previous_day_still_active_deeplink_tested": false,
-      "disposition": "Daily rollover verified in the live browser. No overlapping live flash was available to test the existing cross-midnight direct-link defect; keep case open.",
-      "observed_at": "2026-12-21T22:38:56Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-12-22/2b2282e0-39e4-8332-bdb0-80c63a75e859.json"
+      "flash43": {
+        "desk_live": false,
+        "expired_local": "2026-12-23 03:04",
+        "daily_page_unsignaled_expiry_observed": true,
+        "public_snapshots_vary": true
+      },
+      "flash44": {
+        "desk_live": true,
+        "expires_local": "2026-12-23 08:12",
+        "daily_archive_verified": true,
+        "home_strip_unverified": true
+      },
+      "owner_followup": "Check TTL and post-expiry archive labelling on the exact public render, cross-midnight access during validity, and cache variance, using the same retained case. Clarify whether archived traffic advisories are marked inactive; no need to remove the archive.",
+      "refs": [
+        "turn996985095view1",
+        "turn996985095view2",
+        "turn737864102view0",
+        "turn737864102view1"
+      ]
     }
   },
   "latest_production_backup_alert": {
@@ -4372,11 +4393,11 @@
     "resolved_editorial_case": "ops/incident-response/inbox/20261222-tlv-jaffa-shooting-110804.json"
   },
   "latest_controller_observation_20261223": {
-    "run_id": "39503de8-88fc-832a-970b-e76f00ecc6ff",
-    "path": "ops/tlvnet-stability/observations/2026-12-23/39503de8-88fc-832a-970b-e76f00ecc6ff.json",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-23/39503de8-88fc-832a-970b-e76f00ecc6ff.json",
-    "observed_at": "2026-12-23T01:38:42Z",
-    "status": "new_live_education_article_and_same_day_flash_verified",
+    "run_id": "22e5da00-2db0-832a-8f93-306f525e8b05",
+    "path": "ops/tlvnet-stability/observations/2026-12-23/22e5da00-2db0-832a-8f93-306f525e8b05.json",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-23/22e5da00-2db0-832a-8f93-306f525e8b05.json",
+    "observed_at": "2026-12-23T02:38:00Z",
+    "status": "verified_article_update_and_existing_flash_display_followup",
     "site_release": {
       "version": 998,
       "commit": "58a7df23cec3018fdf444ae6d55906ef3daf02ae",
@@ -4387,7 +4408,7 @@
       "source_compare_clean": true
     },
     "production_db_backup_receipt_at": "2026-12-22T10:36:18.027547+00:00",
-    "production_media_latest_receipt": 67,
+    "production_media_latest_receipt": 71,
     "production_media_backup_ok": false,
     "full_restore_verified": false,
     "production_media_source_rows_with_object_reference": 742,
@@ -4396,10 +4417,10 @@
     "flash_today_verified": [
       44
     ],
-    "public_article_ids": [
-      422
+    "public_article_ids": [],
+    "article_updates_verified": [
+      420
     ],
-    "raanana_culture_home_card_verified_in_prior_observation": 817039,
     "costUSD": null
   }
 }
