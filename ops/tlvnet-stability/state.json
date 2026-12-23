@@ -17,9 +17,16 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-23T04:38:24Z",
+  "last_observation_at": "2026-12-23T05:37:56Z",
   "last_daily_summary_at": "2026-12-20T11:39:29Z",
   "observations": [
+    {
+      "run_id": "e503a97c-f5fc-832a-916c-59cad2b08943",
+      "path": "ops/tlvnet-stability/observations/2026-12-23/e503a97c-f5fc-832a-916c-59cad2b08943.json",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-23/e503a97c-f5fc-832a-916c-59cad2b08943.json",
+      "observed_at": "2026-12-23T05:37:56Z",
+      "status": "traffic_freshness_counts_verified_existing_cases_monitored"
+    },
     {
       "run_id": "b18d2543-867c-832a-81e7-e5ef550676b8",
       "path": "ops/tlvnet-stability/observations/2026-12-23/b18d2543-867c-832a-81e7-e5ef550676b8.json",
@@ -4280,38 +4287,33 @@
       "url": "https://desk.israelnet.co.il/admin/collections/incidents/38",
       "owner": "Existing TLVNET display/delivery owner",
       "status": "open_ttl_and_archive_display_followup",
-      "observed_at": "2026-12-23T04:38:24Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-12-23/b18d2543-867c-832a-81e7-e5ef550676b8.json",
+      "observed_at": "2026-12-23T05:37:56Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-23/e503a97c-f5fc-832a-916c-59cad2b08943.json",
       "flash42": {
         "desk_live": false,
         "expired_local": "2026-12-23 04:12",
-        "absent_in_direct_live_home_strip_both_hosts": true,
-        "archive_omission_pre_expiry_verified_in_prior_cycle": true
+        "direct_host_check_carried_from_previous": true
       },
       "flash43": {
         "desk_live": false,
         "expired_local": "2026-12-23 03:04",
-        "daily_archive_entry_still_rendered_without_expiry_label": true,
-        "absent_from_direct_live_home_strip_both_hosts": true
+        "daily_archive_entry_still_rendered_without_expiry_label": true
       },
       "flash44": {
         "desk_live": true,
         "expires_local": "2026-12-23 08:12",
         "daily_archive_verified": true,
-        "home_strip_verified_both_hosts": true
+        "home_strip_apex_verified": true,
+        "both_hosts_confirmed_by_owner": true
       },
       "owner_followup": "Check TTL and post-expiry archive labelling on the exact public render, cross-midnight access during validity, and cache variance, using the same retained case. Clarify whether archived traffic advisories are marked inactive; no need to remove the archive.",
       "refs": [
-        "turn345121282view0",
-        "turn345121282view2",
-        "turn859662409view0",
-        "turn859662409view1"
+        "turn895434680view0",
+        "turn895434680view1"
       ],
       "public_render_disagreement": {
-        "earlier_owner_reported": true,
-        "independent_indexed_samples_differed": true,
-        "same_in_direct_live_browser_both_hosts": true,
-        "recovery_not_closed_from_single_readback": true
+        "both_hosts_confirmed_by_owner": true,
+        "direct_browser_check_in_prior_cycle": true
       }
     }
   },
@@ -4412,11 +4414,11 @@
     "resolved_editorial_case": "ops/incident-response/inbox/20261222-tlv-jaffa-shooting-110804.json"
   },
   "latest_controller_observation_20261223": {
-    "run_id": "b18d2543-867c-832a-81e7-e5ef550676b8",
-    "path": "ops/tlvnet-stability/observations/2026-12-23/b18d2543-867c-832a-81e7-e5ef550676b8.json",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-23/b18d2543-867c-832a-81e7-e5ef550676b8.json",
-    "observed_at": "2026-12-23T04:38:24Z",
-    "status": "live_traffic_and_flash_host_parity_verified",
+    "run_id": "e503a97c-f5fc-832a-916c-59cad2b08943",
+    "path": "ops/tlvnet-stability/observations/2026-12-23/e503a97c-f5fc-832a-916c-59cad2b08943.json",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-23/e503a97c-f5fc-832a-916c-59cad2b08943.json",
+    "observed_at": "2026-12-23T05:37:56Z",
+    "status": "traffic_freshness_counts_verified_existing_cases_monitored",
     "site_release": {
       "version": 998,
       "commit": "58a7df23cec3018fdf444ae6d55906ef3daf02ae",
@@ -4431,7 +4433,7 @@
     },
     "production_db_backup_receipt_at": "2026-12-23T02:40:45.808096+00:00",
     "production_db_backup_receipt_id": 72,
-    "production_media_latest_receipt": 80,
+    "production_media_latest_receipt": 84,
     "production_media_backup_ok": false,
     "full_restore_verified": false,
     "production_media_source_rows_with_object_reference": 742,
@@ -4441,7 +4443,23 @@
       44
     ],
     "public_article_ids": [],
-    "traffic_live_count_equal_on_both_hosts": 43,
+    "traffic_current": {
+      "status": "verified",
+      "eligible_window": 76,
+      "checked_last_24h": 43,
+      "nta_stale_verified": 33,
+      "public_board_count": 43,
+      "public_board_verified": true,
+      "owner_both_hosts_verified": true,
+      "owner_new_records_updated": 0,
+      "nta_access_issue_existing": true,
+      "code_causation_verified": false,
+      "case_scope": "Record matching counts in the existing traffic owner handoff. Preserve current verification requirement for stale records. Do not infer each omitted title solely from the aggregate.",
+      "refs": [
+        "turn923489505view0",
+        "turn923489505view1"
+      ]
+    },
     "costUSD": null
   }
 }
