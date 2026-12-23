@@ -1,0 +1,163 @@
+{
+  "run_id": "76eaab11-88f8-8326-8a2d-c7a4253b4276",
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "started_at": "2026-12-23T10:35:55.269087Z",
+  "observed_at": "2026-12-23T10:39:51Z",
+  "policy_revision": 39,
+  "policy_read_at": "2026-12-23T10:36:44.974912Z",
+  "status": "scooper_staging_acceptance_routed_production_consumer_unverified",
+  "mail_intake": {
+    "case": "scooper-digest-routing-20261223",
+    "owner": "Existing Claude Code Newswire/mail intake infrastructure owner",
+    "owner_route": "https://github.com/isnet-media/isnet-desk/issues/36#issuecomment-7989369355",
+    "route_write_readback": true,
+    "archive": {
+      "collector": "isnet-media/isnet-mail-collector",
+      "scheduled_workflow_run": 51274862334,
+      "recent_archive_run": 73,
+      "completed_at": "2026-12-23T07:30:19.099025Z",
+      "inserted": 50,
+      "error_count": 0,
+      "total_mails": 3510,
+      "scooper_like_aggregate": 3327
+    },
+    "desk_main": {
+      "endpoint": "src/endpoints/mailIntake.ts",
+      "endpoint_blob": "2b883e299f4677ffec28553342bc094c4cc7dab4",
+      "classify_blob": "253daccd4536426080d5f02144a09a2ff5a27d6f",
+      "classification_unit": "whole archive message plus extracted document text; one classify call and one mail intake row per archived message",
+      "scooper_media_permission": false,
+      "card_split_before_classification": false
+    },
+    "production_readback": {
+      "mail_intake_rows": 0,
+      "identified_scooper_or_mail_newswire_rows": 0,
+      "release_channels": [
+        "webhook"
+      ],
+      "vercel_deployment_connector": "403",
+      "active_mail_consumer_verified": false,
+      "misrouting_verified": false,
+      "scope": "authorized production schema aggregates and source/code; alternative deploy consumer still unverified"
+    },
+    "acceptance": {
+      "status": "awaiting_owner_staging_evidence",
+      "synthetic_fixtures": [
+        "Yavne subject/Ashdod internal title with pickup-only Yavne mention and same mismatch for Herzliya",
+        "Gan Yavne local item only",
+        "mixed Rishon digest, local-interest card only",
+        "same source/ID only once",
+        "unchanged single press-release mail path"
+      ],
+      "evidence_requested": [
+        "active consumer/version",
+        "synthetic card ID",
+        "route or none",
+        "actual result",
+        "rejection or duplicate reason"
+      ],
+      "private_mail_copied": false,
+      "production_or_replay": false
+    }
+  },
+  "tlv": {
+    "raw_range": "2026-12-23T02:35:00Z–10:37:00Z, covered in three cursor time slices",
+    "raw_counts_before_overlap": [
+      60,
+      60,
+      4
+    ],
+    "source_sample": [
+      "https://www.c14.co.il/news-flash",
+      "https://t.me/s/Israel_Police_100",
+      "https://t.me/s/telavivmuni"
+    ],
+    "article": {
+      "id": 334,
+      "url": "https://tlvnet.com/news/%D7%9E%D7%A0%D7%94%D7%9C%D7%99-%D7%91%D7%AA%D7%99-%D7%94%D7%A1%D7%A4%D7%A8-%D7%94%D7%A2%D7%9C%D7%99%D7%A1%D7%95%D7%93%D7%99%D7%99%D7%9D-%D7%91%D7%AA%D7%9C-%D7%90%D7%91%D7%99%D7%91%D7%99%D7%A4%D7%95-%D7%92%D7%99%D7%A0%D7%95-%D7%90%D7%AA-%D7%94%D7%90%D7%9C%D7%99%D7%9E%D7%95%D7%AA-%D7%91%D7%94%D7%A4%D7%92%D7%A0%D7%95%D7%AA-334/",
+      "status": "same-ID updated public article and news listing verified"
+    },
+    "duplicate": {
+      "wire_id": 116349,
+      "live_id": 266,
+      "origin_evidence": "news owner disposition retained"
+    },
+    "traffic_case_412": "Prior Zeitlin–Bloch public board gap still reported by news owner; no material resolution verified."
+  },
+  "social": {
+    "case": "ops/incident-response/inbox/20261220-social-two-city-pilot-owner-handoff.json",
+    "legacy_1200_slot": "pilot_wait",
+    "post_id": null,
+    "city_queue_rows": 0,
+    "city_runs_rows": 0,
+    "latest_independently_verified_facebook_post_prior": "1520426491146188_122123975001545268",
+    "muse_intake_attribution": "unverified",
+    "campaign": "isnet_muse_organic_14d_20261222",
+    "ga4": null,
+    "herzliya_destination": "unverified"
+  },
+  "images": {
+    "case": "ops/incident-response/inbox/20261220-social-two-city-pilot-owner-handoff.json",
+    "existing_recurrence_ids": [
+      413,
+      428
+    ],
+    "pr503": "open",
+    "ci": 50744478235,
+    "ci_status": "success",
+    "end_to_end": "unverified"
+  },
+  "backup": {
+    "case": "ops/incident-response/inbox/20261204T0926Z-desk-production-db-staging-media-27de6f05.json",
+    "db": {
+      "id": 72,
+      "snapshot_at": "2026-12-23T02:40:35.707Z",
+      "unattended_verified": false
+    },
+    "media": {
+      "id": 101,
+      "at": "2026-12-23T10:30:02.701923Z",
+      "files": 2177,
+      "outstanding": 10,
+      "ok": false
+    },
+    "classification": "same incomplete signature, 404 at source not active loss proof",
+    "joint_restore_verified": false,
+    "staging": {
+      "latest_external_media": "failed",
+      "reconcile_end": "2026-12-23T10:30:00.118173Z",
+      "herzliya_queue_count": 0
+    }
+  },
+  "existing_cases": {
+    "holon": "same documented no verified internal owner route, no repeat handoff",
+    "raanana": "retained prior public sample and owner evidence, no new aggregate/mobile proof",
+    "priceboard": {
+      "run": 51262626699,
+      "build_validation_failure_again_readback": true,
+      "deploy": "skipped"
+    }
+  },
+  "summary": {
+    "deskAgentId": 13,
+    "public_updates_verified": 1,
+    "article_ids": [
+      334
+    ],
+    "duplicates_reconciled_from_owner": 1,
+    "scope": [
+      "Tel Aviv–Yafo news/education, public traffic and social",
+      "network mail archive and Desk intake",
+      "Desk backups and existing incidents"
+    ],
+    "costUSD": null,
+    "classification": "not measured",
+    "report_run_available": false
+  },
+  "reporting": {
+    "daily_digest_already_recorded": true,
+    "explicit_single_acceptance_task_routed": true,
+    "urgent_backup_root_changed": false,
+    "mail_sent": false
+  }
+}
