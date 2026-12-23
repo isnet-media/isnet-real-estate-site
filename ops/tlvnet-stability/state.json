@@ -17,9 +17,16 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-23T03:38:54Z",
+  "last_observation_at": "2026-12-23T04:38:24Z",
   "last_daily_summary_at": "2026-12-20T11:39:29Z",
   "observations": [
+    {
+      "run_id": "b18d2543-867c-832a-81e7-e5ef550676b8",
+      "path": "ops/tlvnet-stability/observations/2026-12-23/b18d2543-867c-832a-81e7-e5ef550676b8.json",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-23/b18d2543-867c-832a-81e7-e5ef550676b8.json",
+      "observed_at": "2026-12-23T04:38:24Z",
+      "status": "live_traffic_and_flash_host_parity_verified"
+    },
     {
       "run_id": "bbba8653-b184-832a-9dfd-d3cd33adca41",
       "path": "ops/tlvnet-stability/observations/2026-12-23/bbba8653-b184-832a-9dfd-d3cd33adca41.json",
@@ -4273,33 +4280,39 @@
       "url": "https://desk.israelnet.co.il/admin/collections/incidents/38",
       "owner": "Existing TLVNET display/delivery owner",
       "status": "open_ttl_and_archive_display_followup",
-      "observed_at": "2026-12-23T03:38:54Z",
-      "evidence": "ops/tlvnet-stability/observations/2026-12-23/bbba8653-b184-832a-9dfd-d3cd33adca41.json",
+      "observed_at": "2026-12-23T04:38:24Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-23/b18d2543-867c-832a-81e7-e5ef550676b8.json",
       "flash42": {
         "desk_live": false,
         "expired_local": "2026-12-23 04:12",
-        "home_strip_absent_in_current_readback": true,
+        "absent_in_direct_live_home_strip_both_hosts": true,
         "archive_omission_pre_expiry_verified_in_prior_cycle": true
       },
       "flash43": {
         "desk_live": false,
         "expired_local": "2026-12-23 03:04",
-        "daily_page_unsignaled_expiry_observed": true,
-        "home_strip_absent_in_current_readback": true
+        "daily_archive_entry_still_rendered_without_expiry_label": true,
+        "absent_from_direct_live_home_strip_both_hosts": true
       },
       "flash44": {
         "desk_live": true,
         "expires_local": "2026-12-23 08:12",
         "daily_archive_verified": true,
-        "home_strip_verified": true
+        "home_strip_verified_both_hosts": true
       },
       "owner_followup": "Check TTL and post-expiry archive labelling on the exact public render, cross-midnight access during validity, and cache variance, using the same retained case. Clarify whether archived traffic advisories are marked inactive; no need to remove the archive.",
       "refs": [
-        "turn312587253view0",
-        "turn312587253view2",
-        "turn605129365view2",
-        "turn605129365view3"
-      ]
+        "turn345121282view0",
+        "turn345121282view2",
+        "turn859662409view0",
+        "turn859662409view1"
+      ],
+      "public_render_disagreement": {
+        "earlier_owner_reported": true,
+        "independent_indexed_samples_differed": true,
+        "same_in_direct_live_browser_both_hosts": true,
+        "recovery_not_closed_from_single_readback": true
+      }
     }
   },
   "latest_production_backup_alert": {
@@ -4399,11 +4412,11 @@
     "resolved_editorial_case": "ops/incident-response/inbox/20261222-tlv-jaffa-shooting-110804.json"
   },
   "latest_controller_observation_20261223": {
-    "run_id": "bbba8653-b184-832a-9dfd-d3cd33adca41",
-    "path": "ops/tlvnet-stability/observations/2026-12-23/bbba8653-b184-832a-9dfd-d3cd33adca41.json",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-23/bbba8653-b184-832a-9dfd-d3cd33adca41.json",
-    "observed_at": "2026-12-23T03:38:54Z",
-    "status": "fresh_encrypted_db_receipt_recorded_and_priceboard_recurrence_grouped",
+    "run_id": "b18d2543-867c-832a-81e7-e5ef550676b8",
+    "path": "ops/tlvnet-stability/observations/2026-12-23/b18d2543-867c-832a-81e7-e5ef550676b8.json",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-23/b18d2543-867c-832a-81e7-e5ef550676b8.json",
+    "observed_at": "2026-12-23T04:38:24Z",
+    "status": "live_traffic_and_flash_host_parity_verified",
     "site_release": {
       "version": 998,
       "commit": "58a7df23cec3018fdf444ae6d55906ef3daf02ae",
@@ -4413,11 +4426,12 @@
       "no_new_source_commit_in_initial_comparison": true,
       "source_compare_clean": false,
       "source_delta_contains_astrology_files": true,
-      "same_shared_pages_failure_verified": true
+      "same_shared_pages_failure_verified": true,
+      "current_repository_delta_identical": true
     },
     "production_db_backup_receipt_at": "2026-12-23T02:40:45.808096+00:00",
     "production_db_backup_receipt_id": 72,
-    "production_media_latest_receipt": 76,
+    "production_media_latest_receipt": 80,
     "production_media_backup_ok": false,
     "full_restore_verified": false,
     "production_media_source_rows_with_object_reference": 742,
@@ -4427,6 +4441,7 @@
       44
     ],
     "public_article_ids": [],
+    "traffic_live_count_equal_on_both_hosts": 43,
     "costUSD": null
   }
 }
