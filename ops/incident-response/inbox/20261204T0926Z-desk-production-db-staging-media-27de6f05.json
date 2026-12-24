@@ -680,6 +680,36 @@
       },
       "last_successful_media": "2026-12-11T03:11:55.5361Z",
       "note": "Same incomplete-media root. Coordinated snapshot/manifest, unattended success and isolated joint restore remain unverified."
+    },
+    "latest_controller_readback_20261224": {
+      "observed_at": "2026-12-24T03:39:28Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-24/dbe80a7b-8e98-8322-af48-f63e229545ee.json",
+      "status": "fresh_encrypted_db_receipt_existing_partial_media",
+      "encrypted_database": {
+        "receipt": 165,
+        "ok": true,
+        "encrypted_receipt": true,
+        "created_at": "2026-12-24T02:40:44.842819Z",
+        "bytes": 10326234,
+        "previous_receipt": 72,
+        "unattended_verified": false,
+        "scheduled_slot_utc": "02:40",
+        "runtime_log_readback": "Vercel production permission denied (403)"
+      },
+      "production_media": {
+        "receipt": 169,
+        "ok": false,
+        "created_at": "2026-12-24T03:30:01.861284Z",
+        "reported_files": 2180,
+        "bytes": 1079796645,
+        "manifest_unmapped_sources": 10,
+        "manifest_source_404": 10,
+        "last_success_at": "2026-12-11T03:11:55.5361Z",
+        "distinct_active_media_loss_verified": false
+      },
+      "coordinated_snapshot_manifest_verified": false,
+      "isolated_joint_restore_verified": false,
+      "note": "The 02:40 cadence matched the two latest DB receipts. Verify unattended origin with the authorized production runtime log. Separate source 404s from missing active assets and verify an aligned manifest and a joint restore from backup only."
     }
   }
 }
