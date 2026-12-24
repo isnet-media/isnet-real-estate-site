@@ -1,0 +1,227 @@
+{
+  "run_id": "226aad04-276c-8322-894e-ec91f22bfd55",
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "started_at": "2026-12-24T06:35:54.566112Z",
+  "observed_at": "2026-12-24T06:40:45Z",
+  "policy_revision": 39,
+  "policy_read_at": "2026-12-24 06:36:34.607293+00",
+  "status": "owner_daily_digest_with_tlv_writer_approval_scope_blocker",
+  "daily_digest": {
+    "local_date": "2026-12-24",
+    "previous_verified_digest_date": "2026-12-23",
+    "window_from_utc": "2026-12-23T06:35:00Z",
+    "window_to_utc": "2026-12-24T06:35:00Z",
+    "prior_observation_records": 23,
+    "known_distinct_existing_article_ids": [
+      391,
+      320,
+      374,
+      433,
+      411,
+      418,
+      420,
+      273,
+      817039,
+      426,
+      422
+    ],
+    "coverage": "sampled operational evidence, no all-site completeness claim",
+    "root_groups": [
+      "writer_auto_review_wrong_scope",
+      "same_site_false_duplicate_and_traffic_projection",
+      "raanana_legacy_article_read_and_givatayim_input_acceptance",
+      "mail_card_routing",
+      "local_editorial_routes",
+      "social_publisher_and_direct_muse_separate",
+      "network_flash_delivery_and_canonical_correction",
+      "media_backup_and_joint_restore",
+      "image_text_only_delivery",
+      "priceboard_predeploy_build_and_separate_deploy_failure"
+    ]
+  },
+  "tlv": {
+    "writer_approval": {
+      "status": "owner_reported_auto_review_scope_mismatch",
+      "owner_run": "b37350b2-2340-832e-9aa4-1958a751cb73",
+      "reported_at": "2026-12-24T06:05:25.003863Z",
+      "scope": "Tel Aviv news",
+      "writer_policy_revision": 41,
+      "writer_policy_receipt": "2026-12-24T06:02:34.50969Z",
+      "rejected_action": "Open rail news article",
+      "reported_reason": "Automatic approval review identified the run as a supermarket agent.",
+      "impact": "Owner stopped its run before creating or updating any article or flash. Portions of the service checks were not completed.",
+      "existing_live_related_article": "https://tlvnet.com/s/411",
+      "relation": "Same rail service subject may already be covered; claimed article content was not available to establish exact duplicate.",
+      "owner_action": "Existing workflow/approval integration owner should compare the approved task context and the effective identity used by automated review. Verify restoration only through the next authorized ordinary writer operation, preserving existing approvals and deduplication.",
+      "owner_case": "ops/incident-response/inbox/20261210-tlvnet-cross-desk-coverage-1235.json",
+      "independently_reproduced": false
+    },
+    "raw_windows_utc": [
+      "2026-12-23T22:35:00Z/2026-12-24T01:35:00Z",
+      "2026-12-24T01:35:00Z/2026-12-24T04:35:00Z",
+      "2026-12-24T04:35:00Z/2026-12-24T06:37:00Z"
+    ],
+    "raw_counts": {
+      "wire": 72,
+      "press": 0,
+      "mail": 0
+    },
+    "coverage_updates": 0,
+    "independent_sources": [
+      "https://www.walla.co.il/news/breaking-news",
+      "https://t.me/s/Israel_Police_100",
+      "https://www.rail.co.il/?page=modiin-231226"
+    ],
+    "traffic_live_article_ids": [
+      411,
+      391
+    ],
+    "arl_public_board_followup_case": 434,
+    "january_owner_case": 435
+  },
+  "city": {
+    "raanana": {
+      "writer_run": "6f52de96-d89c-832d-8ba8-27f9fbc3e966",
+      "full_cms_post_read_blocked": true,
+      "article_pending": 817011,
+      "festival": 817039,
+      "festival_old_inventory_snapshot": true,
+      "case": "https://github.com/isnet-media/isnet-real-estate-site/blob/main/ops/incident-response/inbox/20261124-raanana-media-byte-verification-blocked.json",
+      "official_confirmation_return_home_found": false,
+      "return_home_in_two_local_sources": true
+    },
+    "givatayim": {
+      "published_by_current_writer": 0,
+      "local_latest_marker": 816800,
+      "city": "givatayim",
+      "pr": 510,
+      "new_source": "https://www.givatayim.muni.il/articles/item/628/",
+      "handoff": "https://github.com/isnet-media/isnet-desk/pull/510#issuecomment-8023791720",
+      "scanner_runtime_not_verified": true
+    },
+    "holon": {
+      "items": [
+        817553,
+        817365
+      ],
+      "owner_route_verified": false
+    },
+    "ashdod": {
+      "school": "held for January review",
+      "metropol": "existing editorial route unverified"
+    }
+  },
+  "network": {
+    "scooper": {
+      "standard_intake_count": 0,
+      "production_routing_and_card_split_verified": false,
+      "staging": "https://github.com/isnet-media/isnet-desk/issues/36#issuecomment-7989369355"
+    },
+    "image": {
+      "previous_three_culture_items_verified_by_prior_case": true,
+      "pr": 503,
+      "no_photo_end_to_end_verified": false
+    },
+    "flashes": {
+      "pr": 506,
+      "desktop_pilot_verified_by_previous_acceptance": true,
+      "mobile_and_measurement_pending": true,
+      "canonical_stale_27_handoff": "https://github.com/isnet-media/isnet-desk/pull/506#issuecomment-8006341041"
+    },
+    "priceboard": {
+      "build_quality": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50617177355",
+      "deployment": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/50028981238",
+      "new_public_release_verified": false
+    }
+  },
+  "social": {
+    "existing_case": "https://github.com/isnet-media/isnet-real-estate-site/blob/main/ops/incident-response/inbox/20261220-social-two-city-pilot-owner-handoff.json",
+    "city_queue_rows": 0,
+    "city_run_rows": 0,
+    "legacy_ordinary_public_post_prior_receipt": "https://www.facebook.com/122103410883545268/posts/122123975001545268",
+    "legacy_direct_attribution": false,
+    "direct_muse_status": "no_attributable_first_run_in_available_evidence",
+    "targets": [
+      "TLV Facebook",
+      "TLV Instagram",
+      "Herzliya Facebook"
+    ],
+    "public_facebook_readback_unavailable": true,
+    "direct_run_log_available": false,
+    "automatic_bridge_verified": false,
+    "ga4_and_metrics": null
+  },
+  "backup": {
+    "production_latest_receipts": [
+      {
+        "id": 165,
+        "kind": "db",
+        "ok": true,
+        "created_at": "2026-12-24T02:40:44.842819+00:00",
+        "files": null,
+        "bytes": 10326234
+      },
+      {
+        "id": 181,
+        "kind": "media",
+        "ok": false,
+        "created_at": "2026-12-24T06:30:00.831672+00:00",
+        "files": 2180,
+        "bytes": 1079796645
+      }
+    ],
+    "production_last_success": [
+      {
+        "kind": "db",
+        "last_ok": "2026-12-24T02:40:44.842819+00:00"
+      },
+      {
+        "kind": "media",
+        "last_ok": "2026-12-11T03:11:55.5361+00:00"
+      }
+    ],
+    "staging": {
+      "health": 1,
+      "backups": [
+        {
+          "kind": "db",
+          "ok": true,
+          "created_at": "2026-12-24T02:41:11.195631+00:00"
+        },
+        {
+          "kind": "media",
+          "ok": false,
+          "created_at": "2026-12-24T03:10:01.75816+00:00"
+        }
+      ],
+      "reconcile": [
+        {
+          "status": "succeeded",
+          "end_time": "2026-12-24T06:30:00.083452+00:00"
+        }
+      ],
+      "queue": 0
+    },
+    "independent_joint_restore_verified": false,
+    "existing_case": "https://github.com/isnet-media/isnet-real-estate-site/blob/main/ops/incident-response/inbox/20261204T0926Z-desk-production-db-staging-media-27de6f05.json"
+  },
+  "cost_and_output": {
+    "deskAgentId": 13,
+    "existing_public_articles_checked": 3,
+    "public_article_ids": [
+      411,
+      391,
+      817039
+    ],
+    "verified_new_publications": 0,
+    "costUSD": null,
+    "cost_status": "לא נמדד"
+  },
+  "reporting": {
+    "local_date": "2026-12-24",
+    "daily_digest_due_now": true,
+    "one_digest_reserved_by_current_record": true,
+    "material_blocker_included": true,
+    "mail_sent": false
+  }
+}
