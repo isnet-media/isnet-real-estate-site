@@ -16,7 +16,21 @@ permissions:
   id-token: write
   attestations: write
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5 beautifulsoup4==4.14.2
+      - run: |
+          python scripts/super_central_registry.py --check
+          python scripts/test_super_central.py
+          python scripts/test_super_refresh.py
   build:
+    needs: check
     runs-on: windows-latest
     env:
       PYTHONUTF8: '1'
@@ -33,10 +47,6 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install requests==2.32.5 beautifulsoup4==4.14.2 tzdata==2025.2 pyinstaller==6.11.1
-      - name: Tests
-        run: |
-          python scripts/super_central_registry.py --check
-          python scripts/test_super_central.py
       - name: Build one-file EXE
         shell: bash
         run: |
