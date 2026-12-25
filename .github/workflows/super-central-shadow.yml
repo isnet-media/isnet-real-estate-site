@@ -1,0 +1,122 @@
+name: Supermarket central collector - shadow processing (no publishing)
+# Processes the newest bundle from the Windows collector in Israel with the
+# existing city pipelines and tests. Nothing is committed or published: this
+# workflow has read-only access to the repository. Alerts go to one GitHub issue.
+on:
+  schedule:
+    # 09:40 Israel (winter), after the 07:35 collection.
+    - cron: '40 7 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: super-central-shadow
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5
+      - name: Download and verify the newest collector bundle
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/super_central_monitor.py fetch --dest "$RUNNER_TEMP/intake"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: central-bundle
+          path: ${{ runner.temp }}/intake
+          retention-days: 1
+  process:
+    needs: fetch
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        city: [ASHDOD, YAVNE, KGAT, RISHON, HOLON, BATYAM, TLV]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: pip install requests==2.32.5 beautifulsoup4==4.14.2
+      - uses: actions/download-artifact@v4
+        with:
+          name: central-bundle
+          path: ${{ runner.temp }}/intake
+      - name: Process with the existing city pipeline and tests
+        id: run
+        env:
+          CITY: ${{ matrix.city }}
+        run: |
+          set -euo pipefail
+          lc=$(echo "$CITY" | tr A-Z a-z)
+          step=refresh
+          trap 'python -c "import json,os;json.dump({\"city\":os.environ[\"CITY\"],\"status\":\"failed\",\"step\":\"$step\"},open(\"result.json\",\"w\"))"' ERR
+          python scripts/super_central_offline.py --bundle "$RUNNER_TEMP/intake/bundle" --city "$CITY" --raw-dir "$RUNNER_TEMP/raw"
+          step=build-and-test
+          case "$CITY" in
+            ASHDOD)
+              python scripts/build_super_city_basket.py; python scripts/test_super_city_basket.py
+              python scripts/build_super_smart_shopping.py; node scripts/test_super_smart_shopping.cjs
+              python scripts/test_super_deals.py; node scripts/test_super_deals.cjs
+              python scripts/test_super_homepage.py; python scripts/audit_super_site.py ;;
+            TLV)
+              python scripts/build_tlv_super.py; python scripts/test_tlv_super_guard.py --deployment-only ;;
+            *)
+              python "scripts/build_${lc}_super.py"; python "scripts/test_${lc}_super.py" --deployment-only ;;
+          esac
+          python - <<'PY'
+          import json,os
+          city=os.environ['CITY'];r=json.load(open(f'SUPER.{city}/data/refresh-status.json'))
+          json.dump({'city':city,'status':'ok','updated':r['updated_count'],'branches':r['branch_count'],'retained':[b['branch_id'] for b in r['branches'] if b['status']!='updated']},open('result.json','w'),ensure_ascii=False)
+          PY
+      - name: Keep the result for monitoring
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/result/${{ matrix.city }}"
+          [ -f result.json ] || echo '{"city":"${{ matrix.city }}","status":"failed","step":"setup"}' > result.json
+          cp result.json "$RUNNER_TEMP/result/${{ matrix.city }}/"
+          tar -czf "$RUNNER_TEMP/result/${{ matrix.city }}/shadow-data.tar.gz" "SUPER.${{ matrix.city }}/data" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shadow-${{ matrix.city }}
+          path: ${{ runner.temp }}/result
+          retention-days: 7
+  monitor:
+    needs: [fetch, process]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: shadow-*
+          path: ${{ runner.temp }}/results
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: central-bundle
+          path: ${{ runner.temp }}/intake
+      - name: Open, update or close the alert issue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/super_central_monitor.py alert --results "$RUNNER_TEMP/results" --latest "$RUNNER_TEMP/intake/latest.json"

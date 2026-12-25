@@ -1,0 +1,65 @@
+name: Supermarket central collector - build Windows installer
+# Builds the single Windows EXE from the reviewed scripts on GitHub's Windows
+# runner, tests it, and records its SHA-256 and a build provenance attestation.
+on:
+  push:
+    branches: [super-central-collector]
+    paths:
+      - 'scripts/super_central_*.py'
+      - 'scripts/super-central/**'
+      - 'scripts/refresh_*super_prices.py'
+      - 'scripts/super_city_runtime.py'
+      - '.github/workflows/super-central-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      PYTHONUTF8: '1'
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5 beautifulsoup4==4.14.2 tzdata==2025.2 pyinstaller==6.11.1
+      - name: Tests
+        run: |
+          python scripts/super_central_registry.py --check
+          python scripts/test_super_central.py
+      - name: Build one-file EXE
+        shell: bash
+        run: |
+          mkdir -p dist
+          pyinstaller --noconfirm --onefile --windowed --name isnet-super-collector \
+            --paths scripts \
+            --hidden-import xml.etree.ElementTree --hidden-import urllib3.util.retry --hidden-import bs4 \
+            --hidden-import zoneinfo --hidden-import tzdata --collect-data tzdata --hidden-import tkinter \
+            --add-data "scripts/refresh_super_prices.py;scripts" --add-data "scripts/super_city_runtime.py;scripts" \
+            --add-data "scripts/refresh_yavne_super_prices.py;scripts" --add-data "scripts/refresh_kgat_super_prices.py;scripts" \
+            --add-data "scripts/refresh_rishon_super_prices.py;scripts" --add-data "scripts/refresh_holon_super_prices.py;scripts" \
+            --add-data "scripts/refresh_batyam_super_prices.py;scripts" --add-data "scripts/refresh_tlv_super_prices.py;scripts" \
+            --add-data "scripts/super-central/registry.json;scripts/super-central" \
+            --add-data "scripts/super-tlv/branch-registry.json;scripts/super-tlv" \
+            scripts/super_central_windows.py
+      - name: Self-test the built EXE on Windows
+        shell: pwsh
+        run: |
+          $p = Start-Process -FilePath dist\isnet-super-collector.exe -ArgumentList '--selftest', "$env:RUNNER_TEMP\selftest.txt" -Wait -PassThru
+          Get-Content "$env:RUNNER_TEMP\selftest.txt"
+          if ($p.ExitCode -ne 0 -or -not (Select-String -Path "$env:RUNNER_TEMP\selftest.txt" -Pattern 'SELFTEST OK' -Quiet)) { exit 1 }
+          (Get-FileHash dist\isnet-super-collector.exe -Algorithm SHA256).Hash.ToLower() | Tee-Object dist\isnet-super-collector.exe.sha256
+      - uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: dist/isnet-super-collector.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: isnet-super-collector
+          path: |
+            dist/isnet-super-collector.exe
+            dist/isnet-super-collector.exe.sha256
+          retention-days: 30
