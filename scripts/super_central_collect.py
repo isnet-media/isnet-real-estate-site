@@ -144,8 +144,20 @@ def collect(registry,out,cache,cities=None,now=None,log=print,workers=4):
  (out/'manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
  return manifest
 
+PUBLIC_NAME=re.compile(r'(?:PriceFull|Price|PromoFull)\d{13}[A-Za-z0-9._-]*')
+def privacy_check(out):
+ """The intake repository is public. Only official price files (public by law)
+ and branch statuses may leave the PC: no URLs, query strings, cookies, tokens,
+ user names or local paths."""
+ text=(Path(out)/'manifest.json').read_text(encoding='utf-8')
+ local=[v for v in (os.environ.get('USERNAME'),os.environ.get('COMPUTERNAME')) if v and len(v)>=4]
+ for bad in ['http://','https://','?','token','cookie','csrf','password','github_pat','\\Users','/home/']+local:
+  if bad.lower() in text.lower():raise ValueError('Manifest contains data that must not be published: '+('local name' if bad in local else bad))
+ for f in (Path(out)/'files').iterdir():
+  if not PUBLIC_NAME.fullmatch(f.name):raise ValueError('Unexpected file in bundle: '+f.name)
+
 def pack(out,zip_path):
- out=Path(out);zip_path=Path(zip_path)
+ out=Path(out);zip_path=Path(zip_path);privacy_check(out)
  with zipfile.ZipFile(zip_path,'w',compression=zipfile.ZIP_STORED) as z:
   z.write(out/'manifest.json','manifest.json')
   for f in sorted((out/'files').iterdir()):z.write(f,'files/'+f.name)

@@ -163,6 +163,25 @@ def scheduled_run():
  finally:
   os.close(fd);lock.unlink(missing_ok=True)
 
+# ---------- origin check ----------
+SOURCE_REPO='isnet-media/isnet-real-estate-site';BUILD_WORKFLOW='.github/workflows/super-central-build.yml'
+def verify_origin(path):
+ """Look up this exact file (by SHA-256) in GitHub's build-provenance records of the
+ sites repository. Returns (ok, sha256, detail). Run before anything is installed."""
+ import base64,hashlib,requests
+ digest=hashlib.sha256(Path(path).read_bytes()).hexdigest()
+ try:r=requests.get(f'https://api.github.com/repos/{SOURCE_REPO}/attestations/sha256:{digest}',headers={'Accept':'application/vnd.github+json'},timeout=30)
+ except Exception as ex:return False,digest,'GitHub לא זמין: '+type(ex).__name__
+ if r.status_code!=200:return False,digest,'לא נמצא רישום בנייה של GitHub לקובץ הזה'
+ for att in r.json().get('attestations',[]):
+  try:
+   st=json.loads(base64.b64decode(att['bundle']['dsseEnvelope']['payload']))
+   wf=st['predicate']['buildDefinition']['externalParameters']['workflow']
+   if any(x['digest'].get('sha256')==digest for x in st['subject']) and wf['repository']=='https://github.com/'+SOURCE_REPO and wf['path']==BUILD_WORKFLOW:
+    return True,digest,'נבנה ב-GitHub מ-'+SOURCE_REPO+' ('+wf.get('ref','')+')'
+  except (KeyError,ValueError,TypeError):continue
+ return False,digest,'רישום הבנייה לא תואם למאגר ולתהליך הצפויים'
+
 # ---------- installer UI ----------
 def ask_token():
  import tkinter as tk
@@ -203,7 +222,12 @@ def summary(m):
  return '\n'.join(lines),'\n'.join(bad)
 
 def install():
- if box('ההתקנה תעשה את הדברים הבאים:\n\n1. תוודא שקיים מאגר הקליטה isnet-super-intake ב-GitHub.\n2. תבקש ממך פעם אחת אסימון GitHub שמוגבל למאגר הזה בלבד.\n3. תריץ ניסוי: אשדוד, ואחריה שש הערים האחרות.\n4. תגדיר משימה יומית ב-Windows (יופיע אישור מנהל).\n\nהאתרים החיים לא משתנים. להמשיך?',MB_OKCANCEL|MB_ICONINFO)!=1:return 1
+ if getattr(sys,'frozen',False):
+  ok,digest,detail=verify_origin(sys.executable)
+  if not ok:
+   box('הקובץ לא אומת ולכן לא הותקן דבר.\n\n'+detail+'\nSHA-256: '+digest+'\n\nהורד אותו מחדש רק מדף GitHub של isnet-real-estate-site.',MB_OK|MB_ICONERR);return 4
+  Log()('origin verified '+digest+' '+detail)
+ if box('ההתקנה תעשה את הדברים הבאים:\n\n1. תוודא שקיים מאגר הקליטה isnet-super-intake ב-GitHub.\n2. תבקש ממך פעם אחת אסימון GitHub שמוגבל למאגר הזה בלבד.\n3. תריץ ניסוי: אשדוד, ואחריה שש הערים האחרות.\n4. תגדיר משימה יומית ב-Windows (יופיע אישור מנהל).\n\nהאתרים החיים לא משתנים. להמשיך?'+('\n\nמקור הקובץ אומת מול GitHub.' if getattr(sys,'frozen',False) else ''),MB_OKCANCEL|MB_ICONINFO)!=1:return 1
  home().mkdir(parents=True,exist_ok=True)
  exe=home()/'isnet-super-collector.exe'
  if Path(sys.executable).resolve()!=exe.resolve():shutil.copy2(sys.executable,exe)

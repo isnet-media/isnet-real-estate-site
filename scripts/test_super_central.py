@@ -53,6 +53,10 @@ with tempfile.TemporaryDirectory() as td:
  files['PriceFull7290058140886-002-202612290300.gz']=xml('7290058140886','9',[('1',1)])
  m2=cc.collect({'branches':[B3]},td/'out3',td/'cache3',now=NOW,log=lambda *_:None);assert m2['branches'][0]['error']=='Branch identity mismatch'
  # 3. Bundle round trip and offline replacements.
+ m0=(td/'out'/'manifest.json').read_text(encoding='utf-8');(td/'out'/'manifest.json').write_text(m0.replace('"chain"','"url":"https://x/?sig=1","chain"',1),encoding='utf-8')
+ try:cc.pack(td/'out',td/'bad.zip');raise AssertionError('url published')
+ except ValueError:pass
+ (td/'out'/'manifest.json').write_text(m0,encoding='utf-8')
  z=td/'b.zip';cc.pack(td/'out',z);bd=td/'bundle';zipfile.ZipFile(z).extractall(bd)
  b=off.Bundle(bd,now=NOW+timedelta(hours=2))
  _,entries=b.listing(B2);assert [e['name'] for e in entries][0].startswith('PriceFull')

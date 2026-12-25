@@ -41,7 +41,9 @@ def alert(results_dir,latest_path):
  now=datetime.now(TZ)
  latest=json.loads(Path(latest_path).read_text(encoding='utf-8')) if latest_path and Path(latest_path).exists() else None
  if latest is None:
-  try:latest,_=Intake(os.environ.get('GITHUB_TOKEN')).latest()
+  it=Intake(os.environ.get('GITHUB_TOKEN'))
+  if not it.repo_exists():print('setup pending: intake repository not created yet; no alert');return
+  try:latest,_=it.latest()
   except Exception:latest=None
  results={}
  for f in Path(results_dir).glob('*/result.json') if results_dir and Path(results_dir).exists() else []:
