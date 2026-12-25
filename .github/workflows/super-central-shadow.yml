@@ -16,6 +16,8 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    outputs:
+      ready: ${{ steps.fetch.outputs.ready }}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -24,16 +26,19 @@ jobs:
           python-version: '3.12'
       - run: pip install requests==2.32.5
       - name: Download and verify the newest collector bundle
+        id: fetch
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/super_central_monitor.py fetch --dest "$RUNNER_TEMP/intake"
       - uses: actions/upload-artifact@v4
+        if: steps.fetch.outputs.ready == 'true'
         with:
           name: central-bundle
           path: ${{ runner.temp }}/intake
           retention-days: 1
   process:
     needs: fetch
+    if: needs.fetch.outputs.ready == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:

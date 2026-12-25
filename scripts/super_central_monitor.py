@@ -19,10 +19,15 @@ TITLE='סופר: התראת איסוף מחירים מרכזי';LABEL='super-col
 def fetch(dest):
  dest=Path(dest);dest.mkdir(parents=True,exist_ok=True)
  token=os.environ.get('GITHUB_TOKEN');it=Intake(token)
+ def ready(v):
+  if os.environ.get('GITHUB_OUTPUT'):
+   with open(os.environ['GITHUB_OUTPUT'],'a') as f:f.write(f'ready={v}\n')
+ if not it.repo_exists() or it.call('GET',f'/repos/{it.repo}/releases/tags/bundles',ok=(200,404)).status_code==404:
+  print('setup pending: no collector bundle yet');ready('false');return
  latest=it.download(dest/'bundle.zip')
  zipfile.ZipFile(dest/'bundle.zip').extractall(dest/'bundle');(dest/'bundle.zip').unlink()
  (dest/'latest.json').write_text(json.dumps(latest,ensure_ascii=False,indent=1),encoding='utf-8')
- print('bundle',latest['bundle'],'collected',latest['collected_at'])
+ print('bundle',latest['bundle'],'collected',latest['collected_at']);ready('true')
 
 def problems(latest,results,now):
  out=[]
