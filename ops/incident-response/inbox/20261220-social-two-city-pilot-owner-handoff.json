@@ -2611,5 +2611,59 @@
     "evidence": "ops/tlvnet-stability/observations/2026-12-23/19967a9d-e830-8326-8cce-92fe46720f1f.json",
     "first_runs": [],
     "measurements": null
+  },
+  "muse_shortlink_preflight_20261226": {
+    "request_id": "muse-shortlink-preflight-20261226",
+    "owner": "Existing ISNET Social Publisher / social infrastructure owner",
+    "status": "awaiting_existing_owner_sunday_acceptance",
+    "recorded_at": "2026-12-26T20:38:29Z",
+    "acceptance_not_before_local": "2026-12-27",
+    "expires_local": "2027-01-04",
+    "source": "Publisher-provided public HTTP evidence from cloud desktop, 26.12.2026 around 22:07 Israel, GET without following redirect initially. Browser and GA4 not checked in that evidence.",
+    "desk": {
+      "pr": 511,
+      "merge_sha": "0d88efca507a3fa35f7e95a742eec0dd3138a2d3",
+      "merged_at": "2026-12-25T08:00:48Z",
+      "production_reported_success": true,
+      "sites_tlv_release_verified": false,
+      "herzliya_target_config_verified": false
+    },
+    "preflight": {
+      "campaign": "isnet_redirect_qa",
+      "discard_control": "qa_extra",
+      "tag": "readback_20261226 / readback_20261226b",
+      "tel_aviv": {
+        "short_links": [
+          "https://tlvnet.com/s/444",
+          "https://tlvnet.com/s/450"
+        ],
+        "status": 301,
+        "location_query": "All query arguments lost",
+        "followed_450_status": 200,
+        "canonical_clean": true
+      },
+      "herzliya": {
+        "short_link": "https://herzliyanet.co.il/s/437",
+        "status": 301,
+        "location_query": "All four UTMs preserved, qa_extra discarded",
+        "followed_status": 200,
+        "followed_utm_preserved": true,
+        "canonical_clean": true,
+        "untagged_redirect_clean": true
+      },
+      "utm_fields": [
+        "utm_source",
+        "utm_medium",
+        "utm_campaign",
+        "utm_content"
+      ]
+    },
+    "owner_action": [
+      "Verify actual Sites TLV release; correct and accept separately within the authorized Sites ownership path. Preserve short URLs, clean canonical and SEO.",
+      "After authorized action: verify raw Location, browser landing with a unique tag, untagged control and canonical per city. GA4 only in approved test environment with consent, and exclude QA traffic from reporting.",
+      "Read back separate TLV and Herzliya target authorization/current saved state without viewing or exposing credentials. Do not request old setup again before checking the current state.",
+      "No test post before all acceptance conditions. Existing owner selects a fresh approved candidate, excluding #444 and already used articles. Check editorial and social rights, dedupe per city and platform, then record short URL, Meta post ID, permalink, run log and attribution. Direct Muse IG remains separate."
+    ],
+    "delivery": "Recorded once in the existing owner handoff. Acknowledgement and result pending. No schedule, permission, post, expense, code change, external message or deployment authorized for the controller."
   }
 }
