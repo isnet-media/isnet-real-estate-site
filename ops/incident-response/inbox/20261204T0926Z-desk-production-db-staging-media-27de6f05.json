@@ -750,9 +750,18 @@
     }
   },
   "latest_joint_restore_checkpoint_20261226": {
-    "observed_at": "2026-12-26T07:42:27Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-26/cd90f071-8828-8326-9679-259a6377291c.json",
+    "observed_at": "2026-12-26T09:39:07Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-26/b09ba065-3f28-8326-8d25-86e42b074576.json",
     "production_receipts": [
+      {
+        "id": 296,
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-26 09:00:01.215234+00",
+        "files": 2202,
+        "tables": null,
+        "total_rows": null
+      },
       {
         "id": 293,
         "kind": "db",
@@ -761,24 +770,6 @@
         "files": null,
         "tables": 142,
         "total_rows": 61321
-      },
-      {
-        "id": 294,
-        "kind": "media",
-        "ok": true,
-        "created_at": "2026-12-26 06:45:00.984406+00",
-        "files": 2196,
-        "tables": null,
-        "total_rows": null
-      },
-      {
-        "id": 295,
-        "kind": "media",
-        "ok": true,
-        "created_at": "2026-12-26 07:15:00.713391+00",
-        "files": 2199,
-        "tables": null,
-        "total_rows": null
       }
     ],
     "automatic_media_invocations_matched_to_receipts": [
@@ -795,8 +786,11 @@
     "production_restore_drill_rows": 0,
     "joint_restore_verified": false,
     "coordinated_snapshot_manifest_verified": false,
-    "status": "fresh_receipts_and_media_cron_verified_joint_restore_open",
+    "status": "fresh_db_and_media_receipts_joint_restore_still_open",
     "owner": "Existing Desk infrastructure owner",
-    "remaining_acceptance": "Require a coordinated snapshot and manifest after mappings, followed by isolated restore of one live article original/card/thumb and one corrected alias from the backup."
+    "remaining_acceptance": "Require a coordinated snapshot and manifest after mappings, followed by isolated restore of one live article original/card/thumb and one corrected alias from the backup.",
+    "matched_media_cron_start": "2026-12-26 09:00:00.176217+00",
+    "receipt_and_invocation_are_separate": true,
+    "production_restore_drills": 0
   }
 }
