@@ -832,5 +832,33 @@
     "owner": "Existing Desk infrastructure owner",
     "next_action": "Inspect the existing protected staging backup job and worker logs for the 26 December invocation and verify its matching external receipt or diagnostic. Preserve prior generations. No manual retry, configuration or permission changes were performed by the controller.",
     "evidence": "ops/tlvnet-stability/observations/2026-12-26/e010ef19-c930-8322-830b-fd663c2739ce.json"
+  },
+  "latest_automatic_production_media_receipt_followup": {
+    "observed_at": "2026-12-26T18:37:55Z",
+    "media_receipt": {
+      "id": 298,
+      "kind": "media",
+      "ok": true,
+      "created_at": "2026-12-26 17:45:00.48486+00",
+      "files": 2208
+    },
+    "matched_automatic_invocation": {
+      "jobname": "desk-backup-media",
+      "status": "succeeded",
+      "start_time": "2026-12-26 17:45:00.065957+00",
+      "end_time": "2026-12-26 17:45:00.072952+00"
+    },
+    "db_receipt": {
+      "id": 293,
+      "kind": "db",
+      "ok": true,
+      "created_at": "2026-12-26 02:40:46.272048+00",
+      "age_hours": "15.94"
+    },
+    "production_db_and_media_fresh": true,
+    "coordinated_snapshot_manifest_verified": false,
+    "isolated_restore_verified": false,
+    "impact": "Fresh automatic production media receipt only. The receipt and cron invocation do not demonstrate coverage of all required active media or coordinated recovery.",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-26/26e0cf90-1b6c-8322-ab99-b62e85813fd4.json"
   }
 }
