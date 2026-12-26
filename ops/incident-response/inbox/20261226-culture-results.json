@@ -1,0 +1,512 @@
+{
+  "schema_version": 1,
+  "agent_id": "Automation_46f4cacaaa288191aad7b49de5a04ae7",
+  "deskAgentId": 15,
+  "runRef": "culture-20261226-084710-5lpd13zq",
+  "started_at": null,
+  "first_observed_at": "2026-12-26T08:47:10.438772+00:00",
+  "ended_at": "2026-12-26 09:01:19 UTC",
+  "timezone": "Asia/Jerusalem",
+  "status": "partial_blocked_no_new_publication",
+  "policy": {
+    "initial_revision": 19,
+    "initial_checksum": "a9e54e8c8b1773b21eff01ac73bf0f73cb40f924bf6889bbf839fbd68dddfb04",
+    "revision": 20,
+    "checksum": "a585fc42f3b8bf877ca2df9117ffc2d5c5c3c7043676fdaba8c18c4fc422cbd9",
+    "read_logged": true,
+    "change": "Added publisher isnet-cost-observation-20261222 through public.tlvnet_save_agent_definition with expected revision 19; readback exact match; automation unchanged.",
+    "local_spec": {
+      "agent_id": "Automation_53543605ce188191ba90f3f1979203dc",
+      "revision": 11,
+      "checksum": "f6c21cb52c8e2cff4e041190cbfa292757346562545eaf9f44136c2c6e1618ea",
+      "read_logged": true,
+      "automation_remains_paused": true
+    }
+  },
+  "metrics": {
+    "culture_magazine_new_written": 0,
+    "culture_magazine_new_published_verified": 0,
+    "culture_news_new_published_verified": 0,
+    "culture_news_updated_existing_verified": 0,
+    "night_published_verified": 0,
+    "new_cms_publications": 0,
+    "existing_tlv_article_bodies_inspected_live": 5,
+    "network_sections_inspected_live": 13,
+    "network_home_pages_inspected_live": 13,
+    "herzliya_public_category_inspected": true,
+    "duplicates_created": 0,
+    "paid_downloads": 0,
+    "media_imports": 0,
+    "api_usage_units": null
+  },
+  "photo_integrity": {
+    "owner_automation_id": "Automation_46f4cacaaa288191aad7b49de5a04ae7",
+    "deskAgentId": 15,
+    "runRef": "culture-20261226-084710-5lpd13zq",
+    "observed_on": "2026-12-26",
+    "verification": "Fresh cloud browser public article DOM, image src, credits, OG and section/home card inspection; desktop screenshots. Mobile not performed.",
+    "recovered_existing": [
+      {
+        "id": 339,
+        "publicHero": "/media/5c26c108-9eca-42c5-ada3-49ff53365295.jpg",
+        "credit": "Pantelis Georgitsis / Unsplash",
+        "subject": "Paxos Erimitis beach"
+      },
+      {
+        "id": 308,
+        "publicHero": "/media/c0c65eae-c65d-4d91-ad57-cb2de8ad7515.jpg",
+        "credit": "NJM2010 / Wikimedia Commons, CC0 1.0",
+        "subject": "Johnny Depp, Queensland June 2015"
+      },
+      {
+        "id": 281,
+        "publicHero": "/media/d603447e-5f52-4239-af1e-1e918f0aa991.jpg",
+        "credit": "The White House, public domain",
+        "subject": "Jhumpa Lahiri, 2015 Humanities Medal"
+      }
+    ],
+    "unchanged_regressions": [
+      {
+        "id": 413,
+        "expectedDeskMediaId": 820
+      },
+      {
+        "id": 428,
+        "expectedDeskMediaId": 824
+      }
+    ],
+    "actual_regression_image": "/photo-bank/assets/deposit-habima-square-panorama.jpg",
+    "regression_surfaces": [
+      "article",
+      "home card",
+      "culture card",
+      "og:image"
+    ],
+    "remediation_status": "blocked_authorized_media_approval_and_photo_free_delivery",
+    "rights": "No pending status overridden. No new image imports, purchases or paid downloads. Source Commons and NASA original download attempts returned HTTP 403; no original binary SHA established in this run.",
+    "admin_access": "Fresh browser https://desk.israelnet.co.il/admin redirected to /admin/login. No signed-in media approval session.",
+    "photo_free_delivery": "Fresh article_status 441 and 442 returns held: אין מדיה ראשית. update_article has no documented clear-hero/text-only field. No fake media ID or fallback image supplied.",
+    "herzliya": {
+      "public_category": "https://herzliyanet.co.il/תרבות-נט/",
+      "latest_date": "2026-12-10",
+      "old_AI_asset_ids": [
+        857681,
+        857682,
+        857683
+      ],
+      "status": "publication_pending_direct_handoff",
+      "source_open_error": "git clone failed: SSL certificate problem: self-signed certificate in certificate chain",
+      "action": "No TLS verification bypass, no CMS62, no competing deployment, no repeat of 8–10 December handoffs."
+    },
+    "mobile": "unverified",
+    "new_publications": 0,
+    "updated_existing": 0,
+    "duplicates_created": 0,
+    "run_report": "ops/incident-response/inbox/20261226-culture-results.json",
+    "next_action": "Existing infrastructure owner: expose normal media rights approval / approved photo-free delivery, approve only against source evidence and deliver 820/824 to existing 413/428; verify live bytes, article, home, section, OG and mobile. Repair trusted Site Git certificate access for existing Herzliya owner handoff. Culture owner continues existing backlog without duplicate publications."
+  },
+  "source_packets": [
+    {
+      "source_identity": "culture-network-daily-2026-12-23-cliff-booth-v1",
+      "deskId": 428,
+      "status": "Existing published article, not duplicated; distribution remains pending authorized binary transfer. Original Commons and NASA URL HTTP 403.",
+      "prepared_packet": "ops/incident-response/evidence/20261223-culture-cliff-booth-prepared.json",
+      "body_sha256": "dc7a3f38260a92f77a5d150dda724ebf66589ab365ac5292c90d9a889ce9edc0"
+    },
+    {
+      "deskId": 441,
+      "title": "עוז פרלמן רוצה לקרוא גם את מי שיושב מול הטלוויזיה",
+      "source_packet": "ops/incident-response/inbox/20261224-culture-results.json",
+      "status": "held_missing_hero",
+      "fresh_status_verified": true,
+      "media": "Bank Oz and Hebrew-name searches empty; Flash90 Oz Pearlman empty; Commons category empty. Official publicity presence is not redistribution license.",
+      "sourceURLs": [
+        "https://media.netflix.com/en/only-on-netflix/82665440",
+        "https://www.netflix.com/il-en/title/82665440"
+      ],
+      "availability": "Official Israeli title page located; account-specific availability and subtitles not verified."
+    },
+    {
+      "deskId": 442,
+      "title": "גון הלוי מביא גוספל ותזמורת להיכל התרבות בתל אביב",
+      "status": "held_missing_hero",
+      "fresh_status_verified": true,
+      "source_packet": "ops/incident-response/inbox/20261224-culture-results.json"
+    },
+    {
+      "deskId": 429,
+      "status": "existing_draft_no_licensed_hero",
+      "new_changes": false
+    }
+  ],
+  "network_audit": [
+    {
+      "websiteId": 2,
+      "categoryId": 2107,
+      "name": "אשדוד נט",
+      "domain": "ashdodnet.com",
+      "category_revalidated": true,
+      "sectionArticleIds": [
+        817471,
+        817273,
+        817015,
+        816969,
+        816715,
+        816588
+      ],
+      "homeCultureArticleIds": [
+        817471,
+        817273,
+        817015
+      ],
+      "verification": "Public browser DOM card title, URL and image src. This is not a fresh image hash, license audit or mobile pass.",
+      "display_issue": null
+    },
+    {
+      "websiteId": 33,
+      "categoryId": 2188,
+      "name": "באר שבע נט",
+      "domain": "b7net.co.il",
+      "category_revalidated": true,
+      "sectionArticleIds": [
+        817474,
+        817278,
+        817018,
+        816964,
+        816717,
+        816584
+      ],
+      "homeCultureArticleIds": [
+        817474,
+        817278,
+        817018
+      ],
+      "verification": "Public browser DOM card title, URL and image src. This is not a fresh image hash, license audit or mobile pass.",
+      "display_issue": null
+    },
+    {
+      "websiteId": 55,
+      "categoryId": 2156,
+      "name": "בת ים נט",
+      "domain": "batyamnet.co.il",
+      "category_revalidated": true,
+      "sectionArticleIds": [
+        817472,
+        817274,
+        817020,
+        816963,
+        816714,
+        816579
+      ],
+      "homeCultureArticleIds": [],
+      "verification": "Public browser DOM card title, URL and image src. This is not a fresh image hash, license audit or mobile pass.",
+      "display_issue": "No matching culture image-card links observed in public home DOM; not article creation failure."
+    },
+    {
+      "websiteId": 51,
+      "categoryId": 2150,
+      "name": "גדרה נט",
+      "domain": "gederanet.co.il",
+      "category_revalidated": true,
+      "sectionArticleIds": [
+        817475,
+        817277,
+        817017,
+        816961,
+        816713,
+        816581
+      ],
+      "homeCultureArticleIds": [],
+      "verification": "Public browser DOM card title, URL and image src. This is not a fresh image hash, license audit or mobile pass.",
+      "display_issue": "No matching culture image-card links observed in public home DOM; not article creation failure."
+    },
+    {
+      "websiteId": 26,
+      "categoryId": 2132,
+      "name": "גן יבנה נט",
+      "domain": "ganyavne.net",
+      "category_revalidated": true,
+      "sectionArticleIds": [
+        817473,
+        817276,
+        817016,
+        816962,
+        816710,
+        816580
+      ],
+      "homeCultureArticleIds": [
+        811201
+      ],
+      "verification": "Public browser DOM card title, URL and image src. This is not a fresh image hash, license audit or mobile pass.",
+      "display_issue": "Home points to old culture item while section has newer content."
+    },
+    {
+      "websiteId": 60,
+      "categoryId": 2162,
+      "name": "חולון נט",
+      "domain": "holonnet.co.il",
+      "category_revalidated": true,
+      "sectionArticleIds": [
+        817478,
+        817275,
+        817019,
+        816960,
+        816711,
+        816587
+      ],
+      "homeCultureArticleIds": [
+        811211
+      ],
+      "verification": "Public browser DOM card title, URL and image src. This is not a fresh image hash, license audit or mobile pass.",
+      "display_issue": "Home points to old culture item while section has newer content."
+    },
+    {
+      "websiteId": 28,
+      "categoryId": 2138,
+      "name": "יבנה נט",
+      "domain": "yavnenet.co.il",
+      "category_revalidated": true,
+      "sectionArticleIds": [
+        817477,
+        817284,
+        817021,
+        816958,
+        816712,
+        816586
+      ],
+      "homeCultureArticleIds": [
+        817477,
+        817284,
+        817021
+      ],
+      "verification": "Public browser DOM card title, URL and image src. This is not a fresh image hash, license audit or mobile pass.",
+      "display_issue": null
+    },
+    {
+      "websiteId": 25,
+      "categoryId": 2126,
+      "name": "ישובניק נט",
+      "domain": "yeshuvnik.net",
+      "category_revalidated": true,
+      "sectionArticleIds": [
+        817480,
+        817283,
+        817024,
+        816957,
+        816708,
+        816585
+      ],
+      "homeCultureArticleIds": [
+        817480,
+        817283,
+        817024
+      ],
+      "verification": "Public browser DOM card title, URL and image src. This is not a fresh image hash, license audit or mobile pass.",
+      "display_issue": null
+    },
+    {
+      "websiteId": 61,
+      "categoryId": 2168,
+      "name": "קריית גת נט",
+      "domain": "kgatnet.co.il",
+      "category_revalidated": true,
+      "sectionArticleIds": [
+        817479,
+        817285,
+        817026,
+        816968,
+        816707,
+        816583
+      ],
+      "homeCultureArticleIds": [
+        811224
+      ],
+      "verification": "Public browser DOM card title, URL and image src. This is not a fresh image hash, license audit or mobile pass.",
+      "display_issue": "Home points to old culture item while section has newer content."
+    },
+    {
+      "websiteId": 41,
+      "categoryId": 2144,
+      "name": "ראשון נט",
+      "domain": "rishonet.com",
+      "category_revalidated": true,
+      "sectionArticleIds": [
+        817481,
+        817279,
+        817025,
+        816959,
+        816716,
+        816582
+      ],
+      "homeCultureArticleIds": [
+        817481,
+        817279,
+        817025
+      ],
+      "verification": "Public browser DOM card title, URL and image src. This is not a fresh image hash, license audit or mobile pass.",
+      "display_issue": null
+    },
+    {
+      "websiteId": 59,
+      "categoryId": 2186,
+      "name": "רעננה נט",
+      "domain": "raanananet.co.il",
+      "category_revalidated": true,
+      "sectionArticleIds": [
+        817482,
+        817280,
+        817023,
+        816967,
+        816709,
+        816578
+      ],
+      "homeCultureArticleIds": [],
+      "verification": "Public browser DOM card title, URL and image src. This is not a fresh image hash, license audit or mobile pass.",
+      "display_issue": "No matching culture image-card links observed in public home DOM; not article creation failure."
+    },
+    {
+      "websiteId": 56,
+      "categoryId": 2212,
+      "name": "רמת גן נט",
+      "domain": "ramatgannet.co.il",
+      "category_revalidated": true,
+      "sectionArticleIds": [
+        817483,
+        817281,
+        817022,
+        816965
+      ],
+      "homeCultureArticleIds": [
+        817483,
+        817281,
+        817022
+      ],
+      "verification": "Public browser DOM card title, URL and image src. This is not a fresh image hash, license audit or mobile pass.",
+      "display_issue": "Only four culture cards before unrelated category content; no duplicate created."
+    },
+    {
+      "websiteId": 57,
+      "categoryId": 2213,
+      "name": "גבעתיים נט",
+      "domain": "givatayimnet.co.il",
+      "category_revalidated": true,
+      "sectionArticleIds": [
+        817476,
+        817282,
+        817027,
+        816966
+      ],
+      "homeCultureArticleIds": [],
+      "verification": "Public browser DOM card title, URL and image src. This is not a fresh image hash, license audit or mobile pass.",
+      "display_issue": "Only four culture cards before unrelated category content; no duplicate created."
+    }
+  ],
+  "local_coverage": {
+    "policy_version": "2026-11-15",
+    "single_discovery_cycle": true,
+    "sources": [
+      {
+        "url": "https://tlvonline.co.il/category/תרבות",
+        "status": "read"
+      },
+      {
+        "url": "https://telavivi.news/category/culture-and-leisure/",
+        "status": "read"
+      }
+    ],
+    "raw_materials": "Central raw materials last24h plus culture-focused intake since Dec24; newsdesk_queue not exposed.",
+    "deferred_candidates": [
+      {
+        "rawId": 146237,
+        "title": "יאיר דלאל",
+        "url": "https://telavivi.news/yair-dalal-heichal-hatarbut/",
+        "status": "full source open failed; not written or claimed",
+        "media_search": "no bank results"
+      },
+      {
+        "rawId": 145333,
+        "title": "אפרת גוש",
+        "status": "lead only; primary verification pending"
+      },
+      {
+        "rawId": 136706,
+        "title": "החברים של נטאשה",
+        "status": "lead only; primary verification pending"
+      },
+      {
+        "rawId": 136259,
+        "title": "שלמה יידוב",
+        "status": "lead only; primary verification pending"
+      },
+      {
+        "rawId": 135818,
+        "title": "מאור כהן",
+        "status": "lead only; primary verification pending"
+      },
+      {
+        "rawId": 134870,
+        "title": "סולומון אדיני",
+        "status": "lead only; primary verification pending"
+      }
+    ],
+    "primary_source_gaps": [
+      {
+        "url": "https://www.hatarbut.co.il/events/event/רבקה-זהר-ישן-וגם-חדש/",
+        "status": "Verification interstitial returned; no full fresh read claimed"
+      }
+    ],
+    "checkpoint": "No new local culture publication in this and previous scheduled run; coverage alert retained in same shared incident, not separate automation."
+  },
+  "night": {
+    "owner_automation_id": "Automation_46f4cacaaa288191aad7b49de5a04ae7",
+    "run_id": "culture-20261226-084710-5lpd13zq",
+    "policy_revision": 20,
+    "night_new_published_verified": 0,
+    "night_upcoming_7d": 0,
+    "night_next_event_at": null,
+    "night_last_new_magazine_at": null,
+    "night_urls": [
+      "https://tlvnet.com/night/",
+      "https://tlvnet.com/night/sections/tonight/"
+    ],
+    "night_status": "blocked",
+    "public_read": "Both public index and tonight page read; zero future event cards shown.",
+    "candidate": {
+      "title": "Brazilian Celebration",
+      "organizer": "Shablul",
+      "source": "https://shablul.smarticket.co.il/en/Brazilian_Celebration/?id=4889",
+      "event_at": "2026-12-27T20:30:00+02:00",
+      "doors_at": "2026-12-27T19:00:00+02:00",
+      "duration_minutes": 75,
+      "verified_source": "Official organizer event page read in this run",
+      "status": "date_verified_not_published",
+      "remaining": [
+        "full event description and exact venue address",
+        "image rights or authorized photo-free layout",
+        "existing night source ledger/build route"
+      ]
+    },
+    "expired_previous_candidates": [
+      "2026-12-24 Avner",
+      "2026-12-25 Christmas"
+    ],
+    "source_access": "Site Git self-signed certificate chain error observed on same source host during authorized Herzliya opening. Night source/build checks not performed; no parallel Desk route substituted."
+  },
+  "tools_missing": [
+    "newsdesk_queue",
+    "report_run",
+    "documented media-approval endpoint",
+    "documented update_article clear-hero/photo-free control"
+  ],
+  "reporting": {
+    "desk_report_submitted": false,
+    "reason": "No report_run exposed; recorded here as authorized.",
+    "incident_commit": "f9309f9df8618da39f9fbcaec6247fb1d6b0b016"
+  },
+  "costUSD": null,
+  "costStatus": "לא נמדד",
+  "costEvidence": null,
+  "permissions_changed": false,
+  "schedule_changed": false,
+  "extra_agents_created": false
+}
