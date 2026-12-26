@@ -1136,6 +1136,28 @@
       "ops/agent-harmony/releases/raanana-news-2026-12-26-1900.json",
       "ops/agent-harmony/releases/ramat-gan-news-2026-12-26-1900.json",
       "ops/agent-harmony/releases/givatayim-news-2026-12-26-1900.json"
-    ]
+    ],
+    "controller_cms_readback": {
+      "observed_at": "2026-12-26T17:38:57Z",
+      "controls": [
+        {
+          "id": 816869,
+          "website": 59,
+          "version": 0,
+          "category": 1948,
+          "body_returned": true
+        },
+        {
+          "id": 812989,
+          "website": 59,
+          "version": 1,
+          "category": 1947,
+          "body_returned": true
+        }
+      ],
+      "scope": "Existing controller CMS connector only. The existing writer reported empty bodies on these same two records and its original Desk identity failed registration. Controller access does not verify writer access or recovery.",
+      "next_action": "Existing Desk and legacy CMS owners should compare identity and target scope on the existing writer link, then show article-body readback and a successful city-scoped intake under that writer's own registered identity. The open PR #510 remains separate from production proof.",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-26/78e4065f-e2cc-8322-a45a-0ed217f17cff.json"
+    }
   }
 }
