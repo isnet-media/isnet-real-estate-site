@@ -792,5 +792,45 @@
     "matched_media_cron_start": "2026-12-26 11:00:00.164934+00",
     "receipt_and_invocation_are_separate": true,
     "production_restore_drills": 0
+  },
+  "latest_staging_media_freshness_readback": {
+    "status": "staging_media_receipt_older_than_26_hours",
+    "observed_at": "2026-12-26T13:38:29Z",
+    "latest_staging_media_receipt": {
+      "id": 67,
+      "kind": "media",
+      "ok": true,
+      "created_at": "2026-12-25 09:58:48.284518+00",
+      "age_hours": "27.66"
+    },
+    "staging_media_invocation": {
+      "status": "succeeded",
+      "jobname": "desk-backup-media",
+      "end_time": "2026-12-26T03:10:00.08141+00:00",
+      "start_time": "2026-12-26T03:10:00.063439+00:00"
+    },
+    "latest_staging_database_receipt": {
+      "ok": true,
+      "kind": "db",
+      "created_at": "2026-12-26T02:41:10.46542+00:00"
+    },
+    "production_receipts": [
+      {
+        "id": 293,
+        "kind": "db",
+        "ok": true,
+        "created_at": "2026-12-26 02:40:46.272048+00"
+      },
+      {
+        "id": 297,
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-26 11:00:01.646359+00"
+      }
+    ],
+    "interpretation": "The staging media cron invocation returned succeeded. The latest offsite staging media receipt is older than 26 hours and predates that invocation. Job invocation success alone does not establish a new backup artifact. Production DB and media receipts are fresh.",
+    "owner": "Existing Desk infrastructure owner",
+    "next_action": "Inspect the existing protected staging backup job and worker logs for the 26 December invocation and verify its matching external receipt or diagnostic. Preserve prior generations. No manual retry, configuration or permission changes were performed by the controller.",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-26/e010ef19-c930-8322-830b-fd663c2739ce.json"
   }
 }
