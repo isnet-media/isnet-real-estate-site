@@ -748,5 +748,55 @@
       "status": "screen_deployment_verified_acceptance_pending",
       "next": "Existing Desk owner to provide a paired DB and media manifest, and verify isolated readback of original, card, thumb and the repaired alias from the backup."
     }
+  },
+  "latest_joint_restore_checkpoint_20261226": {
+    "observed_at": "2026-12-26T07:42:27Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-26/cd90f071-8828-8326-9679-259a6377291c.json",
+    "production_receipts": [
+      {
+        "id": 293,
+        "kind": "db",
+        "ok": true,
+        "created_at": "2026-12-26 02:40:46.272048+00",
+        "files": null,
+        "tables": 142,
+        "total_rows": 61321
+      },
+      {
+        "id": 294,
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-26 06:45:00.984406+00",
+        "files": 2196,
+        "tables": null,
+        "total_rows": null
+      },
+      {
+        "id": 295,
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-26 07:15:00.713391+00",
+        "files": 2199,
+        "tables": null,
+        "total_rows": null
+      }
+    ],
+    "automatic_media_invocations_matched_to_receipts": [
+      {
+        "id": 294,
+        "started_at_utc": "2026-12-26T06:45:00.129704Z"
+      },
+      {
+        "id": 295,
+        "started_at_utc": "2026-12-26T07:15:00.141826Z"
+      }
+    ],
+    "both_latest_within_26h": true,
+    "production_restore_drill_rows": 0,
+    "joint_restore_verified": false,
+    "coordinated_snapshot_manifest_verified": false,
+    "status": "fresh_receipts_and_media_cron_verified_joint_restore_open",
+    "owner": "Existing Desk infrastructure owner",
+    "remaining_acceptance": "Require a coordinated snapshot and manifest after mappings, followed by isolated restore of one live article original/card/thumb and one corrected alias from the backup."
   }
 }
