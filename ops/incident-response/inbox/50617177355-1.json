@@ -56,7 +56,7 @@
       "source_commit": "0d9874940f99e72756c31d38808523f79a336f37",
       "verified_at": "2026-12-21T03:39:05Z"
     },
-    "observed_at": "2026-12-26T14:38:33Z",
+    "observed_at": "2026-12-27T14:40:09Z",
     "evidence": "ops/tlvnet-stability/observations/2026-12-26/aaefb892-c2f0-8322-8454-767a9dd34ba6.json",
     "action": "Existing Ashdod events owner resolves the candidate records and confirms the data check; source owner refreshes the Ofek evidence; Pages owner verifies the next ordinary successful release and live marker.",
     "latest_public_readback": {
@@ -69,21 +69,31 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-22/428f657d-e9ac-8332-b794-3bbbce10654c.json"
     },
     "latest_occurrence": {
-      "run_id": 51955966375,
+      "run_id": 52119090505,
       "attempt": 1,
-      "job_id": 160638255772,
-      "source_commit": "2e71e6929e6d8b0df0f5e70711cc1447bf9cbadc",
-      "created_at": "2026-12-26T13:42:05Z",
-      "completed_at": "2026-12-26T13:42:51Z",
-      "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/51955966375",
-      "inbox": "ops/incident-response/inbox/51955966375-1.json",
-      "step": "Build compact event listings and canonical sitemap",
+      "job_id": 161159543186,
+      "created_at": "2026-12-27T13:57:46Z",
+      "completed_at": "2026-12-27T13:58:34Z",
+      "source_commit": "9b18d84bf908fd3983ddaedee5fb61aff849fe9b",
+      "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/52119090505",
       "assertion": "ashdod has unresolved candidates before release",
-      "organizer_source_warning": "Ofek verified future snapshot is empty; refresh the source evidence",
+      "step": "Build compact event listings and canonical sitemap",
+      "step_number": 12,
+      "unresolved_candidate_count": 5,
+      "expected_count": 0,
+      "exact_candidate_pairs": null,
+      "organizer_qa": {
+        "step": 9,
+        "passed": false,
+        "workflow_step_conclusion": "success",
+        "blocking": false,
+        "message": "Ofek verified future snapshot is empty; refresh the source evidence"
+      },
       "upload_step": "skipped",
       "deploy_step": "skipped",
-      "blocked_deployment_by_this_check": true,
-      "evidence": "ops/tlvnet-stability/observations/2026-12-26/aaefb892-c2f0-8322-8454-767a9dd34ba6.json"
+      "proof": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/52119090505/job/161159543186",
+      "assertion_source": "https://github.com/isnet-media/isnet-real-estate-site/blob/9b18d84bf908fd3983ddaedee5fb61aff849fe9b/scripts/test-event-integrity.cjs#L156-L159",
+      "observed_at": "2026-12-27T14:40:09Z"
     },
     "classified_owner_alert": {
       "run_ids": [
@@ -127,11 +137,12 @@
         51938848473,
         51939607460,
         51955836760,
-        51955966375
+        51955966375,
+        52119090505
       ],
-      "count": 41,
+      "count": 42,
       "first": "2026-12-20T10:52:17Z",
-      "last": "2026-12-26T13:42:51Z",
+      "last": "2026-12-27T13:58:34Z",
       "repo": "isnet-media/isnet-real-estate-site",
       "workflow": "Publish priceboard",
       "step": "Build compact event listings and canonical sitemap",
@@ -142,9 +153,9 @@
       "evidence": "ops/tlvnet-stability/observations/2026-12-20/81e0609a-4d9c-832a-a7b1-b071aa89232f.json",
       "observed_at": "2026-12-20T11:39:29Z",
       "latest_evidence": "ops/tlvnet-stability/observations/2026-12-26/aaefb892-c2f0-8322-8454-767a9dd34ba6.json",
-      "latest_run_url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/51955966375",
+      "latest_run_url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/52119090505",
       "latest_organizer_source_warning": "Ofek verified future snapshot is empty; refresh the source evidence",
-      "latest_observed_at": "2026-12-26T14:38:33Z",
+      "latest_observed_at": "2026-12-27T14:40:09Z",
       "impact": "The latest matching failed runs skipped artifact upload and deployment."
     },
     "latest_verified_occurrences": [
@@ -450,6 +461,99 @@
       "observed_at": "2026-12-23T03:38:54Z",
       "status": "unavailable_in_web_read",
       "previous_successful_marker_retained": true
+    },
+    "supermarket_readback_20261227": {
+      "observed_at": "2026-12-27T14:40:09Z",
+      "recall_notice_date": "2026-12-24",
+      "national_feed": "assets/supermarket-news/items.json",
+      "feed_items": [
+        "moh-13956-0693493157018-20270509",
+        "moh-13953-hello-kitty-112025",
+        "moh-13950-1380-20280505"
+      ],
+      "shared_pages": {
+        "latest_news": "2026-12-20",
+        "edition_urls": [
+          "https://isnet.co.il/SUPER.ASHDOD/news/",
+          "https://isnet.co.il/SUPER.YAVNE/news/",
+          "https://isnet.co.il/SUPER.KGAT/news/",
+          "https://isnet.co.il/SUPER.RISHON/news/",
+          "https://isnet.co.il/SUPER.HOLON/news/",
+          "https://isnet.co.il/SUPER.BATYAM/news/"
+        ],
+        "live_recall_editions": 0,
+        "marker": {
+          "url": "https://isnet.co.il/deployment-version.json",
+          "run_id": 50613415715,
+          "source_commit": "0d9874940f99e72756c31d38808523f79a336f37"
+        }
+      },
+      "tel_aviv": {
+        "section": "https://tlvnet.com/super/news/",
+        "article_urls": [
+          "https://tlvnet.com/super/news/ketofood-pistachio-ice-cream-soy-recall-december-2026/",
+          "https://tlvnet.com/super/news/hello-kitty-biscuit-milk-recall-december-2026/",
+          "https://tlvnet.com/super/news/naama-zaatar-recall-december-2026/"
+        ],
+        "publisher_readback_16_05": "3 article bodies visible",
+        "indexed_source_readback": "3 article bodies present in the retrieved web copies during this check",
+        "live_chrome_readback": {
+          "newest_card": "2026-12-20",
+          "article_result": "All 3 public URLs render הידיעה לא נמצאה",
+          "status": "conflicting_readback_requires_investigation"
+        },
+        "sites_latest_saved_version": 1001
+      },
+      "price_collection_verified": false,
+      "ofek_source_qa": {
+        "source": "https://www.ofek-ashdod.org.il/page.php?type=events",
+        "source_cards": [
+          {
+            "id": "119966",
+            "date": "2026-12-29",
+            "time": "07:20",
+            "price_ils": 140,
+            "venue_label": "מיקום חיצוני",
+            "pickup_verified": false,
+            "availability_verified": false
+          },
+          {
+            "id": "119953",
+            "date": "2027-01-19",
+            "time": "07:20",
+            "price_ils": 140,
+            "venue_label": "מיקום חיצוני",
+            "pickup_verified": false,
+            "availability_verified": false
+          },
+          {
+            "id": "119954",
+            "date": "2027-02-09",
+            "time": "07:20",
+            "price_ils": 140,
+            "venue_label": "מיקום חיצוני",
+            "pickup_verified": false,
+            "availability_verified": false
+          },
+          {
+            "id": "119967",
+            "date": "2027-02-16",
+            "time": "07:20",
+            "price_ils": 140,
+            "venue_label": "מיקום חיצוני",
+            "pickup_verified": false,
+            "availability_verified": false
+          }
+        ],
+        "pickup_and_availability_note": "Detail cards offer an information form and phone number without pickup details or verified inventory. The January 19 source hours supersede the old 08:00 lead."
+      },
+      "owner_handoff": {
+        "status": "recorded_in_existing_case_waiting_owner_receipt",
+        "ashdod_events": "Extract the five exact candidate pairs from the same commit, actual CI date and input. Return both IDs, source URLs, dates, times, venues and reason for each, then resolve only verified same occurrences while preserving prior IDs and distinct slots. The organizer source warning is a separate QA item.",
+        "shared_pages": "On the next normal release, verify new public marker and navigation from all six edition pages to each of the three full article bodies. If the event fix is delayed, identify an already authorized news-only path without touching the existing guard. Reviewed workflows super-delivery-release.yml and super-publication-recovery.yml are validated price-pointer/price-recovery paths, with no verified news-only deployment.",
+        "tlv_sites": "Check discrepancy between the 16:05 successful readback, search copies with full bodies, and later live Chrome. Trace the deployed feed version and source selection for the listing and the three direct URLs. Preserve the same canonical feed IDs and URLs. Return direct reader-facing proof of listing and full article bodies.",
+        "owner_acknowledged": false
+      }
     }
   }
 }
