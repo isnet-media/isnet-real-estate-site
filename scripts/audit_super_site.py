@@ -31,6 +31,8 @@ def audit():
     if u.fragment and target in pages and not pages[target].find(id=unquote(fragment)):errors.append(f'{p.relative_to(SITE)}: missing fragment {value}')
  catalog=json.loads((D/'catalog.json').read_text());today=datetime.now(TZ).date();stale=[]
  for b in catalog['branches']:
+  # A newly registered branch that was never collected has no data yet: stale, not a crash that blocks every other branch.
+  if not b.get('file_date'):stale.append({'branch_id':b['id'],'file_date':None,'age_days':None});continue
   age=(today-date.fromisoformat(b['file_date'])).days
   if age>1:stale.append({'branch_id':b['id'],'file_date':b['file_date'],'age_days':age})
  report={'checked_at':datetime.now(TZ).isoformat(),'page_count':count,'local_link_count':links,'errors':errors,'stale_branches':stale,'status':'ok' if not errors and not stale else 'needs_attention'}
