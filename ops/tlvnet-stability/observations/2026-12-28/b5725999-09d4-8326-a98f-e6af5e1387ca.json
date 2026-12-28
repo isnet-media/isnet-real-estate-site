@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "run_id": "b5725999-09d4-8326-a98f-e6af5e1387ca",
+  "scheduled_for": "2026-12-28T14:35:00Z",
+  "started_at": "2026-12-28T14:35:54.603763Z",
+  "observed_at": "2026-12-28T14:40:58Z",
+  "deskAgentId": 13,
+  "policy": {
+    "revision": 39,
+    "checksum": "6fa5b9b5932bf24aa498e6d16194777667c472cae6d21337e26edc6c320f4e2a",
+    "read_receipt_at": "2026-12-28 14:37:01.255269+00"
+  },
+  "scope": {
+    "cities": [
+      "תל אביב–יפו",
+      "אשדוד",
+      "יבנה",
+      "קריית גת",
+      "ראשון לציון",
+      "חולון",
+      "בת ים"
+    ],
+    "sections": [
+      "חדשות",
+      "תנועה",
+      "חדשות הסופרים"
+    ]
+  },
+  "deployment": {
+    "version": 1001,
+    "source_commit": "45482cced77e895efff16e7a23138359170db786",
+    "deployment_id": "appgdep_6b30c9bce8e88191a4aeb94eab559a76",
+    "status": "succeeded",
+    "updated_at": "2026-12-27T08:18:24.475587+00:00"
+  },
+  "tlv_news": {
+    "new_article_bodies_this_slot_verified": 0,
+    "existing_article_updates_verified": [
+      {
+        "id": 470,
+        "url": "https://tlvnet.com/s/470",
+        "public_time_israel": "16:00",
+        "evidence": "Observed the updated body with the clearly attributed estimated 1.8m shekel damage over two weeks and separate local estimates. No duplicate handoff and no attribution to the affected run inferred.",
+        "source": "https://13tv.co.il/item/news/domestic/internal/wjubd-905546475/"
+      }
+    ],
+    "raw_read": {
+      "from": "2026-12-28T06:35:00.000Z",
+      "to": "2026-12-28T14:36:00.000Z",
+      "rows": [
+        60,
+        60,
+        60,
+        2
+      ],
+      "unique_items": 178,
+      "earliest": "2026-12-28 06:35:17+00"
+    },
+    "priority_queue_count": 0,
+    "public_news_listing": "https://tlvnet.com/news/",
+    "most_recent_new_body_in_sample": {
+      "id": 500,
+      "published_israel": "15:03",
+      "already_verified_previous_cycle": true
+    },
+    "run_result": {
+      "scheduled_for": "2026-12-28T14:00:00Z",
+      "news": {
+        "task": "Automation_b3345c399b988191a1ba9848e3e3668b",
+        "chat": "6b2a73b4-8584-83eb-9370-e0308b25d20b",
+        "run": {
+          "id": "83f3e05f-e0c0-8332-920f-fa6de9642ae2",
+          "recorded_status": "completed",
+          "scheduled_for": "2026-12-28T14:00:00Z",
+          "started_at": "2026-12-28T13:56:37.558128Z",
+          "completed_at": "2026-12-28T14:08:24.626464Z",
+          "chat_ref": {
+            "type": "chatgpt",
+            "id": "6b2a73b4-8584-83eb-9370-e0308b25d20b"
+          }
+        },
+        "result_run": "83f3e05f-e0c0-8332-920f-fa6de9642ae2",
+        "result_chat": {
+          "type": "chatgpt",
+          "id": "6b2a73b4-8584-83eb-9370-e0308b25d20b"
+        },
+        "truncated": false
+      },
+      "supermarket": {
+        "task": "Automation_fa808d30470c8191b3eb981f197bbb1d",
+        "chat": "6af95108-dafc-83ed-8de9-995aa29ba432",
+        "run": {
+          "id": "6379b423-9228-832f-8ed6-ef3cd8c6a1de",
+          "recorded_status": "completed",
+          "scheduled_for": "2026-12-28T14:00:00Z",
+          "started_at": "2026-12-28T14:02:45.552790Z",
+          "completed_at": "2026-12-28T14:08:24.964071Z",
+          "chat_ref": {
+            "type": "chatgpt",
+            "id": "6af95108-dafc-83ed-8de9-995aa29ba432"
+          }
+        },
+        "result_run": "6379b423-9228-832f-8ed6-ef3cd8c6a1de",
+        "result_chat": {
+          "type": "chatgpt",
+          "id": "6af95108-dafc-83ed-8de9-995aa29ba432"
+        },
+        "truncated": false
+      },
+      "identical": true,
+      "compared_length": 1522,
+      "incident": "controller-active-scope-inherited-writer-approval",
+      "owner": "בעל תשתית הרצת המשימות ושיוך תוצאות",
+      "status": "two_distinct_runs_delivered_identical_supermarket_result_text",
+      "interpretation": "Both result records match their own run and chat metadata. Both returned the same complete supermarket report. The independent TLV 16:00 update is live; underlying execution or payload mixing is neither proved nor excluded.",
+      "required_next_evidence": "For both run IDs, correlate scheduler dispatch payload, input conversation and worker identity with result message origin and association. Read the next scheduled TLV and supermarket results separately. Maintain the workflow and its guards.",
+      "case": "ops/incident-response/state.json#latest_live_owner_result_attribution",
+      "owner_acknowledged": false
+    }
+  },
+  "traffic": {
+    "url": "https://tlvnet.com/traffic/",
+    "hahagana_west_present_in_sample": false,
+    "existing_case": "ops/incident-response/inbox/20261210-tlvnet-cross-desk-coverage-1235.json#controller_20261228_1435_hahagana_west_readback"
+  },
+  "supermarket_safety": {
+    "status": "verified_tlv_apex_listing_and_body_absent_from_six_shared_listing_samples",
+    "observed_at": "2026-12-28T14:40:58Z",
+    "item_id": "moh-13962-7290003434664-27726",
+    "barcode": "7290003434664",
+    "lot": "27726",
+    "expiry": "2027-03-17",
+    "undeclared": [
+      "milk",
+      "gluten",
+      "cashew"
+    ],
+    "source": "https://t.me/MOHreport/13962",
+    "source_commit": "554aa7f61a486b212930b4b76f8385a5172ebf07",
+    "tlv_listing": "https://tlvnet.com/super/news/",
+    "tlv_body": "https://tlvnet.com/super/news/home-made-biss-dark-chocolate-recall-december-2026/",
+    "tlv_body_followed_from_listing": true,
+    "tlv_www_unverified": true,
+    "shared_listings_missing_card": [
+      "https://isnet.co.il/SUPER.ASHDOD/news/",
+      "https://isnet.co.il/SUPER.YAVNE/news/",
+      "https://isnet.co.il/SUPER.KGAT/news/",
+      "https://isnet.co.il/SUPER.RISHON/news/",
+      "https://isnet.co.il/SUPER.HOLON/news/",
+      "https://isnet.co.il/SUPER.BATYAM/news/"
+    ],
+    "check": "TITLE search in retrieved public listings; no successful body reads in six shared editions. Native TLV apex listing and linked body show the lot, barcode and expiry. No cross-host or collection claim.",
+    "release": {
+      "run": 52311380772,
+      "job": 161782580314,
+      "step": "Build compact event listings and canonical sitemap",
+      "assertion": "ashdod has unresolved candidates before release",
+      "artifact_upload": "skipped",
+      "deploy": "skipped"
+    },
+    "owner_route": "https://github.com/isnet-media/isnet-real-estate-site/issues/95#issuecomment-8152938080",
+    "owner": "Existing Ashdod events and shared Pages owners",
+    "owner_acknowledged": false,
+    "action": "Use the existing case to obtain an authorized safe release path and verify new marker, listing and article body for each remaining edition. Preserve the gate and the canonical item. Readback updates the original 0/7 report. No new content, rerun or repeat owner message.",
+    "case": "ops/incident-response/inbox/50617177355-1.json"
+  },
+  "mega": {
+    "pr": 510,
+    "new_staging_acceptance_verified": false,
+    "existing_comment": "https://github.com/isnet-media/isnet-desk/pull/510#issuecomment-8145180343"
+  },
+  "backup": {
+    "production": [
+      {
+        "kind": "db",
+        "ok": true,
+        "created_at": "2026-12-28 02:40:46.549606+00"
+      },
+      {
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-28 11:15:01.231458+00"
+      }
+    ],
+    "staging": {
+      "backups": [
+        {
+          "ok": true,
+          "kind": "db",
+          "created_at": "2026-12-28T02:41:13.286625+00:00"
+        },
+        {
+          "ok": true,
+          "kind": "media",
+          "created_at": "2026-12-27T03:10:01.746416+00:00"
+        }
+      ],
+      "reconcile": {
+        "status": "succeeded",
+        "end_time": "2026-12-28T14:30:00.177681+00:00",
+        "start_time": "2026-12-28T14:30:00.149622+00:00"
+      },
+      "herzliya_queued": 0
+    },
+    "stale_staging_media_already_alerted": true,
+    "joint_restore_verified": false
+  },
+  "costUSD": null,
+  "cost_status": "לא נמדד",
+  "status": "verified_material_deltas_in_existing_cases",
+  "publisher_notification": "urgent food-safety publication gap, plus distinct material run-result recurrence"
+}
