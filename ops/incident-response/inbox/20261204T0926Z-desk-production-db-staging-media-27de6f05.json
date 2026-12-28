@@ -896,5 +896,44 @@
     "coordinated_snapshot_manifest_verified": false,
     "isolated_joint_restore_verified": false,
     "evidence": "ops/tlvnet-stability/observations/2026-12-27/102c3a01-fd4a-4a18-a393-e57dc191f5e0.json"
+  },
+  "staging_media_stale_recurrence_20261228": {
+    "observed_at": "2026-12-28 05:37:16.104751+00",
+    "status": "staging_media_receipt_older_than_26_hours",
+    "related_previous_occurrence": "latest_staging_media_freshness_readback",
+    "latest_staging_media_receipt": {
+      "kind": "media",
+      "ok": true,
+      "created_at": "2026-12-27T03:10:01.746416+00:00"
+    },
+    "staging_media_receipt_age_minutes": 1587,
+    "latest_staging_media_invocation": {
+      "jobname": "desk-backup-media",
+      "status": "succeeded",
+      "start_time": "2026-12-28T03:10:00.075026+00:00",
+      "end_time": "2026-12-28T03:10:00.080343+00:00"
+    },
+    "latest_staging_database_receipt": {
+      "kind": "db",
+      "ok": true,
+      "created_at": "2026-12-28T02:41:13.286625+00:00"
+    },
+    "production_receipts": [
+      {
+        "kind": "db",
+        "ok": true,
+        "created_at": "2026-12-28 02:40:46.549606+00"
+      },
+      {
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-28 04:00:01.605045+00"
+      }
+    ],
+    "owner": "Existing Desk infrastructure owner",
+    "next_action": "Inspect logs of the existing staging media worker for the 2026-12-28 03:10 UTC dispatch. Confirm the matching offsite receipt and retained generations, or record the specific failure. Return coordinated snapshot and manifest evidence and isolated restore proof in this case. Do not treat cron dispatch as a backup artifact.",
+    "coordinated_joint_restore_verified": false,
+    "manual_retry_performed": false,
+    "evidence": "ops/tlvnet-stability/observations/2026-12-28/152b93c6-70a0-832a-8f05-e0d39781f266.json"
   }
 }
