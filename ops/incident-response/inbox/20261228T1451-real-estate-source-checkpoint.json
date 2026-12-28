@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-28 14:51:09 UTC",
+  "agent_id": "Automation_82add5edecd8819197814e83bac85a75",
+  "deskAgentId": 21,
+  "scope": "real-estate",
+  "runRef": "estate-20261228-164142-il",
+  "status": "partial_verified",
+  "policy": {
+    "revision": 19,
+    "checksum": "e2c10451b7a25080860d932ab1fe3cfe968ecbe1d51ae2a8850228c4b744efcf"
+  },
+  "verified_delivery": {
+    "articleId": 293,
+    "version": 4,
+    "url": "https://tlvnet.com/news/real-estate/%D7%9E%D7%9B%D7%A8%D7%96-%D7%94%D7%A1%D7%99%D7%A0%D7%A8%D7%9E%D7%94-%D7%A0%D7%A1%D7%92%D7%A8-%D7%9C%D7%9C%D7%90-%D7%94%D7%A6%D7%A2%D7%95%D7%AA-%D7%94%D7%93%D7%99%D7%A8%D7%95%D7%AA-%D7%94%D7%9E%D7%95%D7%96%D7%9C%D7%95%D7%AA-%D7%9E%D7%97%D7%9B%D7%95%D7%AA-293/",
+    "desk_status": "published",
+    "public_body_readback": true,
+    "public_update_time": "2026-12-28T16:46:00+02:00",
+    "image_loaded": true,
+    "home_or_section_card_verified": false,
+    "mobile_verified": false
+  },
+  "gaps": [
+    {
+      "target": "ramat-gan/CMS56/category1830",
+      "stage": "read-only wire",
+      "url": "https://kuomgwmjjopinvewboqr.supabase.co/functions/v1/desk-handoff/wire?site=ramat-gan&hours=72",
+      "error": "web retrieval Internal Error; HTTP status unavailable",
+      "fallback": "CMS posts and available primary/secondary sources inspected; no new verified article ready"
+    },
+    {
+      "target": "givatayim/CMS57/category1851",
+      "stage": "read-only wire",
+      "url": "https://kuomgwmjjopinvewboqr.supabase.co/functions/v1/desk-handoff/wire?site=givatayim&hours=72",
+      "error": "web retrieval Internal Error; HTTP status unavailable",
+      "fallback": "CMS posts and available sources inspected; Mavat remained Loading; no new verified article ready"
+    },
+    {
+      "target": "TLV weekly sales data",
+      "stage": "Monday source/diff",
+      "error": "Government page returned no transaction rows; rental API unreadable; no attached execution environment or environment-management tool exposed; import/diff script not run; ledger path in shared repository returned404",
+      "public_source_archive": "https://www.over.org.il/versions/b9b9af70-aa1b-4e2f-9d42-76c687ddf223",
+      "latest_archive_version_seen": "2026-12-13",
+      "live_sales_readback": "https://tlvnet.com/real-estate/deals/",
+      "live_records": 141,
+      "latest_transaction_seen": "2026-10-04",
+      "result": "comparison_blocked; existing data preserved; not a verified no_update"
+    }
+  ],
+  "checkpoints": {
+    "tel_aviv": 545,
+    "ramat_gan": 546,
+    "givatayim": 547
+  },
+  "requested_action": "Existing controller checks read-only source access and archived update listing visibility within its normal run. Preserve writer ownership, schedules and permissions. Do not recollect data or publish a duplicate.",
+  "controller_triggered": false,
+  "code_or_configuration_changed": false,
+  "price_or_sales_data_changed": false,
+  "costUSD": null,
+  "cost_note": "not measured"
+}
