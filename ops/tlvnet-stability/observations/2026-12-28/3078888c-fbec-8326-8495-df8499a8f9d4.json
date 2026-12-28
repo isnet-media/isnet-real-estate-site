@@ -1,0 +1,147 @@
+{
+  "schema_version": 1,
+  "run_id": "3078888c-fbec-8326-8495-df8499a8f9d4",
+  "scheduled_for": "2026-12-28T11:35:00Z",
+  "started_at": "2026-12-28T11:35:54.448544Z",
+  "observed_at": "2026-12-28T11:40:00Z",
+  "deskAgentId": 13,
+  "policy": {
+    "revision": 39,
+    "checksum": "6fa5b9b5932bf24aa498e6d16194777667c472cae6d21337e26edc6c320f4e2a",
+    "read_receipt_at": "2026-12-28 11:37:03.04645+00"
+  },
+  "scope": {
+    "cities": [
+      "תל אביב–יפו",
+      "ראשון לציון"
+    ],
+    "sections": [
+      "חדשות",
+      "התחדשות עירונית",
+      "שירות לתושב"
+    ],
+    "operational_checks": [
+      "Desk production and staging backups",
+      "Newswire acceptance"
+    ]
+  },
+  "deployment": {
+    "version": 1001,
+    "source_commit": "45482cced77e895efff16e7a23138359170db786",
+    "deployment_id": "appgdep_6b30c9bce8e88191a4aeb94eab559a76",
+    "status": "succeeded",
+    "updated_at": "2026-12-27T08:18:24.475587+00:00"
+  },
+  "tlv_news": {
+    "writer_desk_id": 22,
+    "run_id": "d0285893-c304-8332-98cb-450dbfaf7cba",
+    "scheduled_for": "2026-12-28T11:00:00Z",
+    "completed_at": "2026-12-28T11:15:08.289403Z",
+    "new_publications_reported": 0,
+    "existing_article_updates_verified": 1,
+    "latest_existing_update": {
+      "id": 470,
+      "url": "https://tlvnet.com/s/470",
+      "observed_in_canonical_article_body": true,
+      "local_label": "28.12 13:11",
+      "summary": "New police report on two suspects questioned and recovery of a protective vest. No new story."
+    },
+    "j_lease_candidate": {
+      "venue": "Shimon Ben Shetach 10, Jaffa",
+      "status": "writer reported false duplicate; final council decision unverified",
+      "receipt": "https://github.com/isnet-media/isnet-desk/issues/413#issuecomment-8148346756",
+      "resent": false
+    },
+    "desk_raw_window": {
+      "from": "2026-12-28T03:35:00Z",
+      "to": "2026-12-28T11:36:00Z",
+      "page_rows": [
+        60,
+        60,
+        36
+      ],
+      "unique_items": 154,
+      "earliest_returned": "2026-12-28 03:35:00+00"
+    },
+    "priority_queue_count": 0,
+    "independent_sources": [
+      "https://www.ynet.co.il/news/category/184",
+      "https://t.me/s/telavivmuni"
+    ]
+  },
+  "public_sample": {
+    "url": "https://tlvnet.com/",
+    "existing_article_body_reads": [
+      {
+        "id": 470,
+        "site": "tel-aviv"
+      },
+      {
+        "id": 817896,
+        "site": "rishon-lezion"
+      }
+    ],
+    "new_articles_verified": 0,
+    "latency_ms": null,
+    "provider_error_sample": null,
+    "notes": "HTML sample. No mobile image-loading acceptance or provider latency measurement."
+  },
+  "rishon_nim": {
+    "id": 817896,
+    "commit": "8de46a769d5bfaaf0bb98f594525e4787a12c1e1",
+    "record": "ops/incident-response/state.json#rishon_nim_95_building_service_20261228",
+    "resident_contact_verified": true,
+    "signed_decision_verified": false,
+    "effective_publication_verified": false,
+    "handoff": "blocked_verified_editorial_route"
+  },
+  "mega_replay": {
+    "pr": 510,
+    "head": "514d0af0b71f20a6091a8a30bff579753ecb08a7",
+    "status": "Draft open. Visible discussion contains existing replay but no new staging acceptance for it.",
+    "url": "https://github.com/isnet-media/isnet-desk/pull/510#issuecomment-8145180343",
+    "resent": false
+  },
+  "backup": {
+    "production": [
+      {
+        "kind": "db",
+        "ok": true,
+        "created_at": "2026-12-28 02:40:46.549606+00"
+      },
+      {
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-28 11:15:01.231458+00"
+      }
+    ],
+    "staging": {
+      "backups": [
+        {
+          "ok": true,
+          "kind": "db",
+          "created_at": "2026-12-28T02:41:13.286625+00:00"
+        },
+        {
+          "ok": true,
+          "kind": "media",
+          "created_at": "2026-12-27T03:10:01.746416+00:00"
+        }
+      ],
+      "reconcile": {
+        "status": "succeeded",
+        "end_time": "2026-12-28T11:30:00.139547+00:00",
+        "start_time": "2026-12-28T11:30:00.131471+00:00"
+      },
+      "herzliya_queued": 0
+    },
+    "restore": "Existing joint-restore case open; no verified joint restore in this sample.",
+    "staging_media_status": "Same stale receipt as previous warning.",
+    "case": "ops/incident-response/inbox/20261204T0926Z-desk-production-db-staging-media-27de6f05.json",
+    "checksums": null
+  },
+  "costUSD": null,
+  "cost_status": "לא נמדד",
+  "status": "completed_with_existing_cases",
+  "publisher_notification": false
+}
