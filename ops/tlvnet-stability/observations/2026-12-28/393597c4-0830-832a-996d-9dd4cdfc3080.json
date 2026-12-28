@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "run_id": "393597c4-0830-832a-996d-9dd4cdfc3080",
+  "deskAgentId": 13,
+  "started_at": "2026-12-28T07:35:55.762708Z",
+  "observed_at": "2026-12-28T07:43:40Z",
+  "scope": [
+    "באר שבע · חדשות מקומיות",
+    "תל אביב · חדשות וצרכנות",
+    "הפצת חדשות הסופרים בשש המהדורות המשותפות",
+    "אשדוד וחולון · חניה",
+    "יבנה · חינוך",
+    "Desk · גיבוי ובדיקות קבלה"
+  ],
+  "policy_read": {
+    "revision": 39,
+    "verified_receipt_at": "2026-12-28T07:37:40.503964Z"
+  },
+  "verified_public_article_bodies": {
+    "count": 6,
+    "tel_aviv": [
+      {
+        "id": 494,
+        "url": "https://tlvnet.com/s/494",
+        "evidence": "Visible in current home and news views. Followed home card to article: title, substantive body, archival photo caption and photographer credit present."
+      },
+      {
+        "id": 491,
+        "url": "https://tlvnet.com/s/491",
+        "evidence": "Visible in current home and news views; independent Web body read confirms 09:07 update and archival image credit."
+      }
+    ],
+    "supermarket_case": "ops/incident-response/inbox/50617177355-1.json",
+    "supermarket_detail_count": 4,
+    "method": "Public Web navigation followed each card to a document body. Native mobile behavior and image download responses were not tested."
+  },
+  "b7": {
+    "checkpoint": "ops/incident-response/state.json#b7_mei_sheva_license_20261228",
+    "deadline_israel": "2027-01-03T12:00:00+02:00",
+    "status": "checkpoint_verified_delivery_blocked",
+    "blockers": [
+      "No verified CMS33 assignment route",
+      "Submission channel in hearing file 1 unverified"
+    ],
+    "duplicate_found": false
+  },
+  "supermarket_dispatch": {
+    "morning_run": "12589425-85f8-8333-b42b-e7eafff37852",
+    "morning_result": "Matching run and supermarket-scoped report. Independent Web confirms the reported canonical article.",
+    "tlv_09_news_run": "b87ed7f4-eab0-8322-ad72-967b05184aa8",
+    "tlv_09_news_result": "Matching run and TLV news-scoped report, with independent checks of #494 and #491.",
+    "outstanding": "These are different schedule slots. They do not resolve the earlier same-slot result duplication or trace the payload origin. The earlier owner delivery remains open."
+  },
+  "editorial_rechecks": {
+    "ashdod_parking": {
+      "versions": {
+        "816847": 6,
+        "817362": 4
+      },
+      "latest_transport_public_notice": "https://www.t.me/s/Transport_Il?before=3114",
+      "status": "No new confirmatory enactment found in the current search. Existing owner route blocker remains."
+    },
+    "holon_parking": {
+      "versions": {
+        "803788": 4,
+        "814648": 3,
+        "817365": 1,
+        "817553": 2
+      },
+      "status": "CMS versions match previous finding. Existing owner route blocker remains."
+    },
+    "yavne_grade1": {
+      "versions": {
+        "816287": 2
+      },
+      "status": "CMS version matches previous finding. Existing owner route blocker remains."
+    }
+  },
+  "desk_checks": {
+    "urgent_gate": {
+      "pr": 517,
+      "owner_review": "https://github.com/isnet-media/isnet-desk/pull/517#pullrequestreview-6513414953",
+      "status": "Existing review covers acceptance exactly; current PR diff still gates by the same label and 15-minute window. No duplicate review."
+    },
+    "event_detection": {
+      "pr": 510,
+      "request": "https://github.com/isnet-media/isnet-desk/pull/510#issuecomment-8116082069",
+      "status": "No owner result shown in current discussion; no second handoff."
+    },
+    "native_browser": {
+      "status": "unavailable",
+      "consequence": "Actual mobile scroll, image loading metrics and Ashdod route-planner mobile acceptance remain pending."
+    },
+    "production_backup": {
+      "db_utc": "2026-12-28T02:40:46Z",
+      "media_utc": "2026-12-28T04:00:01Z",
+      "joint_restore": "pending"
+    },
+    "staging_backup": {
+      "db_utc": "2026-12-28T02:41:13Z",
+      "media_utc": "2026-12-27T03:10:01Z",
+      "status": "Previously reported stale media receipt"
+    }
+  },
+  "costUSD": null,
+  "cost_status": "לא נמדד",
+  "status": "completed_with_existing_followups",
+  "publisher_notification": "quiet"
+}
