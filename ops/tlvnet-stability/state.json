@@ -1794,49 +1794,46 @@
     "observed_at": "2026-11-29T09:15:53.000Z"
   },
   "latest_result_attribution_observation": {
-    "incident_id": "controller-active-scope-inherited-writer-approval",
-    "item_key": "tlv-news-result-attribution-20261213-0800",
-    "status": "verified_news_result_matches_distinct_consumer_run",
-    "kind": "technical_result_attribution_not_coverage_or_delivery",
-    "observed_at": "2026-12-13T06:38:07Z",
-    "recorded_local_date": "2026-12-13",
-    "controller_run_id": "0136549b-fe6c-8324-8802-42c247a90692",
-    "owner": "בעל תשתית הרצת המשימות ושיוך תוצאות",
-    "editorial_owner": "חדשות תל אביב",
-    "local_result_time": "2026-12-13 08:04",
-    "news": {
+    "item_key": "tlv-news-supermarket-duplicate-terminal-result-20261228-0800",
+    "observed_at": "2026-12-28T06:39:55Z",
+    "status": "confirmed_result_attribution_mismatch_cause_unverified",
+    "owner": "Existing scheduler runtime / task result attribution owner",
+    "tlv_news": {
       "task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
-      "run_id": "dd064c51-ac30-8330-a934-8ee8607ad3d5",
-      "scheduled_for": "2026-12-13T06:00:00Z",
-      "completed_at": "2026-12-13T06:04:26.852814Z",
-      "result_id": "dd064c51-ac30-8330-a934-8ee8607ad3d5",
-      "created_at": "2026-12-13T06:04:26.653730Z",
-      "chat_ref": {
+      "conversation_id": "6b2a73b4-8584-83eb-9370-e0308b25d20b",
+      "run_id": "d54b75a4-b6e0-8322-87ac-5d24133505c7",
+      "scheduled_for": "2026-12-28T06:00:00Z",
+      "started_at": "2026-12-28T05:56:36.743242Z",
+      "completed_at": "2026-12-28T06:09:27.295775Z",
+      "result_run_id": "d54b75a4-b6e0-8322-87ac-5d24133505c7",
+      "result_chat_ref": {
         "type": "chatgpt",
-        "id": "6af5efa4-1a90-83eb-8acd-a8df4f02cd4c"
+        "id": "6b2a73b4-8584-83eb-9370-e0308b25d20b"
       },
-      "non_truncated": true
+      "content_truncated": false
     },
-    "consumer": {
+    "supermarket": {
       "task_id": "Automation_fa808d30470c8191b3eb981f197bbb1d",
-      "run_id": "79f25366-b548-832d-8846-0428c1c8364e",
-      "scheduled_for": "2026-12-13T06:00:00Z",
-      "completed_at": "2026-12-13T06:04:27.601687Z",
-      "result_id": "79f25366-b548-832d-8846-0428c1c8364e",
-      "created_at": "2026-12-13T06:04:27.250885Z",
-      "chat_ref": {
+      "conversation_id": "6af95108-dafc-83ed-8de9-995aa29ba432",
+      "run_id": "12589425-85f8-8333-b42b-e7eafff37852",
+      "scheduled_for": "2026-12-28T06:00:00Z",
+      "started_at": "2026-12-28T06:00:02.518987Z",
+      "completed_at": "2026-12-28T06:09:25.445191Z",
+      "result_run_id": "12589425-85f8-8333-b42b-e7eafff37852",
+      "result_chat_ref": {
         "type": "chatgpt",
         "id": "6af95108-dafc-83ed-8de9-995aa29ba432"
       },
-      "non_truncated": true
+      "content_truncated": false
     },
-    "exact_text_equal": true,
-    "distinct_chat_refs": true,
-    "scope_guard_updated_at": "2026-12-13T06:16:13.371158+00:00",
-    "scope_guard_comment": "Prompt update 08:16 Israel after the affected run. Effect on next owner run not yet observed.",
-    "impact": "An 08:00 completed News run and separate Consumer run returned identical out-of-scope Consumer text. This is verified as an observable result mismatch. It does not establish whether the actual news scan did or did not execute. No claim of repair.",
-    "next_action": "Runtime owner compares task/run/chat routing of these exact separate runs, then checks next ordinary News result for local source scan and preserved News identity. Do not replay either task or change the schedule. Independent editorial evidence is evaluated separately.",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-13/0136549b-fe6c-8324-8802-42c247a90692.json"
+    "exact_terminal_result_text_equal": true,
+    "distinct_target_chats": true,
+    "content_scope": "Supermarket desk 25, policy revision 17, same text on both 08:00 records. Native news scan not established by the terminal result.",
+    "canonical_supermarket_feed_item_verified_once": "foodiepedia-identical-products-2026-12-27",
+    "owner_request": "Compare the enqueued payload and intended task/chat, execution/context source, policy read and terminal result attachment by these exact IDs. Verify distinct domain receipts and actual News and Supermarket scans in ordinary runs. Retain identity guard. Do not replay or change schedule, identity or permission.",
+    "owner_receipt": null,
+    "evidence": "ops/tlvnet-stability/observations/2026-12-28/40f78e70-3c98-832a-8749-f2f79aa86034.json",
+    "incident_id": "controller-active-scope-inherited-writer-approval"
   },
   "latest_community_checkpoint": {
     "owner": {
@@ -4273,10 +4270,10 @@
     }
   },
   "latest_owner_digest": {
-    "local_date": "2026-12-27",
-    "observed_at": "2026-12-27T06:40:40Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-27/c28b9104-ecc0-8332-a420-bd527597fef7.json",
-    "coverage": "sampled case, controller, backup, and public readback",
+    "local_date": "2026-12-28",
+    "observed_at": "2026-12-28T06:39:55Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-28/40f78e70-3c98-832a-8749-f2f79aa86034.json",
+    "coverage": "sampled existing cases, run records and current public readback; no complete all-city or all-owner execution ledger",
     "recorded_prior_outcomes_reviewed": 24
   },
   "latest_flash_midnight_display_observation": {
@@ -4598,15 +4595,17 @@
     }
   },
   "latest_controller_observation_20261228": {
-    "run_id": "152b93c6-70a0-832a-8f05-e0d39781f266",
-    "path": "ops/tlvnet-stability/observations/2026-12-28/152b93c6-70a0-832a-8f05-e0d39781f266.json",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-28/152b93c6-70a0-832a-8f05-e0d39781f266.json",
-    "observed_at": "2026-12-28T05:38:36Z",
-    "status": "staging_media_receipt_stale_and_tlv_weather_update_verified",
+    "run_id": "40f78e70-3c98-832a-8749-f2f79aa86034",
+    "path": "ops/tlvnet-stability/observations/2026-12-28/40f78e70-3c98-832a-8749-f2f79aa86034.json",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-28/40f78e70-3c98-832a-8749-f2f79aa86034.json",
+    "observed_at": "2026-12-28T06:39:55Z",
+    "status": "daily_digest_new_task_result_cross_attribution_and_repeated_pages_gate",
     "reporting": {
+      "daily_digest_emitted": true,
       "local_date": "2026-12-28",
-      "daily_digest_emitted": false,
-      "new_urgent_failure": "staging_media_backup_receipt_older_than_26_hours",
+      "new_material_blocker": true,
+      "recorded_prior_outcomes_reviewed": 24,
+      "coverage": "sampled existing cases, run records and current public readback; no complete all-city or all-owner execution ledger",
       "mail_sent": false
     }
   },
