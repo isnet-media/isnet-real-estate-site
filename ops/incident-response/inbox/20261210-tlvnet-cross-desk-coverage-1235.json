@@ -15419,6 +15419,49 @@
     "corroboration": "https://superbus.co.il/inner.asp?page=news",
     "evidence": "Primary indexed NTA notice lists the closure by night and direction. Superbus independently lists a temporary line 38 routing change during those same windows. Writer's 13:55 report says the existing closure row is in the database. The public board sample contains Hahagana railway bus changes and the Givati/Moshe Dayan entries but no match for Kehilat New York. The board and current home do show the distinct Yeruham Meshel/Rosenfeld/George Wise notices. A sampled omission does not establish a missing DB record or root cause.",
     "action": "In the existing board pipeline, compare the existing row ID and eligibility/surface with the current public day board, and read the exact row back before 22:00 if the works remain scheduled. Keep both nights and westbound direction, check weather changes with NTA. Keep line 38 and other operator detours separate unless individually verified. Do not create another row, widen time, change home/flash selection, or force a run.",
-    "no_controller_site_write": true
+    "no_controller_site_write": true,
+    "followup_1735": {
+      "observed_at": "2026-12-28T15:40:26Z",
+      "status": "public_dan_detours_now_visible_distinct_nta_closures_persist_in_database_but_not_in_sampled_board",
+      "public_board": "https://tlvnet.com/traffic/",
+      "closure_source": "https://www.nta.co.il/%D7%97%D7%93%D7%A9%D7%95%D7%AA/%D7%A2%D7%91%D7%95%D7%93%D7%95%D7%AA-%D7%AA%D7%A9%D7%AA%D7%99%D7%AA-%D7%9C%D7%94%D7%A0%D7%97%D7%AA-%D7%9E%D7%A1%D7%99%D7%9C%D7%95%D7%AA-%D7%94%D7%A8%D7%9B%D7%91%D7%AA-%D7%91%D7%93%D7%A8%D7%9A-%D7%94%D7%94%D7%92%D7%A0%D7%94-28/",
+      "closure_rows": [
+        {
+          "id": "nta-hagana-etzl-kehilat-new-york-west-20261228",
+          "kind": "closure",
+          "starts_at": "2026-12-28 20:00:00+00",
+          "ends_at": "2026-12-29 03:00:00+00",
+          "status": "verified"
+        },
+        {
+          "id": "nta-hagana-etzl-kehilat-new-york-west-20261229",
+          "kind": "closure",
+          "starts_at": "2026-12-29 20:00:00+00",
+          "ends_at": "2026-12-30 03:00:00+00",
+          "status": "verified"
+        }
+      ],
+      "dan_db_rows": [
+        "dan-begin-allenby-haaliya-levinsky-20261228",
+        "dan-hagana-lavanda-etzl-west-20261228",
+        "dan-hagana-lavanda-etzl-west-20261229",
+        "dan-hagana-dayan-givati-east-20261228"
+      ],
+      "dan_public_readback": [
+        "Westbound Lavanda–Etzel detours, five Dan lines",
+        "Eastbound Moshe Dayan–Givati, Dan line 16",
+        "Dan detours at Kikar Hamoshavot and Levinsky"
+      ],
+      "hosts_checked": [
+        "tlvnet.com",
+        "www.tlvnet.com"
+      ],
+      "closure_found_by_text": false,
+      "source_current_explained": "NTA announcement dated 24 December lists vehicle closures 28 and 29 December, 22:00–05:00; indexed notice notes weather changes. No cancellation evidence in checks. Dan route detours are separately documented.",
+      "deadline_israel": "2026-12-28 22:00",
+      "owner": "Existing traffic board / TLV-FLASH owner",
+      "action": "Read back both exact closure IDs through the normal public board, examining date and surface eligibility without duplicating rows or changing runtime. Corroborate announced works before any owner content update.",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-28/45c0d7bc-6c60-8326-bac1-30450ab91ece.json"
+    }
   }
 }
