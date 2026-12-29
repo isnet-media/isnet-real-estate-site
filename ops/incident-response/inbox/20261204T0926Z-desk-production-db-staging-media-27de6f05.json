@@ -935,5 +935,46 @@
     "coordinated_joint_restore_verified": false,
     "manual_retry_performed": false,
     "evidence": "ops/tlvnet-stability/observations/2026-12-28/152b93c6-70a0-832a-8f05-e0d39781f266.json"
+  },
+  "staging_media_cadence_readback_20261229": {
+    "observed_at": "2026-12-29T07:42:44Z",
+    "status": "staging_media_offsite_receipt_still_stale_after_15_minute_schedule_observed",
+    "latest_media_receipt": {
+      "kind": "media",
+      "ok": true,
+      "created_at": "2026-12-27T03:10:01.746416Z"
+    },
+    "age_hours": 52.55,
+    "latest_db_receipt": {
+      "kind": "db",
+      "ok": true,
+      "created_at": "2026-12-29T02:41:13.558095Z"
+    },
+    "media_cron": {
+      "schedule": "*/15 * * * *",
+      "status": "succeeded",
+      "start_time": "2026-12-29T07:30:00.121075Z"
+    },
+    "last_reconcile_success": "2026-12-29T07:30:00.123416Z",
+    "herzliya_queued": 0,
+    "coordinated_joint_restore_verified": false,
+    "followup_task_id": "Automation_239d07d9767881918fbed49208cf0e0f",
+    "production_receipts": [
+      {
+        "kind": "db",
+        "id": 307,
+        "ok": true,
+        "created_at": "2026-12-29T02:40:47.868221Z"
+      },
+      {
+        "kind": "media",
+        "id": 308,
+        "ok": true,
+        "created_at": "2026-12-29T06:45:01.031449Z"
+      }
+    ],
+    "owner": "Existing Desk infrastructure owner",
+    "next_action": "Correlate the existing staging media worker invocations with external media receipt and manifest evidence. Return the completed artifact receipt or the signed-off blocker in this case. Confirm coordinated isolated restoration separately. The existing December 30 verification is already scheduled.",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-29/55df517d-616c-8322-bc29-46264528b127.json"
   }
 }
