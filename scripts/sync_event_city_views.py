@@ -43,6 +43,13 @@ def localize(content: str, name: str, city: dict, suffix: str) -> str:
     content=optimize(_localize(content,name,city,suffix),name,suffix,city['slug'])
     if city["slug"] == "kiryat-gat" and name == "index.html":
         content = re.sub(r'<a\b[^>]*href="#cinema"[^>]*>.*?</a>', '', content, flags=re.S)
+    if city["slug"] in ("kiryat-gat", "yavne"):
+        # Neither city has a cinema. Single screenings stay in the calendar as events,
+        # but no menu, card or tile may present a local cinema directory.
+        content = re.sub(r'[ \t]*<a\b[^>]*href=\\?"(?:cinema\.html|#cinema)\\?"[^>]*>\s*קולנוע וסרטים\s*</a>(?:\\n)?', '', content)
+        content = re.sub(r'<a\b[^>]*class="isnetNavFeature[^>]*href="(?:cinema\.html|#cinema)"[^>]*>.*?</a>', '', content, flags=re.S)
+        content = re.sub(r"\['קולנוע','[^']*','cinema\.html','[^']*'\],?", '', content)
+        content = content.replace('if(activeCinemaCount||(buckets.get("cinema")||[]).length)categoryKeys.push("cinema");', '')
     content=re.sub(r'(?:(?:\.\./[a-z-]+/)*|/events-preview/[a-z-]+/)?assets/branding/(?:ashdodnet|rishonet|yavnenet|kgatnet|holonnet|herzliyanet)-dark\.svg', '/events-preview/shared/publishers/'+city['slug']+'.png', content)
     return content
 

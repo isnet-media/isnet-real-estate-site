@@ -1107,7 +1107,7 @@ function renderResults(){
     arr.forEach(e=>{const key=e.category||"other";if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(e)});
     const activeCinemaCount=state.cinema.filter(m=>m.venues.some(cinemaVenueActive)).length;
     const categoryKeys=[...buckets.keys()].filter(key=>key!=="workshop"&&key!=="cinema"&&key!=="other"&&key!=="community"&&key!=="tour"&&key!=="conference"&&buckets.get(key).length>=4);
-    if(activeCinemaCount||(buckets.get("cinema")||[]).length)categoryKeys.push("cinema");
+    
     const keys=categoryKeys.sort((a,b)=>{
       const ai=preferred.indexOf(a),bi=preferred.indexOf(b);
       return (ai<0?999:ai)-(bi<0?999:bi);
