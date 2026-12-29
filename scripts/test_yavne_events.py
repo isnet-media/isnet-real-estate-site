@@ -45,3 +45,7 @@ assert movie['venues'][0]['sessions'][0]['dubbed_language']=='he'
 assert 'dubbed_language' not in by_id['spinned']['venues'][0]['sessions'][0]
 assert by_id['apples-from-the-desert']['venues'][0]['schedule'] == {'2026-12-14':['10:00']}
 print('Yavne cinema: correct local showtimes, stable editorial IDs, no stale duplicate or false language claim')
+
+jan, excluded = refine([cinema_event('jan7',3698,'בחורים טובים 3','2027-01-07','20:00')])
+assert not excluded
+assert build_cinema(jan,{})['movies'][0]['venues'][0]['schedule']=={'2027-01-07':['20:00']}

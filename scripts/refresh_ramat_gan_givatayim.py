@@ -211,7 +211,7 @@ def cinema_collect(v, now):
     resp=requests.get(v["official_url"],timeout=25);resp.raise_for_status()
     comp=BeautifulSoup(resp.text,"html.parser").select_one("schedule-component")
     if not comp or comp.get("data-default-cinema")!=branch or "גבעתיים" not in comp.get("data-title-param",""):raise ValueError("Rav Hen branch identity not verified")
-    base=host+"/il/data-api-service/v1/quickbook/10100"
+    base=host+"/rh/data-api-service/v1/quickbook/10104"
     def get(url):
         r=requests.get(url,timeout=25);r.raise_for_status();return r.json()["body"]
     until=(now.date()+timedelta(days=14)).isoformat()
