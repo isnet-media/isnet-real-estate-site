@@ -2,11 +2,12 @@ name: Refresh Kiryat Gat events
 on:
   workflow_dispatch:
   schedule:
-    - cron: '25 5 * * 0'
+    - cron: '25 2,14 * * *'
+    - cron: '25 10 * * 3,4'
 permissions:
   contents: write
 concurrency:
-  group: isnet-event-data-writes
+  group: kgat-events-writes
   cancel-in-progress: false
 jobs:
   refresh:
@@ -44,5 +45,11 @@ jobs:
           git commit -m 'Refresh verified Kiryat Gat events and media'
           # Discard only this runner's unrelated generated build outputs before rebasing.
           git restore --worktree -- .
-          git pull --rebase origin main
-          git push origin HEAD:main
+          # Keep unrelated generated files out of this city commit. Never force push.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase --autostash origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 4
+          done
+          exit 1

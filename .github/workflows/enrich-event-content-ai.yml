@@ -2,9 +2,9 @@ name: Enrich event content with AI
 
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Daily city event intake"]
-    types: [completed]
+  # The calendar now refreshes twice daily. Keep paid enrichment weekly.
+  schedule:
+    - cron: '10 5 * * 0'
   push:
     branches: [main]
     paths:
@@ -20,7 +20,6 @@ concurrency:
 
 jobs:
   enrich:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     env:
@@ -35,6 +34,17 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      - name: Require recent successful city intake before scheduled enrichment
+        if: github.event_name == 'schedule'
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime, timezone, timedelta
+          import json
+          report = json.load(open("events-preview/source-sync-report.json"))
+          stamp = datetime.fromisoformat(report["run_at"].replace("Z", "+00:00"))
+          assert not report["dry_run"] and datetime.now(timezone.utc) - stamp < timedelta(hours=24)
+          assert any(s["status"] == "ok" for s in report["cities"]["ashdod"]["sources"].values())
+          PY
       - name: Set up Python
         uses: actions/setup-python@v5
         with:

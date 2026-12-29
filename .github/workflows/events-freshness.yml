@@ -1,0 +1,29 @@
+name: Network calendar freshness
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '12 10,22 * * *'
+      timezone: Asia/Jerusalem
+  pull_request:
+    paths: ['scripts/*event_freshness.py', '.github/workflows/events-freshness.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/test_event_freshness.py
+      - uses: actions/cache/restore@v4
+        if: github.event_name != 'pull_request'
+        with:
+          path: event-counts.json
+          key: event-counts-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: event-counts-v1-
+      - if: github.event_name != 'pull_request'
+        run: python scripts/audit_event_freshness.py
+      - uses: actions/cache/save@v4
+        if: success() && github.event_name != 'pull_request'
+        with:
+          path: event-counts.json
+          key: event-counts-v1-${{ github.run_id }}-${{ github.run_attempt }}
