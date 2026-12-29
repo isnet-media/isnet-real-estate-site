@@ -976,5 +976,49 @@
     "owner": "Existing Desk infrastructure owner",
     "next_action": "Correlate the existing staging media worker invocations with external media receipt and manifest evidence. Return the completed artifact receipt or the signed-off blocker in this case. Confirm coordinated isolated restoration separately. The existing December 30 verification is already scheduled.",
     "evidence": "ops/tlvnet-stability/observations/2026-12-29/55df517d-616c-8322-bc29-46264528b127.json"
+  },
+  "staging_media_recovery_20261229": {
+    "observed_at": "2026-12-29T20:39:23Z",
+    "status": "fresh_staging_media_receipt_after_stale_interval",
+    "staging_receipts": [
+      {
+        "kind": "db",
+        "ok": true,
+        "created_at": "2026-12-29 02:41:13.558095+00"
+      },
+      {
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-29 20:15:00.451212+00"
+      }
+    ],
+    "production_receipts": [
+      {
+        "kind": "db",
+        "ok": true,
+        "created_at": "2026-12-29 02:40:47.868221+00"
+      },
+      {
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-29 19:15:00.695419+00"
+      }
+    ],
+    "matching_staging_media_dispatch": {
+      "runid": 4946,
+      "status": "succeeded",
+      "start_time": "2026-12-29 20:15:00.090129+00",
+      "end_time": "2026-12-29 20:15:00.092777+00"
+    },
+    "last_reconcile": {
+      "runid": 4948,
+      "status": "succeeded",
+      "start_time": "2026-12-29 20:30:00.062589+00"
+    },
+    "herzliya_queued": 0,
+    "jointly_coordinated_snapshot_manifest_verified": false,
+    "isolated_joint_restore_verified": false,
+    "next_action": "Keep the existing next-morning check. Confirm continuity, then verify coordinated snapshot/manifest and isolated restore in the existing Desk infrastructure case.",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-29/08bd7f0b-0ec0-832e-a2dc-bc6d04e31064.json"
   }
 }
