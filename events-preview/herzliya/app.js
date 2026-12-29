@@ -1186,7 +1186,7 @@ async function init(){
   const existingById=new Map(state.events.map((event,index)=>[event.event_id,index]));
   for(const row of (Array.isArray(cmsRows)?cmsRows:[])){
     const event=row?.payload;
-    if(!event||!event.start_date||(event.end_date||event.start_date)<iso(today()))continue;
+    if(!event||!event.start_date)continue;
     const id=row.event_id||event.event_id;
     if(!id)continue;
     const pos=existingById.get(id);
@@ -1197,7 +1197,7 @@ async function init(){
       state.events.push({...event,event_id:id});
     }
   }
-  state.events=state.events.filter(e=>(e.end_date||e.start_date)>=iso(today())&&e.is_active!==false&&!["hidden","draft","archived","trashed","deleted","cancelled","canceled"].includes(e.status)&&!["draft","unpublished","hidden","archived"].includes(e.publication_status));
+  state.events=state.events.filter(e=>eventStillOpen(e,cinemaMinute().slice(0,10),cinemaMinute().slice(-5))&&e.is_active!==false&&!["hidden","draft","archived","trashed","deleted","cancelled","canceled"].includes(e.status)&&!["draft","unpublished","hidden","archived"].includes(e.publication_status));
   state.fallbacks=fallbacks;
   state.generatedAt=data.generated_at||null;
   state.cinema=cinema.movies||[];const venueNames=new Map();state.cinema.forEach(m=>(m.venues||[]).forEach(v=>venueNames.set(v.id,v.name)));if($("cinemaFilters"))$("cinemaFilters").innerHTML='<button data-cinema="all" class="is-active">כל בתי הקולנוע</button>'+[...venueNames].map(([id,name])=>'<button data-cinema="'+escapeHtml(id)+'">'+escapeHtml(name)+'</button>').join('');
@@ -1352,3 +1352,17 @@ async function init(){
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeModal();closeTrailer()} });
 }
 init().catch(err=>{console.error(err);$("eventsGrid").innerHTML='<div class="emptyState"><h3>לא הצלחנו לטעון את האירועים</h3><p>נסו לרענן את העמוד.</p></div>'});
+
+function eventStillOpen(e,day,minute){
+  let end=e.end_date||e.start_date;
+  if(!end)return false;
+  const time=String(e.end_time||"").slice(0,5);
+  if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return end>=day;
+  if(end===e.start_date&&time<String(e.start_time||"").slice(0,5)){
+    const tomorrow=new Date(end+"T00:00:00Z");
+    if(!Number.isFinite(tomorrow.getTime()))return false;
+    tomorrow.setUTCDate(tomorrow.getUTCDate()+1);
+    end=tomorrow.toISOString().slice(0,10);
+  }
+  return end>day||(end===day&&time>minute);
+}
