@@ -1286,7 +1286,7 @@ function openEvent(id){
 function closeModal(){$("eventModal").hidden=true;document.body.style.overflow=""}
 function resetAll(){sharedSaved=null;if(location.hash.startsWith("#saved="))history.replaceState(null,"",location.pathname+location.search);$("savedListStatus").textContent="";state.quick="all";state.date=null;state.periodStart=null;state.periodEnd=null;state.periodType=null;state.calendarCollapsed=true;state.category=null;state.subcategory=null;state.cinemaOpen=false;state.sportTeam="all";state.sportBranch="all";state.query="";state.favoritesOnly=false;state.sort="date";resetCalendarToToday();$("searchInput").value="";$("sortSelect").value="date";render();renderCinema()}
 
-function publishedBoardEvents(base,rows,day){
+function publishedBoardEvents(base,rows,day,minute=cinemaMinute().slice(-5)){
   const events=new Map(base.map(e=>[e.event_id,e]));
   for(const row of (Array.isArray(rows)?rows:[])){
     const payload=row?.payload,id=row?.event_id||payload?.event_id;
@@ -1296,9 +1296,22 @@ function publishedBoardEvents(base,rows,day){
   }
   // CMS corrections can move a previously future occurrence into the past.
   // Merge first; filter dates only once the published facts have been applied.
-  return [...events.values()].filter(e=>(e.end_date||e.start_date)>=day&&!isNonEventActivity(e)&&!["cancelled","canceled","hidden","draft","archived","trashed","deleted"].includes(e.status)&&!["draft","hidden","unpublished","archived"].includes(e.publication_status)&&e.is_active!==false);
+  return [...events.values()].filter(e=>eventStillOpen(e,day,minute)&&!isNonEventActivity(e)&&!["cancelled","canceled","hidden","draft","archived","trashed","deleted"].includes(e.status)&&!["draft","hidden","unpublished","archived"].includes(e.publication_status)&&e.is_active!==false);
 }
 
+function eventStillOpen(e,day,minute){
+  let end=e.end_date||e.start_date;
+  if(!end)return false;
+  const time=String(e.end_time||"").slice(0,5);
+  if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return end>=day;
+  if(end===e.start_date&&time<String(e.start_time||"").slice(0,5)){
+    const tomorrow=new Date(end+"T00:00:00Z");
+    if(!Number.isFinite(tomorrow.getTime()))return false;
+    tomorrow.setUTCDate(tomorrow.getUTCDate()+1);
+    end=tomorrow.toISOString().slice(0,10);
+  }
+  return end>day||(end===day&&time>minute);
+}
 async function init(){
   // Some city rails rebuild cards after render; bind once, not to transient card nodes.
   document.addEventListener?.("click",event=>{
@@ -1358,7 +1371,7 @@ async function init(){
     window.ISNET_PUBLIC_CMS?.publishedEvents?.("holon",{listing:true})||Promise.resolve([])
   ]);
 
-  state.events=(window.ISNET_EVENT_IDENTITIES?.reconcile?.(publishedBoardEvents(data.events||[],cmsRows,iso(today())))||publishedBoardEvents(data.events||[],cmsRows,iso(today())));
+  state.events=(window.ISNET_EVENT_IDENTITIES?.reconcile?.(publishedBoardEvents(data.events||[],cmsRows,cinemaMinute().slice(0,10)))||publishedBoardEvents(data.events||[],cmsRows,cinemaMinute().slice(0,10)));
   // Do not publish ambiguous imported source-name records as real events:
   // a generic "מבלים" title can carry an unrelated poster and source homepage.
   state.events=state.events.filter(e=>!/^מבלים(?:\s*[-–—:]\s*)?$/.test(String(e.title||"").trim()));
@@ -1521,7 +1534,7 @@ async function init(){
 let fullSearchPromise;
 window.ISNET_LOAD_FULL_SEARCH=()=>{
  if(!fullSearchPromise)fullSearchPromise=Promise.all([window.ISNET_PUBLIC_CMS.loadSource(),window.ISNET_PUBLIC_CMS.publishedEvents()]).then(([data,rows])=>{
- state.events=window.ISNET_EVENT_IDENTITIES?.reconcile?.(publishedBoardEvents(data.events||[],rows,iso(today())))||publishedBoardEvents(data.events||[],rows,iso(today()));return state.events;
+ state.events=window.ISNET_EVENT_IDENTITIES?.reconcile?.(publishedBoardEvents(data.events||[],rows,cinemaMinute().slice(0,10)))||publishedBoardEvents(data.events||[],rows,cinemaMinute().slice(0,10));return state.events;
  }).catch(error=>{fullSearchPromise=null;throw error;});
  return fullSearchPromise;
 };
