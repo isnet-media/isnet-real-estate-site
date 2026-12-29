@@ -9,8 +9,9 @@ on:
     types: [completed]
 permissions:
   contents: read
+  actions: read
 concurrency:
-  group: isnet-events-public-feed-readback
+  group: ${{ (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && 'isnet-events-public-feed-readback' || format('skip-isnet-events-public-feed-readback-{0}', github.run_id) }}
   cancel-in-progress: false
 jobs:
   audit:
@@ -18,10 +19,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
+      - name: Read the build revision, not the triggering revision
+        if: github.event_name == 'workflow_run'
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ github.event.workflow_run.id }}
+          name: event-source-${{ github.event.workflow_run.run_attempt }}
+          path: snapshot
+      - id: snapshot
+        if: github.event_name == 'workflow_run'
+        run: |
+          sha=$(cat snapshot/event-source.sha)
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
       - name: Checkout the published input snapshot
         uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || 'main' }}
+          ref: ${{ steps.snapshot.outputs.sha || 'main' }}
           path: current-main
           fetch-depth: 1
       - name: Checkout read-only verification code
