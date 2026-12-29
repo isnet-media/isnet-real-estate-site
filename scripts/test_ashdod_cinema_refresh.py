@@ -20,6 +20,15 @@ class RefreshTests(unittest.TestCase):
         return {'title': 'סרט לדוגמה', 'source_id': '1', 'source_url': 'https://www.cinema-city.co.il/movie/1',
             'schedule': {intake.TODAY: {'19:00'}}, 'sessions': [], 'synopsis': '', 'genres': []}
 
+    def test_changed_language_keeps_card_id_and_updates_sessions(self):
+        self.original['movies'][0]['id'] = 'cinema-city-1'
+        row = dict(self.row(), title='Премьера')
+        updated, _ = intake.merge(self.original, {'cinema-city': {'status': 'ok', 'movies': [row]}})
+        self.assertEqual([m['id'] for m in updated['movies']], ['cinema-city-1'])
+        film = updated['movies'][0]
+        self.assertEqual(film['title'], 'סרט לדוגמה')
+        self.assertEqual(film['venues'][0]['schedule'][intake.TODAY], ['19:00'])
+
     def test_partial_outage_preserves_other_venue_and_richer_metadata(self):
         updated, _ = intake.merge(self.original, {'cinema-city': {'status': 'ok', 'movies': [self.row()]},
                                                 'hot-cinema': {'status': 'failed'}})
