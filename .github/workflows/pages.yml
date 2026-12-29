@@ -413,6 +413,16 @@ jobs:
 
 
 
+      # The checkout follows main, which can advance after this run was queued.
+      - name: Record the exact revision used for event verification
+        run: git rev-parse HEAD > "$RUNNER_TEMP/event-source.sha"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: event-source-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/event-source.sha
+          retention-days: 7
+          if-no-files-found: error
+
       - name: Restore canonical search notification state
         uses: actions/cache@v4
         with:

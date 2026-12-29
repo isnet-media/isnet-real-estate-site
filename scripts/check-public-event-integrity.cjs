@@ -1,4 +1,4 @@
-const monitorFetch=(url,options={})=>fetch(url,{...options,headers:{'User-Agent':'ISNET-Events-Health/1.0 (+https://isnet.co.il/)'}});
+const monitorFetch=require('./public-event-fetch.cjs');
 /* Bounded public read-back after deployment and in the existing hourly health workflow. */
 const {createHash}=require('node:crypto');
 const q=require('../events-preview/shared/event-overlay.js').integrity;

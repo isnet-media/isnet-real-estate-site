@@ -12,7 +12,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: public-events-health
+  group: ${{ (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') && 'public-events-health' || format('skip-public-events-health-{0}', github.run_id) }}
   cancel-in-progress: false
 jobs:
   check:
