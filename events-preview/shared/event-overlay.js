@@ -113,6 +113,14 @@ const reviewedTitleKeys=new Map(reviewedProductions.flatMap(p=>p.titles.map(t=>[
 const naamanMishkanIds=new Set(['tickchak_as_3f58d78733a59e32e4','mevalim_as_135023']);
 // Primary organizer/venue cross-checks. Each pair is limited to these two IDs and this exact venue and slot.
 const rishonReviewedPairs=[
+ {"key":"reviewed-ashdod-makore_as_a26730d6ed49abd28e","day":"2027-01-05","time":"20:00","venue":"ironit_diyona","members":[["makore_as_a26730d6ed49abd28e","מוני מושונוב | פס הקול הישראלי"],["board_c51f26873f69d70f1f","מוני מושונוב פס הקול הישראלי - לשיר עם הקומיקאים הגדולים"]],"source":"https://www.makore.co.il/event/מוני-מושונוב-פס-הקול-הישראלי--9daef8aa"},
+ {"key":"reviewed-ashdod-makore_as_313192f1cdf0d1bf3e","day":"2027-02-02","time":"20:00","venue":"ironit_diyona","members":[["makore_as_313192f1cdf0d1bf3e","דרור קרן – כל העולם במה"],["board_243148d0d04c6daf8c","דרור קרן כל העולם במה - לשיר עם הקומיקאים הגדולים"]],"source":"https://www.makore.co.il/event/דרור-קרן-כל-העולם-במה--eb6cecb0"},
+ {"key":"reviewed-ashdod-board_0349815256fe0800de","day":"2027-02-07","time":"17:30","venue":"mishkan_ashdod","members":[["board_0349815256fe0800de","כספיון - התאטרון השחור- 2027"],["board_bea0c4200992119c69","כספיון — התאטרון השחור — 2027 עפ\"י ספרו של פאול קור"]],"source":"https://sababa.events/he/event/kaspion-teatr-nadneda/ashdod/"},
+ {"key":"reviewed-ashdod-makore_as_9163e13b0877914e49","day":"2027-03-16","time":"20:00","venue":"ironit_diyona","members":[["makore_as_9163e13b0877914e49","ציפי שביט – השירים שגדלנו עליהם"],["board_2ccdc8d1a3a8167296","ציפי שביט השירים שגדלנו עליהם - לשיר עם הקומיקאים הגדולים"]],"source":"https://www.makore.co.il/event/ציפי-שביט-השירים-שגדלנו-עליהם--60ab24ef"},
+ {"key":"reviewed-ashdod-auto_as_eefd94726e060dae25dd","day":"2027-05-13","time":"20:30","venue":"mishkan_ashdod","members":[["auto_as_eefd94726e060dae25dd","אלכס חולה אהבה - קומדיה רומנטית"],["board_96ae75f5dd882ba0c5","אלכס חולה אהבה - קומדיה רומנטית עפ\"י סרטו של בועז דוידזון"]],"source":"https://tickets.mevalim.co.il/event/nNB4AawUxIc59mu"},
+ {"key":"reviewed-rishon-lezion-rishon_makore_49071957d0e88d12191a","day":"2027-01-11","time":"15:45","venue":"htrl","members":[["rishon_makore_49071957d0e88d12191a","מותק FOREVER"],["board_f25c841e746cfef4b3","מותק FOREVER- חנוכה- ילדים"]],"source":"https://www.makore.co.il/event/מותק-forever--dd92e26e"},
+ {"key":"reviewed-rishon-lezion-auto_ri_558a219d1052b39696d6","day":"2027-01-27","time":"20:30","venue":"htrl","members":[["auto_ri_558a219d1052b39696d6","יום המזל שלי"],["board_a7385e84ad7f8addc4","יום המזל שלי – בית ליסין"]],"source":"https://htrl.co.il/show/%d7%99%d7%95%d7%9d-%d7%94%d7%9e%d7%96%d7%9c-%d7%a9%d7%9c%d7%99/"},
+ {"key":"reviewed-rishon-lezion-board_5d3784a3a03f1cec76","day":"2027-03-02","time":"20:30","venue":"rishon_friends","members":[["board_5d3784a3a03f1cec76","ציקי – מופע בידור מוגזם"],["board_d520c9c58243e698b6","ציקי - מופע בידור מוגזם | ציקי • שלישי 02/03/2027"]],"source":"https://friends-hist.co.il/show/%D7%A6%D7%99%D7%A7%D7%99/"},
  {
   "key": "reviewed-rishon-0",
   "day": "2027-01-06",
@@ -126,7 +134,7 @@ const rishonReviewedPairs=[
    [
     "board_de2ec24e7b756c92cd",
     "\"קרוב לבית\" – התזמורת האנדלוסית ושמעון בוסקילה"
-   ],["auto_ri_70dedb798d17a8edcbe3","קרוב לבית התזמורת האנדלוסית"],["rishon_makore_f169e925789af6cc234a","שמעון בוסקילה – קרוב לבית"]
+   ],["auto_ri_01e7fa6db30e906a4b31","\"קרוב לבית\" - התזמורת האנדלוסית ושמעון בוסקילה"],["auto_ri_70dedb798d17a8edcbe3","קרוב לבית התזמורת האנדלוסית"],["rishon_makore_f169e925789af6cc234a","שמעון בוסקילה – קרוב לבית"]
   ],
   "source": "https://andalusit.smarticket.co.il/שמעון_בוסקילה___קרוב_לבית?id=1847"
  },
@@ -161,7 +169,7 @@ const rishonReviewedPairs=[
     "mevalim_ri_134387",
     "אורן זוזל במופע סטנדאפ"
    ],
-   ["board_6257a6324aef9bbd8e","אורן זוזל במופע סטנד אפ – קומדי בר"]
+   ["board_92076c57d007fc02e7","אורן זוזל במופע סטנד אפ"],["board_6257a6324aef9bbd8e","אורן זוזל במופע סטנד אפ – קומדי בר"]
   ],
   "source": "https://htrl.smarticket.co.il/אורן_זוזל/?id=9358"
  },
@@ -217,9 +225,9 @@ const rishonReviewedPairs=[
   "source": "https://tickets.friends-hist.co.il/דניאל_סטיופין_3400/?id=20433"
  }
 ];
-const rishonReviewedById=new Map(rishonReviewedPairs.flatMap(p=>p.members.map(([id,title])=>[id,{p,title}])));
+const rishonReviewedById=new Map(rishonReviewedPairs.flatMap(p=>p.members.map(([id,title])=>[id+"|"+norm(title),{p,title}])));
 function rishonReviewedKey(e){
- const row=rishonReviewedById.get(e.event_id);
+ const row=rishonReviewedById.get(e.event_id+"|"+norm(e.title));
  if(!row)return '';
  const {p,title}=row;
  return e.start_date===p.day&&e.start_time===p.time&&venueKey(e)===p.venue&&norm(e.title)===norm(title)?'production:'+p.key:'';
