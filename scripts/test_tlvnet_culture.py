@@ -37,3 +37,20 @@ assert not c.parse_habima(bad,{'p':detail})
 assert not c.parse_habima(data,{})
 assert not c.habima_url('https://www.habima.co.il.evil.example/shows/test/')
 print('PASS: Habima wall-clock date/time, explicit play genre, hall identity, non-local/unknown/missing-clock rejection and no image-rights invention')
+
+from tlvnet_calendar_guard import verify_feed
+from tempfile import TemporaryDirectory
+from pathlib import Path
+import json
+with TemporaryDirectory() as folder:
+ path = Path(folder) / "children.json"
+ path.write_text(json.dumps({"events":[{"source":"hall","start":(c.NOW+c.timedelta(days=1)).isoformat()}]}))
+ for failed in [{"status":"failed"}, {"status":"ok","count":0}]:
+  try:
+   verify_feed(path,[dict(failed,name="hall")],c.NOW)
+  except RuntimeError:
+   pass
+  else:
+   raise AssertionError("Partial feed cleared a working source")
+ verify_feed(path,[dict(name="hall",status="ok",count=2)],c.NOW)
+ verify_feed(path,[dict(name="hall",status="failed")],c.NOW+c.timedelta(days=2))

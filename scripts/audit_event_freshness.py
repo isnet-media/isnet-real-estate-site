@@ -52,6 +52,10 @@ def audit(city, now):
     if city == "tel-aviv":
         kids = read("children")
         age("children", kids.get("updated_at"))
+        for calendar in [feed, kids]:
+            for source in calendar["sources"]:
+                if source.get("status") == "failed":
+                    alerts.append(f"{city} source failed: {source['name']}")
         items = items + kids["events"]
     for event in items:
         if current(event, now):

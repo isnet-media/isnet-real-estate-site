@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 from pathlib import Path
+from tlvnet_calendar_guard import verify_feed
 TZ=ZoneInfo('Asia/Jerusalem'); NOW=datetime.now(TZ); STAMP=NOW.isoformat(); ROOT=Path(__file__).resolve().parents[1]/'events-preview/tel-aviv/data';ROOT.mkdir(parents=True,exist_ok=True)
 
 def fetch(url):
@@ -46,7 +47,7 @@ def ariela_children():
  return out
 
 def muza_children():
- u='https://www.eretzmuseum.org.il/לוח-אירועים-דיג/';b=fetch(u);raw=b.select_one('#events-datepicker-data')
+ u='https://www.eretzmuseum.org.il/לוח-אירועים/';b=fetch(u);raw=b.select_one('#events-datepicker-data')
  if not raw:raise ValueError('muza missing calendar JSON')
  out=[]
  for e in json.loads(raw.string):
@@ -88,6 +89,7 @@ if __name__=='__main__':
    try:
     rows=f.result();events+=rows;sources.append({'name':name,'status':'ok','count':len(rows),'checked_at':STAMP})
    except Exception as e:sources.append({'name':name,'status':'failed','error':repr(e)})
+ verify_feed(ROOT/'children.json',sources,NOW)
  out={'city':'tel-aviv','updated_at':STAMP,'sources':sources,'events':sorted({e['id']:e for e in events}.values(),key=lambda e:e['start'])}
  # Publicity asset use confirmed by publisher. Only exact institutional images,
  # real image bytes and local JPG copies; never a guessed/generic image.

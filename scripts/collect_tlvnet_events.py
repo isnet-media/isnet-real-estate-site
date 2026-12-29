@@ -4,6 +4,7 @@ from datetime import datetime,timedelta
 from zoneinfo import ZoneInfo
 from urllib.parse import urljoin,urlparse,quote
 from pathlib import Path
+from tlvnet_calendar_guard import verify_feed
 from bs4 import BeautifulSoup
 TZ=ZoneInfo('Asia/Jerusalem');NOW=datetime.now(TZ);STAMP=NOW.isoformat();MONTHS=dict(zip(['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'],range(1,13)))
 BASE=Path(__file__).resolve().parents[1];OUT=BASE/'events-preview/tel-aviv/data/events.json'
@@ -249,6 +250,7 @@ def main():
     events+=rows;reports.append({'name':name,'status':'ok','count':len(rows),'checked_at':STAMP});print(json.dumps(reports[-1],ensure_ascii=False),flush=True)
    except Exception as e:
     previous=[x for x in old['events'] if x['source']==name and datetime.fromisoformat(x['start'])>NOW and (NOW-datetime.fromisoformat(x['verified_at'])).total_seconds()<172800];events+=previous;reports.append({'name':name,'status':'failed','retained':len(previous),'error':type(e).__name__,'attempted_at':STAMP})
+ verify_feed(OUT,reports,NOW)
  from tlvnet_publicity import enrich_events_images
  previous={e['source_url']:e for e in old.get('events',[]) if e.get('image_rights')=='user_confirmed_organizer_publicity'}
  for e in events:
