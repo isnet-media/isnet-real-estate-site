@@ -71,10 +71,11 @@ def build(root):
   if city!='ashdod':soup.title.string=brand+' – אירועים, סרטים ובילויים | '+c['publisher']
   raw=str(soup).replace('</head>',snippet+'</head>')
   manifest_file=folder/'data/seo-index.json';manifest=json.loads(manifest_file.read_text()) if manifest_file.exists() else {}
-  entries=[] if city=='kiryat-gat' else [(hub_url,'סרטים וקולנוע ב'+label)]
+  entries=[] if city in ('kiryat-gat','yavne') else [(hub_url,'סרטים וקולנוע ב'+label)]
   entries.extend((item['url'],item['title']) for item in manifest.get('pages',{}).values()
-                 if city!='kiryat-gat' or not item['url'].endswith('/discover/category-cinema.html'))
+                 if city not in ('kiryat-gat','yavne') or not item['url'].endswith('/discover/category-cinema.html'))
   navigation='<!-- SEARCH_DISCOVERY_LINKS_START --><nav class="cinemaEditorialIndex searchDiscoveryLinks" aria-label="מדריכי בילוי ב'+esc(label)+'"><h2>מדריכי בילוי ב'+esc(label)+'</h2>'+''.join('<a href="'+esc(url)+'">'+esc(name)+'</a> ' for url,name in entries)+'</nav><!-- SEARCH_DISCOVERY_LINKS_END -->'
+  if not entries:navigation=''
   raw=re.sub(r'<!-- SEARCH_DISCOVERY_LINKS_START -->.*?<!-- SEARCH_DISCOVERY_LINKS_END -->','',raw,flags=re.S);home.write_text(raw.replace('</body>',navigation+'</body>'))
   if city!='ashdod':
    for entry in ('event.html','category.html'):

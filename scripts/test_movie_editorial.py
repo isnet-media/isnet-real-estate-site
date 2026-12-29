@@ -57,7 +57,7 @@ for city in CITIES:
         assert soup.select_one('link[rel=canonical]')['href']==url,url
         assert soup.base['href']==f'/events-preview/{city}/'
         assert soup.select_one('a.primaryButton')['href']==url+'#showtimes'
-        if city=='kiryat-gat':
+        if city in ('kiryat-gat','yavne'):
             # Publisher removed cinema from the guide; direct film URLs stay live.
             assert not nav.select_one('nav.cinemaEditorialIndex[aria-label="דפי הסרטים"]'),url
             assert not nav.find('a',href=url),url

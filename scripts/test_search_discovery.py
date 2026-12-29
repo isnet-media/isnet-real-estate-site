@@ -20,12 +20,12 @@ for city,c in EDITIONS.items():
  assert identity['spatialCoverage']['name']==c['name']
  assert identity['publisher']['name']==c['publisher']
  assert identity['publisher']['url']==c['publisher_url']
- if city=='kiryat-gat':
+ if city in ('kiryat-gat','yavne'):
   assert not home.find('a',href=home_url+'cinema/')
   assert not home.find('a',href=home_url+'cinema.html')
   assert not home.find('a',href=home_url+'discover/category-cinema.html')
   assert not home.select_one('nav[aria-label="דפי הסרטים"]')
-  assert home.select_one('.searchDiscoveryLinks a[href*="/discover/"]')
+  if city=='kiryat-gat':assert home.select_one('.searchDiscoveryLinks a[href*="/discover/"]')
  else:
   assert home.find('a',href=home_url+'cinema/')
  manifest=json.loads((folder/'data/seo-index.json').read_text())

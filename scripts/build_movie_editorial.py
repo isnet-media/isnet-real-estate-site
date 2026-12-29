@@ -127,7 +127,7 @@ def build():
   nav='<!-- MOVIE_EDITORIAL_INDEX_START --><nav class="cinemaEditorialIndex" aria-label="דפי הסרטים"><details><summary>כל הסרטים: תקצירים, ביקורות והקרנות</summary><ul>'+''.join(links)+'</ul></details></nav><!-- MOVIE_EDITORIAL_INDEX_END -->'
   for name in ('cinema.html','index.html'):
    cinema=folder/name;content=cinema.read_text();content=re.sub(r'<!-- MOVIE_EDITORIAL_INDEX_START -->.*?<!-- MOVIE_EDITORIAL_INDEX_END -->','',content,flags=re.S)
-   if city!='kiryat-gat' or name!='index.html':content=content.replace('</body>',nav+'</body>')
+   if city not in ('kiryat-gat','yavne') or name!='index.html':content=content.replace('</body>',nav+'</body>')
    cinema.write_text(current_editorial_script(content))
   report['cities'][city]={'feed_records':len(data['movies']),'pages':len(groups),'original_copy':sum(bool(records.get(k,{}).get('original_text')) for k in groups)}
  (ROOT/'events-preview/shared/data/movie-page-index.json').write_text(json.dumps(index,ensure_ascii=False,separators=(',',':'))+'\n')
