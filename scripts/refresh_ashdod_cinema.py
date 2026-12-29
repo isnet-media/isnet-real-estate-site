@@ -332,6 +332,7 @@ def merge(existing, sources):
                     current.setdefault('sessions', []).extend(venue.get('sessions', []))
             movies.remove(other)
     lookup = {base_title(m['title']): m for m in movies}
+    cards_by_id = {m['id']: m for m in movies}
     for movie in movies:
         movie['title'] = re.split(r'\s*[-–]?\s*(?:מדובב|מתורגם|גרסה באנגלית|באנגלית|אנגלית\s*$|הקרנה רגישה)', movie['title'])[0].strip(' -–')
     for venue_id, result in sources.items():
@@ -352,11 +353,14 @@ def merge(existing, sources):
                     venue['schedule_verified_at'] = STAMP
         for row in result['movies']:
             key = base_title(row['title'])
-            movie = lookup.get(key)
+            # A source can switch languages without changing the film ID.
+            source_card_id = venue_id + '-' + row['source_id']
+            movie = cards_by_id.get(source_card_id) or lookup.get(key)
             if not movie:
-                movie = {'id': venue_id + '-' + row['source_id'], 'title': row['title'],
+                movie = {'id': source_card_id, 'title': row['title'],
                          'synopsis': '', 'trailer_youtube_id': None, 'is_family': False, 'venues': []}
                 lookup[key] = movie
+                cards_by_id[source_card_id] = movie
                 movies.append(movie)
                 movie['title'] = re.split(r'\s*[-–]?\s*(?:מדובב|מתורגם|גרסה באנגלית|באנגלית|אנגלית\s*$|הקרנה רגישה)', movie['title'])[0].strip(' -–')
             movie.setdefault('source_movies', {})[venue_id + ':' + row['source_id']] = {
