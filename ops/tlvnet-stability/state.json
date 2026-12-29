@@ -1830,18 +1830,16 @@
     "observed_at": "2026-11-29T09:15:53.000Z"
   },
   "latest_result_attribution_observation": {
-    "item_key": "tlv-news-supermarket-duplicate-terminal-result-20261228-0800",
-    "observed_at": "2026-12-28T06:39:55Z",
-    "status": "confirmed_result_attribution_mismatch_cause_unverified",
-    "owner": "Existing scheduler runtime / task result attribution owner",
+    "incident_id": "controller-active-scope-inherited-writer-approval",
+    "status": "same_supermarket_report_on_distinct_news_and_supermarket_records_again",
     "tlv_news": {
       "task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
       "conversation_id": "6b2a73b4-8584-83eb-9370-e0308b25d20b",
-      "run_id": "d54b75a4-b6e0-8322-87ac-5d24133505c7",
-      "scheduled_for": "2026-12-28T06:00:00Z",
-      "started_at": "2026-12-28T05:56:36.743242Z",
-      "completed_at": "2026-12-28T06:09:27.295775Z",
-      "result_run_id": "d54b75a4-b6e0-8322-87ac-5d24133505c7",
+      "run_id": "60476070-5410-832e-a4a2-4d55f1d9a77e",
+      "scheduled_for": "2026-12-29T06:00:00Z",
+      "started_at": "2026-12-29T05:56:19.569143Z",
+      "completed_at": "2026-12-29T06:09:49.777153Z",
+      "result_run_id": "60476070-5410-832e-a4a2-4d55f1d9a77e",
       "result_chat_ref": {
         "type": "chatgpt",
         "id": "6b2a73b4-8584-83eb-9370-e0308b25d20b"
@@ -1851,11 +1849,11 @@
     "supermarket": {
       "task_id": "Automation_fa808d30470c8191b3eb981f197bbb1d",
       "conversation_id": "6af95108-dafc-83ed-8de9-995aa29ba432",
-      "run_id": "12589425-85f8-8333-b42b-e7eafff37852",
-      "scheduled_for": "2026-12-28T06:00:00Z",
-      "started_at": "2026-12-28T06:00:02.518987Z",
-      "completed_at": "2026-12-28T06:09:25.445191Z",
-      "result_run_id": "12589425-85f8-8333-b42b-e7eafff37852",
+      "run_id": "a09458d7-c9e4-832b-a10b-06bd3ce1d0ee",
+      "scheduled_for": "2026-12-29T06:00:00Z",
+      "started_at": "2026-12-29T06:03:36.248092Z",
+      "completed_at": "2026-12-29T06:09:43.505461Z",
+      "result_run_id": "a09458d7-c9e4-832b-a10b-06bd3ce1d0ee",
       "result_chat_ref": {
         "type": "chatgpt",
         "id": "6af95108-dafc-83ed-8de9-995aa29ba432"
@@ -1863,13 +1861,17 @@
       "content_truncated": false
     },
     "exact_terminal_result_text_equal": true,
-    "distinct_target_chats": true,
-    "content_scope": "Supermarket desk 25, policy revision 17, same text on both 08:00 records. Native news scan not established by the terminal result.",
-    "canonical_supermarket_feed_item_verified_once": "foodiepedia-identical-products-2026-12-27",
-    "owner_request": "Compare the enqueued payload and intended task/chat, execution/context source, policy read and terminal result attachment by these exact IDs. Verify distinct domain receipts and actual News and Supermarket scans in ordinary runs. Retain identity guard. Do not replay or change schedule, identity or permission.",
+    "both_complete_texts": true,
+    "distinct_chats": true,
+    "previous": "ops/tlvnet-stability/observations/2026-12-28/40f78e70-3c98-832a-8749-f2f79aa86034.json",
+    "latest_news_public_id": 502,
+    "news_scan_for_affected_run_unverified": true,
+    "root_cause_unproven": true,
+    "expected_owner": "Existing scheduler runtime owner",
+    "observed_at": "2026-12-29T06:39:43.000Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-29/9c864767-801c-8322-997e-890d562c9e8f.json",
     "owner_receipt": null,
-    "evidence": "ops/tlvnet-stability/observations/2026-12-28/40f78e70-3c98-832a-8749-f2f79aa86034.json",
-    "incident_id": "controller-active-scope-inherited-writer-approval"
+    "next_action": "Compare intended queue payload, execution context, private policy read and terminal result attachment by the two exact run IDs. Verify independent desk-domain receipts on normal runs with the existing guard."
   },
   "latest_community_checkpoint": {
     "owner": {
@@ -4306,11 +4308,11 @@
     }
   },
   "latest_owner_digest": {
-    "local_date": "2026-12-28",
-    "observed_at": "2026-12-28T06:39:55Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-28/40f78e70-3c98-832a-8749-f2f79aa86034.json",
-    "coverage": "sampled existing cases, run records and current public readback; no complete all-city or all-owner execution ledger",
-    "recorded_prior_outcomes_reviewed": 24
+    "local_date": "2026-12-29",
+    "observed_at": "2026-12-29T06:39:43.000Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-29/9c864767-801c-8322-997e-890d562c9e8f.json",
+    "coverage": "public browser samples, existing cases, latest workflow and matched result records",
+    "recorded_prior_outcomes_reviewed": 23
   },
   "latest_flash_midnight_display_observation": {
     "case_id": 38,
@@ -4938,5 +4940,32 @@
     "owner_case": "https://github.com/isnet-media/isnet-desk/issues/404#issuecomment-8175678064",
     "published_by_controller": 0,
     "costUSD": null
+  },
+  "latest_controller_observation_20261229_0835": {
+    "run_id": "9c864767-801c-8322-997e-890d562c9e8f",
+    "observed_at": "2026-12-29T06:39:43.000Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-29/9c864767-801c-8322-997e-890d562c9e8f.json",
+    "status": "daily_digest_recall_absent_seven_public_editions_and_news_result_scope_recurrence",
+    "articles_verified": [
+      502
+    ],
+    "published_by_controller": 0,
+    "costUSD": null
+  },
+  "yavne_grade1_open_days_20261227": {
+    "article": 816287,
+    "url": "https://www.yavnenet.co.il/s/816287",
+    "official": "https://yavne.muni.il/articles/item/2724/",
+    "event": "2026-12-29T19:30:00+02:00",
+    "venue": "בית ספר פרדס צפוני ע״ש בסר, הפטל 1",
+    "reg_link": "https://wkf.ms/4kbk3K8",
+    "registration_available_unverified": true,
+    "live_article_still_has_dec20_future_wording": true,
+    "verified_owner_route": false,
+    "handed_off": false,
+    "evidence": "ops/tlvnet-stability/observations/2026-12-29/9c864767-801c-8322-997e-890d562c9e8f.json",
+    "checked_at": "2026-12-29T06:39:43.000Z",
+    "evening_tip_expires_at": "2026-12-29T19:30:00+02:00",
+    "january_correction_expires_at": "2027-01-08T23:59:59+02:00"
   }
 }
