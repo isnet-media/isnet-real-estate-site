@@ -48,9 +48,14 @@ jobs:
           if git diff --cached --quiet; then exit 0; fi
           git commit -m 'Refresh official Ashdod cinema listings and source health'
           # Integrate unrelated UI commits; conflicting cinema edits must fail safely.
-          git fetch origin main
-          git rebase origin/main
-          git push origin HEAD:main
+          # Keep unrelated generated files out of this city commit. Never force push.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase --autostash origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 4
+          done
+          exit 1
       - name: Summarize source health and missing data
         if: always()
         run: |

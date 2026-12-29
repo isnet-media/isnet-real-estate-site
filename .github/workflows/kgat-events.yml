@@ -45,5 +45,11 @@ jobs:
           git commit -m 'Refresh verified Kiryat Gat events and media'
           # Discard only this runner's unrelated generated build outputs before rebasing.
           git restore --worktree -- .
-          git pull --rebase origin main
-          git push origin HEAD:main
+          # Keep unrelated generated files out of this city commit. Never force push.
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase --autostash origin/main
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 4
+          done
+          exit 1
