@@ -3,7 +3,8 @@ name: Refresh verified Ashdod cinema
 on:
   workflow_dispatch:
   schedule:
-    - cron: "15 5 * * 4"
+    - cron: "15 5,17 * * *"
+    - cron: '15 11 * * 3,4'
   push:
     branches: [main]
     paths:

@@ -2,11 +2,12 @@ name: Refresh Yavne events
 on:
   workflow_dispatch:
   schedule:
-    - cron: '40 5 * * 0'
+    - cron: '40 4,16 * * *'
+    - cron: '40 10 * * 3,4'
 permissions:
   contents: write
 concurrency:
-  group: isnet-event-data-writes
+  group: yavne-events-writes
   cancel-in-progress: false
 jobs:
   refresh:

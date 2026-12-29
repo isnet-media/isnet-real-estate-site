@@ -38,8 +38,8 @@ console.log('PASS: upcoming dates, Israel clock, visible recommendations, duplic
 ctx.isNonEventActivity=()=>false;
 const mergeStart=app.indexOf('function publishedBoardEvents('),mergeEnd=app.indexOf('async function init(){',mergeStart);
 vm.runInContext(app.slice(mergeStart,mergeEnd),ctx);
-assert.equal(ctx.publishedBoardEvents([event('corrected','2026-10-11')],[{event_id:'corrected',payload:{start_date:'2026-10-10'}}],'2026-10-11').length,0,'CMS past-date corrections must remove cards');
-assert.equal(ctx.publishedBoardEvents([event('rescheduled','2026-10-10')],[{event_id:'rescheduled',payload:{start_date:'2026-10-12'}}],'2026-10-11').length,1,'CMS future-date corrections must restore cards');
+assert.equal(ctx.publishedBoardEvents([event('corrected','2026-10-11')],[{event_id:'corrected',payload:{start_date:'2026-10-10'}}],'2026-10-11','12:00').length,0,'CMS past-date corrections must remove cards');
+assert.equal(ctx.publishedBoardEvents([event('rescheduled','2026-10-10')],[{event_id:'rescheduled',payload:{start_date:'2026-10-12'}}],'2026-10-11','12:00').length,1,'CMS future-date corrections must restore cards');
 console.log('PASS: board merges CMS corrections before filtering dates');
 
 ctx.renderRelated(event('current','2099-10-12',{category:'standup'}),[event('n1','2099-10-13',{title:'נועה מנור',category:'standup'}),event('n2','2099-10-13',{title:'נועה מנור במופע סטנדאפ',category:'standup'})]);
@@ -79,3 +79,7 @@ console.log('PASS: exact-title legacy slug recovery after source ID replacement;
 
 const longTitleEvent={event_id:'long-title-12345678',title:'א'.repeat(120)};assert.equal(ctx.findSlugEvent([longTitleEvent],ctx.eventSlug(longTitleEvent)),longTitleEvent);
 console.log('PASS: full generated slugs retain ID suffixes for long Hebrew titles');
+
+assert(!ctx.eventStillOpen({start_date:'2027-01-01',end_time:'12:30'},'2027-01-01','12:30'));
+assert(ctx.eventStillOpen({start_date:'2027-01-01'},'2027-01-01','23:45'));
+assert(ctx.eventStillOpen({start_date:'2026-12-31',start_time:'23:00',end_time:'01:00'},'2027-01-01','00:45'));

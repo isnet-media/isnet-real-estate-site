@@ -13,18 +13,20 @@ on:
           - restaurants
           - cinema
   schedule:
-    - cron: '20 6 * * 0'
+    - cron: '20 4,16 * * *'
       timezone: Asia/Jerusalem
     - cron: '20 6 1 1,4,7,10 *'
       timezone: Asia/Jerusalem
-    - cron: '20 6 * * 4'
+    - cron: '20 7,19 * * *'
+      timezone: Asia/Jerusalem
+    - cron: '20 13 * * 3,4'
       timezone: Asia/Jerusalem
 
 permissions:
   contents: write
 
 concurrency:
-  group: isnet-event-data-writes
+  group: beer-sheva-guide-writes
   cancel-in-progress: false
 
 jobs:
@@ -48,9 +50,9 @@ jobs:
         run: |
           set -eu
           case "$TRIGGER:$CRON" in
-            'schedule:20 6 * * 0') section=events ;;
+            'schedule:20 4,16 * * *') section=events ;;
             'schedule:20 6 1 1,4,7,10 *') section=restaurants ;;
-            'schedule:20 6 * * 4') section=cinema ;;
+            'schedule:20 7,19 * * *'|'schedule:20 13 * * 3,4') section=cinema ;;
             workflow_dispatch:*) section="$MANUAL_SECTION" ;;
             *) echo "Unknown refresh schedule"; exit 1 ;;
           esac
@@ -86,7 +88,7 @@ jobs:
 
   ramat-gan-givatayim:
     needs: refresh
-    if: ${{ always() && (github.event.schedule == '20 6 * * 0' || github.event.schedule == '20 6 * * 4' || (github.event_name == 'workflow_dispatch' && inputs.section != 'restaurants')) }}
+    if: ${{ always() && (github.event.schedule == '20 4,16 * * *' || (github.event.schedule == '20 7,19 * * *' || github.event.schedule == '20 13 * * 3,4') || (github.event_name == 'workflow_dispatch' && inputs.section != 'restaurants')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -105,8 +107,8 @@ jobs:
         run: |
           set -eu
           case "$CRON" in
-            '20 6 * * 0') section=events ;;
-            '20 6 * * 4') section=cinema ;;
+            '20 4,16 * * *') section=events ;;
+            '20 7,19 * * *'|'20 13 * * 3,4') section=cinema ;;
             *) section="$MANUAL_SECTION" ;;
           esac
           python -u scripts/refresh_ramat_gan_givatayim.py "$section"

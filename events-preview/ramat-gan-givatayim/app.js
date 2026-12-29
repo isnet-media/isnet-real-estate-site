@@ -155,4 +155,18 @@ $('#shareFavorites').addEventListener('click',()=>{const list=state.sharedIds||f
 
 $('#sourceBtn').addEventListener('click',()=>{const root=$('#detailContent');root.replaceChildren(el('h2','','מקורות ועדכונים'));root.firstChild.id='detailTitle';root.append(el('p','meta','המדור משלב לוחות רשמיים ומקורות משניים. לא כל המקורות מציעים ממשק אוטומטי; פריטים עשויים להשתנות.'));const list=el('ul','sources');for(const s of sources){const li=el('li');li.append(link(s.url,s.name,'footerlink'),el('span','',' · '+s.kind));list.append(li)}root.append(list);$('#detail').showModal()});
 async function json(path,fallback){try{const r=await fetch(path,{cache:'no-cache'});if(!r.ok)throw Error(r.status);return await r.json()}catch(e){console.warn(path,e);return fallback}}
-(async()=>{const [eventData,cinemaData,placeData,sourceData,ed,vid]=await Promise.all([json('data/events.json',null),json('data/cinema.json',{}),json('data/places.json',{}),json('data/sources.json',{}),json('../shared/data/movie-editorial.json',{}),json('../shared/standup-videos.json',{})]);if(!eventData){$('#status').textContent='לא ניתן לטעון את לוח האירועים כרגע.'}entries=(eventData?.events||[]).sort((a,b)=>(a.start_date+(a.start_time||'')).localeCompare(b.start_date+(b.start_time||'')));movies=cinemaData.movies||[];places=placeData.items||[];sources=sourceData.sources||[];editorial=ed;videoCatalog=Array.isArray(vid.artists)?vid.artists:Object.values(vid.artists||{});render();for(const [type,list,id] of [['event',entries,'event_id'],['movie',movies,'id'],['place',places,'id']]){const match=list.find(x=>x[id]===query.get(type));if(match){openRecord({type,item:match},false);break}}})();
+(async()=>{const [eventData,cinemaData,placeData,sourceData,ed,vid]=await Promise.all([json('data/events.json',null),json('data/cinema.json',{}),json('data/places.json',{}),json('data/sources.json',{}),json('../shared/data/movie-editorial.json',{}),json('../shared/standup-videos.json',{})]);if(!eventData){$('#status').textContent='לא ניתן לטעון את לוח האירועים כרגע.'}const minute=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Jerusalem",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(new Date());entries=(eventData?.events||[]).filter(e=>eventStillOpen(e,today,minute)).sort((a,b)=>(a.start_date+(a.start_time||'')).localeCompare(b.start_date+(b.start_time||'')));movies=cinemaData.movies||[];places=placeData.items||[];sources=sourceData.sources||[];editorial=ed;videoCatalog=Array.isArray(vid.artists)?vid.artists:Object.values(vid.artists||{});render();for(const [type,list,id] of [['event',entries,'event_id'],['movie',movies,'id'],['place',places,'id']]){const match=list.find(x=>x[id]===query.get(type));if(match){openRecord({type,item:match},false);break}}})();
+
+function eventStillOpen(e,day,minute){
+  let end=e.end_date||e.start_date;
+  if(!end)return false;
+  const time=String(e.end_time||"").slice(0,5);
+  if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return end>=day;
+  if(end===e.start_date&&time<String(e.start_time||"").slice(0,5)){
+    const tomorrow=new Date(end+"T00:00:00Z");
+    if(!Number.isFinite(tomorrow.getTime()))return false;
+    tomorrow.setUTCDate(tomorrow.getUTCDate()+1);
+    end=tomorrow.toISOString().slice(0,10);
+  }
+  return end>day||(end===day&&time>minute);
+}

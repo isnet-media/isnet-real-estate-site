@@ -8,11 +8,12 @@ on:
       - events-preview/holon/data/sources.json
       - scripts/holon_cinema_metadata.py
   schedule:
-    - cron: '35 3 * * 0'
+    - cron: '35 3,15 * * *'
+    - cron: '35 10 * * 3,4'
 permissions:
   contents: write
 concurrency:
-  group: isnet-event-data-writes
+  group: holon-events-writes
   cancel-in-progress: false
 jobs:
   refresh:
