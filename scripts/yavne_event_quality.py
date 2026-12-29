@@ -5,6 +5,7 @@ import sync_events_from_sources as core
 EXCLUDE=re.compile(r'הדרכת הורים|הדרכה בשימושי|מיומנויות|לימודי חשיבה|פעילות בתנועה|קבוצה [אב][\'׳]? שעה|מועדון יולדות|קבוצת הורים|סקוושי|פיינט דייט')
 # Reviewed identities from the operator's cinema calendar, not from venue name alone.
 CINEMA_TITLES = {
+ '3698': ('matchmaking-3', 'בחורים טובים 3', False, None),
  '3674': ('forgotten-island-hebrew', 'האי הנעלם', True, 'he'),
  '3688': ('apples-from-the-desert', 'תפוחים מן המדבר', False, None),
  '3678': ('spinned', 'מרגלים מהאגדות', True, None),

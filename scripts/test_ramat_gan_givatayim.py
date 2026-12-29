@@ -36,7 +36,11 @@ print(f"Combined guide verified: {len(e)} events, {len(c['movies'])} movies, {le
 pics=[r for r in e if r.get("image_verified")]
 assert len(pics)>=150, "official image coverage regressed"
 assert all(r["image_publishable"] and r["image_represents_event"] and r["image_rights_status"]=="official_promotional" and valid(r["image_url"]) and valid(r["image_origin_url"]) and r["image_credit"] for r in pics)
-assert all(urlsplit(r["image_url"]).hostname in {"t-g.co.il","mbe-rg.smarticket.co.il","rgma.smarticket.co.il","beit-zvi.smarticket.co.il"} for r in pics)
+assert all(urlsplit(r["image_url"]).hostname in {"t-g.co.il","mbe-rg.smarticket.co.il","rgma.smarticket.co.il","beit-zvi.smarticket.co.il"} or (
+    r["source_id"] == "tg" and urlsplit(r["image_origin_url"]).hostname == "t-g.smarticket.co.il"
+    and urlsplit(r["image_url"]).hostname == "t-g.smarticket.co.il"
+    and urlsplit(r["image_url"]).path.startswith("/uploads/")
+) for r in pics)
 assert len({r["image_url"] for r in pics})>=80
 assert "illustrations[" not in (P/"app.js").read_text()
 assert "featured-stage" not in (P/"style.css").read_text()
