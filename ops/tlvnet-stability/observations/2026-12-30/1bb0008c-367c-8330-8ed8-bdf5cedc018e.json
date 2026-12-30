@@ -1,0 +1,112 @@
+{
+  "run_id": "1bb0008c-367c-8330-8ed8-bdf5cedc018e",
+  "scheduled_for": "2026-12-30T10:35:00Z",
+  "started_at": "2026-12-30T10:35:55.463612Z",
+  "observed_at": "2026-12-30T10:37:52Z",
+  "deskAgentId": 13,
+  "private_policy_read": {
+    "revision": 40,
+    "last_read_at": "2026-12-30 10:36:55.183377+00"
+  },
+  "status": "midday_facebook_queue_confirmed_and_flashes_reviewed",
+  "scope": [
+    "Tel Aviv Facebook, news and flashes",
+    "Herzliya server result"
+  ],
+  "source_deployment": {
+    "version": null,
+    "reason": "No fresh source deployment version measured."
+  },
+  "facebook": {
+    "israel_window": "12:00",
+    "job": [
+      {
+        "jobid": 1,
+        "active": true,
+        "schedule": "0 * * * *"
+      }
+    ],
+    "runs": [
+      {
+        "start_time": "2026-12-30T10:00:00.208175+00:00",
+        "status": "succeeded"
+      }
+    ],
+    "responses": [
+      {
+        "created": "2026-12-30T10:00:00.340338+00:00",
+        "status_code": 200,
+        "timed_out": false,
+        "name": "herzliya",
+        "status": "disabled",
+        "post_id": null,
+        "scheduled_for": null
+      },
+      {
+        "created": "2026-12-30T10:00:00.340338+00:00",
+        "status_code": 200,
+        "timed_out": false,
+        "name": "tel_aviv",
+        "status": "queued",
+        "post_id": "1520426491146188_122125915119545268",
+        "scheduled_for": null
+      }
+    ],
+    "expected_publication_israel": "13:30",
+    "public_readback": "pending_expected_publication_time",
+    "prior_two_window_public_readbacks_retained": true,
+    "known_herzliya_muse_access_limit_unchanged": true
+  },
+  "news": {
+    "owner_run_id": "f7788059-fa60-8328-88b4-71ca75a94f69",
+    "raw_items_sample_size": 60,
+    "news_queue_returned": 0,
+    "new_articles_verified": [],
+    "public_flashes": [
+      {
+        "id": 69,
+        "url": "https://tlvnet.com/flashes/#f69",
+        "archive_body_verified": true,
+        "home_by_owner_before_expiry": true,
+        "home_sample_after_expiry": false,
+        "desk_live_flag_after_expiry": false,
+        "desk_end_israel": "12:30",
+        "rail_operation_now_confirmed": false
+      },
+      {
+        "id": 70,
+        "url": "https://tlvnet.com/flashes/#f70",
+        "body_and_home_verified": true,
+        "routine_competitor_attribution_in_sample": false
+      }
+    ],
+    "rail_article_case": "https://github.com/isnet-media/isnet-desk/issues/413#issuecomment-8217191294",
+    "rail_article_gate_still_open_in_owner_result": true
+  },
+  "acceptance": {
+    "pull_request": "https://github.com/isnet-media/isnet-desk/pull/510",
+    "draft": true,
+    "head": "514d0af0b71f20a6091a8a30bff579753ecb08a7",
+    "last_visible_acceptance_comment": "https://github.com/isnet-media/isnet-desk/pull/510#issuecomment-8145180343",
+    "new_staging_evidence_in_thread": false,
+    "production_acceptance_verified": false
+  },
+  "backups": {
+    "production": [
+      {
+        "kind": "db",
+        "ok": true,
+        "created_at": "2026-12-30 02:40:46.067952+00"
+      },
+      {
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-30 10:30:01.739321+00"
+      }
+    ],
+    "joint_restore_verified": false
+  },
+  "published_by_controller": 0,
+  "costUSD": null,
+  "cost_status": "not_measured"
+}
