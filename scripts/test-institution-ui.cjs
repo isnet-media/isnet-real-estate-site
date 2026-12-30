@@ -27,7 +27,17 @@ const ofek=ash.filter(e=>e.operator_id==="ofek_ashdod");
 // the last verified source snapshot, rather than a historical launch count.
 const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Jerusalem',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const snapshot=JSON.parse(fs.readFileSync(base+'/admin/data/ashdod-local-snapshot.json','utf8'));
-const expectedOfek=snapshot.events.filter(e=>e.local_source_name==='ofek_ashdod'&&e.start_date>=today);
+// A failed collection is not an empty programme. Require independent dated
+// evidence on explicit source failure, and still check every occurrence below.
+let evidence=snapshot;
+if(snapshot.sources?.ofek_ashdod?.ok===false){
+ const saved=JSON.parse(load('admin','data/ofek-verified-dates.json'));
+ const age=Date.now()-Date.parse(saved.verified_at);
+ assert.ok(age>=0&&age<7*86400000,'Refresh independent Ofek verification');
+ console.warn('::warning::Ofek unavailable in collector. Checking verified dates from '+saved.verified_at);
+ evidence={events:[...snapshot.events,...saved.events]};
+}
+const expectedOfek=evidence.events.filter(e=>e.local_source_name==='ofek_ashdod'&&e.start_date>=today);
 assert.ok(expectedOfek.length>0,'Ofek verified future snapshot is empty; refresh the source evidence');
 const ofekSourceId=e=>{
  const u=new URL(e.content_source_url||e.ticket_url);
