@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "agent_id": "Automation_9776808c73848191a9d748dd09315960",
+  "desk_agent_id": 13,
+  "run_id": "0021b428-9be8-8330-9db5-ae997090dbc7",
+  "scheduled_at": "2026-12-30T16:35:00Z",
+  "started_at": "2026-12-30T16:35:55.228972Z",
+  "observed_at": "2026-12-30T16:38:02Z",
+  "policy": {
+    "revision": 40,
+    "read_receipt": "2026-12-30 16:36:57.735619+00"
+  },
+  "coverage": {
+    "cities": [
+      "tel-aviv",
+      "herzliya"
+    ],
+    "sections": [
+      "facebook",
+      "tel-aviv/news",
+      "tel-aviv/flashes"
+    ],
+    "news_writer_run_id": "a079cb01-ff28-8328-8f13-ff7010fdf3ac",
+    "news_writer_completed_at": "2026-12-30T16:10:17.991045Z",
+    "news_priority_queue_count": 0,
+    "news_recent_sample_size": 20,
+    "articles_verified": [],
+    "controller_publications": 0,
+    "local_event": {
+      "flash_id": 72,
+      "flash_url": "https://tlvnet.com/flashes/#flash-desk-72",
+      "home_visible": true,
+      "flash_page_visible": true,
+      "active_until": "2026-12-30T21:11:00.000Z",
+      "article_id": null,
+      "article_match_in_latest_desk_sample": false,
+      "writer_reported_gate_reason": "ambiguous",
+      "existing_case": "https://github.com/isnet-media/isnet-desk/issues/413#issuecomment-8226760080",
+      "rerouted_by_controller": false,
+      "public_police_statement_via_republication": true,
+      "telegram_original_opened_by_controller": false
+    }
+  },
+  "facebook": {
+    "window_israel": "18:00",
+    "job": [
+      {
+        "jobid": 1,
+        "active": true,
+        "schedule": "0 * * * *"
+      }
+    ],
+    "runs": [
+      {
+        "start_time": "2026-12-30T16:00:00.219824+00:00",
+        "status": "succeeded"
+      }
+    ],
+    "responses": [
+      {
+        "created": "2026-12-30T16:00:00.342712+00:00",
+        "status_code": 200,
+        "timed_out": false,
+        "name": "herzliya",
+        "status": "disabled",
+        "post_id": null,
+        "scheduled_for": null
+      },
+      {
+        "created": "2026-12-30T16:00:00.342712+00:00",
+        "status_code": 200,
+        "timed_out": false,
+        "name": "tel_aviv",
+        "status": "no_story",
+        "post_id": null,
+        "scheduled_for": null
+      }
+    ],
+    "status_expected": true,
+    "post_verification_due": false,
+    "tel_aviv_known_live_posts_today": [
+      "122125871007545268",
+      "1520426491146188_122125893153545268",
+      "1520426491146188_122125915119545268"
+    ],
+    "muse_3012_checks_already_reported": true
+  },
+  "backups": {
+    "production_components": [
+      {
+        "kind": "db",
+        "ok": true,
+        "created_at": "2026-12-30 02:40:46.067952+00"
+      },
+      {
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-30 10:30:01.739321+00"
+      }
+    ],
+    "staging": {
+      "health": {
+        "last_backup_at": "2026-12-30T01:15:00.100653+00:00",
+        "hours_since_backup": 15.37317163638889,
+        "failed_backups_7d": 0,
+        "handoff_stuck_over_2h": 0,
+        "handoff_failed": 3
+      },
+      "backups": [
+        {
+          "kind": "db",
+          "ok": true,
+          "created_at": "2026-12-30T02:41:13.125201+00:00"
+        },
+        {
+          "kind": "media",
+          "ok": true,
+          "created_at": "2026-12-30T16:15:01.036783+00:00"
+        }
+      ],
+      "reconcile": {
+        "start_time": "2026-12-30T16:30:00.16494+00:00",
+        "status": "succeeded"
+      },
+      "queue": {
+        "queued": 0,
+        "oldest_update_at": null
+      }
+    },
+    "joint_restore_proof": null
+  },
+  "costUSD": null,
+  "cost_status": "no per-run usage receipt"
+}
