@@ -29,6 +29,8 @@ jobs:
       - run: pip install requests
       - name: Collect and verify official city transport data
         run: |
+          python scripts/test_download_transit_feed.py
+          python scripts/download_transit_feed.py /tmp/beer-sheva-gtfs.zip
           python -u scripts/collect_city_bus.py --city 'באר שבע' --feed /tmp/beer-sheva-gtfs.zip --output bus/beer-sheva/data/network.json
           python -u scripts/collect_city_rail.py --city 'באר שבע' --feed /tmp/beer-sheva-gtfs.zip --output bus/beer-sheva/data/rail.json
           python scripts/refresh_city_streets.py --city 'באר שבע' --city-code 9000 --minimum 900 --output bus/beer-sheva/data/streets.json

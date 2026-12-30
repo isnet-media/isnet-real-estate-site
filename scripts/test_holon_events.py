@@ -194,4 +194,9 @@ class HolonRelease(unittest.TestCase):
  def test_parser_does_not_expand_unknown_more_dates(self):
   sys.path.insert(0,str(R/'scripts'));import sync_holon_events as h
   self.assertEqual(h.classify('אורי חזקיה','','hth'),'standup');self.assertEqual(h.classify('אבו סאלי','','cinematheque'),'cinema');self.assertEqual(h.classify('מסעדה בקצה הקוטב - תיאטרון המדיטק','לגילאי 4 ומעלה','mediatheque'),'kids')
+ def test_music_in_theatre_stays_music(self):
+  import sync_holon_events as h
+  item=dict(title='הפוגת זמר',source_id='hth',category='theatre')
+  h.reuse_category(item,dict(item,category='music',subcategory='singing',description='מופע מוזיקה בתיאטרון חולון'))
+  self.assertEqual(item['category'],'music')
 if __name__=='__main__':unittest.main()

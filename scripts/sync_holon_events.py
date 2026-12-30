@@ -177,6 +177,12 @@ def canonicalize_food_aliases(records):
  aliases=sorted({r['source_url'] for r in matches} | {u for r in matches for u in r.get('source_aliases',[])})
  return [dict(r,source_aliases=aliases) if r is selected else r for r in records if r is selected or r not in matches]
 
+def reuse_category(event, old):
+ # Published summaries contain the venue ("בתיאטרון חולון"), not genre evidence.
+ if old.get('title')==event['title'] and old.get('source_id')==event['source_id'] and old.get('category'):
+  event['category']=old['category']
+  event['subcategory']=old.get('subcategory') or subcat(old['category'],event['title'],event['source_id'])
+
 def main():
  specs=read('sources')['sources'];events=[];reports=[]
  with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
@@ -186,14 +192,13 @@ def main():
  for e in events:
   key=(core.text_norm(e['title']),e['start_date'],e['start_time']);unique.setdefault(key,e)
  events=list(unique.values())
- old_by_url={e['source_url']:e for e in read('events')['events']} if (DATA/'events.json').exists() else {}
+ old_by_url={(e['source_url'],e['title'],e['source_id']):e for e in read('events')['events']} if (DATA/'events.json').exists() else {}
  def reuse(e):
-  old=old_by_url.get(e['source_url'])
+  old=old_by_url.get((e['source_url'],e['title'],e['source_id']))
   if not old or old.get('source_checked_at','')[:10]!=NOW.date().isoformat():return enrich(e)
   for field in ['description','image','image_credit','image_role','image_origin_url','audiences','age_text','price','image_source_url']:
    if field in old:e[field]=old[field]
-  cat=classify(e['title'],e.get('description',''),e['source_id'])
-  if cat!='community':e['category']=cat;e['subcategory']=subcat(cat,e['title'],e['source_id'])
+  reuse_category(e,old)
   if e.get('image_role')!='official_promotional':e['image']=fallback(e['category'])
   return e
  with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:events=list(ex.map(reuse,events))

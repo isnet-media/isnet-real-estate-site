@@ -54,3 +54,12 @@ with TemporaryDirectory() as folder:
    raise AssertionError("Partial feed cleared a working source")
  verify_feed(path,[dict(name="hall",status="ok",count=2)],c.NOW)
  verify_feed(path,[dict(name="hall",status="failed")],c.NOW+c.timedelta(days=2))
+
+from tlvnet_calendar_guard import recover_children
+old = dict(source='museum',start=(c.NOW+timedelta(days=2)).isoformat(),verified_at=c.NOW.isoformat())
+def reports():
+ return [dict(name='museum',status='failed'),dict(name='other',status='ok',count=1)]
+assert recover_children([old],reports(),c.NOW+timedelta(hours=4))==[old]
+assert not recover_children([old],reports(),c.NOW+timedelta(hours=25))
+assert not recover_children([old],reports()[:1],c.NOW)
+assert not recover_children([dict(old,start=c.NOW.isoformat())],reports(),c.NOW)

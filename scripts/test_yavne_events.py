@@ -49,3 +49,9 @@ print('Yavne cinema: correct local showtimes, stable editorial IDs, no stale dup
 jan, excluded = refine([cinema_event('jan7',3698,'בחורים טובים 3','2027-01-07','20:00')])
 assert not excluded
 assert build_cinema(jan,{})['movies'][0]['venues'][0]['schedule']=={'2027-01-07':['20:00']}
+
+local=dict(event_id='local',title='סרט מילה שלי',category='other',venue='מרכז קהילתי נאות שז"ר',
+           source_detail_text='בהקרנת סרט',ticket_url='https://yavne-matnasim.smarticket.co.il/event/3926',
+           start_date='2027-02-10',start_time='10:30')
+items,_=refine([local])
+assert build_cinema(items,{})['movies'][0]['venues'][0]['name']==local['venue']
