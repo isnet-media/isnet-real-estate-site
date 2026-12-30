@@ -17,7 +17,7 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-30T13:38:40Z",
+  "last_observation_at": "2026-12-30T14:41:06Z",
   "last_daily_summary_at": "2026-12-30T06:40:45.000Z",
   "observations": [
     {
@@ -993,6 +993,12 @@
       "observed_at": "2026-12-30T13:38:40Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-30/a64737de-b498-8330-aaab-d44d41b28cb7.json",
       "path": "ops/tlvnet-stability/observations/2026-12-30/a64737de-b498-8330-aaab-d44d41b28cb7.json"
+    },
+    {
+      "run_id": "d6fb9308-6284-8330-98bf-620b216ba44c",
+      "observed_at": "2026-12-30T14:41:06Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-30/d6fb9308-6284-8330-98bf-620b216ba44c.json",
+      "path": "ops/tlvnet-stability/observations/2026-12-30/d6fb9308-6284-8330-98bf-620b216ba44c.json"
     }
   ],
   "remaining": [
@@ -1972,48 +1978,50 @@
     "observed_at": "2026-11-29T09:15:53.000Z"
   },
   "latest_result_attribution_observation": {
-    "incident_id": "controller-active-scope-inherited-writer-approval",
-    "status": "same_supermarket_report_on_distinct_news_and_supermarket_records_again",
+    "item_key": "tlv-news-supermarket-duplicate-terminal-result-20261230-1600",
+    "observed_at": "2026-12-30T14:41:06Z",
+    "status": "confirmed_result_attribution_mismatch_cause_unverified",
+    "owner": "Existing scheduler runtime / task result attribution owner",
     "tlv_news": {
       "task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
       "conversation_id": "6b2a73b4-8584-83eb-9370-e0308b25d20b",
-      "run_id": "60476070-5410-832e-a4a2-4d55f1d9a77e",
-      "scheduled_for": "2026-12-29T06:00:00Z",
-      "started_at": "2026-12-29T05:56:19.569143Z",
-      "completed_at": "2026-12-29T06:09:49.777153Z",
-      "result_run_id": "60476070-5410-832e-a4a2-4d55f1d9a77e",
+      "run_id": "22833b42-6d2c-8328-8d52-03e2f733c4d2",
+      "scheduled_for": "2026-12-30T14:00:00Z",
+      "started_at": "2026-12-30T13:58:59.203708Z",
+      "completed_at": "2026-12-30T14:04:25.570948Z",
+      "result_run_id": "22833b42-6d2c-8328-8d52-03e2f733c4d2",
       "result_chat_ref": {
         "type": "chatgpt",
         "id": "6b2a73b4-8584-83eb-9370-e0308b25d20b"
       },
-      "content_truncated": false
+      "content_truncated": false,
+      "private_policy_revision": 44,
+      "private_policy_last_read_at": "2026-12-30 12:59:52.870576+00"
     },
     "supermarket": {
       "task_id": "Automation_fa808d30470c8191b3eb981f197bbb1d",
       "conversation_id": "6af95108-dafc-83ed-8de9-995aa29ba432",
-      "run_id": "a09458d7-c9e4-832b-a10b-06bd3ce1d0ee",
-      "scheduled_for": "2026-12-29T06:00:00Z",
-      "started_at": "2026-12-29T06:03:36.248092Z",
-      "completed_at": "2026-12-29T06:09:43.505461Z",
-      "result_run_id": "a09458d7-c9e4-832b-a10b-06bd3ce1d0ee",
+      "run_id": "400e0105-83a8-8325-96f4-0b0e045729c4",
+      "scheduled_for": "2026-12-30T14:00:00Z",
+      "started_at": "2026-12-30T13:59:13.045029Z",
+      "completed_at": "2026-12-30T14:04:25.750644Z",
+      "result_run_id": "400e0105-83a8-8325-96f4-0b0e045729c4",
       "result_chat_ref": {
         "type": "chatgpt",
         "id": "6af95108-dafc-83ed-8de9-995aa29ba432"
       },
-      "content_truncated": false
+      "content_truncated": false,
+      "private_policy_revision": 18,
+      "private_policy_last_read_at": "2026-12-30 13:59:38.599326+00"
     },
     "exact_terminal_result_text_equal": true,
-    "both_complete_texts": true,
-    "distinct_chats": true,
-    "previous": "ops/tlvnet-stability/observations/2026-12-28/40f78e70-3c98-832a-8749-f2f79aa86034.json",
-    "latest_news_public_id": 502,
-    "news_scan_for_affected_run_unverified": true,
-    "root_cause_unproven": true,
-    "expected_owner": "Existing scheduler runtime owner",
-    "observed_at": "2026-12-29T06:39:43.000Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-29/9c864767-801c-8322-997e-890d562c9e8f.json",
+    "distinct_target_chats": true,
+    "native_news_scan_for_slot_verified": false,
+    "private_policy_receipt_verified_for_affected_news_run": false,
     "owner_receipt": null,
-    "next_action": "Compare intended queue payload, execution context, private policy read and terminal result attachment by the two exact run IDs. Verify independent desk-domain receipts on normal runs with the existing guard."
+    "case": "controller-active-scope-inherited-writer-approval",
+    "owner_request": "Compare the two exact intended queue payloads and terminal attachments, existing guards and policy reads. Verify independent domain reads and distinct news and supermarket results during the next regular shared window.",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-30/d6fb9308-6284-8330-98bf-620b216ba44c.json"
   },
   "latest_community_checkpoint": {
     "owner": {
@@ -5418,5 +5426,34 @@
     "herzliya": "disabled",
     "http_status": 200,
     "post_id": null
+  },
+  "latest_controller_observation_20261230_1635": {
+    "run_id": "d6fb9308-6284-8330-98bf-620b216ba44c",
+    "observed_at": "2026-12-30T14:41:06Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-30/d6fb9308-6284-8330-98bf-620b216ba44c.json",
+    "status": "instagram_514_live_muse_attribution_unverified",
+    "facebook_window_expected": true,
+    "articles_verified": [],
+    "published_by_controller": 0,
+    "costUSD": null
+  },
+  "muse_3012_instagram_514": {
+    "request_id": "muse-3012",
+    "article_id": 514,
+    "account": "@tlvnet",
+    "platform": "instagram",
+    "surface": "feed",
+    "observed_live": true,
+    "permalink": "https://www.instagram.com/p/DhkEYPljG6A/",
+    "published_at": "2026-12-30T14:30:02Z",
+    "article_514_reference_in_caption": true,
+    "article_reference_clickable_in_caption": false,
+    "muse_run_log_accessible": false,
+    "muse_run_id": null,
+    "publishing_source_verified": false,
+    "status": "live_in_instagram_muse_origin_unverified",
+    "report_once": true,
+    "observed_at": "2026-12-30T14:41:06Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-30/d6fb9308-6284-8330-98bf-620b216ba44c.json"
   }
 }
