@@ -44,7 +44,7 @@ def refine(events):
   host=core.urlsplit(e.get('detail_source_url') or e.get('ticket_url') or '').hostname or ''
   meta=head.split('דף הבית',1)[-1] if host in {'www.htyavne.co.il','htyavne.co.il','yavne-matnasim.smarticket.co.il'} else ''
   if host=='yavne-matnasim.smarticket.co.il' and 'פילאטיס' in meta and 'תינוקות' in meta:
-   e['category']='sport';e['subcategory']='fitness'
+   e['category']='sport';e['subcategory']='popular-sports'
   elif re.search(r"ג[׳']ימבורי|גן עם אמא|הצגת בובות|גולי והגיטרה|פינת הליטוף|קומיקס - בנים מכיתה|סוקולנטים מגומיקליי",title):e['category']='kids'
   elif title.startswith('הרצאה ') or 'להרצאה פרקטית' in text[:350] or 'במפגש עם הסופר' in text[:350]:e['category']='lecture'
   elif title.startswith('סרט ') and 'בהקרנת סרט' in text[:350] and 'נאות שז' in e['venue']:e['category']='cinema'
