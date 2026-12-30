@@ -18,23 +18,17 @@ for day,html,url in pages:
   source=a.parent.select_one('a.smovielink');src=source['href'] if source else 'https://www.lev.co.il/location/telaviv/';key=hashlib.sha256(title.encode()).hexdigest()[:12]
   m=movies.setdefault(key,{'id':'lev-tlv-'+key,'title':title,'synopsis':None,'poster_url':None,'poster_rights_status':'not_supplied','source_url':src,'verified_at':stamp,'venues':[{'id':'lev-tlv','name':'לב תל אביב — דיזנגוף סנטר','address':'דיזנגוף 50, קומה 3, תל אביב','locality':'תל אביב-יפו','nearby_city':False,'article_url':src,'schedule':{},'sessions':[]}]});v=m['venues'][0];v['schedule'].setdefault(day,[]).append(t);v['sessions'].append({'date':day,'time':t,'source_event_id':a['data-pcode'],'booking_url':a['href']})
 result={'city':'tel-aviv','source':'LEV official website','source_url':'https://www.lev.co.il/location/telaviv/','updated_at':stamp,'movies':list(movies.values()),'source_reports':reports};(root/'lev-tlv.json').write_text(json.dumps(result,ensure_ascii=False,indent=2));print({'lev_movies':len(movies),'lev_sessions':sum(len(m['venues'][0]['sessions']) for m in movies.values()),'reports':reports})
-# Cinematheque date explicitly printed in official homepage; upcoming cards refer to this date.
-soup=BeautifulSoup(urllib.request.urlopen('https://www.cinema.co.il/',timeout=20).read(),'html.parser');date_text=soup.select_one('#upcomingDateWrap .date-time').get_text();dm=re.search(r'(\d{2})\.(\d{2})\.(\d{2})',date_text);day='20'+dm[3]+'-'+dm[2]+'-'+dm[1];wrap=soup.select_one('#upcomingDateWrap').parent;movies=[]
-for box in wrap.select('.box[event_id]'):
- title=box.select_one('h4');link=box.select_one('a.details');sessionlinks=box.select('a.cal_link');img=box.select_one('img[data-src]');schedule=[];sessions=[]
- if not title or not link:continue
- for a in sessionlinks:
-  tm=a.select_one('.time');t=tm.get_text(strip=True) if tm else '';dt=datetime.datetime.fromisoformat(day+'T'+t).replace(tzinfo=ZoneInfo('Asia/Jerusalem'))
-  if dt<=now:continue
-  schedule.append(t);sessions.append({'date':day,'time':t,'booking_url':a['href']})
- if not schedule:continue
- movies.append({'id':'cintlv-'+box['event_id'],'title':title.get_text(' ',strip=True),'synopsis':None,'poster_url':None,'poster_candidate_url':img['data-src'] if img else None,'poster_rights_status':'reuse_permission_not_verified','source_url':link['href'],'verified_at':stamp,'venues':[{'id':'cinematheque-tlv','name':'סינמטק תל אביב','address':'הארבעה 5, תל אביב','locality':'תל אביב-יפו','nearby_city':False,'article_url':link['href'],'schedule':{day:schedule},'sessions':sessions}]})
+from tlv_cinematheque import collect
+oldpath=root/'cinema-local.json'
+old=json.loads(oldpath.read_text()) if oldpath.exists() else {'movies':[]}
+protected={s['date'] for m in old['movies'] for v in m['venues'] if v['id']=='cinematheque-tlv'
+           for s in v['sessions'] if datetime.datetime.fromisoformat(s['date']+'T'+s['time']).replace(tzinfo=now.tzinfo)>now}
+with urllib.request.urlopen('https://www.cinema.co.il/',timeout=20) as response:
+ movies=collect(BeautifulSoup(response.read(),'html.parser'),now,protected_days=protected)
 result={'city':'tel-aviv','source':'Tel Aviv Cinematheque official website','source_url':'https://www.cinema.co.il/','updated_at':stamp,'movies':movies};(root/'cinematheque-tlv.json').write_text(json.dumps(result,ensure_ascii=False,indent=2));print({'cinematheque_movies':len(movies),'cinematheque_sessions':sum(len(m['venues'][0]['sessions']) for m in movies)})
 
 # Enrich primary-source facts and official trailer embeds; no copied descriptions.
 lev=json.loads((root/'lev-tlv.json').read_text())
-oldpath=root/'cinema-local.json'
-old=json.loads(oldpath.read_text()) if oldpath.exists() else {'movies':[]}
 oldmovies={m['id']:m for m in old.get('movies',[])}
 def metadata(m):
  try:

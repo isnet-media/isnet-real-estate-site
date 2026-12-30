@@ -101,22 +101,29 @@ def build_cinema(events, previous):
   if not url or not e.get('start_date') or not e.get('start_time'):
    continue
   current = old.get(ident) or old.get(city_id) or {}
+  community = 'נאות שז' in (e.get('venue') or '')
+  venue_id = 'neot-shazar' if community else 'cinematheque'
+  venue_name = e['venue'] if community else 'סינמטק יבנה'
   if ident not in films:
-   old_venue = next((v for v in current.get('venues', []) if v.get('id') == 'cinematheque'), {})
+   old_venue = next((v for v in current.get('venues', []) if v.get('id') == venue_id), {})
    summaries = {
     'apples-from-the-desert': 'עיבוד לסיפור הקצר של סביון ליברכט, בבימוי אריק לובצקי ומתי הררי. בסיום ההקרנה ביבנה יתקיים שיח עם לובצקי.',
     'spinned': 'צוות סוכנים בממלכת האגדות יוצא להציל את היפהפייה הנרדמת. כשהמבצע משתבש, הסיפור הופך למרוץ נגד השעון.',
    }
    movie = dict(current, id=ident, title=title, is_family=family,
        synopsis=current.get('synopsis') or summaries.get(ident) or e.get('description'),
-       venues=[dict(old_venue, id='cinematheque', name='סינמטק יבנה',
+       venues=[dict(old_venue, id=venue_id, name=venue_name,
                     article_url=url, schedule={}, sessions=[])])
    if not movie.get('poster_url') and e.get('image_publishable'):
     movie.update(poster_url=e.get('image_url'), poster_credit=e.get('image_credit'))
    if booking and matched:
     movie['aliases'] = list(dict.fromkeys([*(movie.get('aliases') or []), 'htyavne-'+booking]))
    films[ident] = movie
-  venue = films[ident]['venues'][0]
+  venues = films[ident]['venues']
+  venue = next((v for v in venues if v['id']==venue_id),None)
+  if venue is None:
+   venue=dict(id=venue_id,name=venue_name,article_url=url,schedule={},sessions=[])
+   venues.append(venue)
   dates = venue['schedule'].setdefault(e['start_date'], [])
   if e['start_time'] in dates:
    continue
@@ -127,7 +134,7 @@ def build_cinema(events, previous):
   if dub == 'he':
    session.update(language='עברית', version='מדובב לעברית', dubbed_language='he')
   venue['sessions'].append(session)
- return {'city':'יבנה', 'source_name':'סינמטק יבנה — מועדים מהיכל התרבות', 'movies':list(films.values())}
+ return {'city':'יבנה', 'source_name':'הקרנות ביבנה — היכל התרבות ומרכזים קהילתיים', 'movies':list(films.values())}
 
 def main():
  core.CITY_LABELS['yavne']='יבנה';core.source_rows=source_rows;core.fetch_once=cached_fetch;core.generic_jsonld_rows=structured_rows

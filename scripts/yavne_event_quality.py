@@ -43,7 +43,14 @@ def refine(events):
   elif 'היכל התרבות יבנה' in head:e['venue']='היכל התרבות יבנה'
   host=core.urlsplit(e.get('detail_source_url') or e.get('ticket_url') or '').hostname or ''
   meta=head.split('דף הבית',1)[-1] if host in {'www.htyavne.co.il','htyavne.co.il','yavne-matnasim.smarticket.co.il'} else ''
-  if booking in CINEMA_TITLES and 'סינמטק יבנה' in e['venue']:
+  if host=='yavne-matnasim.smarticket.co.il' and 'פילאטיס' in meta and 'תינוקות' in meta:
+   e['category']='sport';e['subcategory']='fitness'
+  elif re.search(r"ג[׳']ימבורי|גן עם אמא|הצגת בובות|גולי והגיטרה|פינת הליטוף|קומיקס - בנים מכיתה|סוקולנטים מגומיקליי",title):e['category']='kids'
+  elif title.startswith('הרצאה ') or 'להרצאה פרקטית' in text[:350] or 'במפגש עם הסופר' in text[:350]:e['category']='lecture'
+  elif title.startswith('סרט ') and 'בהקרנת סרט' in text[:350] and 'נאות שז' in e['venue']:e['category']='cinema'
+  elif title.startswith('ירושה בתשלומים') and 'היכל התרבות' in e['venue']:
+   e['category']='theatre';e['venue']='היכל התרבות יבנה'
+  elif booking in CINEMA_TITLES and 'סינמטק יבנה' in e['venue']:
    e['category']='cinema'
    if CINEMA_TITLES[booking][2]:
     e['audiences']=sorted(set(e.get('audiences') or []) | {'kids','families'})
@@ -117,7 +124,7 @@ def classify(e):
  sub=e.get('subcategory')
  if cat=='kids':
   sub='kids-theatre'
-  if 'חיות וחיוכים' in t:sub='family-activity'
+  if re.search(r"חיות וחיוכים|ג[׳']ימבורי|גן עם אמא|גולי והגיטרה|פינת הליטוף|קומיקס - בנים מכיתה|סוקולנטים מגומיקליי",t):sub='family-activity'
   if any(x in t for x in ['אבן האושר','פינוקיו (','רחוב חנוכה','מאחורי כל שיר']):sub='story-time'
  elif cat=='lecture':
   sub='general-enrichment'

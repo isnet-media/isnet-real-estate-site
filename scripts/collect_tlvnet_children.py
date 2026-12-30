@@ -1,5 +1,5 @@
 """Verified public listing intake. Images are candidates, not a reuse licence."""
-import json,re,hashlib,requests,concurrent.futures
+import time,json,re,hashlib,requests,concurrent.futures
 from datetime import datetime,timedelta
 from zoneinfo import ZoneInfo
 from urllib.parse import urljoin
@@ -9,7 +9,14 @@ from tlvnet_calendar_guard import verify_feed
 TZ=ZoneInfo('Asia/Jerusalem'); NOW=datetime.now(TZ); STAMP=NOW.isoformat(); ROOT=Path(__file__).resolve().parents[1]/'events-preview/tel-aviv/data';ROOT.mkdir(parents=True,exist_ok=True)
 
 def fetch(url):
- r=requests.get(url,timeout=30,headers={'User-Agent':'TLVNET public event directory/1.0'});r.raise_for_status();return BeautifulSoup(r.text,'html.parser')
+ for attempt in range(3):
+  try:
+   r=requests.get(url,timeout=30,headers={'User-Agent':'TLVNET public event directory/1.0'})
+   r.raise_for_status()
+   return BeautifulSoup(r.text,'html.parser')
+  except (requests.Timeout, requests.ConnectionError, requests.HTTPError) as exc:
+   if attempt==2 or (exc.response is not None and exc.response.status_code<500):raise
+   time.sleep(2**attempt)
 def clean(x):return re.sub(r'\s+',' ',x.get_text(' ',strip=True) if hasattr(x,'get_text') else str(x or '')).strip()
 def make(title,dt,venue,address,source,url,note='',price=None,image=None,credit=None):
  if not NOW<=dt<=NOW+timedelta(days=45):return None
@@ -89,7 +96,13 @@ if __name__=='__main__':
    try:
     rows=f.result();events+=rows;sources.append({'name':name,'status':'ok','count':len(rows),'checked_at':STAMP})
    except Exception as e:sources.append({'name':name,'status':'failed','error':repr(e)})
- verify_feed(ROOT/'children.json',sources,NOW)
+ # Keep successful sources moving without renewing a failed source's timestamp.
+ path=ROOT/'children.json'
+ if path.exists():
+  previous=json.loads(path.read_text())['events']
+  from tlvnet_calendar_guard import recover_children
+  events.extend(recover_children(previous,sources,NOW))
+ verify_feed(path,sources,NOW)
  out={'city':'tel-aviv','updated_at':STAMP,'sources':sources,'events':sorted({e['id']:e for e in events}.values(),key=lambda e:e['start'])}
  # Publicity asset use confirmed by publisher. Only exact institutional images,
  # real image bytes and local JPG copies; never a guessed/generic image.
@@ -97,6 +110,7 @@ if __name__=='__main__':
  import io
  assets=ROOT.parent/'assets/publicity';assets.mkdir(parents=True,exist_ok=True)
  def image_for(e):
+  if e.get('verified_at')!=STAMP:return e
   try:
    u=e.get('image_candidate');host=__import__('urllib.parse',fromlist=['urlsplit']).urlsplit(u or '').hostname or ''
    if not u or not any(host==d or host.endswith('.'+d) for d in ['ariela.today','eretzmuseum.org.il','smnh.tau.ac.il']):return e
