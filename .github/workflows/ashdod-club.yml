@@ -18,17 +18,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: main
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Install HTML parser
         run: python -m pip install beautifulsoup4==4.14.2
-      - name: Fetch and validate official club sources
-        run: python scripts/refresh_ashdod_club.py
+      - name: Refresh from IFA or verify recent sports desk snapshot on HTTP 403
+        run: python scripts/refresh_ashdod_club.py --allow-recent
       - name: Save verified data without overwriting concurrent edits
         run: |
           git config user.name 'ISNET sports data'
