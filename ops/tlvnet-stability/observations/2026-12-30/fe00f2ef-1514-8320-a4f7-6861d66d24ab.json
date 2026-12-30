@@ -1,0 +1,148 @@
+{
+  "run_id": "fe00f2ef-1514-8320-a4f7-6861d66d24ab",
+  "scheduled_for": "2026-12-30T09:35:00Z",
+  "started_at": "2026-12-30T09:35:58.519454Z",
+  "observed_at": "2026-12-30T09:39:02Z",
+  "deskAgentId": 13,
+  "policy": {
+    "revision": 40,
+    "last_read_at": "2026-12-30 09:37:04.863268+00"
+  },
+  "scope": [
+    "Tel Aviv Facebook and news",
+    "Herzliya server status"
+  ],
+  "source_deployment": {
+    "version": null,
+    "reason": "Current deployment version not sampled in this run."
+  },
+  "facebook": {
+    "israel_window": "11:00",
+    "job": [
+      {
+        "jobid": 1,
+        "active": true,
+        "schedule": "0 * * * *"
+      }
+    ],
+    "runs": [
+      {
+        "start_time": "2026-12-30T09:00:00.235137+00:00",
+        "status": "succeeded"
+      }
+    ],
+    "responses": [
+      {
+        "created": "2026-12-30T09:00:00.328648+00:00",
+        "status_code": 200,
+        "timed_out": false,
+        "name": "herzliya",
+        "status": "disabled",
+        "post_id": null
+      },
+      {
+        "created": "2026-12-30T09:00:00.328648+00:00",
+        "status_code": 200,
+        "timed_out": false,
+        "name": "tel_aviv",
+        "status": "outside_slots",
+        "post_id": null
+      }
+    ],
+    "live_readback": {
+      "window_israel": "10:00",
+      "expected_publication_israel": "11:30",
+      "server_post_id": "1520426491146188_122125893153545268",
+      "permalink": "https://www.facebook.com/61596358055015/posts/122125893153545268/",
+      "public_readback": "verified",
+      "public_marker_seen": true,
+      "post_body_visible": true,
+      "facebook_relative_display": "7 minutes ago",
+      "exact_publication_time": null,
+      "publication_source": "matching scheduled server post ID",
+      "article_id": 517,
+      "short_url": "https://tlvnet.com/s/517",
+      "short_link_resolved": true,
+      "utm_preserved_after_redirect": true,
+      "sentences": 2,
+      "copy_uses_generic_local_label": true,
+      "copy_differs_from_site_summary": true,
+      "claim_checked": "local venue, opponent and return to league after cup derby match the live article; viewer information promised is present",
+      "archive_photo_credit_seen_on_site": true,
+      "social_photo_rights_verified": null,
+      "dedup_ledger_verified": null
+    },
+    "muse": {
+      "one_time_20261229_already_closed": true,
+      "tel_aviv_auxiliary_only": true,
+      "known_herzliya_access_limit_unchanged": true,
+      "executions_independently_inspected_this_run": false
+    }
+  },
+  "news": {
+    "owner_run_id": "d8e868bb-e83c-832c-a526-10b59d318a6f",
+    "live_articles": [
+      {
+        "id": 521,
+        "url": "https://tlvnet.com/s/521",
+        "operation": "new",
+        "body": true,
+        "home_card": true,
+        "news_card": true,
+        "routine_competitor_attribution_in_sampled_cards": false
+      },
+      {
+        "id": 522,
+        "url": "https://tlvnet.com/s/522",
+        "operation": "new",
+        "body": true,
+        "home_card": true,
+        "news_card": true,
+        "photo_credit_visible": true,
+        "routine_competitor_attribution_in_sampled_cards": false
+      },
+      {
+        "id": 513,
+        "url": "https://tlvnet.com/s/513",
+        "operation": "existing_service_update",
+        "updated_body": true,
+        "transport_card_previously_seen": true
+      },
+      {
+        "id": 517,
+        "url": "https://tlvnet.com/s/517",
+        "operation": "existing_facebook_clickthrough",
+        "body": true
+      }
+    ],
+    "raw_items_sample_size": 60,
+    "news_queue_returned": 0,
+    "rail": {
+      "known_case": "https://github.com/isnet-media/isnet-desk/issues/413#issuecomment-8214429592",
+      "fresh_desk_wire_id": 195760,
+      "received_at": "2026-12-30T09:12:19.430Z",
+      "confirmed_current_operation_from_primary_source": false,
+      "coverage_unresolved": true,
+      "no_duplicate_escalation": true
+    }
+  },
+  "backups": {
+    "production": [
+      {
+        "kind": "db",
+        "ok": true,
+        "created_at": "2026-12-30 02:40:46.067952+00"
+      },
+      {
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-30 01:30:01.491679+00"
+      }
+    ],
+    "joint_restore_verified": false
+  },
+  "status": "facebook_publication_verified_news_sample_verified",
+  "published_by_controller": 0,
+  "costUSD": null,
+  "cost_status": "not_measured"
+}
