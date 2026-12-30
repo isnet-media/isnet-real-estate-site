@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the club hub from exact IFA source URLs; preserve failed records."""
+"""Refresh the club hub from exact IFA source URLs; reject partial updates."""
 import concurrent.futures, copy, json, re, sys, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
@@ -160,11 +160,39 @@ def report(g, team):
     record['fetched_at'] = NOW
     return record
 
+def check_snapshot(team, extra, now):
+    stamp = team['fetched_at']
+    age = (now - datetime.fromisoformat(stamp)).total_seconds()
+    if not 0 <= age <= 18 * 3600 or extra.get('refresh_attempted_at') != stamp or extra.get('refresh_errors'):
+        raise ValueError('Snapshot stale or incomplete: run the club refresh from the sports desk')
+    games = team['games']
+    reports = extra['games']
+    if len(games) < 9 or len(games) != len(reports):
+        raise ValueError('Schedule and match report counts differ')
+    for row, report_data in zip(games, reports):
+        date, fixture, _, _, result = row['values']
+        if date != report_data['date'] or team['name'] not in fixture.split(' - ') or report_data['opponent'].strip() not in [n.strip() for n in fixture.split(' - ')]:
+            raise ValueError('Fixture mismatch: ' + date)
+        if bool(result) != report_data['completed']:
+            raise ValueError('Completion mismatch: ' + date)
+        if result and (report_data.get('fetched_at') != stamp or report_data['source'] != row['url'] or
+                       list(map(int, re.findall(r'\d+', result))) != [report_data['away_score'], report_data['home_score']]):
+            raise ValueError('Unverified result: ' + date)
+
 def main():
     data_path, extra_path = BASE / 'data.json', BASE / 'teams/ms-ashdod.json'
     data, extra = json.loads(data_path.read_text()), json.loads(extra_path.read_text())
     old_team = next(t for t in data['teams'] if t['id'] == '1198')
+    if sys.argv[1:] == ['--check']:
+        check_snapshot(old_team, extra, datetime.now(timezone.utc))
+        print('Verified snapshot', old_team['fetched_at'])
+        return
     team = refresh_team(old_team)
+    if len(ERRORS) == 4 and all('HTTP Error 403:' in e for e in ERRORS) and team == old_team and '--allow-recent' in sys.argv:
+        print('::warning::IFA rejected runner requests (403). Checking existing sports desk snapshot without changing timestamps.')
+        check_snapshot(old_team, extra, datetime.now(timezone.utc))
+        print('Verified existing snapshot', old_team['fetched_at'])
+        return
     data['teams'][data['teams'].index(old_team)] = team
     existing = {g['source']: g for g in extra['games']}
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
@@ -215,11 +243,12 @@ def main():
                 extra['opponents'][team_id] = result
     extra['refresh_errors'] = ERRORS
     extra['refresh_attempted_at'] = NOW
+    if ERRORS or team['fetched_at'] != NOW:
+        raise ValueError('Incomplete update; preserving both files: ' + str(ERRORS[:5]))
+    check_snapshot(team, extra, datetime.now(timezone.utc))
     for path, value in [(data_path, data), (extra_path, extra)]:
         path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({'team_verified': team['fetched_at'] == NOW, 'reports_verified': sum(bool(g and g.get('fetched_at') == NOW) for g in refreshed), 'opponents': len(extra['opponents']), 'errors': ERRORS}, ensure_ascii=False))
-    if not any(g and g.get('fetched_at') == NOW for g in refreshed):
-        sys.exit(1)
 
 if __name__ == '__main__':
     main()
