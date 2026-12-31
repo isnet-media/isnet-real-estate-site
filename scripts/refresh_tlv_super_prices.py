@@ -66,6 +66,34 @@ def withhold_stale(data,today):
   for p in shard.values():p['offers']=[o for o in p['offers'] if o.get('branch_id') not in stale]
   f.write_text(json.dumps(shard,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
  return sorted(stale)
+def prune_after_repair(data,today):
+ # Focused recovery, unlike the full run, may retain old offers for a failed
+ # source. Recompute affected minima and counts before selecting public stores.
+ stale=withhold_stale(data,today)
+ if not stale:return []
+ catalog=json.loads((data/'catalog.json').read_text())
+ rows={r[0]:r for r in catalog['rows']}
+ for path in (data/'offers').glob('*.json'):
+  shard=json.loads(path.read_text())
+  for pid,product in list(shard.items()):
+   offers=product['offers']
+   if not offers:
+    del shard[pid]
+    del rows[pid]
+    continue
+   row=rows[pid]
+   row[6]=min((o['price'] for o in offers if o.get('eligible_for_basket') and o['price']>0),default=None)
+   row[7]=len(offers)
+   row[8]=[o['branch_id'] for o in offers]
+  path.write_text(json.dumps(shard,ensure_ascii=False,separators=(',',':'))+'\n')
+ catalog['rows']=list(rows.values())
+ prices=json.loads((data/'prices.json').read_text())
+ for blob in (catalog,prices):
+  blob.update(product_count=len(rows),offer_count=sum(r[7] for r in rows.values()),coverage_complete=False)
+ for name,blob in [('catalog',catalog),('prices',prices)]:
+  (data/(name+'.json')).write_text(json.dumps(blob,ensure_ascii=False,separators=(',',':'))+'\n')
+ return stale
+
 STATE_FILE='branch-state.json'
 def restore_all_branches(data):
  # Collection always covers every reviewed branch, including ones not shown publicly.

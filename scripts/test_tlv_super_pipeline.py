@@ -64,3 +64,20 @@ with TemporaryDirectory() as td:
  t.restore_all_branches(d)
  assert [x['id'] for x in json.loads((d/'catalog.json').read_text())['branches']]==[x['id'] for x in reg]
 print('PASS: public view hides unpriced branches; collection restores all reviewed branches')
+
+# A failed source exceeding the public age limit must not leave its
+# cheaper price as the product minimum or an orphan product in search.
+with TemporaryDirectory() as td:
+ d=Path(td);(d/'offers').mkdir()
+ rows=[[k,'product',1,'unit',False,'',1,1,['old'],'package'] for k in ('a00','b00')]
+ old={'branch_id':'old','price':1,'eligible_for_basket':True}
+ fresh={'branch_id':'fresh','price':5,'eligible_for_basket':True}
+ (d/'offers/00.json').write_text(json.dumps({'a00':{'offers':[old,fresh]},'b00':{'offers':[old]}}))
+ (d/'prices.json').write_text('{}')
+ (d/'catalog.json').write_text(json.dumps({'branches':[{'id':'old','file_date':'2026-12-15'},
+             {'id':'fresh','file_date':'2026-12-29'}],'rows':rows}))
+ assert t.prune_after_repair(d,date(2026,12,31))==['old']
+ cat=json.loads((d/'catalog.json').read_text())
+ assert cat['product_count']==cat['offer_count']==1 and cat['rows'][0][6:9]==[5,1,['fresh']]
+ assert list(json.loads((d/'offers/00.json').read_text()))==['a00']
+print('PASS: stale recovery prices excluded from search and minimum prices')
