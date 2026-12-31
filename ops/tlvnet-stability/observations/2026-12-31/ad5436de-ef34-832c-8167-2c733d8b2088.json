@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "agent_id": "Automation_9776808c73848191a9d748dd09315960",
+  "desk_agent_id": 13,
+  "run_id": "ad5436de-ef34-832c-8167-2c733d8b2088",
+  "scheduled_at": "2026-12-31T01:35:00Z",
+  "started_at": "2026-12-31T01:35:55.132075Z",
+  "observed_at": "2026-12-31T01:38:50Z",
+  "policy": {
+    "revision": 40,
+    "read_receipt": "2026-12-31 01:37:51.1995+00"
+  },
+  "facebook": {
+    "window_local": "2026-12-31 03:00",
+    "job": [
+      {
+        "jobid": 1,
+        "active": true,
+        "schedule": "0 * * * *"
+      }
+    ],
+    "runs": [
+      {
+        "start_time": "2026-12-31T01:00:00.199412+00:00",
+        "end_time": "2026-12-31T01:00:00.274643+00:00",
+        "status": "succeeded"
+      }
+    ],
+    "responses": null,
+    "response_count": 0,
+    "status": "same_http_receipt_gap_outside_publication_slots",
+    "publication_due": false,
+    "case": "ops/incident-response/inbox/20261220-social-two-city-pilot-owner-handoff.json"
+  },
+  "coverage": {
+    "cities": [
+      "tel-aviv",
+      "herzliya"
+    ],
+    "sections": [
+      "facebook",
+      "tel-aviv/news",
+      "tel-aviv/home",
+      "tel-aviv/flashes",
+      "herzliya/queue"
+    ],
+    "articles_verified": [],
+    "tel_aviv_news_route_count": 0,
+    "latest_tlv_desk_article_id": 525,
+    "published_by_controller": 0,
+    "tlv_news_run": "4f6ec987-1070-8324-9fc6-efe62a4534a6",
+    "herzliya_news_run": "94c0005f-8b44-8330-9455-d72e1fdf0ae2",
+    "tlv_writer_claim": {
+      "route": "tel-aviv/news",
+      "wire_id": 203475,
+      "error_code": "INVALID_ARGUMENT",
+      "field": "owner",
+      "checks_returned_free": true,
+      "failed_claims_reported": 3,
+      "source": "https://www.mivzaklive.co.il/archives/3000306",
+      "source_direct_web": "unavailable",
+      "secondary_indexed_copy": "IL247 162233",
+      "official_confirmation_found_in_sample": false,
+      "matching_live_item_found_in_home_news_flash_samples": false,
+      "evidence": "https://github.com/isnet-media/isnet-desk/issues/413#issuecomment-8240062459",
+      "owned_case": "Desk #413"
+    }
+  },
+  "public_health": {
+    "homepage": "https://tlvnet.com/",
+    "rendered_web_sample": true,
+    "latency_ms": null
+  },
+  "deployment": {
+    "last_recorded": {
+      "version": 1005,
+      "source_commit": "1b47cdfa02bd0f1f670a9f610d0c3f77237f5f35",
+      "deployment_id": "appgdep_6b33ece6d8108191836aeac7bdb7110f",
+      "status": "succeeded",
+      "updated_at": "2026-12-29T17:25:16.821199+00:00"
+    },
+    "independently_revalidated": false
+  },
+  "backups": {
+    "production": [
+      {
+        "kind": "db",
+        "ok": true,
+        "created_at": "2026-12-30 02:40:46.067952+00"
+      },
+      {
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-30 23:30:02.088438+00"
+      }
+    ],
+    "staging": {
+      "health": {
+        "last_backup_at": "2026-12-31T01:15:00.118432+00:00",
+        "hours_since_backup": 0.3802638,
+        "failed_backups_7d": 0,
+        "handoff_stuck_over_2h": 0,
+        "handoff_failed": 3
+      },
+      "backups": [
+        {
+          "kind": "db",
+          "ok": true,
+          "created_at": "2026-12-30T02:41:13.125201+00:00"
+        },
+        {
+          "kind": "media",
+          "ok": true,
+          "created_at": "2026-12-30T16:15:01.036783+00:00"
+        }
+      ],
+      "reconcile": {
+        "start_time": "2026-12-31T01:30:00.101408+00:00",
+        "status": "succeeded"
+      },
+      "queue": {
+        "queued": 0,
+        "oldest_update_at": null
+      }
+    },
+    "production_restore_verified_this_run": false
+  },
+  "costUSD": null,
+  "cost_status": "לא נמדד"
+}
