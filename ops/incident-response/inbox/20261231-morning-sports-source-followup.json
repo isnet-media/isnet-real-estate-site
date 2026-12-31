@@ -1,0 +1,544 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-31",
+  "observed_at": "2026-12-31T07:15:33.781Z",
+  "run_id": "e9f3c156-2248-832a-89ca-42266a28091b",
+  "owner": "Automation_29d3e70850b48191a6b03b0aa468fdc9",
+  "prior_checkpoint": "ops/incident-response/inbox/20261230-evening-sports-source-followup.json",
+  "cities": {
+    "קריית גת": {
+      "stats": {
+        "status": "checked live senior football, women and basketball; league table in women's football not refreshed, fixture had not yet started at time of check",
+        "pages": [
+          808452,
+          808453,
+          809049,
+          809221,
+          808698
+        ],
+        "source_men": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=7521",
+        "source_women": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=6159",
+        "source_basketball": "https://ibasketball.co.il/league/2026-2/",
+        "detail": "Latest men's basketball game already covered at #818501, 99:95 over Migdal HaEmek on 29 Dec."
+      },
+      "news": {
+        "checked": true,
+        "existing": 818501,
+        "status": "no new duplicate created",
+        "women_basketball": "Existing stats page for women's senior basketball not located, no new data page created."
+      }
+    },
+    "אשדוד": {
+      "stats": {
+        "senior": {
+          "status": "blocked_source_403",
+          "last_verified_source_at": "2026-12-30T14:00:14.709816Z",
+          "requested_dependency": "beautifulsoup4==4.14.2",
+          "command": "python scripts/refresh_ashdod_club.py",
+          "team_id": 1198,
+          "season_id": 28,
+          "script_exit": 1,
+          "failure": "IFA HTTP 403 on team, games, player and scorers fetches and match reports, script rejected partial output and preserved both files.",
+          "latest_live_files_match_main": true,
+          "files": [
+            "https://isnet.co.il/sports/ashdod/data.json",
+            "https://isnet.co.il/sports/ashdod/teams/ms-ashdod.json"
+          ],
+          "public_article_check": 808187
+        },
+        "academy": {
+          "id": 808193,
+          "status": "partial; checked the public body and nine official schedules and last match reports; five younger age reports lack public final scores",
+          "regression_1122588": "One consistent U17 loss: Bnei Yehuda 2, Ashdod 0. Separate 19 Dec home game vs Bnei Yehuda belongs to a different age group, 1146888.",
+          "teams": {
+            "1097": {
+              "last_game_id": 1159118,
+              "source": "https://www.football.org.il/leagues/games/game/?game_id=1159118&season_id=28",
+              "match": [
+                "ליגת ילדים ג' מרכז מחזור 8",
+                "פרטי המשחק",
+                "מ.ס. ב\"ש \"צו פיוס\"",
+                "29/12/2026 | 18:15",
+                "באר שבע רייסר 1 סינטטי",
+                "מ.ס. אשדוד סולומון",
+                "לכניסה לרכיב סינון תוצאות יש לנווט עם מקש טאב - כאשר הגעת לרכיב עצמו בחר באחת האופציות בעזרת חיצי מקלדת  - ונווט לתוצאות שיתקבלו בהמשך,  על ידי מקש טאב",
+                "רכיב סינון תוצאות",
+                "הרכב",
+                "ביתית",
+                "אורחת",
+                "הרכב פותח",
+                "ביתית הרכב פותח",
+                "מס' 1",
+                "קורן פיטוסי"
+              ],
+              "next": "תאריך 09/01/2027 משחק מ.ס. אשדוד סולומון - הפועל ר\"ג דרום אצטדיון שעה 00:00 תוצאה",
+              "schedule": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=1097"
+            },
+            "1124": {
+              "last_game_id": 1147072,
+              "source": "https://www.football.org.il/leagues/games/game/?game_id=1147072&season_id=28",
+              "match": [
+                "ליגת ילדים א' מרכז מחזור 8",
+                "פרטי המשחק",
+                "מ.ס. אשדוד אבירם",
+                "26/12/2026 | 09:00",
+                "אשדוד סינטטי 2 קטן",
+                "הפועל ראשל\"צ ויימן",
+                "לכניסה לרכיב סינון תוצאות יש לנווט עם מקש טאב - כאשר הגעת לרכיב עצמו בחר באחת האופציות בעזרת חיצי מקלדת  - ונווט לתוצאות שיתקבלו בהמשך,  על ידי מקש טאב",
+                "רכיב סינון תוצאות",
+                "הרכב",
+                "מהלך משחק",
+                "ביתית",
+                "אורחת",
+                "הרכב פותח",
+                "ביתית הרכב פותח",
+                "מס' 22"
+              ],
+              "next": "תאריך 09/01/2027 משחק הפועל ר\"ג אייל הלפרין  - מ.ס. אשדוד אבירם אצטדיון שעה 00:00 תוצאה",
+              "schedule": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=1124"
+            },
+            "1199": {
+              "last_game_id": 1122013,
+              "source": "https://www.football.org.il/leagues/games/game/?game_id=1122013&season_id=28",
+              "match": [
+                "ליגת העל לנוער מחזור 18",
+                "פרטי המשחק",
+                "מ.ס. אשדוד",
+                "26/12/2026 | 11:30",
+                "מ.ס. אשדוד",
+                "0 :",
+                "הפ' ניר רמת השרון",
+                "2",
+                "מחצית:",
+                "מ.ס. אשדוד",
+                "0 :",
+                "הפ' ניר רמת השרון",
+                "0",
+                "אשדוד אצטדיון הי\"א",
+                "הפ' ניר רמת השרון"
+              ],
+              "next": "תאריך 09/01/2027 משחק מכבי חיפה \"הרדי\" - מ.ס. אשדוד אצטדיון חיפה קצף תחתון שעה 16:40 תוצאה",
+              "schedule": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=1199"
+            },
+            "1200": {
+              "last_game_id": 1122601,
+              "source": "https://www.football.org.il/leagues/games/game/?game_id=1122601&season_id=28",
+              "match": [
+                "נערים א' על מחזור 18",
+                "פרטי המשחק",
+                "מ.ס. אשדוד/ז'ילבר",
+                "26/12/2026 | 10:00",
+                "מ.ס. אשדוד/ז'ילבר",
+                "0 :",
+                "הפ' י-ם אורי נתן",
+                "0",
+                "מחצית:",
+                "מ.ס. אשדוד/ז'ילבר",
+                "0 :",
+                "הפ' י-ם אורי נתן",
+                "0",
+                "אשדוד סינטטי",
+                "הפ' י-ם אורי נתן"
+              ],
+              "next": "תאריך 02/01/2027 משחק הפועל חדרה  משה - מ.ס. אשדוד/ז'ילבר אצטדיון חדרה מתחם אימונים סינטטי שעה 12:00 תוצאה",
+              "schedule": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=1200"
+            },
+            "1201": {
+              "last_game_id": 1125003,
+              "source": "https://www.football.org.il/leagues/games/game/?game_id=1125003&season_id=28",
+              "match": [
+                "נערים ג' על מחזור 16",
+                "פרטי המשחק",
+                "מ.ס. אשדוד אלונה",
+                "שערים:",
+                "זגורי בן ישראל 59, זגורי בן ישראל 79",
+                "26/12/2026 | 13:00",
+                "מ.ס. אשדוד אלונה",
+                "2 :",
+                "מ.כ. נוה יוסף",
+                "0",
+                "מחצית:",
+                "מ.ס. אשדוד אלונה",
+                "0 :",
+                "מ.כ. נוה יוסף",
+                "0"
+              ],
+              "next": "תאריך 09/01/2027 משחק הפ' פ\"ת שלומי וורצל - מ.ס. אשדוד אלונה אצטדיון שעה 00:00 תוצאה",
+              "schedule": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=1201"
+            },
+            "1202": {
+              "last_game_id": 1123434,
+              "source": "https://www.football.org.il/leagues/games/game/?game_id=1123434&season_id=28",
+              "match": [
+                "נערים ב' על מחזור 18",
+                "פרטי המשחק",
+                "מ.ס. אשדוד מוריס",
+                "שערים:",
+                "ווינלוביץ דוד 14, טגבה ליאם 48, יעקובוב סהר 56",
+                "29/12/2026 | 16:30",
+                "מ.ס. אשדוד מוריס",
+                "3 :",
+                "מ.כ. נהלל יזרעאל  \"צו פיוס\"",
+                "4",
+                "מחצית:",
+                "מ.ס. אשדוד מוריס",
+                "1 :",
+                "מ.כ. נהלל יזרעאל  \"צו פיוס\"",
+                "2"
+              ],
+              "next": "תאריך 09/01/2027 משחק בית\"ר י-ם שמואל - מ.ס. אשדוד מוריס אצטדיון ירושלים בית וגן 1 תחתון שעה 12:00 תוצאה",
+              "schedule": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=1202"
+            },
+            "1243": {
+              "last_game_id": 1161492,
+              "source": "https://www.football.org.il/leagues/games/game/?game_id=1161492&season_id=28",
+              "match": [
+                "ליגת ילדים ב' מרכז מחזור 8",
+                "פרטי המשחק",
+                "מ.ס. אשדוד סילבן",
+                "26/12/2026 | 11:15",
+                "אשדוד סינטטי 2 קטן",
+                "הפועל ר\"ג דרום",
+                "לכניסה לרכיב סינון תוצאות יש לנווט עם מקש טאב - כאשר הגעת לרכיב עצמו בחר באחת האופציות בעזרת חיצי מקלדת  - ונווט לתוצאות שיתקבלו בהמשך,  על ידי מקש טאב",
+                "רכיב סינון תוצאות",
+                "הרכב",
+                "ביתית",
+                "אורחת",
+                "הרכב פותח",
+                "ביתית הרכב פותח",
+                "מס' 22",
+                "יהונתן חמואל"
+              ],
+              "next": "תאריך 09/01/2027 משחק הפ' ירושלים מזרח - מ.ס. אשדוד סילבן אצטדיון שעה 00:00 תוצאה",
+              "schedule": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=1243"
+            },
+            "1284": {
+              "last_game_id": 1146888,
+              "source": "https://www.football.org.il/leagues/games/game/?game_id=1146888&season_id=28",
+              "match": [
+                "ליגת ילדים טרום ב' מרכז מחזור 5",
+                "פרטי המשחק",
+                "מ.ס. אשדוד",
+                "19/12/2026 | 10:00",
+                "אשדוד סינטטי מזרחי תשעיות",
+                "בני יהודה ת\"א",
+                "לכניסה לרכיב סינון תוצאות יש לנווט עם מקש טאב - כאשר הגעת לרכיב עצמו בחר באחת האופציות בעזרת חיצי מקלדת  - ונווט לתוצאות שיתקבלו בהמשך,  על ידי מקש טאב",
+                "רכיב סינון תוצאות",
+                "הרכב",
+                "ביתית",
+                "אורחת",
+                "הרכב פותח",
+                "ביתית הרכב פותח",
+                "מס' 1",
+                "עתי אברמוב"
+              ],
+              "next": "תאריך 02/01/2027 משחק הפ' ירושלים מזרח - מ.ס. אשדוד אצטדיון אבו גוש שעה 09:00 תוצאה",
+              "schedule": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=1284"
+            },
+            "4862": {
+              "last_game_id": 1171722,
+              "source": "https://www.football.org.il/leagues/games/game/?game_id=1171722&season_id=28",
+              "match": [
+                "ליגת ילדים טרום א' מרכז מחזור 8",
+                "פרטי המשחק",
+                "מ.ס. אשדוד",
+                "26/12/2026 | 09:00",
+                "אשדוד סינטטי מזרחי תשעיות",
+                "ס. נס ציונה",
+                "לכניסה לרכיב סינון תוצאות יש לנווט עם מקש טאב - כאשר הגעת לרכיב עצמו בחר באחת האופציות בעזרת חיצי מקלדת  - ונווט לתוצאות שיתקבלו בהמשך,  על ידי מקש טאב",
+                "רכיב סינון תוצאות",
+                "הרכב",
+                "ביתית",
+                "אורחת",
+                "הרכב פותח",
+                "ביתית הרכב פותח",
+                "מס' 28",
+                "אביב מלכה"
+              ],
+              "next": "תאריך 09/01/2027 משחק בית\"ר י-ם \"צו פיוס\" - מ.ס. אשדוד אצטדיון שעה 00:00 תוצאה",
+              "schedule": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=4862"
+            }
+          }
+        },
+        "basketball": {
+          "pages": [
+            809204,
+            809216,
+            808939
+          ],
+          "status": "public readback checked; no edits",
+          "official_sources": [
+            "https://ibasketball.co.il/league/2026-102/",
+            "https://ibasketball.co.il/league/2026-108/",
+            "https://ibasketball.co.il/league/2026-512/"
+          ]
+        }
+      },
+      "news": {
+        "status": "legacy CMS in stats scope only"
+      }
+    },
+    "רמת גן": {
+      "news": {
+        "id": 818672,
+        "version": 2,
+        "published_at": "2026-12-31T09:08:28.453",
+        "url": "https://ramatgannet.co.il/%d7%a1%d7%a4%d7%95%d7%a8%d7%98/ramat-gan-raif-hapoel-tel-aviv-20261230",
+        "article_and_cards": {
+          "desktop_article": {
+            "ok": true,
+            "url": "https://ramatgannet.co.il/%d7%a1%d7%a4%d7%95%d7%a8%d7%98/ramat-gan-raif-hapoel-tel-aviv-20261230",
+            "date": true,
+            "credit_count": 1,
+            "content": true
+          },
+          "desktop_home": {
+            "ok": true,
+            "url": "https://ramatgannet.co.il/",
+            "title": true,
+            "image": true,
+            "description": true
+          },
+          "desktop_sport": {
+            "ok": true,
+            "url": "https://ramatgannet.co.il/%D7%A1%D7%A4%D7%95%D7%A8%D7%98",
+            "title": true,
+            "image": true,
+            "description": true
+          },
+          "mobile_article": {
+            "ok": true,
+            "url": "https://ramatgannet.co.il/mobile/%d7%a1%d7%a4%d7%95%d7%a8%d7%98/ramat-gan-raif-hapoel-tel-aviv-20261230",
+            "date": true,
+            "credit_count": 1,
+            "content": true
+          },
+          "mobile_home": {
+            "ok": true,
+            "url": "https://ramatgannet.co.il/mobile/",
+            "title": true,
+            "image": true,
+            "description": true
+          },
+          "mobile_sport": {
+            "ok": true,
+            "url": "https://ramatgannet.co.il/mobile/%d7%a1%d7%a4%d7%95%d7%a8%d7%98",
+            "title": true,
+            "image": true,
+            "description": true
+          }
+        },
+        "release": {
+          "commit_sha": "a82612e5714b6615abf036440a8bfa8de007249d",
+          "content_sha": "c582a6a395b572c9cff9469737367fdcd7b124aa"
+        },
+        "official_match": "https://www.football.org.il/leagues/games/game/?game_id=1120670&season_id=28",
+        "official_schedule": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=2175",
+        "cross_check": "https://sports.walla.co.il/item/3881016",
+        "media": {
+          "id": 861326,
+          "credit": "צילום המחשה: Pixabay / Pexels",
+          "source": "https://www.pexels.com/photo/multicolored-soccer-ball-on-green-field-47730/",
+          "license": "https://www.pexels.com/license/"
+        },
+        "local_focus": "Goalkeeper and key saves"
+      },
+      "stats": {
+        "status": "partial; official senior schedule and result verified, existing statistical post not located by CMS search."
+      },
+      "wire": {
+        "stories": 20,
+        "reports": 27,
+        "retrieved_at": "2026-12-31T07:05:10.663Z",
+        "all_topics_read": true
+      }
+    },
+    "גבעתיים": {
+      "news": {
+        "id": 818673,
+        "version": 2,
+        "published_at": "2026-12-31T09:08:32.563",
+        "url": "https://givatayimnet.co.il/%d7%a1%d7%a4%d7%95%d7%a8%d7%98/givatayim-ordons-clean-sheet-hapoel-tel-aviv-20261230",
+        "article_and_cards": {
+          "desktop_article": {
+            "ok": true,
+            "url": "https://givatayimnet.co.il/%d7%a1%d7%a4%d7%95%d7%a8%d7%98/givatayim-ordons-clean-sheet-hapoel-tel-aviv-20261230",
+            "date": true,
+            "credit_count": 1,
+            "content": true
+          },
+          "desktop_home": {
+            "ok": true,
+            "url": "https://givatayimnet.co.il/",
+            "title": true,
+            "image": true,
+            "description": true
+          },
+          "desktop_sport": {
+            "ok": true,
+            "url": "https://givatayimnet.co.il/%D7%A1%D7%A4%D7%95%D7%A8%D7%98",
+            "title": true,
+            "image": true,
+            "description": true
+          },
+          "mobile_article": {
+            "ok": true,
+            "url": "https://givatayimnet.co.il/mobile/%d7%a1%d7%a4%d7%95%d7%a8%d7%98/givatayim-ordons-clean-sheet-hapoel-tel-aviv-20261230",
+            "date": true,
+            "credit_count": 1,
+            "content": true
+          },
+          "mobile_home": {
+            "ok": true,
+            "url": "https://givatayimnet.co.il/mobile/",
+            "title": true,
+            "image": true,
+            "description": true
+          },
+          "mobile_sport": {
+            "ok": true,
+            "url": "https://givatayimnet.co.il/mobile/%d7%a1%d7%a4%d7%95%d7%a8%d7%98",
+            "title": true,
+            "image": true,
+            "description": true
+          }
+        },
+        "release": {
+          "commit_sha": "3e7b65bb0bac3adccefa3f21b27751d6b18f78bb",
+          "content_sha": "590a7bcdf808fd0943b38354f9aea97492a5adbe"
+        },
+        "official_match": "https://www.football.org.il/leagues/games/game/?game_id=1120670&season_id=28",
+        "official_schedule": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=2175",
+        "cross_check": "https://sports.walla.co.il/item/3881016",
+        "media": {
+          "id": 861327,
+          "credit": "צילום המחשה: Szcze hoo / Pexels",
+          "source": "https://www.pexels.com/photo/empty-soccer-field-with-goal-net-from-above-35347471/",
+          "license": "https://www.pexels.com/license/"
+        },
+        "local_focus": "Two consecutive clean sheets and home schedule",
+        "catchball": "School or organizer source for the reported district final still unavailable."
+      },
+      "stats": {
+        "status": "partial; official senior schedule and result verified, existing statistical post not located by CMS search."
+      },
+      "wire": {
+        "stories": 29,
+        "reports": 60,
+        "retrieved_at": "2026-12-31T07:05:10.466Z",
+        "all_topics_read": true
+      }
+    },
+    "ראשון לציון": {
+      "stats": {
+        "status": "checked pages; wider coverage partial",
+        "pages": [
+          808755,
+          809315
+        ]
+      },
+      "news": {
+        "existing": [
+          818660,
+          817918,
+          817915,
+          812795
+        ],
+        "status": "already live, no duplicate or further one-time cup edit"
+      }
+    },
+    "יבנה": {
+      "stats": {
+        "status": "public pages checked, remaining teams partial",
+        "pages": [
+          809047,
+          808724
+        ]
+      },
+      "news": {
+        "existing": 818515,
+        "status": "no duplicate"
+      }
+    },
+    "חולון": {
+      "stats": {
+        "status": "public pages checked, remaining teams partial",
+        "pages": [
+          808992,
+          808758
+        ]
+      },
+      "news": {
+        "existing": [
+          818359,
+          812794
+        ],
+        "primary": "https://bsl.org.il/game-zone.asp?GameId=26720",
+        "status": "no duplicate"
+      }
+    },
+    "הרצליה": {
+      "stats": {
+        "status": "partial; new site only"
+      },
+      "news": {
+        "existing": [
+          503,
+          480,
+          455,
+          376,
+          358
+        ],
+        "status": "desk and public checks; no second writer"
+      }
+    },
+    "רעננה": {
+      "stats": {
+        "status": "partial; official senior men, women and women's volleyball checked. Existing statistics article not identified in the CMS search.",
+        "official_men": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=2203",
+        "official_women": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=6194"
+      },
+      "news": {
+        "prior_handoff_resolved_live": [
+          817382,
+          817381,
+          817380,
+          817376,
+          817379,
+          817377,
+          817378
+        ],
+        "extra_1120929_already_live": 817230,
+        "volley": {
+          "id": 818674,
+          "version": 1,
+          "url": "https://raanananet.co.il/s/818674",
+          "date": "2026-12-31T09:12:45.7361294+02:00",
+          "match": "https://www.iva.org.il/game-zone/?GameId=310ydu",
+          "table_and_schedule": "https://www.iva.org.il/league/?LeagueId=1encdh&cYear=2027&group=561&stage=258",
+          "media": {
+            "id": 861328,
+            "source": "https://www.pexels.com/photo/volleyballs-on-the-floor-10350367/",
+            "credit": "צילום המחשה: cottonbro studio / Pexels",
+            "license": "https://www.pexels.com/license/"
+          },
+          "status": "cms_published_desktop_home_verified_full_public_readback_pending",
+          "failure": "Public article and section requests timed out, as did mobile and cloud browser. Desktop home card returned title, description and expected licensed image on first verification. Recheck same item next regular cycle without duplicate.",
+          "lease_release": {
+            "commit_sha": "9becc979a213768c654339bdabe28523681c063b",
+            "content_sha": "aab7c39cbc5f4edcf7f6c095bf5c7881b8009b95"
+          }
+        }
+      }
+    }
+  },
+  "school_finals": {
+    "sources": [
+      "https://schoolsport.co.il/category/כתבה-ראשית/",
+      "https://www.one.co.il/broadcasts",
+      "https://schoolsport.co.il/myplay-live/"
+    ],
+    "status": "6 Jan and venue confirmed, public time, entry and broadcast not verified; existing 817915 and 817916 inspected without edits."
+  },
+  "cup_round16_one_time": "Completed in prior cycle and still confirmed publicly. No edits."
+}
