@@ -21,6 +21,7 @@ except ImportError:
  fcntl=_FileLock()
 from datetime import datetime
 from pathlib import Path
+from super_schedule import expected_collection_day
 import build_super_deals
 import refresh_super_prices
 CITIES=('ASHDOD','YAVNE','KGAT','RISHON','HOLON','BATYAM','TLV')
@@ -30,15 +31,22 @@ def day(value,now):
  stamp=datetime.fromisoformat(value)
  if stamp.tzinfo is None:raise ValueError('Recovery evidence requires an explicit timezone')
  return stamp.astimezone(now.tzinfo).date()
-def claim_attempt(c,city,now,old,selected):
+def claim_attempt(c,city,now,old,selected,weekly=False):
  # A started/failed attempt consumes the allowance too. Write before any request,
  # so an exception or process crash cannot silently permit a second source scan.
  daily=read(c.ROOT/'.supermarket-runs'/f'{city}.json')
  if daily.get('status')=='started':
   raise RuntimeError('Daily collection is active; wait for publication before recovery')
+ required=now.date()
+ if weekly:
+  # A separate scheduled repair must be tied to this week's actual collection.
+  required=expected_collection_day(now)
+  if (now.weekday()==1 or daily.get('city')!=city or daily.get('status')!='completed'
+      or not old.get('checked_at') or not required<=day(old['checked_at'],now)<=now.date()):
+   raise RuntimeError('No verified weekly collection eligible for repair')
  if (daily.get('status') not in ('completed','failed') or
-     not daily.get('started_at') or day(daily['started_at'],now)!=now.date() or
-     not daily.get('finished_at') or day(daily['finished_at'],now)!=now.date()):
+     not daily.get('started_at') or day(daily['started_at'],now)!=required or
+     not daily.get('finished_at') or day(daily['finished_at'],now)!=required):
   raise RuntimeError('Recovery requires evidence that today\'s daily collection has finished')
  if (old.get('collection_mode')=='stale_source_recovery' and old.get('checked_at') and
      day(old['checked_at'],now)>=now.date()):
@@ -50,7 +58,7 @@ def claim_attempt(c,city,now,old,selected):
  # The caller holds the per-city lock while checking and replacing this journal.
  temporary=path.with_suffix('.tmp');c.write(temporary,attempt);temporary.replace(path)
  return path,attempt
-def recover(city,raw_dir):
+def recover(city,raw_dir,weekly=False):
  c=refresh_super_prices if city=='ASHDOD' else importlib.import_module('refresh_'+city.lower()+'_super_prices').collector()
  now=datetime.now(c.TZ)
  if now.weekday()==5:raise RuntimeError('No Saturday collection')
@@ -59,33 +67,38 @@ def recover(city,raw_dir):
  with WORKSPACE_LOCK.open('a') as budget:
   try:fcntl.flock(budget,fcntl.LOCK_EX|fcntl.LOCK_NB)
   except BlockingIOError:raise RuntimeError('Another workspace recovery is active; run cities sequentially')
-  if city!='TLV':return recover_city(c,city,raw_dir,now)
+  if city!='TLV':return recover_city(c,city,raw_dir,now,weekly)
   # TLV publishes only freshly priced branches; hidden ones (e.g. Carrefour/Victory)
   # live in branch-state.json. Restore the full reviewed registry so recovery can
   # reach them, then republish only branches with current verified offers.
   tlv=importlib.import_module('refresh_tlv_super_prices')
   tlv.restore_all_branches(c.D)
-  try:result=recover_city(c,city,raw_dir,now)
+  try:
+   result=recover_city(c,city,raw_dir,now,weekly)
+   if isinstance(result,dict) and (c.D/'catalog.json').exists():
+    result['withheld_stale_branches']=tlv.prune_after_repair(c.D,now.date())
+    result['registered_branch_count']=len(tlv.reviewed())
   finally:published=tlv.publish_view(c.D)
   if isinstance(result,dict):
    result['published_branch_count']=published;c.write(c.D/'refresh-status.json',result)
   return result
-def recover_city(c,city,raw_dir,now):
+def recover_city(c,city,raw_dir,now,weekly=False):
  # File locks cover concurrent processes in this checkout; the published report
  # and journal cover later invocations from a fresh main checkout.
  locks=c.ROOT/'.supermarket-runs';locks.mkdir(exist_ok=True)
  with (locks/f'{city}.recovery.lock').open('a') as lock:
   try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
   except BlockingIOError:raise RuntimeError('Another workspace recovery is active for this city')
-  return recover_locked(c,city,raw_dir,now)
-def recover_locked(c,city,raw_dir,now):
+  return recover_locked(c,city,raw_dir,now,weekly)
+def recover_locked(c,city,raw_dir,now,weekly=False):
  old=json.loads((c.D/'refresh-status.json').read_text())
  selected={b['branch_id'] for b in old['branches'] if b['status']!='updated'}
  cat=json.loads((c.D/'catalog.json').read_text())
- selected.update(b['id'] for b in cat['branches'] if not b.get('file_date') or b['file_date']<now.date().isoformat())
+ cutoff=expected_collection_day(now) if weekly else now.date()
+ selected.update(b['id'] for b in cat['branches'] if not b.get('file_date') or b['file_date']<cutoff.isoformat())
  del cat
  if not selected:return print(city,'No stale sources to recover')
- journal,attempt=claim_attempt(c,city,now,old,selected)
+ journal,attempt=claim_attempt(c,city,now,old,selected,weekly)
  previous={b['branch_id']:b for b in old['branches']}
  original_refresh=c.refresh_branch;original_retry=c.recover_branches;original_build=build_super_deals.build
  def refresh(branch,folder,stamp):
@@ -115,4 +128,4 @@ def recover_locked(c,city,raw_dir,now):
  c.write(journal,attempt)
  return result
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--city',choices=CITIES,required=True);p.add_argument('--raw-dir',type=Path,required=True);a=p.parse_args();recover(a.city,a.raw_dir)
+ p=argparse.ArgumentParser();p.add_argument('--city',choices=CITIES,required=True);p.add_argument('--raw-dir',type=Path,required=True);p.add_argument('--weekly-repair',action='store_true');a=p.parse_args();recover(a.city,a.raw_dir,a.weekly_repair)
