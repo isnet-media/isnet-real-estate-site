@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "run_id": "308a348c-a7d8-8328-bc6a-9982d39848b8",
+  "scheduled_for": "2026-12-31T19:35:00Z",
+  "started_at": "2026-12-31T19:35:54.737324Z",
+  "observed_at": "2026-12-31T19:38:30Z",
+  "controller_task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "deskAgentId": 13,
+  "policy": {
+    "revision": 40,
+    "receipt_written": true,
+    "central_read": true
+  },
+  "scope": {
+    "cities": [
+      "tel-aviv",
+      "herzliya"
+    ],
+    "sections": [
+      "news",
+      "sports",
+      "traffic",
+      "facebook"
+    ],
+    "network_release_check": "shared Pages"
+  },
+  "status": "legacy_attribution_gap_routed_existing_pages_failure_recurred",
+  "new_article_verified_count": 0,
+  "published_by_controller": 0,
+  "costUSD": null,
+  "report_run_available": false,
+  "sites": {
+    "version": 1005,
+    "source_commit": "1b47cdfa02bd0f1f670a9f610d0c3f77237f5f35",
+    "deployment_id": "appgdep_6b33ece6d8108191836aeac7bdb7110f",
+    "status": "succeeded",
+    "type": "publish"
+  },
+  "backups": [
+    {
+      "kind": "db",
+      "ok": true,
+      "created_at": "2026-12-31 02:40:47.805822+00"
+    },
+    {
+      "kind": "media",
+      "ok": true,
+      "created_at": "2026-12-31 12:45:00.665956+00"
+    }
+  ],
+  "staging": {
+    "health": {
+      "last_backup_at": "2026-12-31T01:15:00.118432+00:00",
+      "hours_since_backup": 18.377281505833334,
+      "failed_backups_7d": 0,
+      "handoff_stuck_over_2h": 0,
+      "handoff_failed": 3
+    },
+    "backups": [
+      {
+        "kind": "db",
+        "ok": true,
+        "created_at": "2026-12-31T02:41:13.095475+00:00"
+      },
+      {
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-31T12:30:02.006391+00:00"
+      }
+    ],
+    "reconcile": {
+      "start_time": "2026-12-31T19:30:00.051003+00:00",
+      "status": "succeeded"
+    }
+  },
+  "facebook": {
+    "local_window": "21:00",
+    "job": [
+      {
+        "jobid": 1,
+        "active": true
+      }
+    ],
+    "runs": [
+      {
+        "start_time": "2026-12-31T19:00:00.231576+00:00",
+        "end_time": "2026-12-31T19:00:00.36989+00:00",
+        "status": "succeeded"
+      }
+    ],
+    "responses": [
+      {
+        "created": "2026-12-31T19:00:00.37436+00:00",
+        "status_code": 200,
+        "timed_out": false,
+        "city": "tel_aviv",
+        "status": "outside_slots",
+        "post_id": null
+      },
+      {
+        "created": "2026-12-31T19:00:00.37436+00:00",
+        "status_code": 200,
+        "timed_out": false,
+        "city": "herzliya",
+        "status": "disabled",
+        "post_id": null
+      }
+    ]
+  },
+  "writer_reports": {
+    "tel_aviv": {
+      "run_id": "9282d8b6-b438-8320-9e30-fbba74eb08e2",
+      "completed_at": "2026-12-31T19:04:56.022116Z",
+      "new_articles": 0,
+      "new_flashes": 0,
+      "new_protest_verified": false
+    },
+    "herzliya": {
+      "run_id": "16750314-fe80-832c-b0b8-497dbf44d488",
+      "completed_at": "2026-12-31T19:36:28.294402Z",
+      "new_articles": 0,
+      "complete_press_coverage_verified": false
+    },
+    "sports": {
+      "article_id": 517,
+      "prior_owner_report": 636,
+      "independent_home_card": true,
+      "desk_delivery": "live",
+      "later_body_update_seen_by_owner": true,
+      "independent_web_result_does_not_show_latest_paragraph": true
+    }
+  },
+  "readbacks": {
+    "protest": {
+      "article_id": 470,
+      "public_article": true,
+      "latest_body_update_local": "15:06",
+      "fresh_event_or_closures_verified": false,
+      "home_traffic_no_current_verified_notices": true,
+      "mobile_rechecked": false
+    },
+    "attribution": {
+      "legacy_url": "https://tlvnet.com/news/shlomo-arena-youth-basketball-training-hall-20261204",
+      "found_in": [
+        "deck",
+        "body",
+        "youth basketball card"
+      ],
+      "internal_routing": {
+        "id": 8263706396,
+        "url": "https://github.com/isnet-media/isnet-desk/issues/404#issuecomment-8263706396"
+      },
+      "ack": null,
+      "editorial_correction_verified": false
+    }
+  },
+  "whatsapp_526": {
+    "acceptance": "pending_qualifying_post_release_item_and_receipt",
+    "new_eligible_item_observed": null,
+    "ingestion_to_writer_seconds": null,
+    "writer_to_publication_seconds": null
+  },
+  "shared_pages": {
+    "status": "existing_holon_gate_failure_repeated",
+    "case": "ops/incident-response/inbox/50617177355-1.json",
+    "root_signature": "publish-priceboard:build-compact-event-listings:unresolved-candidates:holon",
+    "additional_failures": [
+      {
+        "id": 53019138870,
+        "job_id": 164167706563,
+        "commit": "d35446054fd95c76c650824af12ceedf2f7e70aa",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/53019138870",
+        "failed_at": "2026-12-31T18:43:47Z",
+        "upload": "skipped",
+        "deploy": "skipped",
+        "assertion": "holon has unresolved candidates before release",
+        "line": 159,
+        "assertion_actual": 1,
+        "assertion_expected": 0
+      },
+      {
+        "id": 53019357922,
+        "job_id": 164168442727,
+        "commit": "ecc0494865ef86817316241ad85265b54dae435a",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/53019357922",
+        "failed_at": "2026-12-31T18:45:30Z",
+        "upload": "skipped",
+        "deploy": "skipped",
+        "assertion": "holon has unresolved candidates before release",
+        "line": 159,
+        "assertion_actual": 1,
+        "assertion_expected": 0
+      },
+      {
+        "id": 53020026609,
+        "job_id": 164170672512,
+        "commit": "0e7ed97f90a93773006cf0d5da7a8244b665683c",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/53020026609",
+        "failed_at": "2026-12-31T18:50:16Z",
+        "upload": "skipped",
+        "deploy": "skipped",
+        "assertion": "holon has unresolved candidates before release",
+        "line": 159,
+        "assertion_actual": 1,
+        "assertion_expected": 0
+      }
+    ],
+    "latest_verified_marker": {
+      "url": "https://isnet.co.il/deployment-version.json",
+      "run_id": "52955474420",
+      "attempt": "1",
+      "source_commit": "da2c78023c63f8bb6ced5e9d82557a3da6cd1f9e",
+      "browser_verified": true,
+      "matches_latest_verified_successful_deploy": true
+    },
+    "marker_refetch_web_unavailable": true,
+    "candidate_pairs_verified": false
+  }
+}
