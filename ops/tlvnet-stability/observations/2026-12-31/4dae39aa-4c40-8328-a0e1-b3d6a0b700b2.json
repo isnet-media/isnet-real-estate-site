@@ -1,0 +1,259 @@
+{
+  "run_id": "4dae39aa-4c40-8328-a0e1-b3d6a0b700b2",
+  "controller_task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "deskAgentId": 13,
+  "scheduled_for": "2026-12-31T13:35:00Z",
+  "started_at": "2026-12-31T13:35:56.309211Z",
+  "observed_at": "2026-12-31T13:39:57Z",
+  "timezone": "Asia/Jerusalem",
+  "source_policy": {
+    "revision": 40,
+    "receipt": [
+      {
+        "revision": 40,
+        "last_read_at": "2026-12-31 13:38:25.889256+00"
+      }
+    ],
+    "central_desk_site_verified": true
+  },
+  "sites_deployment": {
+    "version": 1005,
+    "sha": "1b47cdfa02bd0f1f670a9f610d0c3f77237f5f35",
+    "dep": "appgdep_6b33ece6d8108191836aeac7bdb7110f",
+    "status": "succeeded"
+  },
+  "production_backups": [
+    {
+      "kind": "db",
+      "ok": true,
+      "created_at": "2026-12-31 02:40:47.805822+00"
+    },
+    {
+      "kind": "media",
+      "ok": true,
+      "created_at": "2026-12-31 12:45:00.665956+00"
+    }
+  ],
+  "staging": {
+    "health": {
+      "last_backup_at": "2026-12-31T01:15:00.118432+00:00",
+      "hours_since_backup": 12.3888531175,
+      "failed_backups_7d": 0,
+      "handoff_stuck_over_2h": 0,
+      "handoff_failed": 3
+    },
+    "backups": [
+      {
+        "kind": "db",
+        "ok": true,
+        "created_at": "2026-12-31T02:41:13.095475+00:00"
+      },
+      {
+        "kind": "media",
+        "ok": true,
+        "created_at": "2026-12-31T12:30:02.006391+00:00"
+      }
+    ],
+    "reconcile": {
+      "start_time": "2026-12-31T13:30:00.092343+00:00",
+      "status": "succeeded"
+    },
+    "queue": {
+      "queued": 0,
+      "oldest_update_at": null
+    }
+  },
+  "facebook_server": {
+    "window_local": "2026-12-31 15:00",
+    "job": [
+      {
+        "jobid": 1,
+        "active": true
+      }
+    ],
+    "runs": [
+      {
+        "start_time": "2026-12-31T13:00:00.240541+00:00",
+        "end_time": "2026-12-31T13:00:00.335076+00:00",
+        "status": "succeeded"
+      }
+    ],
+    "responses": [
+      {
+        "created": "2026-12-31T13:00:00.341592+00:00",
+        "status_code": 200,
+        "timed_out": false,
+        "city": "tel_aviv",
+        "status": "no_story",
+        "post_id": null,
+        "scheduled_at": null
+      },
+      {
+        "created": "2026-12-31T13:00:00.341592+00:00",
+        "status_code": 200,
+        "timed_out": false,
+        "city": "herzliya",
+        "status": "disabled",
+        "post_id": null,
+        "scheduled_at": null
+      }
+    ],
+    "publication_receipt_expected": false
+  },
+  "tlv_news": {
+    "run_id": "ef00d83e-fb18-8320-b6de-34d6507dcf73",
+    "articles": [
+      {
+        "id": 470,
+        "url": "https://tlvnet.com/s/470",
+        "readback": "live article, 15:06 update concerns Saturday 2 January; 31 December service note remains in body",
+        "section_card_reported_by_writer": true,
+        "home_evening_service_found": false
+      },
+      {
+        "id": 510,
+        "url": "https://tlvnet.com/s/510",
+        "readback": "updated headline, deck and body, visible in home news cards for Saturday 2 January",
+        "section_card_reported_by_writer": true,
+        "operator_timetable_verified": false
+      }
+    ],
+    "checked_scopes": [
+      "article",
+      "homepage recent updates",
+      "homepage news cards",
+      "homepage traffic",
+      "headline and deck attribution"
+    ],
+    "mobile_verified": null,
+    "mobile_limit": "Browser connected for desktop readback exposes no mobile device or emulation",
+    "official_police_closures_for_today_verified": false,
+    "owner_ack_verified": false,
+    "existing_case": "https://github.com/isnet-media/isnet-desk/issues/404#issuecomment-8243834813"
+  },
+  "herzliya_news": {
+    "run_id": "295adfd2-257c-832c-9003-5a2023cea16d",
+    "public_readback_reported_by_writer": [
+      551,
+      535
+    ],
+    "new_articles_reported": 0,
+    "full_press_queue_verification": "unavailable due to missing fields"
+  },
+  "shared_pages": {
+    "case": "ops/incident-response/inbox/50617177355-1.json",
+    "newly_verified_failures": [
+      {
+        "id": 52970672489,
+        "job_id": 164005586573,
+        "commit": "7d043b53022a515de945f32ac2a7267afa32516e",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/52970672489",
+        "failed_at": "2026-12-31T13:11:55Z",
+        "upload": "skipped",
+        "deploy": "skipped",
+        "assertion_actual": 1,
+        "assertion_expected": 0,
+        "holon_gate": true,
+        "excerpt": [
+          "2026-12-31T13:11:52.1870613Z   throw new AssertionError(obj);",
+          "2026-12-31T13:11:52.1871749Z AssertionError [ERR_ASSERTION]: holon has unresolved candidates before release",
+          "2026-12-31T13:11:52.1872831Z     at Object.<anonymous> (/home/runner/work/isnet-real-estate-site/isnet-real-estate-site/scripts/test-event-integrity.cjs:159:99)",
+          "2026-12-31T13:11:52.1876189Z   actual: 1,",
+          "2026-12-31T13:11:52.1876578Z   expected: 0,"
+        ]
+      },
+      {
+        "id": 52970864568,
+        "job_id": 164006224837,
+        "commit": "0e49e81fe9859d6fa7c8b15da0b52243e74f1fb3",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/52970864568",
+        "failed_at": "2026-12-31T13:13:19Z",
+        "upload": "skipped",
+        "deploy": "skipped",
+        "assertion_actual": 1,
+        "assertion_expected": 0,
+        "holon_gate": true,
+        "excerpt": [
+          "2026-12-31T13:13:16.3441137Z   throw new AssertionError(obj);",
+          "2026-12-31T13:13:16.3442268Z AssertionError [ERR_ASSERTION]: holon has unresolved candidates before release",
+          "2026-12-31T13:13:16.3443501Z     at Object.<anonymous> (/home/runner/work/isnet-real-estate-site/isnet-real-estate-site/scripts/test-event-integrity.cjs:159:99)",
+          "2026-12-31T13:13:16.3448304Z   actual: 1,",
+          "2026-12-31T13:13:16.3448527Z   expected: 0,"
+        ]
+      },
+      {
+        "id": 52971650226,
+        "job_id": 164008854164,
+        "commit": "8acad63d104090d8240f6537a0f242368fc5588b",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/52971650226",
+        "failed_at": "2026-12-31T13:18:48Z",
+        "upload": "skipped",
+        "deploy": "skipped",
+        "assertion_actual": 1,
+        "assertion_expected": 0,
+        "holon_gate": true,
+        "excerpt": [
+          "2026-12-31T13:18:45.9716240Z   throw new AssertionError(obj);",
+          "2026-12-31T13:18:45.9717711Z AssertionError [ERR_ASSERTION]: holon has unresolved candidates before release",
+          "2026-12-31T13:18:45.9719197Z     at Object.<anonymous> (/home/runner/work/isnet-real-estate-site/isnet-real-estate-site/scripts/test-event-integrity.cjs:159:99)",
+          "2026-12-31T13:18:45.9724158Z   actual: 1,",
+          "2026-12-31T13:18:45.9724364Z   expected: 0,"
+        ]
+      },
+      {
+        "id": 52973049488,
+        "job_id": 164013469942,
+        "commit": "d061408667b861ca3e3f7dac50a9d42bcb086bdc",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/52973049488",
+        "failed_at": "2026-12-31T13:28:38Z",
+        "upload": "skipped",
+        "deploy": "skipped",
+        "assertion_actual": 1,
+        "assertion_expected": 0,
+        "holon_gate": true,
+        "excerpt": [
+          "2026-12-31T13:28:35.9626434Z   throw new AssertionError(obj);",
+          "2026-12-31T13:28:35.9627479Z AssertionError [ERR_ASSERTION]: holon has unresolved candidates before release",
+          "2026-12-31T13:28:35.9628558Z     at Object.<anonymous> (/home/runner/work/isnet-real-estate-site/isnet-real-estate-site/scripts/test-event-integrity.cjs:159:99)",
+          "2026-12-31T13:28:35.9632667Z   actual: 1,",
+          "2026-12-31T13:28:35.9632877Z   expected: 0,"
+        ]
+      },
+      {
+        "id": 52973781749,
+        "job_id": 164015887125,
+        "commit": "0069ccd5134d45b3070dd03717ab15e57db0cb3d",
+        "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/52973781749",
+        "failed_at": "2026-12-31T13:33:48Z",
+        "upload": "skipped",
+        "deploy": "skipped",
+        "assertion_actual": 1,
+        "assertion_expected": 0,
+        "holon_gate": true,
+        "excerpt": [
+          "2026-12-31T13:33:44.9668131Z   throw new AssertionError(obj);",
+          "2026-12-31T13:33:44.9671521Z AssertionError [ERR_ASSERTION]: holon has unresolved candidates before release",
+          "2026-12-31T13:33:44.9672594Z     at Object.<anonymous> (/home/runner/work/isnet-real-estate-site/isnet-real-estate-site/scripts/test-event-integrity.cjs:159:99)",
+          "2026-12-31T13:33:44.9676484Z   actual: 1,",
+          "2026-12-31T13:33:44.9676639Z   expected: 0,"
+        ]
+      }
+    ],
+    "skip_run_id": 52969692754,
+    "latest_previously_verified_public_marker": {
+      "url": "https://isnet.co.il/deployment-version.json",
+      "run_id": "52955474420",
+      "attempt": "1",
+      "source_commit": "da2c78023c63f8bb6ced5e9d82557a3da6cd1f9e",
+      "browser_verified": true,
+      "matches_latest_verified_successful_deploy": true
+    },
+    "candidate_pairs_verified": false,
+    "recovery_verified": false
+  },
+  "published_by_controller": 0,
+  "controller_duplicate_publications": 0,
+  "costUSD": null,
+  "report_run_available": false,
+  "notification": "no_new_alert_or_verified_recovery"
+}
