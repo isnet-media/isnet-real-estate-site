@@ -17,8 +17,8 @@
   "monitor_owner": "Automation_9776808c73848191a9d748dd09315960",
   "schedule_changed": false,
   "new_automation_created": false,
-  "last_observation_at": "2026-12-31T05:38:34Z",
-  "last_daily_summary_at": "2026-12-30T06:40:45.000Z",
+  "last_observation_at": "2026-12-31T06:41:17Z",
+  "last_daily_summary_at": "2026-12-31T06:41:17Z",
   "observations": [
     {
       "run_id": "f6be1946-913c-832a-a533-234a17e83844",
@@ -1089,6 +1089,12 @@
       "observed_at": "2026-12-31T05:38:34Z",
       "evidence": "ops/tlvnet-stability/observations/2026-12-31/72fd94f6-5410-832c-a0ff-92e2786f39ab.json",
       "path": "ops/tlvnet-stability/observations/2026-12-31/72fd94f6-5410-832c-a0ff-92e2786f39ab.json"
+    },
+    {
+      "run_id": "7af9c75d-3948-832c-80f1-f84a0d41e29d",
+      "observed_at": "2026-12-31T06:41:17Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-31/7af9c75d-3948-832c-80f1-f84a0d41e29d.json",
+      "path": "ops/tlvnet-stability/observations/2026-12-31/7af9c75d-3948-832c-80f1-f84a0d41e29d.json"
     }
   ],
   "remaining": [
@@ -1212,43 +1218,54 @@
       }
     ]
   },
-  "updated_at": "2026-12-21T06:42:51Z",
+  "updated_at": "2026-12-31T06:41:17Z",
   "latest_daily_summary": {
-    "run_id": "84b14c3c-7b24-8320-aff0-367731333cf9",
-    "observed_at": "2026-12-30T06:40:45.000Z",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-30/84b14c3c-7b24-8320-aff0-367731333cf9.json",
-    "local_date": "2026-12-30",
-    "period_start": "2026-12-29T06:35:00Z",
-    "period_end": "2026-12-30T06:35:00Z",
+    "run_id": "7af9c75d-3948-832c-80f1-f84a0d41e29d",
+    "observed_at": "2026-12-31T06:41:17Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-31/7af9c75d-3948-832c-80f1-f84a0d41e29d.json",
+    "status": "daily_summary_facebook_receipt_resumed_result_attribution_recurrence",
+    "articles_verified": [
+      491,
+      "https://tlvnet.com/super/news/shopping-habits-cost-of-living-year-end-2026/",
+      "https://isnet.co.il/supermarket-news/shopping-habits-cost-of-living-year-end-2026/"
+    ],
+    "published_by_controller": 0,
+    "costUSD": null,
+    "local_date": "2026-12-31",
+    "period_start": "2026-12-30T06:35:00Z",
+    "period_end": "2026-12-31T06:35:00Z",
     "previous_controller_observation_records": 24,
     "scope_sampled": true,
     "actions_requiring_publisher_decision": 0,
-    "status": "daily_summary_queued_facebook_and_recurrent_news_result_attribution",
     "facebook": {
       "cron_active": true,
-      "window_local": "2026-12-30T08:00:00+02:00",
+      "window_local": "2026-12-31T08:00:00+02:00",
       "cron_status": "succeeded",
       "http_status": 200,
       "tel_aviv": {
-        "status": "queued",
-        "post_id": "1520426491146188_122125871007545268",
-        "confirmed_publish_time": null,
-        "policy_expected_time": "2026-12-30T09:30:00+02:00",
-        "live_verified": false,
-        "review_after_expected_time": true
+        "status": "no_story",
+        "post_id": null
       },
       "herzliya": {
-        "server_status": "disabled",
+        "status": "disabled",
         "expected": true
       },
-      "muse_today_evidence_available": false,
-      "muse_one_off_previously_verified_and_reported": true
+      "yesterday_live_posts": 3,
+      "yesterday_no_story_windows": 2,
+      "muse_today_evidence_available": false
     },
-    "dispatch": "recurrence_same_terminal_text_despite_separate_policy_reads",
-    "supermarket_recall_editions": 7,
+    "dispatch": "confirmed_result_attribution_mismatch_cause_unverified",
+    "supermarket": {
+      "shared_body": "https://isnet.co.il/supermarket-news/shopping-habits-cost-of-living-year-end-2026/",
+      "tlv_body": "https://tlvnet.com/super/news/shopping-habits-cost-of-living-year-end-2026/",
+      "both_bodies_visibly_read": true,
+      "owner_reported_editions": 7,
+      "independent_verification_all_editions": false,
+      "latest_verified_previous_pages_deploy": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/52691385797",
+      "market_price_collection_independently_verified": false
+    },
     "production_backups_current": true,
-    "staging_backups_current": true,
-    "joint_restore_verified": false
+    "production_joint_restore_verified": false
   },
   "latest_source_access_recovery": {
     "status": "mitigated_current_access_verified",
@@ -2068,50 +2085,45 @@
     "observed_at": "2026-11-29T09:15:53.000Z"
   },
   "latest_result_attribution_observation": {
-    "item_key": "tlv-news-supermarket-duplicate-terminal-result-20261230-1600",
-    "observed_at": "2026-12-30T14:41:06Z",
+    "item_key": "tlv-news-supermarket-duplicate-terminal-result-20261231-0800",
+    "root_signature": "controller-active-scope-inherited-writer-approval",
+    "observed_at": "2026-12-31T06:41:17Z",
     "status": "confirmed_result_attribution_mismatch_cause_unverified",
     "owner": "Existing scheduler runtime / task result attribution owner",
     "tlv_news": {
       "task_id": "Automation_b3345c399b988191a1ba9848e3e3668b",
-      "conversation_id": "6b2a73b4-8584-83eb-9370-e0308b25d20b",
-      "run_id": "22833b42-6d2c-8328-8d52-03e2f733c4d2",
-      "scheduled_for": "2026-12-30T14:00:00Z",
-      "started_at": "2026-12-30T13:58:59.203708Z",
-      "completed_at": "2026-12-30T14:04:25.570948Z",
-      "result_run_id": "22833b42-6d2c-8328-8d52-03e2f733c4d2",
+      "run_id": "be23a18c-fa58-8324-b115-6ce5b7c8a476",
+      "scheduled_for": "2026-12-31T06:00:00Z",
+      "started_at": "2026-12-31T05:58:31.708201Z",
+      "completed_at": "2026-12-31T06:07:45.054249Z",
+      "result_run_id": "be23a18c-fa58-8324-b115-6ce5b7c8a476",
       "result_chat_ref": {
         "type": "chatgpt",
-        "id": "6b2a73b4-8584-83eb-9370-e0308b25d20b"
+        "id": "6b357113-f7ec-83eb-bd60-0f0f62ea327f"
       },
-      "content_truncated": false,
-      "private_policy_revision": 44,
-      "private_policy_last_read_at": "2026-12-30 12:59:52.870576+00"
+      "content_truncated": false
     },
     "supermarket": {
       "task_id": "Automation_fa808d30470c8191b3eb981f197bbb1d",
-      "conversation_id": "6af95108-dafc-83ed-8de9-995aa29ba432",
-      "run_id": "400e0105-83a8-8325-96f4-0b0e045729c4",
-      "scheduled_for": "2026-12-30T14:00:00Z",
-      "started_at": "2026-12-30T13:59:13.045029Z",
-      "completed_at": "2026-12-30T14:04:25.750644Z",
-      "result_run_id": "400e0105-83a8-8325-96f4-0b0e045729c4",
+      "run_id": "d33fa42f-917c-8321-88cd-5952efc7a3bb",
+      "scheduled_for": "2026-12-31T06:00:00Z",
+      "started_at": "2026-12-31T05:59:04.804334Z",
+      "completed_at": "2026-12-31T06:07:44.975010Z",
+      "result_run_id": "d33fa42f-917c-8321-88cd-5952efc7a3bb",
       "result_chat_ref": {
         "type": "chatgpt",
         "id": "6af95108-dafc-83ed-8de9-995aa29ba432"
       },
-      "content_truncated": false,
-      "private_policy_revision": 18,
-      "private_policy_last_read_at": "2026-12-30 13:59:38.599326+00"
+      "content_truncated": false
     },
-    "exact_terminal_result_text_equal": true,
-    "distinct_target_chats": true,
-    "native_news_scan_for_slot_verified": false,
-    "private_policy_receipt_verified_for_affected_news_run": false,
-    "owner_receipt": null,
-    "case": "controller-active-scope-inherited-writer-approval",
-    "owner_request": "Compare the two exact intended queue payloads and terminal attachments, existing guards and policy reads. Verify independent domain reads and distinct news and supermarket results during the next regular shared window.",
-    "evidence": "ops/tlvnet-stability/observations/2026-12-30/d6fb9308-6284-8330-98bf-620b216ba44c.json"
+    "terminal_text_identical": true,
+    "terminal_text_length": 1589,
+    "reported_desk_agent_id": 25,
+    "reported_private_policy_revision": 18,
+    "production_execution_independently_reconciled": false,
+    "owner_ack_verified": false,
+    "previous_observation_evidence": "ops/tlvnet-stability/observations/2026-12-30/d6fb9308-6284-8330-98bf-620b216ba44c.json",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-31/7af9c75d-3948-832c-80f1-f84a0d41e29d.json"
   },
   "latest_community_checkpoint": {
     "owner": {
@@ -5688,11 +5700,15 @@
     "root_signature": "tlvnet-facebook-hourly-v1:cron-success:no-http-response-outside-slots",
     "first_window": "2026-12-30T22:00:00+02:00",
     "last_window": "2026-12-31T07:00:00+02:00",
-    "status": "unverified",
+    "status": "receipt_resumed_in_scheduled_slot",
     "count": 10,
     "evidence": "ops/tlvnet-stability/observations/2026-12-30/8cb53cef-7fc4-832c-b923-f845b54775c3.json",
     "case_path": "ops/incident-response/inbox/20261220-social-two-city-pilot-owner-handoff.json",
-    "latest_evidence": "ops/tlvnet-stability/observations/2026-12-31/72fd94f6-5410-832c-a0ff-92e2786f39ab.json"
+    "latest_evidence": "ops/tlvnet-stability/observations/2026-12-31/72fd94f6-5410-832c-a0ff-92e2786f39ab.json",
+    "recovered_at": "2026-12-31T06:41:17Z",
+    "recovery_window": "2026-12-31T08:00:00+02:00",
+    "recovery_evidence": "ops/tlvnet-stability/observations/2026-12-31/7af9c75d-3948-832c-80f1-f84a0d41e29d.json",
+    "outside_slot_recovery_verified": false
   },
   "latest_controller_observation_20261230_2335": {
     "run_id": "6bc69279-382c-832c-a070-60e73da1d13c",
@@ -5842,5 +5858,26 @@
     ],
     "published_by_controller": 0,
     "costUSD": null
+  },
+  "latest_controller_observation_20261231_0835": {
+    "run_id": "7af9c75d-3948-832c-80f1-f84a0d41e29d",
+    "observed_at": "2026-12-31T06:41:17Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-31/7af9c75d-3948-832c-80f1-f84a0d41e29d.json",
+    "status": "daily_summary_facebook_receipt_resumed_result_attribution_recurrence",
+    "articles_verified": [
+      491,
+      "https://tlvnet.com/super/news/shopping-habits-cost-of-living-year-end-2026/",
+      "https://isnet.co.il/supermarket-news/shopping-habits-cost-of-living-year-end-2026/"
+    ],
+    "published_by_controller": 0,
+    "costUSD": null
+  },
+  "tlv_facebook_server_window_20261231_0800": {
+    "observed_at": "2026-12-31T06:41:17Z",
+    "evidence": "ops/tlvnet-stability/observations/2026-12-31/7af9c75d-3948-832c-80f1-f84a0d41e29d.json",
+    "tel_aviv": "no_story",
+    "herzliya": "disabled",
+    "http_status": 200,
+    "post_id": null
   }
 }
