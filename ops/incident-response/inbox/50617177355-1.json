@@ -796,6 +796,44 @@
       "status": "current_public_news_delivery_verified_seven_editions",
       "same_event_gate_success": true,
       "price_collection_independently_verified": false
+    },
+    "pages_holon_event_integrity_20261231": {
+      "run_id": "bd554c65-3a48-8328-9160-5542c695601f",
+      "observed_at": "2026-12-31T11:39:42Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-31/bd554c65-3a48-8328-9160-5542c695601f.json",
+      "root_signature": "publish-priceboard:build-compact-event-listings:unresolved-candidates:holon",
+      "status": "shared_deployments_blocked",
+      "first_seen_at": "2026-12-31T11:30:02Z",
+      "last_seen_at": "2026-12-31T11:36:53Z",
+      "count": 2,
+      "runs": [
+        {
+          "id": 52957481823,
+          "job_id": 163961912392,
+          "commit": "dfdeefc089c92e3970308f9842664762629b671e",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/52957481823",
+          "failed_at": "2026-12-31T11:36:55Z",
+          "upload": "skipped",
+          "deploy": "skipped"
+        },
+        {
+          "id": 52956543179,
+          "job_id": 163958852944,
+          "commit": "93f9dd38ec5ffcbf610640c8df4390d43cd698d6",
+          "url": "https://github.com/isnet-media/isnet-real-estate-site/actions/runs/52956543179",
+          "failed_at": "2026-12-31T11:30:04Z",
+          "upload": "skipped",
+          "deploy": "skipped"
+        }
+      ],
+      "assertion": "holon has unresolved candidates before release",
+      "file": "scripts/test-event-integrity.cjs:159",
+      "owner": "Existing Holon events owner and shared Pages release owner",
+      "acceptance": "Identify the exact candidate pairs at each affected source commit and release day, resolve only confirmed duplicates and preserve distinct occurrences and historic IDs. Verify the normal next release marker and all six shared editions' recall listings and article links without weakening the integrity gate.",
+      "latest_successful_deploy_run": 52955474420,
+      "public_marker_verified": false,
+      "candidate_pairs_verified": false,
+      "public_outage_verified": false
     }
   }
 }
