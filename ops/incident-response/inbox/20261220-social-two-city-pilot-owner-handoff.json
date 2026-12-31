@@ -3279,10 +3279,10 @@
       "20:00",
       "21:00"
     ],
-    "status": "outside_slots_response_verified_after_gap",
+    "status": "overnight_receipt_gap_recurred_after_daytime_recovery",
     "publication_due": false,
     "owner": "Existing ISNET Social Publisher / social infrastructure owner",
-    "next_action": "Confirm whether out-of-slot hours after 21:00 intentionally skip the HTTP call. If expected, record the no-dispatch condition explicitly so receipt monitoring distinguishes it from missing delivery.",
+    "next_action": "Existing publisher owner to confirm whether out-of-slot hours from 22:00 intentionally omit the HTTP request and record that outcome explicitly.",
     "repeat_observation": {
       "window_local": "2026-12-30 23:00",
       "cron_status": "succeeded",
@@ -3307,7 +3307,16 @@
       "herzliya": "disabled",
       "overnight_behavior_verified": false,
       "evidence": "ops/tlvnet-stability/observations/2026-12-31/a5d71e92-9c14-832c-a205-1c3503d6b998.json"
-    }
+    },
+    "overnight_recurrence_20261231": {
+      "observed_at": "2026-12-31T20:40:11Z",
+      "evidence": "ops/tlvnet-stability/observations/2026-12-31/81bab809-7968-8324-b7ca-d2dafac65874.json",
+      "window_local": "2026-12-31T22:00:00+02:00",
+      "cron_status": "succeeded",
+      "http_response_count": 0,
+      "publication_due": false
+    },
+    "nighttime_dispatch_contract_verified": false
   },
   "tlv_facebook_server_20261231_1000_live_readback": {
     "run_id": "bfdd613a-2ae8-832c-98ad-4407efc54050",
