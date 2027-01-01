@@ -37,7 +37,8 @@
 /* Shared event identity and media safety: no fuzzy matching, no guessed times. */
 (function(root){'use strict';
 const norm=s=>String(s||'').replace(/&#(?:0*39|x0*27);|&apos;/gi,"'").replace(/&amp;/gi,'&').normalize('NFKC').toLowerCase().replace(/[\u0591-\u05c7]/g,'').replace(/["'״׳]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
-const BAD=/^data:(?!image\/(?:png|jpeg|webp);base64,)|^blob:|placeholder|no_pic|no-pic|favicon|artistshadow|eventnew\.jpg|microsoft_oauth_logo|spacer\.|blank\./i;
+// 937027352d… is one Makore children's poster that the source repeats on unrelated shows; 546a51217296… is our cached card of it.
+const BAD=/^data:(?!image\/(?:png|jpeg|webp);base64,)|^blob:|placeholder|no_pic|no-pic|favicon|artistshadow|eventnew\.jpg|microsoft_oauth_logo|spacer\.|blank\.|937027352d2036a9a67ae49336a4101b|546a51217296ababa2b55158/i;
 const illustration=u=>/\/illustrations\/|\/defaults\//i.test(String(u||''));
 let mediaRegistry={},factRegistry={};
 function sourceKey(value){try{const u=new URL(value);if(!/^https?:$/.test(u.protocol))return '';u.hash='';for(const k of [...u.searchParams.keys()])if(/^(utm_|fbclid|gclid)/.test(k))u.searchParams.delete(k);if(u.pathname==='/'||/\/(?:events|calendar|tickets-culture)\/?$/.test(u.pathname)&&!u.search)return '';return decodeURIComponent(u.hostname.toLowerCase()+u.pathname.replace(/\/+$/,'')+u.search).toLowerCase()}catch{return ''}}
