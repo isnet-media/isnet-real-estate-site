@@ -114,6 +114,7 @@ const reviewedTitleKeys=new Map(reviewedProductions.flatMap(p=>p.titles.map(t=>[
 const naamanMishkanIds=new Set(['tickchak_as_3f58d78733a59e32e4','mevalim_as_135023']);
 // Primary organizer/venue cross-checks. Each pair is limited to these two IDs and this exact venue and slot.
 const rishonReviewedPairs=[
+ {"key": "slot-board_e005f01292b2f45d15", "day": "2027-01-12", "time": "20:00", "venue": "mishkan_ashdod", "members": [["board_e005f01292b2f45d15", "Huun Huur Tu"], ["local_65617ebf57df69bce1c5a4", "HUUN HUUR TU — סיבוב הופעות גדול בישראל"]]},
  {"key":"reviewed-rishon_friends_3e822adb7b2e17b7ed05","day":"2027-03-12","time":"22:00","venue":"rishon_friends","members":[["rishon_friends_3e822adb7b2e17b7ed05","אורי ברויר- סטנדאפ"],["rishon_tickchak_04f82718ae94f0ab4e15","אורי ברויר באולם מופת ראשון לציון"]]},
  {"key":"reviewed-auto_ri_a8d1626ef9872c959e88","day":"2027-05-08","time":"21:00","venue":"htrl","members":[["auto_ri_a8d1626ef9872c959e88","אודי כגן"],["rishon_tickchak_bb82a4c05296cb659c65","אודי כגן בהיכל התרבות ראשון לציון"]]},
  {"key":"reviewed-holon-4cf4e17edf5526b4","day":"2027-01-02","time":"21:30","venue":"holon-theatre:room2","members":[["holon-4cf4e17edf5526b4","דניאל כהן במופע סטנד אפ"],["holon-f5c21d3fe46951cb","דניאל כהן במופע סטנד אפ – קומדי בר"]]},
