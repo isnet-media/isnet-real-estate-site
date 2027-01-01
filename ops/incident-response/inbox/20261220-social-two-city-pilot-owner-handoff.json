@@ -3449,5 +3449,47 @@
     "exact_scheduled_timestamp_verified": false,
     "live_url": null,
     "status": "response_and_queue_resumed_in_scheduled_slot"
+  },
+  "reader_return_wa_20270102": {
+    "request_id": "reader-return-wa-20270102",
+    "observed_on": "2027-01-02",
+    "status": "read_only_followup_for_existing_distribution_owner",
+    "scope": "Tel Aviv reader retention only. Ashdod is an existing-channel benchmark.",
+    "public_readback": {
+      "tlv": "https://tlvnet.com/updates",
+      "tlv_home_links_to_updates": true,
+      "options_visible": [
+        "Local neighborhood browser preference",
+        "RSS link",
+        "Weekend guide",
+        "Facebook follow"
+      ],
+      "whatsapp_or_newsletter_signup_visible": false,
+      "publisher_displayed": "ISNET Group Ltd.",
+      "ashdod_channel": "https://whatsapp.com/channel/0029VaaOlhP3bbV5GS8RCq0N",
+      "ashdod_followers_display": "3.2K",
+      "ashdod_account_ownership_notifications_latest_send_and_referrals_verified": false
+    },
+    "constraints_from_meta": {
+      "groups": "Groups API supports at most 8 participants. Requires an OBA and is unavailable for WhatsApp Business app phone numbers.",
+      "consent": "Opt-in and honored opt-out. Initiated Platform messages require an approved template used for its designated purpose.",
+      "pricing": "Market/category per delivered message. 1,000 recipients × 3 × 30 days = 90,000 delivered if all arrive. For +972, secondary Jan 2027 USD rate-card reporting indicates $0.0353 marketing and $0.0053 utility. At the reported marketing list rate, 90,000 billable deliveries would be $3,177 Meta list price, before provider fees and taxes. Category, currency, tier and actual account cost remain unverified. Do not assume utility classification.",
+      "sources": [
+        "https://developers.facebook.com/documentation/business-messaging/whatsapp/groups",
+        "https://business.whatsapp.com/policy",
+        "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing",
+        "https://cosend.app/guides/whatsapp-business-api-cost-2026"
+      ]
+    },
+    "owner_read_only_check": [
+      "Identify any existing TLV opt-in and dispatch path and the authorized organizational identity. Report whether an existing approved cohort has evidence of opt-in → receipt → article link → opt-out, or note missing evidence. No new sends or subscriptions.",
+      "Confirm actual message category, recipient market, billing currency, and account rate from existing evidence only, including provider charges if available. Check an existing newsletter only if already operational.",
+      "Separate configured/channel existence from delivered messages, notifications and attributable visits. Desk PR 526 is inbound press only."
+    ],
+    "guardrails": [
+      "No new channel, group, import, send, subscription, campaign activation, configuration, schedule, permission change, external contact or spend."
+    ],
+    "owner_acknowledged": false,
+    "delivery_verified": false
   }
 }
