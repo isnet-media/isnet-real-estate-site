@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "incident_key": "b7-food-saturday-quarter-20270101",
+  "status": "owner_handoff_pending_ack",
+  "repository": "isnet-media/isnet-real-estate-site",
+  "branch": "main",
+  "observed_on_israel": "2027-01-01",
+  "expires_on_israel": "2027-01-13",
+  "controller_task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "owner": {
+    "existing_task_id": "Automation_f54c7428b898819199ebd8595d71aa14",
+    "scope": "מה עושים בעיר — מדריכי הרשת. המארח היחיד של מדריכי המסעדות לפי ההגדרה הפרטית, גרסה 40, והגדרת המשימה השמורה.",
+    "technical_path": ".github/workflows/beer-sheva-guide.yml"
+  },
+  "live": {
+    "url": "https://isnet.co.il/events-preview/beer-sheva/restaurants.html",
+    "controller_readback": "נראים כיתוב המיתוג ASHDOD / FOOD & CULTURE, מיתוג באר שבע וקישורי פיצריות, גלידריות וחומוסיות.",
+    "publisher_browser_readback_on_2027_01_01": "47 מקומות. מסנן שבת מחזיר 0, איפוס מחזיר 47. תווית עם נוף לים שולחת mood=family ומחזירה 0. נראו גם דגים וים ותאריך כללי 19.10.",
+    "release_marker_verified": false
+  },
+  "workflow": {
+    "scheduled_israel": "2027-01-01 06:20",
+    "section": "restaurants",
+    "result": "unverified",
+    "evidence": "ה־YAML מאשר את בחירת הסקשן. בחיפוש נמצאו עדכוני קולנוע ואירועים בלבד בין שלושת ה־commits האחרונים של רובוט המדריך. לא התקבל מזהה ריצה לחלון הרבעוני. היעדר commit יכול לנבוע מריצה ללא הפרש."
+  },
+  "source": {
+    "data_file": "events-preview/beer-sheva/data/restaurants.json",
+    "data_blob": "27abfa5efb714876422b53098aae4e8717ba78b5",
+    "checked_at": "2026-11-30",
+    "generated_file": "events-preview/beer-sheva/restaurants.js",
+    "generated_blob": "8da6cf3ae0e133ca81df8d3e3c78e215b758f759",
+    "generated_places": 58,
+    "default_view": 47,
+    "saturday_verified": 0,
+    "family_tags_in_subsections": 6,
+    "builder": "scripts/beer_sheva_city_view.py"
+  },
+  "venue_evidence": [
+    {
+      "id": "bs-food-b5d2390a63b81419",
+      "name": "קמפאי",
+      "url": "https://kampai.co.il/",
+      "observed_on": "2027-01-01",
+      "lines": "78–88",
+      "saturday": "פתיחה ב־12:00. באתר שתי שעות סיום שונות."
+    },
+    {
+      "id": "bs-food-54853af3b2b648e6",
+      "name": "קפאסה",
+      "url": "https://kepasa.co.il/",
+      "observed_on": "2027-01-01",
+      "lines": "76–81",
+      "saturday": "12:00–23:00"
+    },
+    {
+      "id": "bs-food-chi-chi",
+      "name": "CHI CHI",
+      "url": "https://chi-chi.co.il/",
+      "observed_on": "2027-01-01",
+      "lines": "84–88",
+      "saturday": "19:30 ואילך. להחריג ממסנן שבת ביום."
+    }
+  ],
+  "request": "במחזור הקיים בלבד, אמת את תוצאת 06:20 ואת גרסת הציבור לפני שינוי. אם הפער עדיין קיים, עדכן במקור הרשאות שבת עם תאריך ומקור לכל עסק, והבחן בין פתיחה ביום לפתיחה במוצאי שבת. הסר תוויות ומיתוג שאולים מאשדוד, וטפל באפשרות family שאינה חלה ברשימה הראשית. כשאין תוצאות הצג שאין פתיחות מאומתות. שמור סדר, תמונות וקרדיט, מזהים, קישורים ישנים ושמירה, פיצה/גלידה/חומוס וההסרה המכוונת של mood discovery. קמפאי ו־CHI CHI נשארים עסקים נפרדים גם כשכפתורי ההזמנה פותחים שירות Tabit משותף. אמת זמני שגרה בלבד.",
+  "acceptance": "בדיקת idempotence ומבחן test_beer_sheva_guide.py בידי הבעלים. בקריאה ציבורית במחשב ובמובייל אמת שבשבת ביום מופיעות קמפאי וקפאסה, וש־CHI CHI אינה מופיעה כפתוחה ביום. אמת מיתוג באר שבע, איפוס תקין, קישורים ותתי־קטגוריות. תעד תאריך אימות עסק ותאריך קטלוג בנפרד. אם פריסת Pages חסומה, קשר לתקלת השחרור הקיימת לאחר אימות הסיבה. אין הפעלה כפויה, פנייה לבית עסק, עלות, שינוי תזמון או הרשאות.",
+  "ack": null
+}
