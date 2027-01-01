@@ -9,6 +9,7 @@ from xml.etree.ElementTree import Element,SubElement,tostring
 from zoneinfo import ZoneInfo
 from event_overrides import merge_event
 from event_seo import build_seo
+from build_stage_tile import write as write_stage_tile
 ROOT=Path(__file__).resolve().parents[1]
 CITIES=('ashdod','rishon-lezion','yavne','kiryat-gat','beer-sheva')
 API='https://qomkxhafrprooekwgsxf.supabase.co/rest/v1/cms_event_records'
@@ -84,6 +85,7 @@ def build(with_cms=False):
         hub_encoded=json.dumps({**data,'events':[hub_event(e) for e in data['events']],'hub_schema':1},ensure_ascii=False,separators=(',',':')).encode()
         (folder/'data/events-hubs.json').write_bytes(hub_encoded)
         events=integrity_events(merge(data['events'],published(city)) if with_cms else data['events'])
+        if city=='ashdod':stage_tile=write_stage_tile(ROOT,events,day)
         if with_cms:
             seo_urls,seo_report=build_seo(ROOT,events,slug,visible,day,city)
             urls.update(seo_urls)
@@ -102,6 +104,7 @@ def build(with_cms=False):
     if with_cms:
         (ROOT/'events-preview/sitemap.xml').write_bytes(tostring(sitemap,encoding='utf-8',xml_declaration=True))
     report['sitemap_written']=with_cms
+    report['stage_tile_events']=stage_tile
     (ROOT/'events-preview/admin/data/site-build-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(report,ensure_ascii=False))
 if __name__=='__main__':
