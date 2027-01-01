@@ -16,3 +16,7 @@ for(const [title,venue,otherTitle,otherVenue] of [
  assert.equal(q.reconcile([{...a,venue:venue+' אולם 1'},{...b,venue:otherVenue+' אולם 2'}]).length,2);
 }
 console.log('PASS Ashdod production and venue aliases, links and distinct sessions');
+const triponas={...base,event_id:'mevalim_as_131056',title:'טריפונס',venue:'המשכן לאמנויות הבמה אשדוד',start_date:'2027-01-15',start_time:'13:00'};
+assert.equal(q.sanitize(triponas).start_time,'12:30');
+assert.equal(q.sanitize({...triponas,locked_fields:['start_time']}).start_time,'13:00');
+assert.equal(q.sanitize({...triponas,start_date:'2027-01-16'}).start_time,'13:00');
