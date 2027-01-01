@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Small feed of upcoming stage shows for the "הופעות במה" tile on the city news home page.
+"""Small feed of upcoming stage shows for the "הופעות במה" tile on the city news home pages.
 
 Input is the already merged and deduplicated public event list; nothing is collected here.
 """
@@ -7,6 +7,7 @@ import html,json,re
 from datetime import timedelta,datetime
 from pathlib import Path
 
+CITIES={'ashdod':'אשדוד','rishon-lezion':'ראשון לציון','holon':'חולון'}
 LABELS={'theatre':'הצגה','standup':'סטנדאפ','music':'מוזיקה'}
 LIMIT=40
 DAYS=45
@@ -31,6 +32,7 @@ def clean_title(value):
 
 def clean_venue(value,city):
     s=re.sub(r'\s+',' ',html.unescape(str(value or ''))).strip()
+    s=re.sub(r'\s*·\s*',', ',s)
     s=re.sub(r'\s*[-–—]?\s*(?:לא מסומן|מעודכן).*$','',s)
     return re.sub(r'(?:[\s,–—-]+'+re.escape(city)+r')+\s*$','',s).strip(' ,-–—') or city
 
@@ -62,8 +64,17 @@ def rows(events,day,city='אשדוד'):
         out.append(row)
     return out[:LIMIT]
 
-def write(root,events,day):
-    data=rows(events,day)
-    target=Path(root)/'events-preview/ashdod/data/stage-tile.json'
+def from_holon(event):
+    """Holon keeps its own event schema; only official promotional pictures count as photos."""
+    out={**event,'event_id':event.get('event_id') or event.get('id')}
+    pic=str(event.get('image') or '')
+    if 'image_url' not in out and event.get('image_role')=='official_promotional' and pic.startswith('assets/events/'):
+        out.update(image_url='/events-preview/holon/'+pic,image_verified=True,image_publishable=True)
+    return out
+
+def write(root,city,events,day):
+    if city=='holon':events=[from_holon(e) for e in events]
+    data=rows(events,day,CITIES[city])
+    target=Path(root)/'events-preview'/city/'data/stage-tile.json'
     target.write_text(json.dumps({'day':day,'events':data},ensure_ascii=False,separators=(',',':')))
     return len(data)
