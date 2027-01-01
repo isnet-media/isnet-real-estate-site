@@ -1,0 +1,145 @@
+{
+  "task_id": "Automation_9776808c73848191a9d748dd09315960",
+  "deskAgentId": 13,
+  "run_id": "fee20bb0-038c-8322-9102-75a3fa884e39",
+  "started_at": "2027-01-01T07:35:55.070650Z",
+  "observed_at": "2027-01-01T07:40:15Z",
+  "policy_revision": 40,
+  "status": "facebook_server_publication_verified",
+  "scope": [
+    "Tel Aviv news and Facebook",
+    "Herzliya / Desk handoff and backups",
+    "Holon pending parking edit"
+  ],
+  "facebook": {
+    "job_active": true,
+    "cron": [
+      {
+        "slot_local": "08:00",
+        "status": "succeeded",
+        "receipt_id": 376,
+        "http_status": 200,
+        "tel_aviv": "queued",
+        "post_id": "1520426491146188_122126520555545268",
+        "expected_publication_local": "2027-01-01T09:30:00+02:00",
+        "public_permalink": "https://www.facebook.com/61596358055015/posts/122126520555545268/",
+        "public_content_and_page_verified": true,
+        "contacted": false,
+        "article_id": 532,
+        "source_attribution": "server receipt matched public post ID",
+        "exact_publication_time": null,
+        "herzliya": "disabled"
+      },
+      {
+        "slot_local": "09:00",
+        "status": "succeeded",
+        "receipt_id": 377,
+        "http_status": 200,
+        "tel_aviv": "outside_slots",
+        "herzliya": "disabled"
+      }
+    ],
+    "qa": {
+      "local_entry": true,
+      "concrete_reader_value": true,
+      "originality": "local opener but the following two sentences repeat the site deck",
+      "article_destination": "https://tlvnet.com/s/532",
+      "article_short_url_resolves": true,
+      "facebook_short_href_exact_verified": null,
+      "media_rights_verified": null,
+      "duplicates": "none visible in sampled recent posts; entire page history not checked",
+      "muse_run_or_analytics_verified": null,
+      "herzliya_muse": "known access limitation; no change observed"
+    }
+  },
+  "desk": {
+    "production_backups": [
+      {
+        "kind": "db",
+        "ok": true,
+        "created_at": "2027-01-01T02:40:47.685902Z"
+      },
+      {
+        "kind": "media",
+        "ok": true,
+        "created_at": "2027-01-01T06:45:03.038925Z"
+      }
+    ],
+    "combined_restore_verified": null,
+    "staging": {
+      "success_backups_within_26h": true,
+      "reconcile_status": "succeeded",
+      "started_at": "2027-01-01T07:30:00.135819Z",
+      "herzliya_queued": 0,
+      "health_failed_7d": 0,
+      "health_stuck_over_2h": 0,
+      "health_handoff_failed_total": 3
+    }
+  },
+  "tlv": {
+    "wire_sample": 56,
+    "wire_window": [
+      "2026-12-31T23:35:00Z",
+      "2027-01-01T07:37:00Z"
+    ],
+    "coverage_alerts_sample_read": true,
+    "queue_items": 1,
+    "stale_out_of_city_unconfirmed": 1,
+    "latest_writer_result": "09:00 run used correct writer definition v44 and reported no publishable new development; prior identity collision not seen in this writer result. Continuing separation and supermarket outcome remain unverified.",
+    "latest_writer_costUSD": null,
+    "repeat_cases": {
+      "claim_413": "no owner fix or separate staging proof located in existing case",
+      "pr_510": "open; existing replay evidence, no new staging acceptance",
+      "supermarket_last_result": "unchanged identity stop, no scan"
+    },
+    "live_article_checks": [
+      {
+        "id": 532,
+        "url": "https://tlvnet.com/s/532",
+        "body_and_public_home_news_cards": true,
+        "attribution": "operator credited, no routine competitor attribution in sampled public fields"
+      }
+    ],
+    "flashes_verified": [
+      76,
+      77,
+      78
+    ],
+    "flashes_url": "https://tlvnet.com/flashes/",
+    "news_coverage": {
+      "city_106_outreach": "already covered in 541",
+      "police_jan2": "Police catalogue indexed approved Kaplan/Azrieli window; existing #470 already includes date and 20:30. No observed road closure or new December31 incident inferred.",
+      "police_source": "https://www.gov.il/he/departments/dynamiccollectors/ishurmivtza"
+    },
+    "public_sources": [
+      "https://tlvnet.com/",
+      "https://tlvnet.com/news/",
+      "https://t.me/s/mdaisrael",
+      "https://t.me/s/Israel_Police_100",
+      "https://www.ynet.co.il/news/flash",
+      "https://tlvonline.co.il/",
+      "https://telavivi.news/"
+    ],
+    "mobile_visual_review": null
+  },
+  "herzliya": {
+    "writer_report_verified": true,
+    "article_id": 333,
+    "line_729": "owner reported same article updated with planned stops/times, public web snapshot older than change, independent verification deferred until scoped real-time check after 16:30",
+    "qualifying_whatsapp_provenance": null
+  },
+  "holon": {
+    "checked_live": [
+      803788,
+      814648
+    ],
+    "official_change_verified": false,
+    "owner_route_verified": false,
+    "handoff_sent": false,
+    "existing_case_only": true
+  },
+  "expired_checks": "December 30 Muse one-offs and December 31 heritage window not rerun; closure already tracked",
+  "costUSD": null,
+  "cost_status": "לא נמדד",
+  "usage_receipt": null
+}
