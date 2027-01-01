@@ -1,49 +1,72 @@
 {
-  "run_at": "2027-01-01T06:40:46Z",
+  "run_at": "2027-01-01T11:28:31Z",
   "version": 1,
   "dry_run": false,
   "cities": {
     "ashdod": {
       "city": "אשדוד",
-      "total_before": 1518,
+      "total_before": 1530,
       "sources": {
         "tickchak_ashdod": {
           "status": "ok",
           "url": "https://live.tickchak.co.il/ashdod",
-          "discovered": 78,
-          "valid": 65,
+          "discovered": 80,
+          "valid": 67,
           "new": 1,
           "updated": 0,
-          "images_collected": 61
+          "images_collected": 63
         },
         "habama_ashdod": {
-          "status": "failed",
+          "status": "no_parseable_events",
           "url": "https://www.habama.co.il/Pages/HallGeneral.aspx?Area=2&HallGroupID=2089",
           "discovered": 0,
           "valid": 0,
           "new": 0,
           "updated": 0,
-          "images_collected": 0,
-          "error": "ReadTimeout"
+          "images_collected": 0
         }
       },
       "new": 1,
-      "updated": 0,
+      "updated": 11,
       "removed_invalid": 0,
       "removed_duplicates": 0,
       "removed_classes": 0,
       "preserved_class_review_candidates": 25,
       "errors": [
-        "habama_ashdod:ReadTimeout"
+        "habama_ashdod:no_parseable_events",
+        "sport:ms:failed",
+        "sport:ironi:failed"
       ],
+      "sports": {
+        "ms": {
+          "status": "failed",
+          "error": "403 Client Error: Forbidden for url: https://www.football.org.il/team-details/team-games/?season_id=28&team_id=1198"
+        },
+        "ironi": {
+          "status": "failed",
+          "error": "403 Client Error: Forbidden for url: https://www.football.org.il/team-details/team-games/?season_id=28&team_id=6922"
+        },
+        "basket": {
+          "status": "ok",
+          "fixtures": 2
+        },
+        "men": {
+          "status": "ok",
+          "fixtures": 3
+        },
+        "women": {
+          "status": "ok",
+          "fixtures": 4
+        }
+      },
       "preserved_invalid_auto_candidates": 0,
       "preserved_duplicate_auto_candidates": 10,
       "repaired_event_ids": 0,
-      "total_after": 1519
+      "total_after": 1531
     },
     "rishon-lezion": {
       "city": "ראשון לציון",
-      "total_before": 2808,
+      "total_before": 2819,
       "sources": {
         "htrl": {
           "status": "ok",
@@ -74,10 +97,10 @@
           "error": "blocked_403"
         },
         "kotar_rishon": {
-          "status": "no_parseable_events",
+          "status": "ok",
           "url": "https://www.kotar-rishon-lezion.org.il/events-category/eventsactivities/",
-          "discovered": 0,
-          "valid": 0,
+          "discovered": 24,
+          "valid": 12,
           "new": 0,
           "updated": 0,
           "images_collected": 0
@@ -110,14 +133,13 @@
       "preserved_class_review_candidates": 4,
       "errors": [
         "yama:blocked_403",
-        "kotar_rishon:no_parseable_events",
         "RIZONE+:no_parseable_events",
         "Eventim:ReadTimeout"
       ],
       "preserved_invalid_auto_candidates": 0,
       "preserved_duplicate_auto_candidates": 46,
       "repaired_event_ids": 0,
-      "total_after": 2808
+      "total_after": 2819
     }
   },
   "note": "Missing listings never trigger automatic cancellations; source failures preserve data."
