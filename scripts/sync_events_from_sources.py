@@ -1068,6 +1068,16 @@ def merge(city_slug, specs, dry_run=False):
               f"{source_status['images_collected']} images collected", flush=True)
         time.sleep(.3)
 
+    if city_slug == "ashdod":
+        from ashdod_fixtures import refresh
+        summary["sports"] = refresh(events)
+        for key, state in summary["sports"].items():
+            if state["status"] == "failed":
+                summary["errors"].append(f"sport:{key}:failed")
+        if any(s.get("fixtures") for s in summary["sports"].values()):
+            summary["updated"] += sum(e.get("source") == "ashdod_fixtures" and e.get("event_id") in ids_before
+                                      for e in events)
+
     # Legacy cleanup used to erase existing records by text heuristics.
     # Only report candidates; source/CMS identity must be verified first.
     (summary["preserved_invalid_auto_candidates"],

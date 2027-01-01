@@ -61,6 +61,15 @@ def audit(city, now):
         if current(event, now):
             counts[city + "/events"] += 1
             counts[city + "/category/" + str(event.get("category"))] += 1
+    if city == "ashdod":
+        fixtures = [e for e in items if e.get("source") == "ashdod_fixtures" and
+                    e.get("category") == "sport" and current(e, now) and
+                    (e["start_date"], e["start_time"]) > (now.date().isoformat(), now.strftime("%H:%M"))]
+        if not fixtures:
+            alerts.append("ashdod/sport no upcoming confirmed home games")
+        for branch in ("כדורגל", "כדורסל", "כדורעף גברים", "כדורעף נשים"):
+            age("sport/" + branch, max((e["last_verified_at"] for e in fixtures
+                                        if e["sport_branch"] == branch), default=None))
     for name in (["cinema-local", "cinema-additional"] if city == "tel-aviv" else ["cinema"]):
         feed = read(name)
         age(name, feed.get("schedule_checked_at") or feed.get("updated_at") or (stamp if city == "yavne" else None))
