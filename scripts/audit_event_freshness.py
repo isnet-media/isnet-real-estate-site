@@ -65,6 +65,14 @@ def audit(city, now):
             for category in categories:
                 counts[city + "/category/" + str(category)] += 1
     if city == "ashdod":
+        for group in ('lecture', 'kids', 'music', 'theatre', 'standup', 'workshop', 'seniors', 'exhibition'):
+            if not counts[city + '/category/' + group]:
+                alerts.append(f"ashdod/{group} no current listings")
+        for source in ('ashdod-local', 'ashdod-supplemental', 'mevalim-ashdod-direct'):
+            report = json.loads((ROOT / "admin/data" / (source + "-report.json")).read_text())
+            report_at = report.get("at")
+            if not report_at or now - datetime.fromisoformat(report_at) > timedelta(hours=48):
+                alerts.append(f"ashdod/{source} no recent import as of {report_at}")
         fixtures = [e for e in items if e.get("source") == "ashdod_fixtures" and
                     e.get("category") == "sport" and current(e, now) and
                     (e["start_date"], e["start_time"]) > (now.date().isoformat(), now.strftime("%H:%M"))]

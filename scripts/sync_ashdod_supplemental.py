@@ -288,6 +288,14 @@ def reconcile_ashdod_supplemental(old,new):
  replacements=set();accepted=[];review=[]
  for incoming in new:
   existing=old_by_id.get(incoming.get('event_id'),[])
+  if incoming.get('source_detail_error') and not existing:
+   review.append({'new_id':incoming.get('event_id'),'reason':'unconfirmed_source_detail'})
+   continue
+  if incoming.get('category')=='sport' and not existing and any(r.get('start_date')==incoming.get('start_date') and
+                          r.get('start_time')==incoming.get('start_time') and
+                          norm(r.get('title'))==norm(incoming.get('title')) for r in old+accepted):
+   review.append({'new_id':incoming.get('event_id'),'reason':'same_title_and_time_check_venue'})
+   continue
   if existing:
    exact=(len(existing)==1 and str(existing[0].get('source','')).startswith('supplemental_')
           and existing[0].get('source')==incoming.get('source')
