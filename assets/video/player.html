@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>נגן סרטונים לכתבות</title>
+<!-- נגן כללי לכתבות: בטעינה רק תמונה; הסרטון נטען מ-Vimeo בלחיצה.
+     player.html?s=אתר&p=מספר כתבה&i=מספר תמונת פתיחה&w=סרטון לרוחב&t=סרטון לאורך&d=שניות&q=טקסט לשיתוף -->
+<style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#13394e;overflow:hidden;font-family:Arial,"Noto Sans Hebrew",sans-serif}
+button{font:inherit}button,a.o{cursor:pointer;border:0;text-decoration:none}
+#play{position:absolute;inset:0;width:100%;height:100%;padding:0;background:#13394e center/cover no-repeat}
+#play span{position:absolute;left:5%;bottom:8%;display:flex;align-items:center;gap:12px;color:#13394e;font-weight:700;font-size:clamp(13px,2.4vw,19px);background:#fff;border-radius:99px;padding:6px 6px 6px 20px;box-shadow:0 3px 14px rgba(19,57,78,.28)}
+#play i{flex:none;display:grid;place-items:center;width:clamp(40px,7vw,60px);height:clamp(40px,7vw,60px);border-radius:50%;background:#c9501a}#play svg{width:44%;fill:#fff;transform:translateX(-4%)}#play:hover i{background:#a83f11}
+#v,#v iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#v{background:#000;display:none}.on #v{display:block}.on #play{display:none}
+#sh{position:absolute;top:10px;left:10px;height:44px;padding:0 14px;display:flex;align-items:center;gap:7px;border-radius:22px;background:rgba(19,57,78,.9);color:#fff;font-weight:700;font-size:14px;z-index:3}#sh svg{width:18px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#box{position:absolute;inset:0;z-index:4;background:rgba(19,57,78,.55);display:none;place-items:center;padding:8px}#box.s{display:grid}
+#in{background:#fff;color:#13394e;border-radius:12px;padding:8px 12px 12px;width:min(100%,430px)}#in header{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:17px;height:40px}#in header button{width:44px;height:40px;margin-left:-10px;background:none;font-size:24px;line-height:1;color:inherit}
+#g{display:flex;flex-wrap:wrap;gap:8px}#g .o{flex:1 1 30%}.o{display:grid;place-items:center;text-align:center;min-height:46px;border-radius:8px;background:#e6eef1;color:#13394e;font-weight:700;font-size:14px;padding:4px}.o:hover{background:#d2e0e5}#m{font-size:13px;line-height:1.35;min-height:18px;padding-top:7px;text-align:center}#m:empty{display:none}
+:focus-visible{outline:3px solid #ff9a5c;outline-offset:2px}
+.on #sh{display:none}#g .o[hidden]{display:none}
+</style>
+<body>
+<div id="v"></div>
+<button id="play"><span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5v17l14-8.5z"/></svg></i><b id="lb">לצפייה בסרטון</b></span></button>
+<button id="sh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M5 12v8h14v-8"/></svg>שיתוף</button>
+<div id="box" role="dialog" aria-modal="true" aria-label="היכן לשתף?"><div id="in"><header>היכן לשתף?<button id="x" aria-label="סגירה">×</button></header><div id="g">
+<a class="o" id="wa" target="_blank" rel="noopener">וואטסאפ</a><a class="o" id="fb" target="_blank" rel="noopener">פייסבוק</a><a class="o" id="tg" target="_blank" rel="noopener">טלגרם</a>
+<button class="o" id="cp">העתקת קישור</button><button class="o" id="mo" hidden>עוד אפשרויות</button></div><div id="m" aria-live="polite"></div></div></div>
+<script>
+(()=>{const q=new URLSearchParams(location.search),$=i=>document.getElementById(i),n=k=>/^\d{1,12}$/.test(q.get(k)||'')?q.get(k):'';
+const H={ashdod:'https://ashdodnet.com',kgat:'https://kgatnet.co.il',holon:'https://holonnet.co.il',batyam:'https://batyamnet.co.il',rishon:'https://www.rishonet.com'},s=Object.hasOwn(H,q.get('s'))?q.get('s'):'ashdod';
+const U=H[s]+(n('p')?'/s/'+n('p'):''),T=(q.get('q')||'').slice(0,200),B=document.body,P=$('play'),V=$('v'),e=encodeURIComponent;
+if(n('i'))P.style.backgroundImage='url(https://isnet-promo.vercel.app/img/'+s+'/'+n('i')+'.jpg)';if(n('d'))$('lb').textContent+=', '+n('d')+' שניות';
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),phone=matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600;
+const put=id=>{V.innerHTML='';const f=document.createElement('iframe');f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='הסרטון';f.src='https://player.vimeo.com/video/'+id+'?autoplay=1&playsinline=1&title=0&byline=0&portrait=0&dnt=1'+(ios?'&muted=1':'');V.append(f)};
+const stop=()=>{V.innerHTML='';B.classList.remove('on')};let tall=false;
+P.onclick=()=>{const w=n('w')||n('t');if(!w)return;B.classList.add('on');
+ if(phone&&n('t')&&V.requestFullscreen&&document.fullscreenEnabled){tall=true;V.requestFullscreen().then(()=>put(n('t'))).catch(()=>{tall=false;put(w)})}else put(w)};
+document.addEventListener('fullscreenchange',()=>{if(tall&&!document.fullscreenElement){tall=false;stop()}});
+addEventListener('message',m=>{if(m.origin!=='https://player.vimeo.com')return;let d=m.data;try{if(typeof d==='string')d=JSON.parse(d)}catch(x){return}
+ if(d&&d.event==='ready'){const f=V.firstChild;if(f)for(const v of['finish','ended'])f.contentWindow.postMessage(JSON.stringify({method:'addEventListener',value:v}),'https://player.vimeo.com')}
+ if(d&&(d.event==='finish'||d.event==='ended')){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});tall=false;stop()}});
+$('wa').href='https://wa.me/?text='+e((T?T+'\n':'')+U);$('fb').href='https://www.facebook.com/sharer/sharer.php?u='+e(U);$('tg').href='https://t.me/share/url?url='+e(U)+'&text='+e(T);
+const say=t=>$('m').textContent=t,close=()=>{$('box').classList.remove('s');$('sh').focus({preventScroll:true})};
+$('sh').onclick=()=>{say('');$('box').classList.add('s');$('x').focus({preventScroll:true})};$('x').onclick=close;$('box').onclick=v=>{if(v.target===$('box'))close()};addEventListener('keydown',v=>{if(v.key==='Escape'&&$('box').classList.contains('s'))close()});
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(U);say('הקישור לכתבה הועתק')}catch(x){const i=document.createElement('textarea');i.value=U;B.append(i);i.select();const k=document.execCommand('copy');i.remove();say(k?'הקישור לכתבה הועתק':U)}};
+if(navigator.share&&matchMedia('(pointer:coarse)').matches){$('mo').hidden=false;$('mo').onclick=()=>navigator.share({text:T,url:U}).catch(()=>{})}})()
+</script>
