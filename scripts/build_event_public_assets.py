@@ -9,7 +9,7 @@ from xml.etree.ElementTree import Element,SubElement,tostring
 from zoneinfo import ZoneInfo
 from event_overrides import merge_event
 from event_seo import build_seo
-from build_stage_tile import write as write_stage_tile
+from build_stage_tile import write as write_stage_tile,CITIES as STAGE_TILE_CITIES,from_holon
 ROOT=Path(__file__).resolve().parents[1]
 CITIES=('ashdod','rishon-lezion','yavne','kiryat-gat','beer-sheva')
 API='https://qomkxhafrprooekwgsxf.supabase.co/rest/v1/cms_event_records'
@@ -69,6 +69,7 @@ def integrity_events(events):
 def build(with_cms=False):
     report={'generated_at':datetime.now(ZoneInfo('UTC')).isoformat(),'measurement':'Serialized payload bytes and gzip bytes; not a browser latency or load test.','cities':{}}
     day=datetime.now(ZoneInfo('Asia/Jerusalem')).date().isoformat()
+    stage_tile={}
     sitemap=Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     urls=set()
     audit_path=ROOT/'events-preview/admin/data/purchase-link-audit.json'
@@ -85,7 +86,7 @@ def build(with_cms=False):
         hub_encoded=json.dumps({**data,'events':[hub_event(e) for e in data['events']],'hub_schema':1},ensure_ascii=False,separators=(',',':')).encode()
         (folder/'data/events-hubs.json').write_bytes(hub_encoded)
         events=integrity_events(merge(data['events'],published(city)) if with_cms else data['events'])
-        if city=='ashdod':stage_tile=write_stage_tile(ROOT,events,day)
+        if city in STAGE_TILE_CITIES:stage_tile[city]=write_stage_tile(ROOT,city,events,day)
         if with_cms:
             seo_urls,seo_report=build_seo(ROOT,events,slug,visible,day,city)
             urls.update(seo_urls)
@@ -104,6 +105,8 @@ def build(with_cms=False):
     if with_cms:
         (ROOT/'events-preview/sitemap.xml').write_bytes(tostring(sitemap,encoding='utf-8',xml_declaration=True))
     report['sitemap_written']=with_cms
+    holon=[from_holon(e) for e in json.loads((ROOT/'events-preview/holon/data/events.json').read_text())['events']]
+    stage_tile['holon']=write_stage_tile(ROOT,'holon',merge(holon,published('holon')) if with_cms else holon,day)
     report['stage_tile_events']=stage_tile
     (ROOT/'events-preview/admin/data/site-build-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(report,ensure_ascii=False))
