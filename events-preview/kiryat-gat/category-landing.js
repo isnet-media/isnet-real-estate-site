@@ -34,7 +34,7 @@ function render(){
  const sourceImage=trustedImage(original);
  const image=sourceImage?(original.thumbnail_ready&&original.thumbnail_url?original.thumbnail_url:original.image_url):categoryImage(e);
  const venue=esc(e.venue||"קריית גת");
- const date=esc(e.start_date||"")+(key==="sport"?" · "+esc(e.start_time||"השעה טרם פורסמה"):"");
+ const date=esc([e.start_date,e.start_time&&e.start_time!=="00:00"?e.start_time:""].filter(Boolean).join(" · "));
  let media=image?'<img class="image" src="'+esc(image)+'" loading="lazy" data-media-alternatives="'+esc(JSON.stringify((original._image_alternatives||[]).filter(u=>u!==image)))+'" alt="'+esc(sourceImage&&e.source_image_kind!=="illustration"?e.title:"תמונת המחשה")+'" onerror="window.ISNET_EVENT_IDENTITIES.imageError(this)">':'<div class="image placeholder">✦</div>';
  if(image&&(!sourceImage||original.image_represents_event===false))media='<span style="position:relative;display:block">'+media+'<span style="position:absolute;bottom:8px;right:8px;background:#111c;color:white;padding:3px 8px;border-radius:5px;font-size:13px">תמונת המחשה</span></span>';
  const mediaCredit=e.source_image_kind==='illustration'?'<small class="imageCredit">תמונת המחשה</small>':'';
