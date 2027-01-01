@@ -1,6 +1,15 @@
 """Apply reviewed Ashdod event classifications only; no network or publication."""
 import html,json
 from pathlib import Path
+def include_culinary_events(events):
+ # Keep the family, workshop and senior routes as well as the culinary route.
+ for e in events:
+  title = html.unescape(e.get('title') or '').strip()
+  if e.get('city') == 'אשדוד' and title.startswith(('סדנת אפייה ', 'סיור טעימות ואתרים באשדוד ', 'חוגגים ט"ו בשבט יחד | סדנת אפייה ')):
+   if e.get('category') != 'food' and not any(m.get('category') == 'food' for m in e.get('category_memberships') or []):
+    e['category_memberships'] = (e.get('category_memberships') or []) + [{'category':'food'}]
+
+
 def apply_ashdod_category_overrides(events,root):
  path=Path(root)/'events-preview/ashdod/data/category-overrides.json'
  if not path.is_file():return 0
@@ -30,4 +39,5 @@ def apply_ashdod_category_overrides(events,root):
    rule=rules.get(html.unescape(str(event.get('title') or '')).strip())
    if rule and (rule.get('all_categories') is True or event.get('category')=='community'):
     event.update(category=rule['category'],subcategory=rule['subcategory']);count+=1
+ include_culinary_events(events)
  return count

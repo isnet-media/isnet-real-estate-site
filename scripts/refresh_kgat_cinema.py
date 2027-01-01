@@ -48,8 +48,15 @@ def run():
    if session not in venue.setdefault('sessions',[]):venue['sessions'].append(session)
   cinema['schedule_checked_at']=now.isoformat();cinema['schedule_source_url']=SOURCE
   if rows:(ROOT/'cinema.json').write_text(json.dumps(cinema,ensure_ascii=False,indent=2)+'\n')
- except Exception as exc:report['error']=str(exc)[:250]
+ except requests.RequestException as exc:
+  report.update(status='failed',error=str(exc)[:250],source_unavailable=True)
+ except Exception as exc:report.update(status='failed',error=str(exc)[:250])
  (ROOT/'cinema-scan-status.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
  print(json.dumps(report,ensure_ascii=False))
+ if report.get('source_unavailable'):
+  # Preserve the previous timestamp so the network freshness audit still alerts.
+  json.loads((ROOT/'cinema.json').read_text())['movies']
+  print('::warning::Kiryat Gat cinema source unavailable. Retaining previous schedule and continuing unrelated event updates.')
+  return
  if report['status']!='ok':raise SystemExit('Cinema source check failed; previous screenings preserved')
 if __name__=='__main__':run()

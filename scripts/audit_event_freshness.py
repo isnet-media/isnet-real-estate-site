@@ -60,7 +60,10 @@ def audit(city, now):
     for event in items:
         if current(event, now):
             counts[city + "/events"] += 1
-            counts[city + "/category/" + str(event.get("category"))] += 1
+            categories = {event.get("category")}
+            categories.update(m.get("category") for m in event.get("category_memberships") or [] if m.get("category"))
+            for category in categories:
+                counts[city + "/category/" + str(category)] += 1
     if city == "ashdod":
         fixtures = [e for e in items if e.get("source") == "ashdod_fixtures" and
                     e.get("category") == "sport" and current(e, now) and
