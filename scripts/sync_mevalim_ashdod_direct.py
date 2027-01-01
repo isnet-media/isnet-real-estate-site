@@ -44,13 +44,20 @@ def remove_conflicting_address(text):
 def get(url):
     r=requests.get(url,headers=HEAD,timeout=45);r.raise_for_status();return BeautifulSoup(r.text,'html.parser')
 def collect_row(row,stamp):
-    title=row.get('data-mvlm-event-name') or clean(row.select_one('.rgbcode_table_shortcode_table_event_name').get_text())
-    raw=row.get('data-mvlm-event-category') or ''
-    date=row.get('data-mvlm-event-date')
-    dt=datetime.strptime(date,'%d.%m.%y %H:%M')
-    venue=clean(row.select_one('.rgbcode_table_shortcode_table_venue').get_text(' ',strip=True))
-    a=row.select_one('a[href]');url=row.get('data-mvlm-event-link-target') or (a.get('href') if a else '')
-    uid=row.get('data-mvlm-event-id') or hashlib.sha256((title+date+venue).encode()).hexdigest()[:16]
+    if isinstance(row,dict):
+        title,raw,venue,url=(row[k] for k in ('title','label','venue','url'))
+        dt=datetime.fromisoformat(row['start_date']+'T'+row['start_time'])
+        uid='city_'+hashlib.sha256((url+'|'+dt.isoformat()).encode()).hexdigest()[:18]
+        row=BeautifulSoup('<div></div>','html.parser').div
+        a=None
+    else:
+        title=row.get('data-mvlm-event-name') or clean(row.select_one('.rgbcode_table_shortcode_table_event_name').get_text())
+        raw=row.get('data-mvlm-event-category') or ''
+        date=row.get('data-mvlm-event-date')
+        dt=datetime.strptime(date,'%d.%m.%y %H:%M')
+        venue=clean(row.select_one('.rgbcode_table_shortcode_table_venue').get_text(' ',strip=True))
+        a=row.select_one('a[href]');url=row.get('data-mvlm-event-link-target') or (a.get('href') if a else '')
+        uid=row.get('data-mvlm-event-id') or hashlib.sha256((title+date+venue).encode()).hexdigest()[:16]
     category,sub=MAP.get(raw,('other','mevalim-'+hashlib.sha256(raw.encode()).hexdigest()[:10]))
     e={'event_id':'mevalim_as_'+uid,'source':'mevalim_direct','source_event_id':uid,'city':'אשדוד','title':title,'category':category,'subcategory':sub,'source_category':raw,'source_subcategory':raw,'start_date':dt.date().isoformat(),'start_time':dt.strftime('%H:%M'),'venue':venue,'status':'active','ticket_url':url,'purchase_url':url,'content_source_url':url,'sources':[{'name':'mevalim_direct','url':url if urlparse(url).hostname=='tickets.mevalim.co.il' else URL,'source_type':'secondary','observed_at':stamp}],'last_imported_at':stamp,'description':'','series_description':'','image_url':None,'image_publishable':False,'source_priority':1,'source_content_authoritative':True,'taxonomy_review_required':raw not in MAP,'internal_notes':[]}
     if raw not in MAP:e['internal_notes']=['נפתחה קטגוריה/תת קטגוריה חדשה ממבלים: '+(raw or 'לא זוהתה קטגוריה במקור')]
@@ -105,6 +112,16 @@ def same_verified_occurrence(old,new):
 
 def merge(data,new):
     """Replace direct-source IDs, not unrelated occurrences or title-only matches."""
+    # A partial city page may corroborate existing slots, never replace them by a new ID.
+    def eligible(e):
+        if not e['event_id'].startswith('mevalim_as_city_'):
+            return True
+        if not e.get('description') or not e.get('image_url') or e.get('taxonomy_review_required'):
+            return False
+        return not any(o.get('start_date')==e['start_date'] and o.get('start_time')==e['start_time'] and
+                       (e['purchase_url'] in (o.get('purchase_url'),o.get('ticket_url')) or
+                        venue_key(o.get('venue'))==venue_key(e['venue'])) for o in data['events'])
+    new=[e for e in new if eligible(e)]
     new_ids={e['event_id'] for e in new}
     kept=[];removed=[]
     for e in data['events']:
@@ -120,7 +137,9 @@ def main():
     if args.snapshot:
         snap=json.loads(Path(args.snapshot).read_text());new=snap['events'];issues=snap['issues']
     else:
-        p=get(URL);table=p.select('table')[0];rows=table.select('tr')
+        from mevalim_city import scheduled
+        p=get(URL)
+        rows=scheduled(p) or p.select('table:first-of-type tr[data-mvlm-event-date]')
         # A failed or materially incomplete listing must not replace the published dataset.
         assert rows,'Empty source listing'
         with ThreadPoolExecutor(max_workers=4) as pool:result=list(pool.map(lambda row:collect_row(row,stamp),rows))

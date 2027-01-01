@@ -304,7 +304,14 @@ def merge(snap):
  new=[];duplicates=0;completed_images=0
  for e in snap['events']:
   classify_local(e)
-  match=next((k for k in kept+new if k.get('start_date')==e['start_date'] and str(k.get('start_time') or '')[:5]==e['start_time'] and (equivalent(k,e) or (ticket_identity(k)==ticket_identity(e) and ticket_identity(e)[0]))),None)
+  # The source ID already encodes seller, listing, day and time. A second
+  # seller at that time must not displace an existing ID or a corrected hour.
+  exact=next((k for k in kept+new if k.get('event_id')==e['event_id']),None)
+  if exact and (exact.get('start_date')!=e['start_date'] or str(exact.get('start_time') or '')[:5]!=e['start_time']):
+   print('::warning::Retained corrected occurrence for review: '+e['event_id'])
+   duplicates+=1
+   continue
+  match=exact or next((k for k in kept+new if k.get('start_date')==e['start_date'] and str(k.get('start_time') or '')[:5]==e['start_time'] and (equivalent(k,e) or (ticket_identity(k)==ticket_identity(e) and ticket_identity(e)[0]))),None)
   if match:
    if e.get('local_source_name')=='ironit_library':
     match['library_program']=e['library_program'];match['source_listing_url']=e['source_listing_url']

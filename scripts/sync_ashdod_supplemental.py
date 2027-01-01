@@ -213,6 +213,9 @@ def collect(src):
  return list({e['event_id']:e for e in out}.values())
 def baseline():
  p=page('https://www.mevalim.co.il/ashdod/');out=[]
+ from mevalim_city import scheduled
+ out=scheduled(p)
+ if out:return out
  config=re.search(r'var mevalimAjax = (\{.*?\});',str(p));ajax=json.loads(config[1]) if config else None
  for button in p.select('.mevalim_load_more_events__btn'):
   if button.get('data-is-passed')!='0':continue
