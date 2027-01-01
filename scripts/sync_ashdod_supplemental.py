@@ -152,12 +152,27 @@ def collect(src):
  p=page(SOURCES[src]);out=[]
  if src=='makore':
   rows=makore_rows(p);h=p.find('h1');m=re.search(r'\d+',h.get_text()) if h else None
-  if not m:raise ValueError('Listing count unavailable; retain previously published cards')
-  count=int(m[0]);per=len(rows)
-  if not per:raise ValueError('Empty listing')
-  with ThreadPoolExecutor(max_workers=5) as pool:
-   for more in pool.map(lambda n:makore_rows(page(SOURCES[src]+'?pages='+str(n))),range(2,math.ceil(count/per)+1)):rows.extend(more)
-  if len(rows)<count:raise ValueError(f'Incomplete pagination: {len(rows)}/{count}')
+  if not rows:raise ValueError('Empty listing')
+  if not m:
+   # Current city pages link sequentially instead of giving a total in h1.
+   n=1
+   while True:
+    link=next((a for a in p.select('a[href]') if a.get_text(strip=True)=='עמוד הבא'),None)
+    if not link:
+     if n==1:raise ValueError('Cannot establish pagination')
+     break
+    n+=1
+    if n>80 or parse_qs(urlparse(link['href']).query).get('pages')!=[str(n)]:
+     raise ValueError('Unexpected city pagination')
+    p=page(SOURCES[src]+'?pages='+str(n))
+    more=makore_rows(p)
+    if not more or more==rows[-len(more):]:raise ValueError('Empty or repeated city page')
+    rows.extend(more)
+  else:
+   count=int(m[0]);per=len(rows)
+   with ThreadPoolExecutor(max_workers=5) as pool:
+    for more in pool.map(lambda n:makore_rows(page(SOURCES[src]+'?pages='+str(n))),range(2,math.ceil(count/per)+1)):rows.extend(more)
+   if len(rows)<count:raise ValueError(f'Incomplete pagination: {len(rows)}/{count}')
   out=[convert(o,src) for o in rows]
  elif src in ['tickchak','sababa']:
   rows=ld(p)
@@ -280,6 +295,9 @@ def reconcile_ashdod_supplemental(old,new):
           and str(existing[0].get('start_time') or '')[:5]==str(incoming.get('start_time') or '')[:5]
           and venue_key(existing[0].get('venue'))==venue_key(incoming.get('venue'))
           and not (existing[0].get('content_origin')=='manual' and existing[0].get('content_locked')))
+   if exact and existing[0].get('category_memberships'):
+    for field in ('category','subcategory','category_memberships'):
+     if field in existing[0]:incoming[field]=existing[0][field]
    if exact:replacements.add(incoming['event_id']);accepted.append(incoming)
    else:review.append({'new_id':incoming.get('event_id'),'old_ids':[r.get('event_id') for r in existing],'reason':'existing_id_requires_source_cms_review'})
    continue
@@ -290,6 +308,13 @@ def reconcile_ashdod_supplemental(old,new):
   if matches:
    review.append({'new_id':incoming.get('event_id'),'old_ids':[r.get('event_id') for r in matches[:5]],'reason':'occurrence_overlap_requires_source_cms_review'})
    continue
+  if incoming.get('source')=='supplemental_makore' and incoming.get('source_category'):
+   if incoming.get('category')=='food' and 'ילדים ומשפחה' in incoming['source_category']:
+    incoming.update(category='kids',subcategory='creative-workshops',category_memberships=[{'category':'food'},{'category':'workshop'}])
+   if any(r.get('start_date')==incoming.get('start_date') and r.get('start_time')==incoming.get('start_time')
+          and venue_key(r.get('venue'))==venue_key(incoming.get('venue')) for r in old+accepted):
+    review.append({'new_id':incoming['event_id'],'reason':'venue_slot_requires_review'})
+    continue
   accepted.append(incoming)
  removed=[r for r in old if r.get('event_id') in replacements]
  kept=[r for r in old if r.get('event_id') not in replacements]
