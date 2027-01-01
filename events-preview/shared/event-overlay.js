@@ -239,7 +239,49 @@ function rishonReviewedKey(e){
  const {p,title}=row;
  return e.start_date===p.day&&e.start_time===p.time&&venueKey(e)===p.venue&&norm(e.title)===norm(title)?'production:'+p.key:'';
 }
+// Ashdod feeds often omit the institution ID. Only map reviewed venue spellings.
+// Numbered rooms are appended below and remain distinct.
+const ashdodVenues=new Map([
+ ['יד לבנים','yadlabanim_ashdod'],['בית יד לבנים','yadlabanim_ashdod'],
+ ['מרכז קהילתי טנה אולם קטן','ironit_tene'],['מרכז קהילתי עם שלום','ironit_am_shalom'],
+ ['בית לברון לא מסומן','מרכז קהילתי בית לברון'],['המשכן לאמנויות הבמה הפיס','mishkan_ashdod'],
+ ['hot cinema','hot-cinema']
+]);
+const inAshdod=e=>e.city==='אשדוד'||e.city==='ashdod';
+// Exact production keys per venue. Occurrences still require identical date and time.
+const ashdodProductions=new Map();
+for(const [venue,key,...aliases] of [
+ ["philistine_culture_museum_ashdod","הדרכה בתערוכה סיורים מודרכים לקהל הרחב","סיורים מודרכים לקהל הרחב"],
+ ["mishkan_ashdod","קרוב לבית התזמורת האנדלוסית ושמעון בוסקילה","שמעון בוסקילה קרוב לבית"],
+ ["hot-cinema","יעקב חמו מגיע לעשות סטנדאפ ב hot cinema","יעקב חמו מגיע לעשות סטנדאפ ב hot cinema אשדוד"],
+ ["mishkan_ashdod","אגדת הטנגו העולמי מרכוס אשלה tango buenos aires","אגדת הטנגו העולמית"],
+ ["mishkan_ashdod","production:imi-generalit-musical","אמי הגנרלית אשדוד"],
+ ["ironit_diyona","production:ayelet-metayelet-2027","איילת מטיילת הצגה חדשה ע quot פ רב המכר של רינת הופר"],
+ ["mishkan_ashdod","לילה ברומא","לילה ברומא קונצרט של תשוקה איטלקית"],
+ ["ironit_diyona","מיקי אריה שאהב תות","מיקי האריה שאהב תות"],
+ ["mishkan_ashdod","vivo המופע הבינלאומי מאחד על במה אחת את כל השמות הגדולים","vivo"],
+ ["mishkan_ashdod","פרפר נחמד תיאטרון אורנה פורת","פרפר נחמד עונת המנויים 26 27 הצגה לבחירה"],
+ ["ironit_diyona","הרפתקה בשכונה חיפזון וזהירון","חיפזון וזהירון"],
+ ["mishkan_ashdod","gennady khazanov","геннадий хазанов gennady khazanov","גנאדי חזנוב ערבי יצירה"],
+ ["mishkan_ashdod","production:muteret-lekol-adam-2027","מותרת לכל אדם"],
+ ["mishkan_ashdod","בואי נעשה לנו חג","בואו נעשה לנו חג עונת המנויים 26 27"],
+ ["ironit_diyona","production:high-school-drama-2026","היי סקול דרמה האקדמיה למדעי היוטיוב","היי סקול דרמה האקדמיה למדעי היוטיוב משפחת טרסוב"],
+ ["ironit_diyona","זוגות בזיג זג","זוגות בזיג זג קומדיה בקצב גבוה"],
+ ["mishkan_ashdod","רומאו ויוליה בלט פלמנקו ברצלונה","רומיאו ויוליה בלט פלמנקו ברצלונה barcelona flamenco ballet","רומיאו ויוליה הבלט הפלמנקו ברצלונה barcelona flamenco ballet"],
+ ["mishkan_ashdod","משוררי הרוק מחווה לבוב דילן לאונרד כהן ופול סיימון","משוררי רוק"],
+ ["mishkan_ashdod","לאס וגאס 4","las vegas 4"],
+ ["ironit_diyona","מטוסי העל נוחתים בישראל ההצגה","מטוסי על נוחתים בישראל הצגה"],
+ ["mishkan_ashdod","production:fiddler-hebrew-theatre","כנר על הגג"],
+ ["ironit_diyona","חנן הגנן עפ רב המכר של רינת הופר","חנן הגנן הצגה חדשה עפי רב המכר של רינת הופר"],
+ ["yadlabanim_ashdod","להקת קרניבנד מציגה מחווה ענקית לברברה סטרייסנד הקול של דור שלם","קרניבנד במחווה לברברה סטרייסנד"],
+ ["mishkan_ashdod","היו ימים חבר","היו ימים חבר עונת המנויים 26 27"],
+ ["mishkan_ashdod","con teh partiro","con te partiro עונת המנויים 26 27"],
+])for(const alias of aliases)ashdodProductions.set(venue+'|'+alias,key);
 function titleKey(e){
+ const key=originalTitleKey(e);
+ return inAshdod(e)?ashdodProductions.get(venueKey(e).split(':room')[0]+'|'+key)||key:key
+}
+function originalTitleKey(e){
  const rishon=rishonReviewedKey(e);if(rishon)return rishon;
  if(naamanMishkanIds.has(e.event_id)&&e.start_date==='2027-01-12'&&e.start_time==='11:30'&&venueKey(e)==='mishkan_ashdod'&&
     (norm(e.title)===norm('נאמן למקור')||norm(e.title)===norm("״נאמן למקור״ ג'קי לוי ועירן צנחני - במופע תנ״כי"))) return 'production:naaman-mishkan-20270112-1130';
@@ -247,7 +289,8 @@ function titleKey(e){
 }
 function venueKey(e){const room=String(e.venue||'').match(/(?:אולם|חדר)\s*([1-9]\d*)/);const v=norm(e.venue||e.venue_name||'').replace(/(?:אולם|חדר)\s*\d+/g,'').replace(/^(?:אולם|אודיטוריום)\s+/,'');let key=e.venue_institution_id;
 if(!key){for(const [re,id] of [[/שיכוני המזרח|השדרה 50/,'rishon_shikunei'],[/(?:friends|mofet|מופת).*ראשון/,'rishon_friends'],[/פלשתים/,'philisti-museum'],[/מאירהוף/,'ashdod_city_library'],[/היכל.*(?:מאיר ניצן|ראשון)|מאיר ניצן.*היכל/,'htrl'],[/דיונה/,'ironit_diyona'],[/מונארט/,'ironit_monart'],[/משכן.*אשדוד/,'mishkan_ashdod'],[/תיאטרון חולון/,'holon-theatre'],[/שטיינברג/,'holon-steinberg'],[/הוט סינמה|dream stage/,'hot-cinema'],[/סינמטק יבנה/,'yavne-cinema']])if(re.test(v)){key=id;break}}
-return String(key||v.replace(/אשדוד|ראשון לציון|הרצליה|חולון|יבנה|קרית גת|קריית גת/g,'').replace(/\b(?:אולם|מופעים)\b/g,'').trim())+(room?':room'+room[1]:'')}
+const fallback=v.replace(/אשדוד|ראשון לציון|הרצליה|חולון|יבנה|קרית גת|קריית גת/g,'').replace(/\b(?:אולם|מופעים)\b/g,'').trim();
+return String(key||(inAshdod(e)&&ashdodVenues.get(fallback))||fallback)+(room?':room'+room[1]:'')}
 function groupKey(e){return (e.series_id&&e.category!=='theatre'&&!titleKey(e).startsWith('production:')?'series:'+e.series_id:'title:'+titleKey(e))+'|venue:'+venueKey(e)}
 function sameProduction(a,b){return titleKey(a)===titleKey(b)&&venueKey(a)===venueKey(b)}
 function safeImage(e){return Boolean(e&&e.image_url&&!BAD.test(e.image_url)&&e.image_verified===true&&e.image_publishable===true&&e.source_image_kind!=='source_placeholder'&&(e.image_represents_event!==false||e.source_image_kind==='illustration'))}
