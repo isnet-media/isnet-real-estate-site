@@ -161,7 +161,7 @@ def render_guide_emergency(html, relative, root):
     # Static notice also works without JS. No event/source/SEO records are changed.
     if relative.parts[0] not in {'events-preview', 'sports', 'meusharim'} or relative.suffix != '.html':
         return html
-    if set(relative.parts) & {'admin', 'shared', 'data', 'assets'} or 'data-isnet-guide-emergency' in html:
+    if relative.name == 'health.html' or 'health' in relative.parts or set(relative.parts) & {'admin', 'shared', 'data', 'assets'} or 'data-isnet-guide-emergency' in html:
         return html
     runtime = root / 'assets/isnet-guide-emergency.js'
     if not runtime.is_file() or not re.search(r'<body\b', html, re.I):
