@@ -155,6 +155,29 @@ def render_adsense(html, placement, units):
     return html[:head.start()] + ADSENSE_LOADER + (AD_CSS if slot else '') + html[head.start():]
 
 
+GUIDE_EMERGENCY_SOURCE = 'https://www.idf.il/אתרי-יחידות/פיקוד-העורף/כל-הכתבות/2026/הנחיות-פיקוד-העורף-מתעדכנות'
+
+def render_guide_emergency(html, relative, root):
+    # Static notice also works without JS. No event/source/SEO records are changed.
+    if relative.parts[0] not in {'events-preview', 'sports', 'meusharim'} or relative.suffix != '.html':
+        return html
+    if set(relative.parts) & {'admin', 'shared', 'data', 'assets'} or 'data-isnet-guide-emergency' in html:
+        return html
+    runtime = root / 'assets/isnet-guide-emergency.js'
+    if not runtime.is_file() or not re.search(r'<body\b', html, re.I):
+        return html
+    version = hashlib.sha256(runtime.read_bytes()).hexdigest()[:12]
+    notice = ('<aside data-isnet-guide-emergency role="status" dir="rtl" style="box-sizing:border-box;position:relative;z-index:10001;width:100%;padding:16px 20px;background:#fff1ce;color:#241b09;border-block:3px solid #9b341b;font:600 17px/1.65 Arial,sans-serif;overflow-wrap:anywhere">'
+        '<strong>עדכון חירום · 2.1.2027: פעילות הכרחית בלבד בכל הארץ</strong> '
+        'אין לקיים התקהלויות, פעילות חינוכית וחברתית או עבודה שאינה במשק החיוני. '
+        'ההנחיה שפורסמה תקפה עד 3.1.2027 בשעה 20:00, בכפוף לעדכונים. '
+        'המלצות בילוי והפניות להזמנה מושהות עד לבדיקת ההנחיות העדכניות, גם לאחר מועד זה. '
+        'האירועים נשמרים לעיון; אין כאן אישור לקיומם או הודעת ביטול, דחייה או החזר פרטנית. '
+        '<a href="' + GUIDE_EMERGENCY_SOURCE + '" style="color:#6d210e;text-decoration:underline">להנחיות פיקוד העורף באתר הרשמי</a></aside>')
+    html = re.sub(r'(<body\b[^>]*>)', lambda m:m.group(1)+notice, html, count=1, flags=re.I)
+    return re.sub(r'</body\s*>', lambda m:'<script defer src="/assets/isnet-guide-emergency.js?v='+version+'"></script>'+m.group(0), html, count=1, flags=re.I)
+
+
 def stage(root, output, *, cities=None, source_commit=None, preserve_news_release=False):
     root, output = root.resolve(), output.resolve()
     if output == root or root in output.parents:
@@ -231,6 +254,15 @@ def stage(root, output, *, cities=None, source_commit=None, preserve_news_releas
             )
             if rendered != original:
                 dest.write_bytes(rendered)
+    # Applied after generators and normal routing, including preserved releases.
+    for dest in output.rglob('*.html'):
+        relative = dest.relative_to(output)
+        if relative.parts[0] not in {'events-preview', 'sports', 'meusharim'}:
+            continue
+        html = dest.read_text(encoding='utf-8')
+        rendered = render_guide_emergency(html, relative, root)
+        if rendered != html:
+            dest.write_text(rendered, encoding='utf-8')
     if not preserve_news_release:
         stage_news(root, output)
     offload_bytes = sum(p.stat().st_size for p in source_files if offloaded(p))
