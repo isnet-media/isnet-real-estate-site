@@ -2,13 +2,13 @@
 (() => {
   'use strict';
   if (!document.querySelector('[data-isnet-guide-emergency]')) return;
-  const action = /כרטיסים|רכיש[הת]|להזמנ[הת]|הזמנת|להרשמה|הרשמה|קניית|קנייה|booking|buy tickets/i;
-  const destination = /(?:smarticket|eventim|leaan|bravo|tickets\.|\/order\/)/i;
+  const action = /כרטיסים|רכיש[הת]|הזמנ[הת]|להרשמה|הרשמה|קניית|קנייה|booking|buy tickets/i;
+  const destination = /(?:smarticket|eventim|leaan|bravo|tickets\.|\/order(?:[/?#]|$))/i;
   function update() {
     document.querySelectorAll('a[href],button,input[type="submit"]').forEach(el => {
       if (el.closest('[data-isnet-guide-emergency]') || el.dataset.isnetEmergencyPaused) return;
-      const text = el.textContent || el.value || '';
-      if (!action.test(text) && !(el.tagName === 'A' && destination.test(el.getAttribute('href') || ''))) return;
+      const text = [el.textContent, el.value, el.getAttribute('aria-label'), el.getAttribute('title')].filter(Boolean).join(' ');
+      if (!action.test(text) && !el.closest('#ticketLinks') && !(el.tagName === 'A' && destination.test(el.getAttribute('href') || ''))) return;
       el.dataset.isnetEmergencyPaused = 'true';
       el.setAttribute('aria-disabled', 'true');
       el.setAttribute('title', 'הפניה להזמנה מושהית עד לבדיקת הנחיות פיקוד העורף');
