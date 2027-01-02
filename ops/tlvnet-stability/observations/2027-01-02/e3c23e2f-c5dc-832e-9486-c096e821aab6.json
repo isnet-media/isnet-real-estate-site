@@ -1,0 +1,99 @@
+{
+  "run_id": "e3c23e2f-c5dc-832e-9486-c096e821aab6",
+  "scheduled_local": "2027-01-02T06:35:00+02:00",
+  "started_at": "2027-01-02T04:35:58.421467Z",
+  "observed_at": "2027-01-02T04:38:38Z",
+  "deskAgentId": 13,
+  "policy_revision": 40,
+  "policy_read_at": "2027-01-02 04:36:28.989408+00",
+  "scope": [
+    "Tel Aviv emergency news and desk incident state",
+    "Tel Aviv/Herzliya Facebook hour and Desk backup receipts"
+  ],
+  "counts": {
+    "new_article_verified": 0,
+    "updated_article_verified": 1,
+    "new_facebook_posts_verified": 0
+  },
+  "costUSD": null,
+  "cost_status": "not measured at run level",
+  "facebook": {
+    "job": "tlvnet-facebook-hourly-v1",
+    "window_local": "2027-01-02T06:00:00+02:00",
+    "cron_active": true,
+    "cron_status": "succeeded",
+    "cron_start_local": "2027-01-02 06:00:00.37102",
+    "city_receipt_count": 0,
+    "tel_aviv": null,
+    "herzliya": null,
+    "post_id": null,
+    "publication_due": false,
+    "root_signature": "tlvnet-facebook-hourly-v1:cron-success:no-http-response-outside-slots",
+    "emergency_oneoff_already_verified": true
+  },
+  "emergency": {
+    "article_id": 588,
+    "url": "https://tlvnet.com/s/588",
+    "body_latest_verified_update_local": "2027-01-02T06:01:00+02:00",
+    "cover_image_and_credit_seen_in_public_render": true,
+    "hero_media_id": 941,
+    "public_news_card_seen": true,
+    "desk_lead_expected": 588,
+    "desk_lead_shown": 588,
+    "writer_run_id": "759f89fd-bdac-8326-b554-a230be2c738f",
+    "writer_completion_utc": "2027-01-02T04:03:53.992120Z",
+    "flash_86_publication_reported_by_writer": true,
+    "flash_86_expired_at_check": true,
+    "mega": {
+      "id": 1,
+      "state": "closed",
+      "started_at": "2027-01-02 00:08:46.729815+00",
+      "closed_at": "2027-01-02 03:12:26.860867+00",
+      "lead_article_id": 588,
+      "closed_by_class": "desk",
+      "close_reason_class": "no_new_developments",
+      "api_active": false,
+      "contradicting_local_coverage_update_before_and_after_close": true,
+      "source_filter_in_main_blob": "ea8fb0aef073476b0f05efbb894112b27ef741d0",
+      "root_cause_or_production_deploy_match_verified": false,
+      "current_public_coverage_block_verified": false,
+      "handoff": "https://github.com/isnet-media/isnet-desk/pull/510#issuecomment-8299001643",
+      "handoff_readback": true
+    }
+  },
+  "production_backups": [
+    {
+      "kind": "db",
+      "ok": true,
+      "created_at": "2027-01-02 02:40:47.418584+00"
+    },
+    {
+      "kind": "media",
+      "ok": true,
+      "created_at": "2027-01-02 03:15:01.378966+00"
+    }
+  ],
+  "staging": {
+    "health_rows": 1,
+    "reconcile": {
+      "status": "succeeded",
+      "start_time": "2027-01-02T04:30:00.112969+00:00",
+      "end_time": "2027-01-02T04:30:00.122426+00:00"
+    },
+    "herzliya_queued": 0,
+    "backups": [
+      {
+        "kind": "db",
+        "ok": true,
+        "created_at": "2027-01-02T02:41:16.405622+00:00"
+      },
+      {
+        "kind": "media",
+        "ok": true,
+        "created_at": "2027-01-01T08:45:00.428263+00:00"
+      }
+    ]
+  },
+  "restore_proof_in_this_run": false,
+  "related_fixtures": "PR 517 urgent synthesis review already recorded, no new owner reply visible"
+}
