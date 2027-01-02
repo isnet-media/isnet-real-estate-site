@@ -1,0 +1,922 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-02",
+  "observed_at": "2027-01-02T07:10:11.292Z",
+  "owner": "Automation_29d3e70850b48191a6b03b0aa468fdc9",
+  "run_id": "84d3211e-4460-832c-8530-8d8b2a83b07e",
+  "prior_checkpoint": "ops/incident-response/inbox/20270101-evening-sports-source-followup.json",
+  "emergency": {
+    "start_israel": "2027-01-02T01:00:00+02:00",
+    "expected_end_israel": "2027-01-03T20:00:00+02:00",
+    "scope": "Nationwide essential activity only and no gatherings. Check current Home Front Command and organizer notice before presenting any return.",
+    "source": "https://www.idf.il/אתרי-יחידות/פיקוד-העורף/כל-הכתבות/2026/הנחיות-פיקוד-העורף-מתעדכנות",
+    "minister_statement_relay": [
+      "https://www.one.co.il/Article/543427.html",
+      "https://www.shvoong.co.il/ישראל-במצב-חירום-כל-אירועי/217668/"
+    ],
+    "ifa_notice_to_clubs_relay": "https://www.one.co.il/Article/543425.html",
+    "official_basket_calendar": "https://basket.co.il/results.asp?cYear=2027&lang=he",
+    "source_discrepancy": "Several original times still displayed on organizer calendars. Published updates state non-occurrence at the original time, without classifying a permanent cancellation or inventing another date.",
+    "replacement_dates_verified": 0
+  },
+  "cities": {
+    "קריית גת": {
+      "stats": {
+        "pages": [
+          808452,
+          808453,
+          809049,
+          809221,
+          808698
+        ],
+        "checked": [
+          "men's football Jan 8",
+          "women's football Jan 4",
+          "men's basketball Jan 5",
+          "youth Jan 9",
+          "women's volleyball Jan 16"
+        ],
+        "sources": [
+          "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=7521",
+          "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=6159",
+          "https://ibasketball.co.il/league/2026-604/"
+        ],
+        "status": "No Jan 2–3 fixtures in the pages reviewed. No new confirmed postponement."
+      },
+      "news": {
+        "reviewed": [
+          818886,
+          817875
+        ],
+        "status": "No new publication. Match 1120943 already covered."
+      }
+    },
+    "אשדוד": {
+      "stats": {
+        "senior": {
+          "team_id": 1198,
+          "season_id": 28,
+          "baseline_verified_at": "2027-01-01T11:30:24.280509+00:00",
+          "bs4": "4.14.2",
+          "command": "python scripts/refresh_ashdod_club.py",
+          "exit_code": 1,
+          "source_block": "HTTP 403 for team, players, scorers, fixtures and match report 1120802",
+          "check_and_snapshot_tests": "not run because required refresh failed",
+          "live_both_match_main": true,
+          "hashes": {
+            "sports/ashdod/data.json": "779773db7158a4d25385cec72a58f0ecb0fc94f4",
+            "sports/ashdod/teams/ms-ashdod.json": "b18158474a9578fd887a9e6eb22e5e47e3a90cc2"
+          },
+          "next_listing": "2027-01-04 19:00 against Maccabi Bnei Reineh, Asdod home, outside current window",
+          "next_source": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=1198",
+          "status": "last verified files and timestamps retained"
+        },
+        "adult_cms_display_date": {
+          "id": 808187,
+          "site": 2,
+          "version": 40,
+          "date": "2027-01-02T00:00:00",
+          "status": "cms_verified",
+          "readback": {
+            "url": "https://ashdodnet.com/%d7%a1%d7%a4%d7%95%d7%a8%d7%98/%d7%9e-%d7%a1-%d7%90%d7%a9%d7%93%d7%95%d7%93-%d7%91%d7%9b%d7%93%d7%95%d7%a8%d7%92%d7%9c-%d7%aa%d7%95%d7%a6%d7%90%d7%95%d7%aa-%d7%98%d7%91%d7%9c%d7%94-%d7%95%d7%a1%d7%98%d7%98%d7%99%d7%a1%d7%98%d7%99%d7%a7%d7%95%d7%aa-808187",
+            "status": 200,
+            "published_date": [
+              "02.01.27 / 00:00"
+            ],
+            "body": true,
+            "league_table_rows": true
+          },
+          "basis": "Existing explicitly dated 2 January round 18 table differs from the Jan 1 mid-day verified standings. Date-only correction with no new source verification timestamp."
+        },
+        "academy": {
+          "publication": {
+            "site": 2,
+            "id": 808193,
+            "write": "cms_verified",
+            "version": 81,
+            "date": "2027-01-02T09:03:44.747",
+            "readback": [
+              {
+                "view": "desktop",
+                "page": "body",
+                "url": "https://ashdodnet.com/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/%D7%9E%D7%97%D7%9C%D7%A7%D7%AA-%D7%94%D7%A0%D7%95%D7%A2%D7%A8-%D7%95%D7%94%D7%99%D7%9C%D7%93%D7%99%D7%9D-%D7%9E-%D7%A1-%D7%90%D7%A9%D7%93%D7%95%D7%93-%D7%91%D7%9B%D7%93%D7%95%D7%A8%D7%92%D7%9C-808193",
+                "status": 200,
+                "title": true,
+                "marks": [
+                  true,
+                  true,
+                  true
+                ],
+                "date": [
+                  "02.01.27 / 09:03"
+                ],
+                "tables": [
+                  110,
+                  110,
+                  4,
+                  19,
+                  19,
+                  10,
+                  19,
+                  10,
+                  19,
+                  10,
+                  0,
+                  7
+                ],
+                "youth_table_structure": [
+                  [
+                    9,
+                    19
+                  ],
+                  [
+                    7,
+                    19
+                  ],
+                  [
+                    7,
+                    19
+                  ],
+                  [
+                    7,
+                    19
+                  ]
+                ],
+                "historic_game": [
+                  "ליגה, 19.12.2026: אשדוד הפסידה 2:0 לבני יהודה בחוץ במחזור ה־17. כבשו למארחת מוסא מוסראתי (45) ונועם מצליח (52). דוח המשחק הרשמי .",
+                  "ליגה, 19.12.2026: מועד משחק הבית מול בני יהודה חלף. בדוח ההתאחדות טרם הופיעה תוצאת סיום."
+                ],
+                "old_next": []
+              },
+              {
+                "view": "desktop",
+                "page": "section",
+                "url": "https://ashdodnet.com/%D7%A1%D7%A4%D7%95%D7%A8%D7%98",
+                "status": 200,
+                "card": false,
+                "description": null
+              },
+              {
+                "view": "desktop",
+                "page": "home",
+                "url": "https://ashdodnet.com/",
+                "status": 200,
+                "card": false,
+                "description": null
+              },
+              {
+                "view": "mobile",
+                "page": "body",
+                "url": "https://ashdodnet.com/mobile/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/%D7%9E%D7%97%D7%9C%D7%A7%D7%AA-%D7%94%D7%A0%D7%95%D7%A2%D7%A8-%D7%95%D7%94%D7%99%D7%9C%D7%93%D7%99%D7%9D-%D7%9E-%D7%A1-%D7%90%D7%A9%D7%93%D7%95%D7%93-%D7%91%D7%9B%D7%93%D7%95%D7%A8%D7%92%D7%9C-808193",
+                "status": 200,
+                "title": true,
+                "marks": [
+                  true,
+                  true,
+                  true
+                ],
+                "date": [],
+                "tables": [
+                  4,
+                  19,
+                  19,
+                  10,
+                  19,
+                  10,
+                  19,
+                  10
+                ],
+                "youth_table_structure": [
+                  [
+                    9,
+                    19
+                  ],
+                  [
+                    7,
+                    19
+                  ],
+                  [
+                    7,
+                    19
+                  ],
+                  [
+                    7,
+                    19
+                  ]
+                ],
+                "historic_game": [
+                  "ליגה, 19.12.2026: אשדוד הפסידה 2:0 לבני יהודה בחוץ במחזור ה־17. כבשו למארחת מוסא מוסראתי (45) ונועם מצליח (52). דוח המשחק הרשמי .",
+                  "ליגה, 19.12.2026: מועד משחק הבית מול בני יהודה חלף. בדוח ההתאחדות טרם הופיעה תוצאת סיום."
+                ],
+                "old_next": []
+              },
+              {
+                "view": "mobile",
+                "page": "section",
+                "url": "https://ashdodnet.com/mobile/%D7%A1%D7%A4%D7%95%D7%A8%D7%98",
+                "status": 200,
+                "card": false,
+                "description": null
+              },
+              {
+                "view": "mobile",
+                "page": "home",
+                "url": "https://ashdodnet.com/mobile/",
+                "status": 200,
+                "card": false,
+                "description": null
+              }
+            ]
+          },
+          "teams": {
+            "1097": {
+              "source": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=1097",
+              "checked_at": "2027-01-02T07:10:11.292Z",
+              "last_known_game_id": 1159118,
+              "latest_index_rows": [
+                [
+                  "תאריך 29/12/2026 משחק מ.ס. ב\"ש \"צו פיוס\" - מ.ס. אשדוד סולומון אצטדיון באר שבע רייסר 1 סינטטי שעה 18:15 תוצאה",
+                  "/leagues/games/game/?game_id=1159118"
+                ],
+                [
+                  "תאריך 09/01/2027 משחק מ.ס. אשדוד סולומון - הפועל ר\"ג דרום אצטדיון שעה 00:00 תוצאה",
+                  "/leagues/games/game/?game_id=-1"
+                ]
+              ],
+              "next_status": "9 January listing subject to restrictions and organizer confirmation",
+              "previous_details": "תאריך 09/01/2027 משחק מ.ס. אשדוד סולומון - הפועל ר\"ג דרום אצטדיון שעה 00:00 תוצאה"
+            },
+            "1124": {
+              "source": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=1124",
+              "checked_at": "2027-01-02T07:10:11.292Z",
+              "last_known_game_id": 1147072,
+              "latest_index_rows": [
+                [
+                  "תאריך 26/12/2026 משחק מ.ס. אשדוד אבירם - הפועל ראשל\"צ ויימן אצטדיון אשדוד סינטטי 2 קטן שעה 09:00 תוצאה",
+                  "/leagues/games/game/?game_id=1147072"
+                ],
+                [
+                  "תאריך 09/01/2027 משחק הפועל ר\"ג אייל הלפרין  - מ.ס. אשדוד אבירם אצטדיון שעה 00:00 תוצאה",
+                  "/leagues/games/game/?game_id=-1"
+                ]
+              ],
+              "next_status": "9 January listing subject to restrictions and organizer confirmation",
+              "previous_details": "תאריך 09/01/2027 משחק הפועל ר\"ג אייל הלפרין  - מ.ס. אשדוד אבירם אצטדיון שעה 00:00 תוצאה"
+            },
+            "1199": {
+              "source": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=1199",
+              "checked_at": "2027-01-02T07:10:11.292Z",
+              "last_known_game_id": 1122013,
+              "latest_index_rows": [
+                [
+                  "תאריך 26/12/2026 משחק מ.ס. אשדוד - הפ' ניר רמת השרון אצטדיון אשדוד אצטדיון הי\"א שעה 11:30 תוצאה 2-0",
+                  "/leagues/games/game/?game_id=1122013"
+                ],
+                [
+                  "תאריך 09/01/2027 משחק מכבי חיפה \"הרדי\" - מ.ס. אשדוד אצטדיון חיפה קצף תחתון שעה 16:40 תוצאה",
+                  "/leagues/games/game/?game_id=-1"
+                ]
+              ],
+              "next_status": "9 January listing subject to restrictions and organizer confirmation",
+              "previous_details": "תאריך 09/01/2027 משחק מכבי חיפה \"הרדי\" - מ.ס. אשדוד אצטדיון חיפה קצף תחתון שעה 16:40 תוצאה"
+            },
+            "1200": {
+              "source": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=1200",
+              "checked_at": "2027-01-02T07:10:11.292Z",
+              "last_known_game_id": 1122601,
+              "latest_index_rows": [
+                [
+                  "תאריך 26/12/2026 משחק מ.ס. אשדוד/ז'ילבר - הפ' י-ם אורי נתן אצטדיון אשדוד סינטטי שעה 10:00 תוצאה 0-0",
+                  "/leagues/games/game/?game_id=1122601"
+                ]
+              ],
+              "next_status": "2 January fixture omitted from the current schedule after the suspension of Saturday football; no replacement date verified",
+              "previous_details": "תאריך 02/01/2027 משחק הפועל חדרה  משה - מ.ס. אשדוד/ז'ילבר אצטדיון חדרה מתחם אימונים סינטטי שעה 12:00 תוצאה"
+            },
+            "1201": {
+              "source": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=1201",
+              "checked_at": "2027-01-02T07:10:11.292Z",
+              "last_known_game_id": 1125003,
+              "latest_index_rows": [
+                [
+                  "תאריך 26/12/2026 משחק מ.ס. אשדוד אלונה - מ.כ. נוה יוסף אצטדיון אשדוד סינטטי שעה 13:00 תוצאה 0-2",
+                  "/leagues/games/game/?game_id=1125003"
+                ],
+                [
+                  "תאריך 09/01/2027 משחק הפ' פ\"ת שלומי וורצל - מ.ס. אשדוד אלונה אצטדיון שעה 00:00 תוצאה",
+                  "/leagues/games/game/?game_id=-1"
+                ]
+              ],
+              "next_status": "9 January listing subject to restrictions and organizer confirmation",
+              "previous_details": "תאריך 09/01/2027 משחק הפ' פ\"ת שלומי וורצל - מ.ס. אשדוד אלונה אצטדיון שעה 00:00 תוצאה"
+            },
+            "1202": {
+              "source": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=1202",
+              "checked_at": "2027-01-02T07:10:11.292Z",
+              "last_known_game_id": 1123434,
+              "latest_index_rows": [
+                [
+                  "תאריך 29/12/2026 משחק מ.ס. אשדוד מוריס - מ.כ. נהלל יזרעאל  \"צו פיוס\" אצטדיון אשדוד סינטטי שעה 16:30 תוצאה 4-3",
+                  "/leagues/games/game/?game_id=1123434"
+                ],
+                [
+                  "תאריך 09/01/2027 משחק בית\"ר י-ם שמואל - מ.ס. אשדוד מוריס אצטדיון ירושלים בית וגן 1 תחתון שעה 12:00 תוצאה",
+                  "/leagues/games/game/?game_id=-1"
+                ]
+              ],
+              "next_status": "9 January listing subject to restrictions and organizer confirmation",
+              "previous_details": "תאריך 09/01/2027 משחק בית\"ר י-ם שמואל - מ.ס. אשדוד מוריס אצטדיון ירושלים בית וגן 1 תחתון שעה 12:00 תוצאה"
+            },
+            "1243": {
+              "source": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=1243",
+              "checked_at": "2027-01-02T07:10:11.292Z",
+              "last_known_game_id": 1161492,
+              "latest_index_rows": [
+                [
+                  "תאריך 26/12/2026 משחק מ.ס. אשדוד סילבן - הפועל ר\"ג דרום אצטדיון אשדוד סינטטי 2 קטן שעה 11:15 תוצאה",
+                  "/leagues/games/game/?game_id=1161492"
+                ],
+                [
+                  "תאריך 09/01/2027 משחק הפ' ירושלים מזרח - מ.ס. אשדוד סילבן אצטדיון שעה 00:00 תוצאה",
+                  "/leagues/games/game/?game_id=-1"
+                ]
+              ],
+              "next_status": "9 January listing subject to restrictions and organizer confirmation",
+              "previous_details": "תאריך 09/01/2027 משחק הפ' ירושלים מזרח - מ.ס. אשדוד סילבן אצטדיון שעה 00:00 תוצאה"
+            },
+            "1284": {
+              "source": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=1284",
+              "checked_at": "2027-01-02T07:10:11.292Z",
+              "last_known_game_id": 1146888,
+              "latest_index_rows": [],
+              "next_status": "2 January fixture omitted from the current schedule after the suspension of Saturday football; no replacement date verified",
+              "previous_details": "תאריך 02/01/2027 משחק הפ' ירושלים מזרח - מ.ס. אשדוד אצטדיון אבו גוש שעה 09:00 תוצאה"
+            },
+            "4862": {
+              "source": "https://www.football.org.il/team-details/team-games/?season_id=28&team_id=4862",
+              "checked_at": "2027-01-02T07:10:11.292Z",
+              "last_known_game_id": 1171722,
+              "latest_index_rows": [
+                [
+                  "תאריך 26/12/2026 משחק מ.ס. אשדוד - ס. נס ציונה אצטדיון אשדוד סינטטי מזרחי תשעיות שעה 09:00 תוצאה",
+                  "/leagues/games/game/?game_id=1171722"
+                ],
+                [
+                  "תאריך 09/01/2027 משחק בית\"ר י-ם \"צו פיוס\" - מ.ס. אשדוד אצטדיון שעה 00:00 תוצאה",
+                  "/leagues/games/game/?game_id=-1"
+                ]
+              ],
+              "next_status": "9 January listing subject to restrictions and organizer confirmation",
+              "previous_details": "תאריך 09/01/2027 משחק בית\"ר י-ם \"צו פיוס\" - מ.ס. אשדוד אצטדיון שעה 00:00 תוצאה"
+            }
+          },
+          "regression": {
+            "game_id": 1122588,
+            "season_id": 28,
+            "result": "Bnei Yehuda home 2–0 Ashdod away",
+            "source": "https://www.football.org.il/leagues/games/game/?game_id=1122588&season_id=28",
+            "different_bnei_yehuda_mention": "U10 fixture 1146888, Ashdod home and no final score verified"
+          },
+          "table_rows": [
+            19,
+            19,
+            19,
+            19
+          ],
+          "status": "Emergency updates verified. Previous scorer lists and unverified younger results retained. The current run did not reverify all league goals."
+        },
+        "basketball": {
+          "pages": [
+            809204,
+            809216,
+            808939
+          ],
+          "status": "Existing pages reviewed separately; next fixtures outside the current window, no new change verified in this run."
+        }
+      },
+      "news": {
+        "scope": "Statistics only. School final 817837 excluded."
+      }
+    },
+    "ראשון לציון": {
+      "stats": {
+        "youth": {
+          "site": 41,
+          "id": 809315,
+          "write": "cms_verified",
+          "version": 22,
+          "date": "2027-01-02T09:03:52.727",
+          "readback": [
+            {
+              "view": "desktop",
+              "page": "body",
+              "url": "https://www.rishonet.com/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/%D7%9E%D7%9B%D7%91%D7%99-%D7%A8%D7%90%D7%A9%D7%95%D7%9F-%D7%9C%D7%A6%D7%99%D7%95%D7%9F-%D7%90%D7%99%D7%A6%D7%99%D7%A7-%D7%91%D7%A0%D7%95%D7%A2%D7%A8-%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA-%D7%98%D7%91%D7%9C%D7%94-%D7%95%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%9C%D7%A2%D7%95%D7%A0%D7%AA-2026-27-809315",
+              "status": 200,
+              "title": true,
+              "marks": [
+                true,
+                true
+              ],
+              "date": [
+                "02.01.27 / 09:03"
+              ],
+              "tables": [
+                25,
+                25,
+                9,
+                2,
+                12,
+                2,
+                0,
+                7
+              ]
+            },
+            {
+              "view": "desktop",
+              "page": "section",
+              "url": "https://www.rishonet.com/%D7%A1%D7%A4%D7%95%D7%A8%D7%98",
+              "status": 200,
+              "card": true,
+              "description": null
+            },
+            {
+              "view": "desktop",
+              "page": "home",
+              "url": "https://www.rishonet.com/",
+              "status": 200,
+              "card": true,
+              "description": null
+            },
+            {
+              "view": "mobile",
+              "page": "body",
+              "url": "https://www.rishonet.com/mobile/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/%D7%9E%D7%9B%D7%91%D7%99-%D7%A8%D7%90%D7%A9%D7%95%D7%9F-%D7%9C%D7%A6%D7%99%D7%95%D7%9F-%D7%90%D7%99%D7%A6%D7%99%D7%A7-%D7%91%D7%A0%D7%95%D7%A2%D7%A8-%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA-%D7%98%D7%91%D7%9C%D7%94-%D7%95%D7%9C%D7%95%D7%97-%D7%9E%D7%A9%D7%97%D7%A7%D7%99%D7%9D-%D7%9C%D7%A2%D7%95%D7%A0%D7%AA-2026-27-809315",
+              "status": 200,
+              "title": true,
+              "marks": [
+                true,
+                true
+              ],
+              "date": [
+                "11.01.2027 18:00"
+              ],
+              "tables": [
+                9,
+                2,
+                12,
+                2
+              ]
+            },
+            {
+              "view": "mobile",
+              "page": "section",
+              "url": "https://www.rishonet.com/mobile/%D7%A1%D7%A4%D7%95%D7%A8%D7%98",
+              "status": 200,
+              "card": true,
+              "description": null
+            },
+            {
+              "view": "mobile",
+              "page": "home",
+              "url": "https://www.rishonet.com/mobile/",
+              "status": 200,
+              "card": true,
+              "description": null
+            }
+          ],
+          "fixture": "https://ibasketball.co.il/match/783406/"
+        },
+        "senior": {
+          "site": 41,
+          "id": 808194,
+          "write": "cms_verified",
+          "version": 54,
+          "date": "2027-01-02T09:06:07.117",
+          "readback": [
+            {
+              "view": "desktop",
+              "page": "body",
+              "url": "https://www.rishonet.com/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/%D7%9E%D7%9B%D7%91%D7%99-%D7%A8%D7%90%D7%A9%D7%95%D7%9F-%D7%9C%D7%A6%D7%99%D7%95%D7%9F-%D7%91%D7%9B%D7%93%D7%95%D7%A8%D7%A1%D7%9C-%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA-%D7%98%D7%91%D7%9C%D7%94-%D7%95%D7%A1%D7%98%D7%98%D7%99%D7%A1%D7%98%D7%99%D7%A7%D7%95%D7%AA-808194",
+              "status": 200,
+              "title": true,
+              "marks": [
+                true
+              ],
+              "date": [
+                "02.01.27 / 09:06"
+              ],
+              "tables": [
+                88,
+                88,
+                9,
+                7,
+                2,
+                14,
+                14,
+                14,
+                14,
+                14,
+                0,
+                7
+              ]
+            },
+            {
+              "view": "desktop",
+              "page": "section",
+              "url": "https://www.rishonet.com/%D7%A1%D7%A4%D7%95%D7%A8%D7%98",
+              "status": 200,
+              "card": true,
+              "description": null
+            },
+            {
+              "view": "desktop",
+              "page": "home",
+              "url": "https://www.rishonet.com/",
+              "status": 200,
+              "card": true,
+              "description": null
+            },
+            {
+              "view": "mobile",
+              "page": "body",
+              "url": "https://www.rishonet.com/mobile/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/%D7%9E%D7%9B%D7%91%D7%99-%D7%A8%D7%90%D7%A9%D7%95%D7%9F-%D7%9C%D7%A6%D7%99%D7%95%D7%9F-%D7%91%D7%9B%D7%93%D7%95%D7%A8%D7%A1%D7%9C-%D7%AA%D7%95%D7%A6%D7%90%D7%95%D7%AA-%D7%98%D7%91%D7%9C%D7%94-%D7%95%D7%A1%D7%98%D7%98%D7%99%D7%A1%D7%98%D7%99%D7%A7%D7%95%D7%AA-808194",
+              "status": 200,
+              "title": true,
+              "marks": [
+                true
+              ],
+              "date": [],
+              "tables": [
+                9,
+                7,
+                2,
+                14,
+                14,
+                14,
+                14,
+                14
+              ]
+            },
+            {
+              "view": "mobile",
+              "page": "section",
+              "url": "https://www.rishonet.com/mobile/%D7%A1%D7%A4%D7%95%D7%A8%D7%98",
+              "status": 200,
+              "card": true,
+              "description": null
+            },
+            {
+              "view": "mobile",
+              "page": "home",
+              "url": "https://www.rishonet.com/mobile/",
+              "status": 200,
+              "card": true,
+              "description": null
+            }
+          ],
+          "fixture": "https://basket.co.il/game-zone.asp?GameId=26726"
+        },
+        "other_youth": {
+          "id": 808755,
+          "status": "Existing fixture outside current window."
+        }
+      },
+      "news": {
+        "result_story": {
+          "site": 41,
+          "id": 818374,
+          "write": "cms_verified",
+          "version": 3,
+          "date": "2026-12-29T09:04:46.393",
+          "readback": [
+            {
+              "view": "desktop",
+              "page": "body",
+              "url": "https://www.rishonet.com/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/rishon-maccabi-away-ashdod-20261228",
+              "status": 200,
+              "title": true,
+              "marks": [
+                true
+              ],
+              "date": [
+                "29.12.26 / 09:04"
+              ]
+            },
+            {
+              "view": "desktop",
+              "page": "section",
+              "url": "https://www.rishonet.com/%D7%A1%D7%A4%D7%95%D7%A8%D7%98",
+              "status": 200,
+              "card": true,
+              "description": null
+            },
+            {
+              "view": "desktop",
+              "page": "home",
+              "url": "https://www.rishonet.com/",
+              "status": 200,
+              "card": true,
+              "description": null
+            },
+            {
+              "view": "mobile",
+              "page": "body",
+              "url": "https://www.rishonet.com/mobile/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/rishon-maccabi-away-ashdod-20261228",
+              "status": 200,
+              "title": true,
+              "marks": [
+                true
+              ],
+              "date": []
+            },
+            {
+              "view": "mobile",
+              "page": "section",
+              "url": "https://www.rishonet.com/mobile/%D7%A1%D7%A4%D7%95%D7%A8%D7%98",
+              "status": 200,
+              "card": true,
+              "description": null
+            },
+            {
+              "view": "mobile",
+              "page": "home",
+              "url": "https://www.rishonet.com/mobile/",
+              "status": 200,
+              "card": true,
+              "description": null
+            }
+          ]
+        },
+        "cup": {
+          "id": 817918,
+          "status": "Live text already lists separate hearing 6 Jan 15:00, 5:1 and cup fixture 13 Jan 20:00 preserved."
+        },
+        "schools": {
+          "id": 817915,
+          "status": "Organizer still lists 6 Jan, Arena Netanya. No verified tip-off, admission, stream or postponement."
+        }
+      }
+    },
+    "רמת גן": {
+      "wire": {
+        "n": 26,
+        "generated_at": "2027-01-02T07:00:54.473Z",
+        "reports": 49
+      },
+      "stats": {
+        "status": "No corresponding standalone senior football schedule page identified in the reviewed inventory. Women's basketball under review for January 4; no admission promise republished."
+      },
+      "news": {
+        "football": {
+          "site": 56,
+          "id": 818672,
+          "write": "cms_verified",
+          "version": 3,
+          "date": "2026-12-31T09:08:28.453",
+          "readback": [
+            {
+              "view": "desktop",
+              "page": "body",
+              "url": "https://ramatgannet.co.il/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/ramat-gan-raif-hapoel-tel-aviv-20261230",
+              "status": 200,
+              "title": true,
+              "marks": [
+                true
+              ],
+              "date": [
+                "31.12.26 / 09:08"
+              ]
+            },
+            {
+              "view": "desktop",
+              "page": "section",
+              "url": "https://ramatgannet.co.il/%D7%A1%D7%A4%D7%95%D7%A8%D7%98",
+              "status": 200,
+              "card": true,
+              "description": true
+            },
+            {
+              "view": "desktop",
+              "page": "home",
+              "url": "https://ramatgannet.co.il/",
+              "status": 200,
+              "card": true,
+              "description": true
+            },
+            {
+              "view": "mobile",
+              "page": "body",
+              "url": "https://ramatgannet.co.il/mobile/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/ramat-gan-raif-hapoel-tel-aviv-20261230",
+              "status": 200,
+              "title": true,
+              "marks": [
+                true
+              ],
+              "date": []
+            },
+            {
+              "view": "mobile",
+              "page": "section",
+              "url": "https://ramatgannet.co.il/mobile/%D7%A1%D7%A4%D7%95%D7%A8%D7%98",
+              "status": 200,
+              "card": true,
+              "description": true
+            },
+            {
+              "view": "mobile",
+              "page": "home",
+              "url": "https://ramatgannet.co.il/mobile/",
+              "status": 200,
+              "card": true,
+              "description": true
+            }
+          ]
+        },
+        "cup": {
+          "id": 817917,
+          "status": "Live body 12 Jan 19:45, Rehovot"
+        },
+        "basketball": {
+          "ids": [
+            818648
+          ],
+          "fixture": "https://basket.co.il/game-zone.asp?GameId=26723",
+          "status": "3 January 20:55 after the current nominal end; no organizer postponement verified and no renewed playing assurance."
+        }
+      }
+    },
+    "גבעתיים": {
+      "wire": {
+        "n": 25,
+        "generated_at": "2027-01-02T07:00:54.030Z",
+        "reports": 36
+      },
+      "stats": {
+        "status": "No separate existing data page for shared senior side was identified; municipal public source returned recurring redirect."
+      },
+      "news": {
+        "football": {
+          "site": 57,
+          "id": 818673,
+          "write": "cms_verified",
+          "version": 3,
+          "date": "2026-12-31T09:08:32.563",
+          "readback": [
+            {
+              "view": "desktop",
+              "page": "body",
+              "url": "https://givatayimnet.co.il/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/givatayim-ordons-clean-sheet-hapoel-tel-aviv-20261230",
+              "status": 200,
+              "title": true,
+              "marks": [
+                true,
+                true
+              ],
+              "date": [
+                "31.12.26 / 09:08"
+              ]
+            },
+            {
+              "view": "desktop",
+              "page": "section",
+              "url": "https://givatayimnet.co.il/%D7%A1%D7%A4%D7%95%D7%A8%D7%98",
+              "status": 200,
+              "card": true,
+              "description": true
+            },
+            {
+              "view": "desktop",
+              "page": "home",
+              "url": "https://givatayimnet.co.il/",
+              "status": 200,
+              "card": true,
+              "description": true
+            },
+            {
+              "view": "mobile",
+              "page": "body",
+              "url": "https://givatayimnet.co.il/mobile/%D7%A1%D7%A4%D7%95%D7%A8%D7%98/givatayim-ordons-clean-sheet-hapoel-tel-aviv-20261230",
+              "status": 200,
+              "title": true,
+              "marks": [
+                true,
+                true
+              ],
+              "date": []
+            },
+            {
+              "view": "mobile",
+              "page": "section",
+              "url": "https://givatayimnet.co.il/mobile/%D7%A1%D7%A4%D7%95%D7%A8%D7%98",
+              "status": 200,
+              "card": true,
+              "description": true
+            },
+            {
+              "view": "mobile",
+              "page": "home",
+              "url": "https://givatayimnet.co.il/mobile/",
+              "status": 200,
+              "card": true,
+              "description": true
+            }
+          ]
+        },
+        "cup": {
+          "id": 817723,
+          "status": "Live body 12 Jan 19:45, Rehovot"
+        }
+      }
+    },
+    "רעננה": {
+      "stats": {
+        "status": "Reviewed existing pages/coverage for current emergency; no new confirmed Jan 2–3 date change in those reviewed. Broader sports source/legacy backlog review remains partial."
+      },
+      "news": {
+        "reviewed": [
+          818885,
+          818782
+        ],
+        "schools": {
+          "id": 817916,
+          "status": "Original organizer lists 6 Jan at Arena Netanya. No new time, admission, broadcast or postponement verified."
+        },
+        "backlog": "The Dec 21 checkpoint and already published records 817228–817230 were read, with no repeat publication."
+      }
+    },
+    "יבנה": {
+      "stats": {
+        "pages": [
+          809047,
+          808724
+        ],
+        "status": "Checked targeted schedules, next dates Jan 4–5, outside current policy window. Wider coverage partial."
+      },
+      "news": {
+        "status": "No confirmed Jan 2–3 change found in recent sports inventory."
+      }
+    },
+    "חולון": {
+      "stats": {
+        "pages": [
+          808758,
+          808992
+        ],
+        "status": "Checked targeted schedules, next dates Jan 4 and Jan 9 respectively, outside current window. Wider coverage partial."
+      },
+      "news": {
+        "reviewed": [
+          818884
+        ],
+        "status": "No new confirmed Jan 2–3 change in recent sports inventory."
+      }
+    },
+    "הרצליה": {
+      "stats": {
+        "status": "Owned by Herzliya site, no parallel edit."
+      },
+      "news": {
+        "owner_action_needed": true,
+        "existing_id": 518,
+        "issue": "The live article still says Galil Elyon–Bnei Herzliya will be played Sun Jan 3 at 18:30 and gives a TV channel. That original time is inside the sports suspension.",
+        "fixture": "https://basket.co.il/game-zone.asp?GameId=26725",
+        "text_for_owner": "משחק החוץ של בני הרצליה מול הפועל גליל עליון, שתוכנן ליום ראשון, 3 בינואר, ב־18:30 בכפר בלום, לא יתקיים במועדו בעקבות השבתת פעילות הספורט. מועד חלופי טרם פורסם.",
+        "latest_local_emergency_article": 590,
+        "note": "Flagged in this existing controller inbox. No publication, no ACK from site owner."
+      }
+    }
+  },
+  "schools_sources": [
+    "https://schoolsport.co.il/כתבות/",
+    "https://schoolsport.co.il/myplay-live/",
+    "https://www.one.co.il/broadcasts"
+  ],
+  "released_leases": [
+    {
+      "site": 2,
+      "commit_sha": "9ab3f35da11ba25d2c5db8e6ac659a6f73fa7905",
+      "content_sha": "b2fe318660ee00f718c516035bf8c35cf60cf008"
+    },
+    {
+      "site": 56,
+      "commit_sha": "8903bf8bd0f83414bc22f852453aa71da3a982c9",
+      "content_sha": "92989f99e4174b62658369c380fcf0d59ff6c7f0"
+    },
+    {
+      "site": 57,
+      "commit_sha": "63af2e2c8aa9ae3e4215dad8c04779f206fcaf1b",
+      "content_sha": "403bec886bf54580477a7947b29c9a0043c62910"
+    },
+    {
+      "site": 41,
+      "commit_sha": "16b4d8edf2feaefa5cbb47deb76964ccb1a091d9",
+      "content_sha": "f2bf402813df2dd87207e13e98cce96580ddcce0"
+    },
+    {
+      "site": 2,
+      "commit_sha": "718453aa12d09b131940bb1af5f5f6de034220cb",
+      "content_sha": "eb802f42f9af31eb7e99137f709e94a669a8698a"
+    }
+  ],
+  "scope": "Existing posts only. No additional scheduling, direct Herzliya/TLV edits or unverified new time."
+}
