@@ -1,0 +1,60 @@
+{
+  "task_id": "Automation_f54c7428b898819199ebd8595d71aa14",
+  "date": "2027-01-02",
+  "scope": "emergency-guides-only",
+  "policy": {
+    "revision": 24,
+    "checksum": "6e421438712a34c8d72c0263a782e81d977f6f01923b80443972addea97361a4",
+    "read_recorded": true
+  },
+  "source": "https://www.idf.il/אתרי-יחידות/פיקוד-העורף/כל-הכתבות/2026/הנחיות-פיקוד-העורף-מתעדכנות",
+  "source_verified": "2027-01-02",
+  "restriction_until": "2027-01-03T20:00:00+02:00",
+  "implementation": {
+    "commit": "6e87851f4a8576e244ac37305c5470dde7fc522c",
+    "notice": "Static notice injected during existing Pages staging for public events/sports/classes pages; no event/SEO/URL records removed; dynamic purchase/registration links paused; manual official review required before normal restoration",
+    "decision": "Temporarily pauses booking links for all dates, rather than inferring individual organizer cancellations; details, guidance and emergency phone links remain accessible",
+    "health_excluded": true,
+    "tests": [
+      "existing staging safety tests passed",
+      "static notice idempotency/admin exclusion passed",
+      "observed showtime booking patterns and provider links paused in DOM fixture",
+      "health page byte-identical"
+    ]
+  },
+  "publication": {
+    "status": "queued_or_in_progress",
+    "live_verified": false
+  },
+  "handoffs": [
+    {
+      "owner": "Existing TLVNET site/guide technical owner",
+      "url": "https://tlvnet.com/guide/",
+      "request": "Apply publisher emergency-guides-20270102 notice and leisure recommendation pause to native guide, cinema/sports/restaurants/classes/direct detail pages. Shared ISNET runtime does not update this independent site. Source page inspected; no notice in retrieved content.",
+      "receipt": false
+    },
+    {
+      "owner": "Existing Herzliya site/guide technical owner Automation_22f7bf4652ec8191bbe40bdbfd0dd70a",
+      "url": "https://herzliyanet.co.il/guide",
+      "request": "Apply same publisher temporary official warning and leisure booking pause in native guide/direct pages. Do not delete events or infer cancellation/refund. Shared legacy edition is separate.",
+      "receipt": false
+    },
+    {
+      "owner": "Existing authorized health-guide owners TLVNET/Holon/Herzliya",
+      "url": "https://tlvnet.com/health",
+      "request": "Publisher emergency-health-20270102: dated medical service notice, separate from leisure shutdown. Ministry says hospital nonurgent activity stops; nonurgent cases to HMO, do not delay urgent care. Ichilov confirms emergency services open as usual. Preserve essential links/101, verify local notice before other cities; do not show routine hours as emergency hours or infer individual appointment cancellation. No health publication performed by this host.",
+      "sources": [
+        "https://t.me/s/MOHreport",
+        "https://www.tasmc.org.il/"
+      ],
+      "receipt": false
+    }
+  ],
+  "ordinary_tasks": "No early run of Jan3 Rishon assignments or Jan7 cinema acceptance; no new content scan, collector, task, agent, schedule or permission change",
+  "cost": {
+    "deskAgentId": 18,
+    "costUSD": null,
+    "measurement": "לא נמדד",
+    "articles": 0
+  }
+}
